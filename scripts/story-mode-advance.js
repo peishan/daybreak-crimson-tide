@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V716 · Arc XXXI The Founders’ Blessing';
+window.__CT_BUILD__='V717 · Arc XXXII A Different Kind of Morning';
