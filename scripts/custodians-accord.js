@@ -80,14 +80,15 @@
   }
 
   // The training bout at Ch.348 (id 349) is friendly, like sparring: no trophy, and losing costs nothing (no gold, no hull damage).
-  function friendly(){ const e = game.combatEnemy; return !!(e && e.kind === 'crimson_horizon' && String(e.key) === '349' && game.inCombat && !game.combatResolved); }
+  const FRIENDLY_KEYS = ['349', '392', '393', '394'];   // the Ch.348 bout and the Arc XXXII practice sessions
+  function friendly(){ const e = game.combatEnemy; return !!(e && e.kind === 'crimson_horizon' && FRIENDLY_KEYS.indexOf(String(e.key)) !== -1 && game.inCombat && !game.combatResolved); }
   const oldDefeat = window.handleDefeat;
   if (typeof oldDefeat === 'function') {
     window.handleDefeat = function(){
       if (!friendly()) return oldDefeat.apply(this, arguments);
       game.combatResolved = true; game.inCombat = false; game.combatPartyOverride = null;
       if (game.combatActionTimer) { clearTimeout(game.combatActionTimer); game.combatActionTimer = null; }
-      logCombat('🤝 <b>A close bout.</b> Devon helps San up. Nothing is lost: try the Accord again.');
+      logCombat('🤝 <b>A close bout.</b> Devon helps San up. Nothing is lost: try again.');
       game.pendingPostBattle = { message: 'A close bout, well fought. Nothing is lost.', buttonsHtml: '<button class="btn btn-success" onclick="exitBattleToPort(); setTimeout(function(){ if (window.__ctResumeCrimsonHorizonChapter) window.__ctResumeCrimsonHorizonChapter(); }, 600);">📖 Back to the Chapter</button>' };
       if (typeof renderPendingPostBattle === 'function') renderPendingPostBattle();
       if (typeof renderCombat === 'function') renderCombat();
@@ -96,7 +97,7 @@
   const oldVictory = window.handleVictory;
   if (typeof oldVictory === 'function') {
     window.handleVictory = function(){
-      const e = game.combatEnemy, isBout = !!(e && e.kind === 'crimson_horizon' && String(e.key) === '349');
+      const e = game.combatEnemy, isBout = !!(e && e.kind === 'crimson_horizon' && FRIENDLY_KEYS.indexOf(String(e.key)) !== -1);
       const r = oldVictory.apply(this, arguments);
       try {
         if (isBout) {
