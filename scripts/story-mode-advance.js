@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V721 · Arcs XXXIII and XXXIV';
+window.__CT_BUILD__='V722 · Smarter auto-battle, difficulty, saves';
