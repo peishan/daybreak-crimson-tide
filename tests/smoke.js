@@ -1,0 +1,95 @@
+// Headless smoke test of the real game. Needs the site served and Playwright installed:
+//   python3 -m http.server 8080 &  ;  BASE=http://localhost:8080 node tests/smoke.js
+const { chromium } = require('playwright');
+const BASE = process.env.BASE || 'http://localhost:8080';
+const results = []; let failed = 0;
+function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name + (detail ? '  ' + detail : '')); if (!ok) failed++; }
+
+(async () => {
+  const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--no-sandbox'] });
+  const ctx = await browser.newContext({ viewport: { width: 412, height: 860 } });
+  const page = await ctx.newPage();
+  const errs = [];
+  page.on('pageerror', e => errs.push(e.message.slice(0, 160)));
+  const badImages = [];
+  page.on('response', r => { if (/\.(png|webp|jpg|jpeg)(\?|$)/.test(r.url()) && r.status() >= 400 && !/assets\/(comics|bios\/(jovie|medical)|portraits\/generic_)/.test(r.url()) && !/crimson-tide-background/.test(r.url())) badImages.push(r.url().replace(BASE, '')); });
+
+  // 1. the game loads
+  await page.goto(BASE + '/index.html', { waitUntil: 'load' });
+  await page.waitForFunction(() => !!window.__CT_BUILD__, null, { timeout: 30000 }).catch(() => {});
+  await page.waitForTimeout(3500);
+  const build = await page.evaluate(() => window.__CT_BUILD__);
+  check('game loads and reports a build', !!build, build);
+  check('no page errors on load', errs.length === 0, errs.slice(0, 3).join(' | '));
+  check('no missing images on load', badImages.length === 0, badImages.slice(0, 3).join(' '));
+
+  // 2. walk the whole sequel story chain, satisfying every gate the way a player would
+  const chain = await Promise.race([page.evaluate(async () => {
+    const o = {};
+    try {
+      window.sequelRenown = () => 1e9;
+      game.arc42Complete = true; game.xpTotal = xpForLevel(600); game.chLevelBase = null;
+      game.comicProgressCrimsonHorizon = {}; game.crimsonHorizonChecked = {}; game.crimsonHorizonFights = {};
+      const chs = window.CRIMSON_HORIZON_CHAPTERS, side = window.CH_SIDE || {};
+      o.total = chs.length; o.noScene = chs.filter(c => !window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id] && !c.focus).map(c => c.id).slice(0, 5);
+      o.read = 0; o.stuck = null;
+      for (let i = 0; i < 3000; i++) {
+        game.chPace = { day: game.day, n: 0 };
+        const st = window.crimsonHorizonObjectiveState();
+        let m;
+        if (st === 'crimson_horizon_part1_complete_for_now') break;
+        if ((m = /^complete_crimson_horizon_chapter_(\d+)$/.exec(st))) {
+          const id = +m[1]; game.crimsonHorizonChecked[id] = true; game.crimsonHorizonFights[String(id)] = true;
+          window.markCrimsonHorizonChapterRead(id);
+          if (!game.comicProgressCrimsonHorizon[id]) { o.stuck = 'chapter ' + id + ' did not complete'; break; }
+          o.read++;
+        } else if ((m = /^crimson_horizon_task_(.+)$/.exec(st))) { game.storyGateDone = game.storyGateDone || {}; game.storyGateDone[m[1]] = true; }
+        else if (/^crimson_horizon_level_gate_/.test(st)) { game.xpTotal = xpForLevel(level() + 20); }   // a player would level up
+        else { o.stuck = st; break; }
+      }
+      o.end = window.crimsonHorizonObjectiveState();
+    } catch (e) { o.ERROR = e.message; }
+    return o;
+  }), new Promise(r => setTimeout(() => r({ TIMEOUT: 1 }), 90000))]);
+  check('sequel chain has no gaps (every chapter has text)', !chain.noScene || chain.noScene.length === 0, JSON.stringify(chain.noScene));
+  check('sequel chain can be read start to finish', !chain.ERROR && !chain.TIMEOUT && !chain.stuck && chain.end === 'crimson_horizon_part1_complete_for_now', JSON.stringify({ read: chain.read, total: chain.total, stuck: chain.stuck, err: chain.ERROR, end: chain.end }));
+
+  // 3. a fight runs under auto-battle, and a blessed ability can be used
+  const fight = await Promise.race([page.evaluate(async () => {
+    const o = {}; const sleep = ms => new Promise(r => setTimeout(r, ms));
+    try {
+      if (window.unlockBlessedProgression) window.unlockBlessedProgression();
+      startCombat({ kind: 'crimson_horizon', key: 'smoke', enemy: { name: 'Test Dummy', icon: '🪨', hp: 200000, dmg: 20, xp: 1, gold: 1, desc: 'smoke' } });
+      await sleep(400);
+      const party = getCrimsonCombatParty().filter(m => partyHpOf(m) > 0), actor = party[game.combatTurn];
+      if (actor && window.blessReady && window.blessReady(actor)) { window.useBlessedAbility(actor.id); o.ability = true; }
+      game.autoBattle = true; renderCombat();
+      for (let i = 0; i < 30 && (game.combatRound || 1) < 4 && game.inCombat; i++) await sleep(350);
+      o.round = game.combatRound; o.inCombat = !!game.inCombat;
+    } catch (e) { o.ERROR = e.message; }
+    return o;
+  }), new Promise(r => setTimeout(() => r({ TIMEOUT: 1 }), 30000))]);
+  check('a fight advances under auto-battle', !fight.ERROR && !fight.TIMEOUT && fight.round >= 2, JSON.stringify(fight));
+
+  // 4. save and load round trip
+  await page.evaluate(() => { game.inCombat = false; game.combatResolved = true; game.gold = 424242; if (typeof saveGameQuiet === 'function') saveGameQuiet(); else if (typeof saveGame === 'function') saveGame(); });
+  const stored = await page.evaluate(() => { try { return JSON.parse(localStorage.getItem('daybreak_crimson_tide_v2') || 'null'); } catch (e) { return null; } });
+  check('the save is written and readable', !!stored && stored.gold === 424242, stored ? 'gold=' + stored.gold : 'no save');
+  const errsAfter = errs.length;
+  await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(3000);
+  const reloaded = await page.evaluate(() => { try { return { build: !!window.__CT_BUILD__, hasSave: !!localStorage.getItem('daybreak_crimson_tide_v2') }; } catch (e) { return {}; } });
+  check('the game reloads with the save in place', reloaded.build && reloaded.hasSave);
+  check('no page errors through fight, save and reload', errs.length === errsAfter && errs.length === 0, errs.slice(0, 3).join(' | '));
+
+  // 5. the series page loads (it is behind a key, so only the gate is checked)
+  const sp = await ctx.newPage(); const serrs = [];
+  sp.on('pageerror', e => serrs.push(e.message.slice(0, 120)));
+  await sp.goto(BASE + '/series.html', { waitUntil: 'load' }); await sp.waitForTimeout(1500);
+  const gate = await sp.evaluate(() => (document.querySelector('#srApp') || {}).innerText || '');
+  check('the series page loads and asks for the key', /key/i.test(gate) && serrs.length === 0, serrs.join(' | ') || gate.slice(0, 60));
+
+  await browser.close();
+  console.log(results.join('\n'));
+  console.log(failed ? '\n' + failed + ' check(s) FAILED' : '\nall checks passed');
+  process.exit(failed ? 1 : 0);
+})().catch(e => { console.error('smoke test crashed:', e); process.exit(2); });

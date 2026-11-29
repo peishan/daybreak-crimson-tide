@@ -116,7 +116,7 @@
     if (!game.foundCompanions.vaeren) {
       if (typeof ALL_PARTY !== 'undefined' && Array.isArray(ALL_PARTY) && !ALL_PARTY.some(function(m){ return m.id === 'vaeren'; })) {
         ALL_PARTY.push({id:'vaeren', name:'VAEREN', role:'Tide Warden', combatRole:'Tank',
-          hp:88, mp:55, portrait:'🌊', portraitAsset:'assets/portraits/vaeren.png',
+          hp:88, mp:55, portrait:'🌊', portraitAsset:'assets/portraits/vaeren.webp',
           desc:"San and Joel's son. Water answers him the way it always answered her — steadier now, with someone of his own to protect."});
       }
       game.foundCompanions.vaeren = true;
@@ -126,7 +126,7 @@
     if (!game.foundCompanions.joelle) {
       if (typeof ALL_PARTY !== 'undefined' && Array.isArray(ALL_PARTY) && !ALL_PARTY.some(function(m){ return m.id === 'joelle'; })) {
         ALL_PARTY.push({id:'joelle', name:'JOELLE', role:'Astral Weaver', combatRole:'Caster',
-          hp:66, mp:100, portrait:'✨', portraitAsset:'assets/portraits/joelle.png',
+          hp:66, mp:100, portrait:'✨', portraitAsset:'assets/portraits/joelle.webp',
           desc:"San and Joel's daughter. Reaches for the space between stars the way her mother once reached for fire — on her own terms, in her own time."});
       }
       game.foundCompanions.joelle = true;

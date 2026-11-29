@@ -21,7 +21,7 @@
       '<div style="text-align:left;">' + o.body.join('<br><br>') + '</div>';
   }
   const CARDS = {
-    '7:3': { title: '🧭 Meet the Farseer', img: 'assets/portraits/erynn.png', name: 'Erynn Farseer', sub: 'Farseer Descendant · Support',
+    '7:3': { title: '🧭 Meet the Farseer', img: 'assets/portraits/erynn.webp', name: 'Erynn Farseer', sub: 'Farseer Descendant · Support',
       body: ['Heir to generations of Farseer records, and a descendant of Varel Farseer. He documents what refuses to behave like ordinary magic: boundaries, anomalies, doors that should not exist.',
              'He is cautious of the crew now, but he and Renn are already asking the same questions. He will join your crew later in this arc, and his skills are named for the records he keeps.'] },
     '7:6': { title: '📜 Learn about Varel', icon: '📜', name: 'Varel Farseer', sub: 'The first of the Farseer line',
@@ -33,7 +33,7 @@
     '7:8': { title: '📚 Inside the Farseer Archives', icon: '📚', name: 'The Farseer Archives', sub: 'Generations of careful records',
       body: ['Renn has real access at last. Some of the archives line up with what he found on his own, and some contradict it outright.',
              'It is oddly reassuring: the Farseers do not have every answer either, which only means there is more worth finding.'] },
-    '7:9': { title: '🎨 The Diviner in the Painting', img: 'assets/portraits/mimi.png', name: 'Mimi', sub: 'And a Diviner generations old',
+    '7:9': { title: '🎨 The Diviner in the Painting', img: 'assets/portraits/mimi.webp', name: 'Mimi', sub: 'And a Diviner generations old',
       body: ['A painting in the Farseer archives shows a Diviner named Mimi, generations old, and it could be her. Erynn recognises her at once.',
              'Mimi does not know what to make of it either. Whoever the woman in the painting was, she is a distinct person, and Mimi is careful to say she is not her. Not exactly.'] },
     '7:19': { title: '⚠️ The Old Marker', icon: '🗿', name: 'The Old Marker', sub: 'Placed long ago, far from any route',

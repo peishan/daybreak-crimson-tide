@@ -106,17 +106,17 @@
   function entryFor(id){
     const c = CANON[id];
     return { id:id, name:c.name, role:c.role, combatRole:c.combatRole, hp:c.hp, mp:c.mp,
-      portrait:c.portrait, portraitAsset:'assets/portraits/sequel/' + id + '.png', desc:c.desc };
+      portrait:c.portrait, portraitAsset:'assets/portraits/sequel/' + id + '.webp', desc:c.desc };
   }
 
   // The Arc XLI recruits, rebuilt from the save (same values arc41-mechanics.js
   // and arc41-twins-classes.js create at recruitment).
   const LATE = {
-    sairen: {id:'sairen', name:'SAIREN', role:'Former Operative', combatRole:'Rogue', hp:76, mp:50, portrait:'🥷', portraitAsset:'assets/portraits/sairen.png',
+    sairen: {id:'sairen', name:'SAIREN', role:'Former Operative', combatRole:'Rogue', hp:76, mp:50, portrait:'🥷', portraitAsset:'assets/portraits/sairen.webp',
       desc:"Once Nameless. Chose Fair Tide instead -- not for the twins, not for Jovie, though neither hurt. For himself."},
-    vaeren: {id:'vaeren', name:'VAEREN', role:'Tide Warden', combatRole:'Tank', hp:88, mp:55, portrait:'🌊', portraitAsset:'assets/portraits/vaeren.png',
+    vaeren: {id:'vaeren', name:'VAEREN', role:'Tide Warden', combatRole:'Tank', hp:88, mp:55, portrait:'🌊', portraitAsset:'assets/portraits/vaeren.webp',
       desc:"San and Joel's son. Water answers him the way it always answered her — steadier now, with someone of his own to protect."},
-    joelle: {id:'joelle', name:'JOELLE', role:'Astral Weaver', combatRole:'Caster', hp:66, mp:100, portrait:'✨', portraitAsset:'assets/portraits/joelle.png',
+    joelle: {id:'joelle', name:'JOELLE', role:'Astral Weaver', combatRole:'Caster', hp:66, mp:100, portrait:'✨', portraitAsset:'assets/portraits/joelle.webp',
       desc:"San and Joel's daughter. Reaches for the space between stars the way her mother once reached for fire — on her own terms, in her own time."}
   };
 

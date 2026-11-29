@@ -26,13 +26,13 @@
   // -------------------------------------------------------------------
 
   const TEAM = [
-    {id:'renn',   name:'Renn',   icon:'🔧', portrait:'assets/portraits/renn.png',   field:'', researcher:true},
-    {id:'erynn',  name:'Erynn',  icon:'📜', portrait:'assets/portraits/erynn.png',  field:'', researcher:true},
-    {id:'mimi',   name:'Mimi',   icon:'🔍', portrait:'assets/portraits/mimi.png',   field:'', researcher:true},
-    {id:'fen',    name:'Fen',    icon:'⚙️', portrait:'assets/portraits/fen.png',    field:'Records & charts', researcher:true,
+    {id:'renn',   name:'Renn',   icon:'🔧', portrait:'assets/portraits/renn.webp',   field:'', researcher:true},
+    {id:'erynn',  name:'Erynn',  icon:'📜', portrait:'assets/portraits/erynn.webp',  field:'', researcher:true},
+    {id:'mimi',   name:'Mimi',   icon:'🔍', portrait:'assets/portraits/mimi.webp',   field:'', researcher:true},
+    {id:'fen',    name:'Fen',    icon:'⚙️', portrait:'assets/portraits/fen.webp',    field:'Records & charts', researcher:true,
       note:'Traces couplings and old charts back to their source.',
       eligible:function(){ return !!(game.comicProgress42 && game.comicProgress42[38]); }},
-    {id:'adrian', name:'Adrian', icon:'🔧', portrait:'assets/portraits/adrian.png', field:'Scholar · R&D', researcher:true,
+    {id:'adrian', name:'Adrian', icon:'🔧', portrait:'assets/portraits/adrian.webp', field:'Scholar · R&D', researcher:true,
       note:'A scholar\'s head for how the Horizon Engine actually works.',
       eligible:function(){ return !!(game.comicProgress42 && game.comicProgress42[31]); }}
   ];
