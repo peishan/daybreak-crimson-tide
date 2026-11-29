@@ -1,0 +1,72 @@
+(function(){
+  // -------------------------------------------------------------------
+  // SEQUEL COMBAT DIFFICULTY (Story / Standard / Hard), and a fix for fights that could never end.
+  //
+  // Found with the balance simulator (tests/balance-sim.js): with a sensible party most sequel fights were won in two or three rounds, because enemy
+  // health did not keep up with a late-game party. Every Crimson Horizon fight (story, optional and group bosses) now has its enemy's health and damage
+  // multiplied by the chosen difficulty when the fight starts. Standard is the new default; Story is roughly how the fights used to play.
+  // The three practice bouts (Ch.348, 391 to 393) are left alone. Change it on the Log screen. State: game.sequelDifficulty.
+  //
+  // The fix: Soel (cannot fall below 1 HP) and the twins (protected while they are still growing) can never be knocked out. With only those three left
+  // standing the party could not lose, so a fight the crew could not win just ran on for ever. In a sequel fight the party now loses when every crew
+  // member who CAN fall is down, as raids already did.
+  // All numbers are first guesses: tune LEVELS below.
+  // -------------------------------------------------------------------
+  const LEVELS = {
+    story:    { label: 'Story',    hp: 1.0, dmg: 1.0, text: 'Fights play about as they did before: quick and forgiving.' },
+    standard: { label: 'Standard', hp: 2.4, dmg: 1.15, text: 'Longer fights where healing, buffs and abilities matter.' },
+    hard:     { label: 'Hard',     hp: 3.6, dmg: 1.35, text: 'Tough bosses that punish a careless party.' }
+  };
+  const SKIP_KEYS = ['349', '392', '393', '394'];   // friendly practice bouts
+  window.SEQUEL_DIFFICULTY = LEVELS;
+  window.sequelDifficulty = function(){ const d = game && game.sequelDifficulty; return LEVELS[d] ? d : 'standard'; };
+
+  const oldStart = window.startCombat;
+  if (typeof oldStart === 'function') window.startCombat = function(enc){
+    try {
+      const e = enc && enc.kind === 'crimson_horizon' && game.arc42Complete ? enc.enemy : null;
+      if (e && !e._diffApplied && SKIP_KEYS.indexOf(String(enc.key)) === -1) {
+        const m = LEVELS[window.sequelDifficulty()];
+        e.hp = Math.round(e.hp * m.hp); if (e.maxHp) e.maxHp = Math.round(e.maxHp * m.hp);
+        e.dmg = Math.round(e.dmg * m.dmg); if (e.baseDmg) e.baseDmg = Math.round(e.baseDmg * m.dmg);
+        e._diffApplied = true;
+      }
+    } catch (er) { if (window.console) console.warn('difficulty', er); }
+    return oldStart.apply(this, arguments);
+  };
+
+  // a sequel fight is lost once everyone who can fall is down
+  const oldWiped = window.isPartyWiped;
+  if (typeof oldWiped === 'function') window.isPartyWiped = function(party){
+    const r = oldWiped.apply(this, arguments);
+    if (r) return r;
+    try {
+      const e = game.combatEnemy;
+      if (e && e.kind === 'crimson_horizon' && game.arc42Complete && game.inCombat) {
+        const killable = party.filter(function(m){ return !UNKILLABLE_IDS.has(m.id) && !(typeof isProtectedFromTargeting === 'function' && isProtectedFromTargeting(m.id)); });
+        if (killable.length && killable.every(function(m){ return partyHpOf(m) <= 0; })) return true;
+      }
+    } catch (er) {}
+    return false;
+  };
+
+  // ---- the setting, on the Log screen ----
+  function panel(){
+    const btn = document.querySelector('button[onclick="exportSave()"]'), anchor = document.getElementById('ctSnapshotsPanel') || (btn && btn.closest('.panel'));
+    if (!anchor || document.getElementById('ctDifficultyPanel')) return;
+    const p = document.createElement('div'); p.className = 'panel'; p.id = 'ctDifficultyPanel';
+    anchor.insertAdjacentElement('beforebegin', p); draw(p);
+  }
+  function draw(p){
+    const cur = window.sequelDifficulty();
+    p.innerHTML = '<div class="panel-title">⚔️ Combat difficulty</div><p style="font-size:.78rem;opacity:.8;margin-bottom:8px;">For Crimson Horizon fights (story, optional and group bosses). You can change it at any time, even mid-campaign.</p>' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;">' + Object.keys(LEVELS).map(function(k){ return '<button class="btn btn-small ' + (k === cur ? 'btn-success' : '') + '" data-d="' + k + '">' + LEVELS[k].label + '</button>'; }).join('') + '</div>' +
+      '<p style="font-size:.78rem;margin-top:8px;">' + LEVELS[cur].text + '</p>';
+    p.querySelectorAll('button[data-d]').forEach(function(b){ b.onclick = function(){ game.sequelDifficulty = b.dataset.d; if (typeof saveGameQuiet === 'function') saveGameQuiet(); draw(p); if (typeof toast === 'function') toast('⚔️ Combat difficulty: ' + LEVELS[b.dataset.d].label); }; });
+  }
+  window.addEventListener('load', function(){ setTimeout(function(){
+    panel();
+    const oldGo = window.goScreen;
+    if (typeof oldGo === 'function' && !oldGo.__diff) { window.goScreen = function(name){ const r = oldGo.apply(this, arguments); if (name === 'log') { const p = document.getElementById('ctDifficultyPanel'); if (p) draw(p); } return r; }; window.goScreen.__diff = true; }
+  }, 300); });
+})();

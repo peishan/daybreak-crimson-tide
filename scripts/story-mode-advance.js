@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V719 · Balance simulator hooks';
+window.__CT_BUILD__='V720 · Smarter auto-battle, saves, difficulty';
