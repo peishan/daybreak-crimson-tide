@@ -612,9 +612,9 @@
       "artworkAssets": 18,
       "expectedRuntime": 100,
       "status": {
-        "production": "in_production",
+        "production": "ready",
         "approval": "pending",
-        "note": "Eight clips registered; files not uploaded yet. Clip 003 may be regenerated for Zaki’s visual continuity: upload over the old file and bump that clip’s version. Mark ready after all eight are uploaded and verified (node tests/verify-series-media.js 7)."
+        "note": "All eight files uploaded and verified (100.51 s). If clip 003 is regenerated for Zaki’s continuity, upload over the old file and bump that clip’s version."
       },
       "ending": {
         "art": ""
@@ -674,9 +674,9 @@
       "number": 8,
       "arc": 1,
       "title": "The Drowned Passage",
-      "classification": "Arc I Finale",
-      "revision": 2,
-      "description": "With Senedra and Zaki reunited with the Crimson Tide, the crew sails beyond their charted ports to the Drowned Passage, where the Drowned Admiral stands between them and the unexplored waters beyond. Together, they overcome the guardian, meet Ser Aldric and Sister Wren, and prepare for a new beginning.",
+      "classification": "Arc Finale",
+      "revision": 3,
+      "description": "With the scattered family reunited, the Crimson Tide ventures beyond the charted ports into a mysterious passage guarded by the colossal Drowned Admiral. Through coordinated combat and newfound allies, the crew defeats the guardian and emerges from the darkness. Ser Aldric and Sister Wren pledge to sail with them, bringing the Crimson Tide’s first voyage to its conclusion.",
       "chapters": [
         {
           "arc": 1,
@@ -689,12 +689,33 @@
       "status": {
         "production": "in_production",
         "approval": "pending",
-        "note": "Planned: 8 clips, 20 artwork assets, about 105 s. Titles, durations and clip count are provisional while the episode is adapted. Stays in production until all final media files are uploaded and verified (node tests/verify-series-media.js 8)."
+        "note": "8 clips, 20 artwork assets, planned about 105 s (5 Wizstar, 3 Gemini). Stays in production, and the Arc I completion screen stays off, until every clip file is uploaded and verified (node tests/verify-series-media.js 8)."
       },
       "ending": {
-        "heading": "ARC I COMPLETE",
         "art": "",
-        "tagline": "They had found each other. Now it was time to discover what lay beyond the world they knew."
+        "screen": {
+          "kind": "arc",
+          "kicker": "DAYBREAK: CRIMSON TIDE",
+          "title": "END OF ARC I",
+          "subtitle": "THE FIRST VOYAGE",
+          "stanzas": [
+            [
+              "Scattered by the wreck.",
+              "Brought together by the tide."
+            ],
+            [
+              "Ten hearts.",
+              "One crew.",
+              "One ship.",
+              "One destiny."
+            ]
+          ],
+          "closing": [
+            "The scattered six have been found.",
+            "The passage opens.",
+            "The journey continues."
+          ]
+        }
       },
       "clips": [
         {
@@ -705,7 +726,7 @@
           "platform": "Wizstar",
           "assets": 2,
           "version": 1,
-          "summary": "Senedra and Zaki are welcomed aboard the Crimson Tide."
+          "summary": "San, Joel, Aisyah, Mez and Eliz welcome Senedra and Zaki aboard the Crimson Tide."
         },
         {
           "id": "008-02",
@@ -714,7 +735,9 @@
           "estimate": 10,
           "platform": "Gemini",
           "assets": 2,
-          "version": 1
+          "version": 1,
+          "summary": "The ship leaves familiar waters and enters the supernatural Drowned Passage beneath gathering storm clouds.",
+          "review": "Regenerated exploration clip (the Aldric and Wren clip moved to 007). If files were uploaded before the reorganisation, check that 002 is the exploration clip and 007 is the knight and healer."
         },
         {
           "id": "008-03",
@@ -724,7 +747,7 @@
           "platform": "Gemini",
           "assets": 2,
           "version": 1,
-          "summary": "The Drowned Admiral is revealed as the guardian blocking their progress."
+          "summary": "Enormous chains rise from the ocean as the colossal Drowned Admiral emerges."
         },
         {
           "id": "008-04",
@@ -733,7 +756,8 @@
           "estimate": 15,
           "platform": "Wizstar",
           "assets": 3,
-          "version": 1
+          "version": 1,
+          "summary": "San accepts the challenge. Joel and Aldric defend the ship while Senedra and Zaki launch coordinated counterattacks."
         },
         {
           "id": "008-05",
@@ -742,7 +766,8 @@
           "estimate": 15,
           "platform": "Wizstar",
           "assets": 3,
-          "version": 1
+          "version": 1,
+          "summary": "Wren and Eliz provide healing and divine protection. San and Mezstorm combine offensive magic. Aisyah shatters the weakened final chain."
         },
         {
           "id": "008-06",
@@ -751,7 +776,8 @@
           "estimate": 10,
           "platform": "Gemini",
           "assets": 2,
-          "version": 1
+          "version": 1,
+          "summary": "The defeated Admiral sinks beneath the ocean. The supernatural light fades, storm clouds disperse and the Crimson Tide sails into peaceful golden waters."
         },
         {
           "id": "008-07",
@@ -761,7 +787,8 @@
           "platform": "Wizstar",
           "assets": 3,
           "version": 1,
-          "summary": "Introduction of Ser Aldric and Sister Wren."
+          "summary": "Ser Aldric and Sister Wren receive their formal character introductions.",
+          "review": "Clip 007 now follows the battle. If its dialogue warns about the Drowned Admiral in the future tense, flag it for review. Do not trim, mute or edit the dialogue without approval."
         },
         {
           "id": "008-08",
@@ -770,24 +797,27 @@
           "estimate": 15,
           "platform": "Wizstar",
           "assets": 3,
-          "version": 1
+          "version": 1,
+          "summary": "Aldric and Wren pledge to sail with the crew. All nine humans and Soel watch the sunset before the Crimson Tide sails towards the unknown."
         }
-      ]
+      ],
+      "arcTitle": "The First Voyage",
+      "adaptationNote": "Source: Chapter 24, with an adapted reunion sequence."
     },
     {
       "number": 9,
       "arc": 2,
-      "title": "Arc II: New Beginning",
+      "title": "Pending",
       "workingTitle": true,
       "revision": 1,
-      "description": "Coming soon. The next chapter of the series begins in Arc II.",
+      "description": "Arc II. Coming soon.",
       "chapters": [],
       "thumbnail": "",
       "status": {
         "production": "planned",
         "label": "coming soon",
         "approval": "pending",
-        "note": "Placeholder. Source: Arc II, New Beginning. Title, clip list and durations are not set yet."
+        "note": "Placeholder only. Title, clip count and chapter adaptations are pending; the Arc II roadmap is not set."
       },
       "ending": {
         "art": ""

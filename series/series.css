@@ -120,3 +120,23 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media (max-width:560px){.sr-vol input{display:none}.sr-clipname{display:none}}
 @media (orientation:landscape) and (max-height:520px){.sr-top{display:none}.sr-app{padding:6px}.sr-stage{max-height:calc(100vh - 12px);margin:0 auto}}
 @media (prefers-reduced-motion:reduce){.sr-fade,.sr-over{transition:none}}
+
+/* Arc finale completion screen (ending.screen) */
+.sr-stage.arcdone{aspect-ratio:auto;min-height:clamp(700px,92vh,780px)}
+.sr-stage.arcdone .sr-ctl,.sr-stage.arcdone .sr-cap{display:none}
+.sr-stage.pseudo-fs.arcdone,.sr-stage:fullscreen.arcdone{min-height:0}
+.sr-arcpanel{justify-content:flex-start;overflow-y:auto;padding:0;background:radial-gradient(ellipse at 50% 28%,#12283f 0%,#0a1624 52%,#050b12 100%);-webkit-overflow-scrolling:touch}
+.sr-arcpanel .sr-arc{margin:auto;width:100%;max-width:560px;padding:clamp(22px,5vmin,48px) 22px;display:flex;flex-direction:column;align-items:center;color:#f1e9d4;opacity:0;animation:srArcIn 2.4s ease .3s forwards}
+.sr-compass{width:clamp(56px,13vmin,96px);height:auto;color:var(--gold);margin-bottom:clamp(8px,2vmin,16px)}
+.sr-arc .kk{font-size:clamp(.62rem,1.9vmin,.8rem);letter-spacing:.42em;color:var(--gold);text-indent:.42em}
+.sr-arc .tt{margin:clamp(6px,1.6vmin,12px) 0 2px;font-weight:400;font-size:clamp(1.5rem,6vmin,2.7rem);letter-spacing:.2em;text-indent:.2em;color:#f6efdc}
+.sr-arc .sb{font-size:clamp(.72rem,2.2vmin,1rem);letter-spacing:.5em;text-indent:.5em;color:var(--gold2)}
+.sr-div{display:flex;align-items:center;justify-content:center;gap:10px;width:min(300px,70%);margin:clamp(12px,2.6vmin,22px) 0}
+.sr-div i{flex:1;height:1px;background:linear-gradient(to right,transparent,var(--gold) 70%)}
+.sr-div i:last-child{background:linear-gradient(to left,transparent,var(--gold) 70%)}
+.sr-div b{width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
+.sr-arc .st{margin:0 0 clamp(8px,2vmin,16px);font-style:italic;font-size:clamp(.95rem,2.8vmin,1.25rem);line-height:1.55;color:#efe5cc}
+.sr-arc .cl{margin:0 0 clamp(14px,3vmin,24px);font-size:clamp(.82rem,2.3vmin,1rem);line-height:1.75;letter-spacing:.06em;color:var(--gold2)}
+.sr-arc .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+@keyframes srArcIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.sr-arcpanel .sr-arc{animation:none;opacity:1}}
