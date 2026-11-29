@@ -3,7 +3,7 @@
   // SEQUEL PORTRAITS. San and Joel have new portraits for the sequel (assets/portraits/sequel/). Once Arc XLII is complete (the sequel is open)
   // every place that shows them uses the new ones: the party list, combat, the crew screen and the title card. Before that they keep the originals.
   // -------------------------------------------------------------------
-  const SEQ = { san: 'assets/portraits/sequel/san.png', joel: 'assets/portraits/sequel/joel.png' };
+  const SEQ = { san: 'assets/portraits/sequel/san.webp', joel: 'assets/portraits/sequel/joel.webp' };
   function sequel(){ try { return !!(game && game.arc42Complete); } catch (e) { return false; } }
   function swap(obj, id, key){
     if (!obj) return;

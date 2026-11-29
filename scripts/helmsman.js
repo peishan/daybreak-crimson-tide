@@ -34,7 +34,7 @@
     try {
       const at = ALL_PARTY.findIndex(function(m){ return m.id === ID; });
       if (window.helmsmanActive()) {
-        if (at < 0) ALL_PARTY.push({ id: ID, get name(){ return (av() && av().name ? av().name : 'HELMSMAN').toUpperCase(); }, role: 'Helmsman', combatRole: 'Support', hp: 80, mp: 90, portrait: '⚓', portraitAsset: 'assets/portraits/helmsman.png', desc: DESC });
+        if (at < 0) ALL_PARTY.push({ id: ID, get name(){ return (av() && av().name ? av().name : 'HELMSMAN').toUpperCase(); }, role: 'Helmsman', combatRole: 'Support', hp: 80, mp: 90, portrait: '⚓', portraitAsset: 'assets/portraits/helmsman.webp', desc: DESC });
         game.foundCompanions = game.foundCompanions || {};
         game.foundCompanions[ID] = true;
       } else if (at >= 0) {
@@ -184,7 +184,7 @@
       const box = document.querySelector('.ct-v24-avatar');
       if (box && !box.dataset.helm) {
         box.dataset.helm = '1';
-        box.innerHTML = '<img src="assets/portraits/helmsman.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{textContent:\'⚓\',style:\'font-size:2.6rem;display:flex;align-items:center;justify-content:center;width:100%;height:100%;\'}))">';
+        box.innerHTML = '<img src="assets/portraits/helmsman.webp" alt="" onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{textContent:\'⚓\',style:\'font-size:2.6rem;display:flex;align-items:center;justify-content:center;width:100%;height:100%;\'}))">';
       }
     } catch (e) {}
     return r;

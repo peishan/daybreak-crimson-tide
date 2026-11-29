@@ -34,7 +34,7 @@
   //      inside the generic Character Bios list.
   //   4. The Vaeren/Joelle/Soel "Tribute x Crimson Tide" crossover sheet
   //      -- a separate reference image from the existing toddler-stage
-  //      bio (assets/bios/vaeren-joelle.png, still gated at arc36Complete
+  //      bio (assets/bios/vaeren-joelle.webp, still gated at arc36Complete
   //      in character-bios.js and untouched by this file) -- San's own
   //      direction was to add this one here instead, not replace that.
   //
@@ -125,7 +125,7 @@
   window.TRIBUTE_CROSSOVER_CAST = TRIBUTE_CROSSOVER_CAST;
 
   // Portraits drawn so far (everyone else keeps the emoji icon).
-  const CROSSOVER_PORTRAITS = { fen:'assets/portraits/fen.png', adrian:'assets/portraits/adrian.png' };
+  const CROSSOVER_PORTRAITS = { fen:'assets/portraits/fen.webp', adrian:'assets/portraits/adrian.webp' };
 
   function renderTributeRosterPanel(){
     const visible = TRIBUTE_CROSSOVER_CAST.filter(function(c){ return !c.eligible || c.eligible(); });
@@ -151,19 +151,19 @@
       return;
     }
     let html = '<div class="panel">'+
-      '<img loading="lazy" decoding="async" src="assets/bios/san-joel-jade-devon.png" alt="San &amp; Joel x Jade &amp; Devon crossover sheet" style="width:100%;border-radius:8px;margin-bottom:10px;">'+
+      '<img loading="lazy" decoding="async" src="assets/bios/san-joel-jade-devon.webp" alt="San &amp; Joel x Jade &amp; Devon crossover sheet" style="width:100%;border-radius:8px;margin-bottom:10px;">'+
       '<div style="font-size:.78rem;opacity:.7;text-align:center;margin-bottom:4px;">San &amp; Joel (Crimson Tide) x Jade &amp; Devon (Tribute)</div>'+
       '</div>';
     html += '<div class="panel">'+
-      '<img loading="lazy" decoding="async" src="assets/bios/vaeren-joelle-soel-crossover.png" alt="Tribute x Crimson Tide -- Vaeren, Joelle &amp; Soel crossover sheet" style="width:100%;border-radius:8px;margin-bottom:10px;">'+
+      '<img loading="lazy" decoding="async" src="assets/bios/vaeren-joelle-soel-crossover.webp" alt="Tribute x Crimson Tide -- Vaeren, Joelle &amp; Soel crossover sheet" style="width:100%;border-radius:8px;margin-bottom:10px;">'+
       '<div style="font-size:.78rem;opacity:.7;text-align:center;margin-bottom:4px;">Vaeren, Joelle &amp; Soel -- Twins &amp; Guardian Companion (Tribute x Crimson Tide)</div>'+
       '</div>';
     html += '<div class="panel">'+
-      '<img loading="lazy" decoding="async" src="assets/bios/crossover-travelling-crew.png" alt="Crimson Horizon -- Unified Travelling Crew sheet" style="width:100%;border-radius:8px;margin-bottom:10px;">'+
+      '<img loading="lazy" decoding="async" src="assets/bios/crossover-travelling-crew.webp" alt="Crimson Horizon -- Unified Travelling Crew sheet" style="width:100%;border-radius:8px;margin-bottom:10px;">'+
       '<div style="font-size:.78rem;opacity:.7;text-align:center;margin-bottom:4px;">Unified Travelling Crew -- one vessel, one party (Crimson Tide x Tribute)</div>'+
       '</div>';
     html += '<div class="panel">'+
-      '<img loading="lazy" decoding="async" src="assets/bios/crossover-research-team.png" alt="Crossover Research Team sheet" style="width:100%;border-radius:8px;margin-bottom:10px;">'+
+      '<img loading="lazy" decoding="async" src="assets/bios/crossover-research-team.webp" alt="Crossover Research Team sheet" style="width:100%;border-radius:8px;margin-bottom:10px;">'+
       '<div style="font-size:.78rem;opacity:.7;text-align:center;margin-bottom:4px;">Crossover Research Team -- Renn, Erynn, Mimi, Adrian &amp; Fen</div>'+
       '</div>';
     html += '<div class="panel">'+renderTributeRosterPanel()+'</div>';

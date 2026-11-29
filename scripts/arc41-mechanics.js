@@ -57,7 +57,7 @@
       // Step and Nameless Execution both cost MP, which his original
       // single-skill Ghost Step placeholder never needed.
       ALL_PARTY.push({id:'sairen', name:'SAIREN', role:'Former Operative', combatRole:'Rogue',
-        hp:76, mp:50, portrait:'🥷', portraitAsset:'assets/portraits/sairen.png',
+        hp:76, mp:50, portrait:'🥷', portraitAsset:'assets/portraits/sairen.webp',
         desc:"Once Nameless. Chose Fair Tide instead -- not for the twins, not for Jovie, though neither hurt. For himself."});
     }
     game.foundCompanions.sairen = true;

@@ -1,0 +1,7 @@
+assets/crimson-tide-background.png
+assets/bios/jovie.png
+assets/bios/medical-personnel.png
+assets/portraits/generic_dockhand.png
+assets/portraits/generic_lookout.png
+assets/portraits/generic_deckhand.png
+assets/portraits/generic_shiphealer.png

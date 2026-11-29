@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V717 · Arc XXXII A Different Kind of Morning';
+window.__CT_BUILD__='V718 · Image weight pass';

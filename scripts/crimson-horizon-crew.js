@@ -10,21 +10,21 @@
   // -------------------------------------------------------------------
   const SIDES = [
     { title: "San's side", members: [
-      { id: 'san',      name: 'San',      role: 'Captain',          img: 'assets/portraits/sequel/san.png' },
-      { id: 'joel',     name: 'Joel',     role: 'First Mate',       img: 'assets/portraits/sequel/joel.png' },
-      { id: 'aisyah',   name: 'Aisyah',   role: 'Quartermaster',    img: 'assets/portraits/aisyah.png' },
-      { id: 'mezstorm', name: 'Mezstorm', role: 'Storm Caller',     img: 'assets/portraits/mezstorm.png' },
-      { id: 'sairen',   name: 'Sairen',   role: 'Dive Team',        img: 'assets/portraits/sairen.png' },
-      { id: 'soel',     name: 'Soel',     role: 'Familiar · booster', img: 'assets/portraits/soel.png', booster: true },
-      { id: 'vaeren',   name: 'Vaeren',   role: 'Twin · booster',   img: 'assets/portraits/vaeren.png', booster: true },
-      { id: 'joelle',   name: 'Joelle',   role: 'Twin · booster',   img: 'assets/portraits/joelle.png', booster: true }
+      { id: 'san',      name: 'San',      role: 'Captain',          img: 'assets/portraits/sequel/san.webp' },
+      { id: 'joel',     name: 'Joel',     role: 'First Mate',       img: 'assets/portraits/sequel/joel.webp' },
+      { id: 'aisyah',   name: 'Aisyah',   role: 'Quartermaster',    img: 'assets/portraits/aisyah.webp' },
+      { id: 'mezstorm', name: 'Mezstorm', role: 'Storm Caller',     img: 'assets/portraits/mezstorm.webp' },
+      { id: 'sairen',   name: 'Sairen',   role: 'Dive Team',        img: 'assets/portraits/sairen.webp' },
+      { id: 'soel',     name: 'Soel',     role: 'Familiar · booster', img: 'assets/portraits/soel.webp', booster: true },
+      { id: 'vaeren',   name: 'Vaeren',   role: 'Twin · booster',   img: 'assets/portraits/vaeren.webp', booster: true },
+      { id: 'joelle',   name: 'Joelle',   role: 'Twin · booster',   img: 'assets/portraits/joelle.webp', booster: true }
     ] },
     { title: "Jade's side", members: [
-      { id: 'jade',  name: 'Jade',  role: 'Imperial Guardian', img: 'assets/portraits/sequel/jade.png' },
-      { id: 'devon', name: 'Devon', role: 'Dragon Scholar',    img: 'assets/portraits/sequel/devon.png' },
-      { id: 'sky',   name: 'Sky',   role: 'Mystic Martialist', img: 'assets/portraits/sequel/sky.png' },
-      { id: 'levi',  name: 'Levi',  role: 'Shadow Archer',     img: 'assets/portraits/sequel/levi.png' },
-      { id: 'sally', name: 'Sally', role: 'Noble Assassin',    img: 'assets/portraits/sequel/sally.png' }
+      { id: 'jade',  name: 'Jade',  role: 'Imperial Guardian', img: 'assets/portraits/sequel/jade.webp' },
+      { id: 'devon', name: 'Devon', role: 'Dragon Scholar',    img: 'assets/portraits/sequel/devon.webp' },
+      { id: 'sky',   name: 'Sky',   role: 'Mystic Martialist', img: 'assets/portraits/sequel/sky.webp' },
+      { id: 'levi',  name: 'Levi',  role: 'Shadow Archer',     img: 'assets/portraits/sequel/levi.webp' },
+      { id: 'sally', name: 'Sally', role: 'Noble Assassin',    img: 'assets/portraits/sequel/sally.webp' }
     ] }
   ];
   window.CRIMSON_HORIZON_CREW = SIDES;

@@ -75,24 +75,24 @@
   // -------------------------------------------------------------------
 
   const CHARACTER_BIOS = [
-    { key: 'san_joel_cover',    label: 'San & Joel',                image: 'assets/bios/san-joel.png',
+    { key: 'san_joel_cover',    label: 'San & Joel',                image: 'assets/bios/san-joel.webp',
       customUnlocked: function(){ return typeof window.bondTier === 'function' && window.bondTier('san_joel') >= 4; } },
-    { key: 'san',               label: 'San',                       ids: ['san'],                         image: 'assets/bios/san.png' },
-    { key: 'joel',               label: 'Joel',                      ids: ['joel'],                        image: 'assets/bios/joel.png' },
-    { key: 'aisyah_mezstorm',    label: 'Aisyah & Mezstorm',         ids: ['aisyah', 'mezstorm'],          image: 'assets/bios/aisyah-mezstorm.png' },
-    { key: 'eliz_senedra_zaki',  label: 'Eliz, Senedra & Zaki',      ids: ['eliz', 'senedra', 'zaki'],     image: 'assets/bios/eliz-senedra-zaki.png' },
-    { key: 'trio',               label: 'Renn, Erynn & Mimi',        ids: ['renn', 'erynn', 'mimi'],       image: 'assets/bios/trio.png' },
-    { key: 'aldric_wren',        label: 'Ser Aldric & Sister Wren',  ids: ['ser_aldric', 'sister_wren'],   image: 'assets/bios/aldric-wren.png' },
-    { key: 'liang_iris',         label: 'KW Liang & Iris',           ids: ['kw_liang', 'iris'],            image: 'assets/bios/liang-iris.png' },
-    { key: 'aa_bradashah',       label: 'Dr. AA & Brada Shah',       ids: ['dr_aa', 'brada_shah'],         image: 'assets/bios/aa-brada-shah.png' },
-    { key: 'joy_caelan',         label: 'Ate Joy & Caelan',          ids: ['ate_joy', 'caelan'],           image: 'assets/bios/joy-caelan.png' },
-    { key: 'n',                  label: 'N',                         image: 'assets/bios/n.png',
+    { key: 'san',               label: 'San',                       ids: ['san'],                         image: 'assets/bios/san.webp' },
+    { key: 'joel',               label: 'Joel',                      ids: ['joel'],                        image: 'assets/bios/joel.webp' },
+    { key: 'aisyah_mezstorm',    label: 'Aisyah & Mezstorm',         ids: ['aisyah', 'mezstorm'],          image: 'assets/bios/aisyah-mezstorm.webp' },
+    { key: 'eliz_senedra_zaki',  label: 'Eliz, Senedra & Zaki',      ids: ['eliz', 'senedra', 'zaki'],     image: 'assets/bios/eliz-senedra-zaki.webp' },
+    { key: 'trio',               label: 'Renn, Erynn & Mimi',        ids: ['renn', 'erynn', 'mimi'],       image: 'assets/bios/trio.webp' },
+    { key: 'aldric_wren',        label: 'Ser Aldric & Sister Wren',  ids: ['ser_aldric', 'sister_wren'],   image: 'assets/bios/aldric-wren.webp' },
+    { key: 'liang_iris',         label: 'KW Liang & Iris',           ids: ['kw_liang', 'iris'],            image: 'assets/bios/liang-iris.webp' },
+    { key: 'aa_bradashah',       label: 'Dr. AA & Brada Shah',       ids: ['dr_aa', 'brada_shah'],         image: 'assets/bios/aa-brada-shah.webp' },
+    { key: 'joy_caelan',         label: 'Ate Joy & Caelan',          ids: ['ate_joy', 'caelan'],           image: 'assets/bios/joy-caelan.webp' },
+    { key: 'n',                  label: 'N',                         image: 'assets/bios/n.webp',
       customUnlocked: function(){ return !!game.arc28Complete; } },
-    { key: 'sairen',             label: 'Sairen',                    image: 'assets/bios/sairen.png',
+    { key: 'sairen',             label: 'Sairen',                    image: 'assets/bios/sairen.webp',
       customUnlocked: function(){ return !!game.arc29Complete; } },
-    { key: 'vaeren_joelle',      label: 'Vaeren & Joelle',           image: 'assets/bios/vaeren-joelle.png',
+    { key: 'vaeren_joelle',      label: 'Vaeren & Joelle',           image: 'assets/bios/vaeren-joelle.webp',
       customUnlocked: function(){ return !!game.arc36Complete; } },
-    { key: 'maera',              label: 'Maera',                     image: 'assets/bios/maera.png',
+    { key: 'maera',              label: 'Maera',                     image: 'assets/bios/maera.webp',
       customUnlocked: function(){ return !!game.arc22Complete; } },
     { key: 'jovie',               label: 'Jovie',                     image: 'assets/bios/jovie.png',
       customUnlocked: function(){ return !!(game.comicProgress5 && game.comicProgress5[13]); } },
@@ -109,7 +109,7 @@
     // game.arc42Complete since Jade and Devon are Arc XLII's own guest
     // characters (arc42.js) and the sheet only makes sense once they've
     // actually appeared in the story.
-    { key: 'san_joel_jade_devon', label: 'Crossover: San & Joel × Jade & Devon', image: 'assets/bios/san-joel-jade-devon.png',
+    { key: 'san_joel_jade_devon', label: 'Crossover: San & Joel × Jade & Devon', image: 'assets/bios/san-joel-jade-devon.webp',
       customUnlocked: function(){ return !!game.arc42Complete; } }
   ];
   window.CHARACTER_BIOS = CHARACTER_BIOS;

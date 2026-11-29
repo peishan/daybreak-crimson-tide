@@ -1,0 +1,40 @@
+name: Checks
+
+# Runs on every pull request and every push to main. It does not block the Pages deploy; it tells you whether a change broke the game.
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Static checks (syntax, asset paths, series data)
+        run: |
+          for f in scripts/*.js series/*.js sw.js; do node --check "$f" || exit 1; done
+          node tests/check-assets.js
+          node tests/check-series.js
+
+      - name: Install Playwright
+        run: |
+          npm init -y >/dev/null
+          npm i --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Smoke test (load, sequel chain, fight, save/load, series page)
+        run: |
+          python3 -m http.server 8080 >/dev/null 2>&1 &
+          sleep 2
+          BASE=http://localhost:8080 node tests/smoke.js

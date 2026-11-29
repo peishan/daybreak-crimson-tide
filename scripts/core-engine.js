@@ -310,33 +310,33 @@ const GOODS = {
 // familiar rather than someone held captive.
 // ---------------------------------------------------------------------------
 const ALL_PARTY = [
-  {id:'san',        name:'SAN',        role:'Captain / Sorcerer',    combatRole:'Caster',   hp:82, mp:100, portrait:'🧙‍♀️', portraitAsset:'assets/portraits/san.png', desc:"The captain. Wields arcane fire she's still learning to trust."},
-  {id:'joel',        name:'JOEL',       role:'First Mate',            combatRole:'Tank',     hp:95, mp:0,   portrait:'⚔️', portraitAsset:'assets/portraits/joel.png', desc:'First mate. Guards the crew with unwavering resolve.'},
-  {id:'aisyah',      name:'AISYAH',     role:'Quartermaster',         combatRole:'Rogue',    hp:74, mp:0,   portrait:'🗡️', portraitAsset:'assets/portraits/aisyah.png', desc:'Quartermaster. Knows every port and every bad deal in it.'},
-  {id:'eliz',        name:'ELIZ',       role:'Ship Healer',           combatRole:'Healer',   hp:65, mp:120, portrait:'💚', portraitAsset:'assets/portraits/eliz.png', desc:'Ship healer. Mends wounds with light and stubbornness.'},
-  {id:'mezstorm',    name:'MEZSTORM',   role:'Storm Caller',          combatRole:'Caster',   hp:75, mp:110, portrait:'🌀', portraitAsset:'assets/portraits/mezstorm.png', desc:'Storm caller. Commands wind and lightning at sea.'},
-  {id:'senedra',     name:'SENEDRA',    role:'Lookout',               combatRole:'Ranged',   hp:70, mp:0,   portrait:'🎯', portraitAsset:'assets/portraits/senedra.png', desc:'Lookout. Her eye spots trouble before it spots you.'},
-  {id:'zaki',        name:'ZAKI',       role:'Boarding Fighter',      combatRole:'Melee',    hp:88, mp:0,   portrait:'💥', portraitAsset:'assets/portraits/zaki.png', desc:'Boarding fighter. Fearless in close-quarters combat.'},
-  {id:'ser_aldric',  name:'SER ALDRIC', role:'Knight of the Waves',   combatRole:'Tank',     hp:90, mp:0,   portrait:'🛡️', portraitAsset:'assets/portraits/aldric.png', desc:'Knight of the waves. A living fortress on deck.'},
-  {id:'sister_wren', name:'SISTER WREN',role:'Tide Priestess',        combatRole:'Healer',   hp:72, mp:0,   portrait:'🙏', portraitAsset:'assets/portraits/wren.png', desc:'Tide priestess. Purifies curses and heals the soul.'},
-  {id:'soel',        name:'SOEL',       role:'Spirit Cat',            combatRole:'Support',  hp:50, mp:0,   portrait:'🐾', portraitAsset:'assets/portraits/soel.png', desc:"The ship's cat. Chose San, and can't be unchosen. Unkillable — he reforms from spirit flame."},
+  {id:'san',        name:'SAN',        role:'Captain / Sorcerer',    combatRole:'Caster',   hp:82, mp:100, portrait:'🧙‍♀️', portraitAsset:'assets/portraits/san.webp', desc:"The captain. Wields arcane fire she's still learning to trust."},
+  {id:'joel',        name:'JOEL',       role:'First Mate',            combatRole:'Tank',     hp:95, mp:0,   portrait:'⚔️', portraitAsset:'assets/portraits/joel.webp', desc:'First mate. Guards the crew with unwavering resolve.'},
+  {id:'aisyah',      name:'AISYAH',     role:'Quartermaster',         combatRole:'Rogue',    hp:74, mp:0,   portrait:'🗡️', portraitAsset:'assets/portraits/aisyah.webp', desc:'Quartermaster. Knows every port and every bad deal in it.'},
+  {id:'eliz',        name:'ELIZ',       role:'Ship Healer',           combatRole:'Healer',   hp:65, mp:120, portrait:'💚', portraitAsset:'assets/portraits/eliz.webp', desc:'Ship healer. Mends wounds with light and stubbornness.'},
+  {id:'mezstorm',    name:'MEZSTORM',   role:'Storm Caller',          combatRole:'Caster',   hp:75, mp:110, portrait:'🌀', portraitAsset:'assets/portraits/mezstorm.webp', desc:'Storm caller. Commands wind and lightning at sea.'},
+  {id:'senedra',     name:'SENEDRA',    role:'Lookout',               combatRole:'Ranged',   hp:70, mp:0,   portrait:'🎯', portraitAsset:'assets/portraits/senedra.webp', desc:'Lookout. Her eye spots trouble before it spots you.'},
+  {id:'zaki',        name:'ZAKI',       role:'Boarding Fighter',      combatRole:'Melee',    hp:88, mp:0,   portrait:'💥', portraitAsset:'assets/portraits/zaki.webp', desc:'Boarding fighter. Fearless in close-quarters combat.'},
+  {id:'ser_aldric',  name:'SER ALDRIC', role:'Knight of the Waves',   combatRole:'Tank',     hp:90, mp:0,   portrait:'🛡️', portraitAsset:'assets/portraits/aldric.webp', desc:'Knight of the waves. A living fortress on deck.'},
+  {id:'sister_wren', name:'SISTER WREN',role:'Tide Priestess',        combatRole:'Healer',   hp:72, mp:0,   portrait:'🙏', portraitAsset:'assets/portraits/wren.webp', desc:'Tide priestess. Purifies curses and heals the soul.'},
+  {id:'soel',        name:'SOEL',       role:'Spirit Cat',            combatRole:'Support',  hp:50, mp:0,   portrait:'🐾', portraitAsset:'assets/portraits/soel.webp', desc:"The ship's cat. Chose San, and can't be unchosen. Unkillable — he reforms from spirit flame."},
   // Arc IV recruits — unlocked via game.foundCompanions, same as every
   // earlier companion, set the moment their introducing chapter is marked
   // read (see markArc4ChapterRead's recruitment hook).
-  {id:'iris',        name:'IRIS',       role:'Scout / Kindled',       combatRole:'Rogue',    hp:72, mp:0,   portrait:'🦊', portraitAsset:'assets/portraits/iris.png', desc:'Scout, travelling with Ash. Quick hands, quicker instincts.'},
-  {id:'kw_liang',    name:'KW LIANG',   role:'Scout',                 combatRole:'Ranged',   hp:70, mp:0,   portrait:'🐇', portraitAsset:'assets/portraits/kw_liang.png', desc:'Watches the port from the high ground. Rarely misses.'},
-  {id:'dr_aa',       name:'DR. AA',     role:'Physician / Healer',    combatRole:'Healer',   hp:70, mp:110, portrait:'🩺', portraitAsset:'assets/portraits/dr_aa.png', desc:'Physician with a reputation that travels further than he does.'},
-  {id:'mimi',        name:'MIMI',       role:'Diviner',               combatRole:'Caster',   hp:68, mp:115, portrait:'🔮', portraitAsset:'assets/portraits/mimi.png', desc:'Diviner. Reads the tide for what it remembers and what it hides.'},
-  {id:'brada_shah',  name:'BRADA SHAH', role:'Bard (Support)',        combatRole:'Support',  hp:78, mp:60,  portrait:'🎵', portraitAsset:'assets/portraits/brada_shah.png', desc:"Mimi's partner. Songs, strategy, and steadier ground."},
+  {id:'iris',        name:'IRIS',       role:'Scout / Kindled',       combatRole:'Rogue',    hp:72, mp:0,   portrait:'🦊', portraitAsset:'assets/portraits/iris.webp', desc:'Scout, travelling with Ash. Quick hands, quicker instincts.'},
+  {id:'kw_liang',    name:'KW LIANG',   role:'Scout',                 combatRole:'Ranged',   hp:70, mp:0,   portrait:'🐇', portraitAsset:'assets/portraits/kw_liang.webp', desc:'Watches the port from the high ground. Rarely misses.'},
+  {id:'dr_aa',       name:'DR. AA',     role:'Physician / Healer',    combatRole:'Healer',   hp:70, mp:110, portrait:'🩺', portraitAsset:'assets/portraits/dr_aa.webp', desc:'Physician with a reputation that travels further than he does.'},
+  {id:'mimi',        name:'MIMI',       role:'Diviner',               combatRole:'Caster',   hp:68, mp:115, portrait:'🔮', portraitAsset:'assets/portraits/mimi.webp', desc:'Diviner. Reads the tide for what it remembers and what it hides.'},
+  {id:'brada_shah',  name:'BRADA SHAH', role:'Bard (Support)',        combatRole:'Support',  hp:78, mp:60,  portrait:'🎵', portraitAsset:'assets/portraits/brada_shah.webp', desc:"Mimi's partner. Songs, strategy, and steadier ground."},
   // Arc V recruit — unlocked via game.foundCompanions, same mechanism as
   // every earlier companion (see markArc5ChapterRead's recruitment hook).
-  {id:'renn',        name:'RENN',       role:'Arcane Trickster',      combatRole:'Caster',   hp:70, mp:120, portrait:'🔮', portraitAsset:'assets/portraits/renn.png', desc:'A curious, mischievous mage who treats sailing as one enormous magical experiment.'},
+  {id:'renn',        name:'RENN',       role:'Arcane Trickster',      combatRole:'Caster',   hp:70, mp:120, portrait:'🔮', portraitAsset:'assets/portraits/renn.webp', desc:'A curious, mischievous mage who treats sailing as one enormous magical experiment.'},
   // Arc VII recruit — unlocked via game.foundCompanions, same mechanism as
   // every earlier companion (see ARC7_RECRUITS / markArc7ChapterRead's
   // recruitment hook, Ch.23). Sturdier than Mimi/Renn by design (he's an
   // adult researcher, not thrown into the same fragile-caster mold) —
   // lower MP pool fits his lighter 12-22 mp spell costs vs. their 9-18.
-  {id:'erynn',       name:'ERYNN',      role:'Farseer Descendant',    combatRole:'Support',  hp:85, mp:90,  portrait:'🧭', portraitAsset:'assets/portraits/erynn.png', desc:'Descendant of Varel Farseer. Generations of documented weaknesses mean he rarely has to guess.'},
+  {id:'erynn',       name:'ERYNN',      role:'Farseer Descendant',    combatRole:'Support',  hp:85, mp:90,  portrait:'🧭', portraitAsset:'assets/portraits/erynn.webp', desc:'Descendant of Varel Farseer. Generations of documented weaknesses mean he rarely has to guess.'},
   // Arc XX recruit — Joel's sister, introduced Ch.9 ("Ate Joy"). Unlocked
   // via game.foundCompanions like every other companion (the default path
   // in memberUnlocked() below already covers her, no special case needed).
@@ -2010,7 +2010,7 @@ function renderLandingV24(){
   // screen shows the sequel cover instead of the crew image. A cover that fails to load falls back to the crew image.
   const art = document.querySelector('.ct-v26-art');
   if (art) {
-    const CREW = 'crimson-tide-clean-title-v26.png', SEQUEL = 'assets/title/crimson-horizon-cover-v2.webp';
+    const CREW = 'crimson-tide-clean-title-v26.webp', SEQUEL = 'assets/title/crimson-horizon-cover-v2.webp';
     const wantSequel = !!display.arc42Complete && !art.dataset.sequelFailed;
     const want = wantSequel ? SEQUEL : CREW;
     if (art.getAttribute('src') !== want) {
@@ -3179,27 +3179,29 @@ function persistAFKTimestamp() {
 function portraitCandidates(path) {
   if (!path) return [];
   const clean = path.replace(/\.(png|jpg|jpeg|webp)$/i,'');
-  return [`${clean}.png`,`${clean}.jpg`,`${clean}.jpeg`,`${clean}.webp`];
+  return [`${clean}.webp`,`${clean}.png`,`${clean}.jpg`,`${clean}.jpeg`];
 }
 function portraitHTML(path, name='') {
   const candidates = portraitCandidates(path);
   const src = candidates[0] || '';
   const safeName = String(name || '').replace(/"/g,'&quot;');
-  const fallback = `this.onerror=null;this.style.display='none';this.parentElement.classList.add('portrait-missing');this.parentElement.setAttribute('data-name','${safeName}')`;
-  return `<div class="portrait-frame"><img loading="lazy" decoding="async" src="${src}" alt="${safeName}" onerror="${fallback}"><span class="portrait-fallback">${safeName.slice(0,1).toUpperCase()}</span></div>`;
+  const rest = candidates.slice(1).join('|');
+  // try the other formats in turn before giving up
+  const fallback = `var a=(this.dataset.alt||'').split('|').filter(Boolean);if(a.length){this.dataset.alt=a.slice(1).join('|');this.src=a[0];return;}this.onerror=null;this.style.display='none';this.parentElement.classList.add('portrait-missing');this.parentElement.setAttribute('data-name','${safeName}')`;
+  return `<div class="portrait-frame"><img loading="lazy" decoding="async" src="${src}" data-alt="${rest}" alt="${safeName}" onerror="${fallback}"><span class="portrait-fallback">${safeName.slice(0,1).toUpperCase()}</span></div>`;
 }
 
 const CREW_PORTRAITS = {
-  san:'assets/portraits/san.png', joel:'assets/portraits/joel.png',
-  aisyah:'assets/portraits/aisyah.png', mezstorm:'assets/portraits/mezstorm.png',
-  eliz:'assets/portraits/eliz.png', senedra:'assets/portraits/senedra.png',
-  zaki:'assets/portraits/zaki.png', soel:'assets/portraits/soel.png',
+  san:'assets/portraits/san.webp', joel:'assets/portraits/joel.webp',
+  aisyah:'assets/portraits/aisyah.webp', mezstorm:'assets/portraits/mezstorm.webp',
+  eliz:'assets/portraits/eliz.webp', senedra:'assets/portraits/senedra.webp',
+  zaki:'assets/portraits/zaki.webp', soel:'assets/portraits/soel.webp',
   // Locked Daybreak reference designs are retained as named slots; their original
   // portrait files will be wired when supplied as local assets.
-  aldric:'assets/portraits/aldric.png', wren:'assets/portraits/wren.png',
-  mimi:'assets/portraits/mimi.png', kwliang:'assets/portraits/kw_liang.png',
-  iris:'assets/portraits/iris.png', bradashah:'assets/portraits/brada_shah.png',
-  draa:'assets/portraits/dr_aa.png'
+  aldric:'assets/portraits/aldric.webp', wren:'assets/portraits/wren.webp',
+  mimi:'assets/portraits/mimi.webp', kwliang:'assets/portraits/kw_liang.webp',
+  iris:'assets/portraits/iris.webp', bradashah:'assets/portraits/brada_shah.webp',
+  draa:'assets/portraits/dr_aa.webp'
 };
 function portraitKeyFor(name) {
   const n=String(name||'').toLowerCase().replace(/[^a-z0-9]+/g,'');
