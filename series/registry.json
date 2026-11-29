@@ -325,7 +325,8 @@
       "number": 5,
       "arc": 1,
       "title": "Two Sisters, One Ship",
-      "description": "When San encounters a woman burdened by a false debt, her instinct to protect her reveals an inexplicable familiarity. Aisyah and Eliz gradually find their places aboard the Crimson Tide, while three matching pendants hint at a deeper connection between the scattered crew.",
+      "revision": 2,
+      "description": "At Palembang, San and Joel discover Aisyah trapped by a false debt. After securing her freedom, Aisyah joins the Crimson Tide and humorously interrogates Joel about his relationship with San. At Batavia, the crew discovers Eliz tending patients aboard a quarantined ship. Together, they confront a supernatural threat, rescue the patients and welcome Eliz into their growing family. Three matching pendants suggest a deeper connection between them.",
       "chapters": [
         {
           "arc": 1,
@@ -348,10 +349,36 @@
           "chapter": 16
         }
       ],
+      "chapterClips": {
+        "12": [
+          1,
+          2
+        ],
+        "13": [
+          3,
+          4
+        ],
+        "14": [
+          5
+        ],
+        "15": [
+          6,
+          7,
+          8,
+          9
+        ],
+        "16": [
+          10
+        ],
+        "adapted": [
+          11
+        ]
+      },
       "thumbnail": "assets/comics/arc1/ch14-two-sisters-one-ship.webp",
       "status": {
         "production": "in_production",
-        "approval": "pending"
+        "approval": "pending",
+        "note": "10 of 11 videos generated; clip 010 is pending. Mark complete once all eleven are uploaded and approved."
       },
       "ending": {
         "art": ""
@@ -361,48 +388,157 @@
           "id": "005-01",
           "title": "A Familiar Name",
           "duration": null,
-          "version": 1
+          "estimate": 10,
+          "version": 2
         },
         {
           "id": "005-02",
           "title": "The Debt That Wasn’t Hers",
           "duration": null,
-          "version": 1
+          "estimate": 10,
+          "version": 2
         },
         {
           "id": "005-03",
           "title": "The Debt Collector",
           "duration": null,
-          "version": 1
+          "estimate": 10,
+          "version": 2
         },
         {
           "id": "005-04",
           "title": "The Price of Freedom",
           "duration": null,
-          "version": 1
+          "estimate": 15,
+          "version": 2
         },
         {
           "id": "005-05",
           "title": "Two Sisters, One Ship",
           "duration": null,
-          "version": 1
+          "estimate": 15,
+          "version": 2
         },
         {
           "id": "005-06",
           "title": "The One Who Stayed",
           "duration": null,
-          "version": 1
+          "estimate": 15,
+          "version": 2
         },
         {
           "id": "005-07",
-          "title": "The Mark We Carried",
+          "title": "The Hulk Awakens",
           "duration": null,
-          "version": 1
+          "estimate": 10,
+          "version": 2
         },
         {
           "id": "005-08",
+          "title": "The Rescue Begins",
+          "duration": null,
+          "estimate": 15,
+          "version": 2
+        },
+        {
+          "id": "005-09",
+          "title": "A Place to Rest",
+          "duration": null,
+          "estimate": 15,
+          "version": 2
+        },
+        {
+          "id": "005-10",
+          "title": "The Mark We Carried",
+          "duration": null,
+          "estimate": 15,
+          "version": 2
+        },
+        {
+          "id": "005-11",
           "title": "A Family Without Memories",
           "duration": null,
+          "estimate": 10,
+          "version": 2
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "arc": 1,
+      "title": "The Storm That Was Owed",
+      "description": "In planning. Title, description, source chapters and clip list are proposals.",
+      "chapters": [],
+      "thumbnail": "",
+      "status": {
+        "production": "planned",
+        "approval": "pending"
+      },
+      "ending": {
+        "art": ""
+      },
+      "clips": [
+        {
+          "id": "006-01",
+          "title": "Familiar Without Remembering",
+          "duration": null,
+          "estimate": 10,
+          "version": 1
+        },
+        {
+          "id": "006-02",
+          "title": "A Storm on the Horizon",
+          "duration": null,
+          "estimate": 10,
+          "version": 1
+        },
+        {
+          "id": "006-03",
+          "title": "The Storm Mage",
+          "duration": null,
+          "estimate": 15,
+          "version": 1
+        },
+        {
+          "id": "006-04",
+          "title": "The Fury of the Sea",
+          "duration": null,
+          "estimate": 10,
+          "version": 1
+        },
+        {
+          "id": "006-05",
+          "title": "Storm Overload",
+          "duration": null,
+          "estimate": 15,
+          "version": 1
+        },
+        {
+          "id": "006-06",
+          "title": "What Just Happened?",
+          "duration": null,
+          "estimate": 15,
+          "version": 1
+        },
+        {
+          "id": "006-07",
+          "title": "A Mother and Daughter",
+          "duration": null,
+          "estimate": 15,
+          "version": 1
+        },
+        {
+          "id": "006-08",
+          "title": "The Crew We Choose",
+          "duration": null,
+          "estimate": 10,
+          "version": 1
+        },
+        {
+          "id": "006-09",
+          "title": "Towards Another Horizon",
+          "duration": null,
+          "estimate": 10,
           "version": 1
         }
       ]
