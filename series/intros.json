@@ -114,11 +114,11 @@
         "note": "Prepared, switched off. Set start and side after video review (clear of faces, dialogue and magical effects), then set enabled to true."
       }
     ],
-    "008-01": [
+    "008-02": [
       {
-        "category": "Characters",
-        "name": "SENEDRA & ZAKI",
-        "subtitle": "Scout & Fighter",
+        "category": "Location",
+        "name": "THE DROWNED PASSAGE",
+        "subtitle": "Beyond the charted ports",
         "start": 0,
         "duration": 2.8,
         "side": "left",
@@ -130,7 +130,7 @@
       {
         "category": "Enemy",
         "name": "THE DROWNED ADMIRAL",
-        "subtitle": "Guardian of the passage",
+        "subtitle": "Guardian of the dead waters",
         "start": 0,
         "duration": 2.8,
         "side": "right",
@@ -147,7 +147,7 @@
         "duration": 2.8,
         "side": "left",
         "enabled": false,
-        "note": "Prepared, switched off. Set start and side after video review (clear of faces, dialogue and combat action), then set enabled to true."
+        "note": "Prepared, switched off. Set start to when Aldric actually appears in the clip and side clear of his face; Wren has her own separate card."
       },
       {
         "category": "Character",
@@ -157,19 +157,7 @@
         "duration": 2.8,
         "side": "right",
         "enabled": false,
-        "note": "Prepared, switched off. Set start and side after video review (clear of faces, dialogue and combat action), then set enabled to true."
-      }
-    ],
-    "008-08": [
-      {
-        "category": "Arc I",
-        "name": "ARC I COMPLETE",
-        "subtitle": "A new beginning awaits",
-        "start": 0,
-        "duration": 2.8,
-        "side": "left",
-        "enabled": false,
-        "note": "Prepared, switched off. Set start and side after video review (clear of faces, dialogue and combat action), then set enabled to true."
+        "note": "Prepared, switched off. Set start to when Wren actually appears in the clip, later than or apart from Aldric’s card, and side clear of her face."
       }
     ]
   }

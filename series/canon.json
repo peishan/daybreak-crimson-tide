@@ -1,0 +1,38 @@
+{
+  "note": "Production reference for the ANIMATED SERIES only. The player does not read this file. It does not change the original comic artwork or the playable main campaign.",
+  "endOfArc1": {
+    "humans": 9,
+    "companions": 1,
+    "memoriesFullyRestored": false,
+    "notes": [
+      "Mez and Mezstorm are two forms of the same person, not separate crew members.",
+      "Ser Aldric and Sister Wren become formal crew members at the conclusion of Episode 008.",
+      "Senedra's long-haired tabby remains at the Hanoi Lighthouse and is not part of the travelling crew."
+    ]
+  },
+  "crew": [
+    { "name": "San", "role": "Captain / Sorcerer", "signature": "Navy blue and gold" },
+    { "name": "Joel", "role": "First Mate / Guardian", "signature": "Dark armour and red scarf" },
+    { "name": "Aisyah", "role": "Quartermaster / Shadow Walker", "signature": "Black" },
+    { "name": "Mez / Mezstorm", "role": "Storm Mage", "signature": "Purple" },
+    { "name": "Eliz", "role": "Divine Support", "signature": "Green" },
+    { "name": "Senedra", "role": "Scout / Archer", "signature": "Green" },
+    { "name": "Zaki", "role": "Fighter", "signature": "Black" },
+    { "name": "Ser Aldric", "role": "Knight", "signature": "Steel and navy", "joins": "Episode 008" },
+    { "name": "Sister Wren", "role": "Healer", "signature": "Ivory", "joins": "Episode 008" },
+    { "name": "Soel", "role": "Companion (cat)", "signature": "Grey and white" }
+  ],
+  "visualCanon": [
+    "San keeps navy blue and gold throughout the current animated series. Her red-and-gold costume may be introduced after Fair Tide is established; the timing is undecided.",
+    "Aisyah's permanent signature colour is black.",
+    "Eliz and Senedra both wear green but have distinct outfit designs.",
+    "Zaki wears black, usually sleeveless, sometimes hooded. Burgundy is an optional cloak colour.",
+    "Mez and Mezstorm keep their purple identity.",
+    "Aldric is blond and appears 25 to 28 years old.",
+    "Wren has a short silver-white bob.",
+    "Joel stays clean-shaven, without spectacles.",
+    "San and Joel are approximately the same height.",
+    "Soel is grey and white, with amber eyes and a blue pendant.",
+    "The Crimson Tide emblem is an ivory crescent, compass star and two waves."
+  ]
+}

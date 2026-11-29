@@ -68,6 +68,10 @@ Episodes can have any number of clips (Episode 004 has five). List only the clip
 - New episodes use three-digit names (`ep008/001.mp4`). If a three-digit file is not found, the player tries the two-digit name once (`ep008/01.mp4`) before treating the clip as missing, so older uploads still play and no saved progress changes. `tests/verify-series-media.js` does the same lookup.
 - Replacing a file (for example a regenerated clip): upload over the same name and bump that clip's `version`; its URL changes (`?v=`) and its stored duration is read again.
 
+## Arc finale screen
+
+An episode may carry `ending.screen` (see Episode 008): `kicker`, `title`, `subtitle`, `stanzas` (lists of lines), `closing` (lines). After the last clip it fades to a navy completion screen with a compass ornament, with Replay, All episodes and, when a later episode has clips, Next episode. It appears only when every clip of the episode is available; otherwise the normal ending is used, so an unfinished finale never announces the arc as complete. `arcTitle` adds a name after the arc number ("Arc 1 · The First Voyage"). A clip's `review` field is a producer note for something to check after upload; the player ignores it. `series/canon.json` holds the animated series' crew registry and visual rules (not read by the player).
+
 ## Adding an episode
 
 Add an entry to `registry.json`:

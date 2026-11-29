@@ -196,7 +196,7 @@
     const chapters = (ep.chapters || []).map(function(c){ return (c.arc === ep.arc ? '' : 'Arc ' + c.arc + ' · ') + 'Chapter ' + c.chapter; }).join(', ');
     app.innerHTML = '<a class="sr-small" href="#">← All episodes</a>' +
       '<h1 class="sr-h1">Episode ' + pad3(ep.number) + ' · ' + esc(ep.title) + '</h1>' +
-      '<p class="sr-sub">Arc ' + esc(ep.arc) + (chapters ? ' · ' + esc(chapters) : '') + '</p>' +
+      '<p class="sr-sub">Arc ' + esc(ep.arc) + (ep.arcTitle ? ' · ' + esc(ep.arcTitle) : '') + (chapters ? ' · ' + esc(chapters) : '') + '</p>' +
       '<div class="sr-stage" id="srStage" tabindex="0"></div>' +
       '<div class="sr-info"><div class="sr-panel"><div class="sr-badges" style="margin:0 0 8px">' + badges(ep) + '</div><p style="margin:0;line-height:1.5">' + esc(ep.description || '') + '</p></div>' +
       '<div class="sr-panel"><b>Clips</b><ul class="sr-cliplist" id="srClips"></ul></div></div>';
@@ -440,10 +440,55 @@
       openingTimer = setTimeout(proceed, cfg.openingSeconds * 1000);
       el.open.onclick = proceed;
     }
+    // Arc finale: a dedicated completion screen (ending.screen) in place of the tagline card. It is shown only when every clip of the episode is available,
+    // so a half-uploaded finale never announces that the arc is complete.
+    function arcScreenHtml(sc){
+      const compass = '<svg class="sr-compass" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="60" cy="60" r="52"/><circle cx="60" cy="60" r="44" stroke-width=".6"/><circle cx="60" cy="60" r="8"/></g><g fill="currentColor"><path d="M60 6 L66 54 L60 60 L54 54Z"/><path d="M60 114 L54 66 L60 60 L66 66Z" opacity=".7"/><path d="M6 60 L54 54 L60 60 L54 66Z" opacity=".7"/><path d="M114 60 L66 66 L60 60 L66 54Z" opacity=".7"/></g><g fill="none" stroke="currentColor" stroke-width=".8"><path d="M60 60 L90 30 M60 60 L90 90 M60 60 L30 90 M60 60 L30 30" opacity=".6"/></g></svg>';
+      const div = '<div class="sr-div"><i></i><b></b><i></i></div>';
+      const stanzas = (sc.stanzas || []).map(function(st){ return '<p class="st">' + st.map(esc).join('<br>') + '</p>'; }).join('');
+      const closing = (sc.closing || []).length ? '<p class="cl">' + sc.closing.map(esc).join('<br>') + '</p>' : '';
+      return '<div class="sr-arc">' + compass + (sc.kicker ? '<div class="kk">' + esc(sc.kicker) + '</div>' : '') + (sc.title ? '<h2 class="tt">' + esc(sc.title) + '</h2>' : '') +
+        (sc.subtitle ? '<div class="sb">' + esc(sc.subtitle) + '</div>' : '') + div + stanzas + div + closing + '<div class="row" id="srArcRow"></div></div>';
+    }
     function finish(){
       state = 'ended'; playing = false; virtual = null; setPlayUi(); stage.classList.remove('buffering');
+      const sc = ep.ending && ep.ending.screen ? ep.ending.screen : null;
       saveProgress(ep.number, { t: total, clip: n - 1, off: 0, done: true, rev: ep.revision || 1, ts: Date.now() });
       drawList();
+      if (sc) allClipsReal(function(ok){ if (destroyed || state !== 'ended') return; if (!ok) { standardEnding(); return; } arcEnding(sc); });
+      else standardEnding();
+    }
+    // true only when every clip's file is really there (a clip that never played, or was skipped by a seek, is checked with a one-byte request)
+    function allClipsReal(cb){
+      let pending = 0, ok = true;
+      clips.forEach(function(c){
+        if (isMissing(c)) { ok = false; return; }
+        if (probed[clipDurKey(c)]) return;
+        pending++;
+        fetch(clipUrl(c), { headers: { Range: 'bytes=0-0' } }).then(function(r){ if (!r.ok) ok = false; }).catch(function(){ ok = false; }).then(function(){ if (--pending === 0) cb(ok); });
+      });
+      if (!pending) cb(ok);
+    }
+    function arcEnding(sc){
+      {
+        const nextEp0 = (registry.episodes || []).filter(function(e){ return e.number > ep.number && ((e.clips && e.clips.length) || e.file); }).sort(function(a, b){ return a.number - b.number; })[0];
+        setTimeout(function(){
+          if (destroyed || state !== 'ended') return;
+          stage.classList.add('dim');
+          setTimeout(function(){
+            if (destroyed || state !== 'ended') return;
+            stage.classList.add('arcdone'); stage.classList.remove('idle');
+            el.endPanel.className = 'sr-over sr-endpanel sr-arcpanel';
+            el.endPanel.innerHTML = arcScreenHtml(sc);
+            el.endPanel.querySelector('#srArcRow').innerHTML = (nextEp0 ? '<a class="sr-btn" href="#/ep/' + nextEp0.number + '">▶ Next episode</a>' : '') +
+              '<button class="sr-btn ghost" id="srReplay" type="button">↻ Replay Episode ' + pad3(ep.number) + '</button><a class="sr-btn ghost" href="#">☰ All episodes</a>';
+            showOver(el.endPanel); el.endPanel.scrollTop = 0;
+            el.endPanel.querySelector('#srReplay').onclick = function(){ saveProgress(ep.number, null); stage.classList.remove('arcdone'); stage.classList.remove('dim'); el.endPanel.className = 'sr-over sr-endpanel'; hideOver(el.endPanel); virtual = null; slots.forEach(function(s){ s.idx = -1; s.v.classList.remove('on'); }); beginPlayback({}); };
+          }, 1300);
+        }, 2000);
+      }
+    }
+    function standardEnding(){
       const art = ep.ending && ep.ending.art;
       if (art) { el.end.style.backgroundImage = 'url(' + art + ')'; el.end.style.backgroundSize = 'cover'; }
       showOver(el.end);                                                // the tagline over the held final frame
