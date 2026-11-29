@@ -42,6 +42,7 @@ const PRECACHE_URLS = [
   // load an index.html with nothing behind it.
   './scripts/debug-log.js',
   './scripts/save-guard.js',
+  './scripts/save-snapshots.js',
   './scripts/core-engine.js',
   './scripts/story-mode-advance.js',
   './scripts/footer-and-arc1.js',
@@ -177,6 +178,9 @@ const PRECACHE_URLS = [
   './scripts/fair-tide-quarry-mine-nala.js',
   './scripts/sequel-shipyard-tiers.js',
   './scripts/founders-blessing.js',
+  './scripts/auto-battle-smart.js',
+  './scripts/previously.js',
+  './scripts/sequel-difficulty.js',
   './scripts/bestiary-choices.js',
   './scripts/soel-away.js',
   './scripts/guild-group.js',
