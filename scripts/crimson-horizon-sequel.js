@@ -3156,6 +3156,33 @@
     if (!last) toast('⚔️ Wave ' + (w + 1) + '/' + o.waves.length + ': ' + base.name, 3000);
     startCombat({ kind: 'crimson_horizon', key: last ? key : key + ':w' + w, enemy: enemy });
   }
+  // For tests/balance-sim.js: every fight's enemies, built the way the game builds them, without starting anything.
+  window.chSimFights = function(){
+    const out = [];
+    Object.keys(CH_FIGHTS).forEach(function(k){
+      const id = Number(k), f = CH_FIGHTS[id], ch = chById(id);
+      const enemies = f.waves ? f.waves.map(function(w, i){ return waveEnemy(f, id, i); }) : [scaleCrimsonEnemy(f.enemy, 'guardian', 465)];
+      out.push({ kind: 'chapter', key: String(id), label: f.label, arc: ch ? ch.arc : null, enemies: enemies });
+    });
+    Object.keys(OPTIONAL_FIGHTS).forEach(function(key){
+      const o = OPTIONAL_FIGHTS[key];
+      try {
+        let enemies;
+        if (o.waves) enemies = o.waves.map(function(base){ const e = scaleCrimsonEnemy(base, 'guardian', 465); if (base.twist) { e.twist = base.twist; e.twistText = base.twistText; e.baseDmg = e.dmg; } return e; });
+        else {
+          const e = scaleCrimsonEnemy(o.enemy, 'guardian', 465);
+          if (o.enemy.twist) { e.twist = o.enemy.twist; e.twistText = o.enemy.twistText; e.baseDmg = e.dmg; }
+          if (o.enemy.rule) { e.rule = o.enemy.rule; e.twistText = o.enemy.twistText; }
+          if (typeof o.prepare === 'function') { try { o.prepare(e); } catch (er) {} }
+          if (o.enemy.phases) { e.phases = JSON.parse(JSON.stringify(o.enemy.phases)); e.phaseIdx = 0; e.phaseMult = 1; e.baseDmg = e.baseDmg || e.dmg; }
+          enemies = [e];
+        }
+        const m = /prog\(\)\[(\d+)\]/.exec(String(o.unlock)), ch = m ? chById(Number(m[1])) : null;
+        out.push({ kind: 'optional', key: key, label: (o.title || key), arc: ch ? ch.arc : null, enemies: enemies });
+      } catch (er) {}
+    });
+    return out;
+  };
   window.resolveCrimsonHorizonOptionalPeaceful = function(key){
     const o = OPTIONAL_FIGHTS[key];
     if (!o || !o.peaceful || optionalDone(key) || !o.unlock() || game.location !== o.port) { toast('Not available right now.'); return; }

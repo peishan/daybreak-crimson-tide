@@ -1,0 +1,13 @@
+# Deploy with:  cd tools/series-storage && npx wrangler deploy
+name = "daybreak-series-media"
+main = "worker.js"
+compatibility_date = "2024-11-01"
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "daybreak-series"     # create it first: npx wrangler r2 bucket create daybreak-series
+
+[vars]
+# Lock the Worker to your site once it works, e.g. "https://peishan.github.io"
+ALLOW_ORIGIN = "*"
+# KEYHASH is set as a secret, not here:  npx wrangler secret put KEYHASH   (paste the hash from series/config.json access.keyHash)

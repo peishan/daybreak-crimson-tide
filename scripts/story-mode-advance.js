@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V718 · Image weight pass';
+window.__CT_BUILD__='V719 · Balance simulator hooks';
