@@ -591,9 +591,8 @@
       "number": 7,
       "arc": 1,
       "title": "The Light That Guided Us",
-      "workingTitle": true,
-      "revision": 1,
-      "description": "Coming soon. In production. The crew reaches the Hanoi Lighthouse: Senedra and Zaki, Mezstorm’s continued development and regeneration, and an expanding Crimson Tide crew.",
+      "revision": 2,
+      "description": "At the Hanoi Lighthouse a woman keeps signalling the sea while others speak of her in the tavern. Elsewhere a man works off a debt on a prison hulk, fighting to survive and planning his way out. When the two come together, they spot a sign they understand, and a familiarity neither can explain leads them toward the Crimson Tide.",
       "chapters": [
         {
           "arc": 1,
@@ -616,12 +615,91 @@
       "status": {
         "production": "in_production",
         "approval": "pending",
-        "note": "Placeholder. Title, clip list and durations are supplied during artwork and animation production. Continues directly from Episode 006’s lighthouse approach."
+        "note": "Ten clips registered; no files uploaded yet. Durations are read from the files. Mark production ready after all ten are uploaded and verified (node tests/verify-series-media.js 7)."
       },
       "ending": {
         "art": ""
       },
-      "clips": []
+      "clips": [
+        {
+          "id": "007-01",
+          "title": "The Woman Who Signals",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "007-02",
+          "title": "Rumours in the Tavern",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "007-03",
+          "title": "A Scout’s Heart",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "007-04",
+          "title": "A Debt Paid in Blood and Sweat",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "007-05",
+          "title": "The Rules Are Simple",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "007-06",
+          "title": "Brother. Sister.",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "007-07",
+          "title": "A Sign They Understand",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "007-08",
+          "title": "Questions Without Answers",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "007-09",
+          "title": "Toward the Crimson Tide",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "007-10",
+          "title": "The Two Who Remembered",
+          "duration": null,
+          "version": 1
+        }
+      ],
+      "chapterClips": {
+        "20": [
+          1,
+          2,
+          3
+        ],
+        "21": [
+          4,
+          5
+        ],
+        "23": [
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      }
     }
   ]
 }
