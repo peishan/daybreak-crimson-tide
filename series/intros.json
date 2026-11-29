@@ -3,35 +3,55 @@
   "clips": {
     "005-02": [
       {
-        "category": "Character",
         "name": "AISYAH",
         "start": 0,
         "duration": 3,
         "side": "left",
         "enabled": false,
-        "note": "Prepared, switched off. Set start and side after video review, then set enabled to true. No role or relationship."
+        "note": "Prepared, switched off. Set start and side after video review (clear of faces and magical effects), then set enabled to true. No role or relationship.",
+        "category": "Character"
+      }
+    ],
+    "005-04": [
+      {
+        "name": "SHADOW WALKER",
+        "start": 0,
+        "duration": 3,
+        "side": "right",
+        "enabled": false,
+        "note": "Prepared, switched off. Set start and side after video review (clear of faces and magical effects), then set enabled to true. No role or relationship."
       }
     ],
     "005-06": [
       {
-        "category": "Character",
         "name": "ELIZ",
         "start": 0,
         "duration": 3,
         "side": "left",
         "enabled": false,
-        "note": "Prepared, switched off. Set start and side after video review, then set enabled to true. No role or relationship."
+        "note": "Prepared, switched off. Set start and side after video review (clear of faces and magical effects), then set enabled to true. No role or relationship.",
+        "category": "Character"
       }
     ],
-    "005-07": [
+    "005-08": [
       {
-        "category": "Object",
+        "name": "DIVINE SUPPORT",
+        "start": 0,
+        "duration": 3,
+        "side": "right",
+        "enabled": false,
+        "note": "Prepared, switched off. Set start and side after video review (clear of faces and magical effects), then set enabled to true. No role or relationship."
+      }
+    ],
+    "005-10": [
+      {
         "name": "THE MATCHING PENDANTS",
         "start": 0,
         "duration": 3,
         "side": "right",
         "enabled": false,
-        "note": "Prepared, switched off. Set start and side after video review, then set enabled to true."
+        "note": "Prepared, switched off. Set start and side after video review (clear of faces and magical effects), then set enabled to true. No role or relationship.",
+        "category": "Object"
       }
     ]
   }

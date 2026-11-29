@@ -158,7 +158,9 @@
     ep.status = ep.status || { production: 'planned', approval: 'pending' };
     return ep;
   }
-  function progressOf(n){ return (lsGet(LS.progress, {}))[n] || null; }
+  // Saved progress carries the episode's revision. When an episode is restructured (clips added, removed or reordered) its registry entry bumps `revision`,
+  // and progress saved against the old layout is ignored instead of resuming at the wrong clip.
+  function progressOf(n, rev){ const p = (lsGet(LS.progress, {}))[n] || null; return p && (p.rev || 1) !== (rev || 1) ? null : p; }
   function saveProgress(n, p){ const all = lsGet(LS.progress, {}); all[n] = p; lsSet(LS.progress, all); }
   function durCache(){ return lsGet(LS.dur, {}); }
   function clipDurKey(c){ return c.src + '@' + (c.version == null ? '' : c.version); }
@@ -177,7 +179,7 @@
     const eps = (registry.episodes || []).slice().sort(function(a, b){ return a.number - b.number; });
     app.innerHTML = '<h1 class="sr-h1">' + esc(config.seriesTitle) + '</h1><p class="sr-sub">Animated Series · ' + eps.length + ' episode' + (eps.length === 1 ? '' : 's') + '</p><div class="sr-grid">' +
       eps.map(function(ep){
-        const p = progressOf(ep.number), total = epDuration(ep), pct = p && total ? Math.min(100, Math.round(p.t / total * 100)) : (p && p.done ? 100 : 0);
+        const p = progressOf(ep.number, ep.revision), total = epDuration(ep), pct = p && total ? Math.min(100, Math.round(p.t / total * 100)) : (p && p.done ? 100 : 0);
         return '<a class="sr-card" href="#/ep/' + ep.number + '"><div class="sr-thumb" style="' + (ep.thumbnail ? 'background-image:url(' + esc(ep.thumbnail) + ')' : '') + '"><b>EP ' + pad3(ep.number) + '</b><i style="width:' + pct + '%"></i></div>' +
           '<div class="sr-body"><h3>' + esc(ep.title) + '</h3><p>' + esc(ep.description || '') + '</p><div class="sr-badges">' + badges(ep) + (p && p.done ? '<span class="sr-badge ok">watched</span>' : '') + '</div></div></a>';
       }).join('') + '</div>';
@@ -236,7 +238,7 @@
     function skipClip(i){ return isMissing(clips[i]) && !allMissing(); }
     function nextAvail(i){ for (let j = Math.max(0, i); j < n; j++) if (!skipClip(j)) return j; return -1; }
     function prevAvail(i){ for (let j = i; j >= 0; j--) if (!skipClip(j)) return j; return -1; }
-    function dur(i){ if (skipClip(i)) return 0; const c = clips[i]; return knownDuration(c) || probed[clipDurKey(c)] || (isMissing(c) ? cfg.missingClipSeconds : cfg.defaultClipSeconds); }
+    function dur(i){ if (skipClip(i)) return 0; const c = clips[i]; return knownDuration(c) || probed[clipDurKey(c)] || (isMissing(c) ? cfg.missingClipSeconds : (Number(c.estimate) > 0 ? Number(c.estimate) : cfg.defaultClipSeconds)); }
     function recompute(){ offsets = []; total = 0; for (let i = 0; i < n; i++) { offsets.push(total); total += dur(i); } drawTicks(); }
     function drawTicks(){ el.ticks.innerHTML = offsets.slice(1).map(function(o){ return '<u style="left:' + (o / total * 100) + '%"></u>'; }).join(''); }
     function curTime(){ const s = slots[active]; const t = s && s.idx === cur && !s.missing ? (s.v.currentTime || 0) : (virtual ? virtual.off : 0); return Math.min(dur(cur), t); }
@@ -407,7 +409,7 @@
     function save(force){
       const t = performance.now(); if (!force && t - lastSave < 3000) return; lastSave = t;
       if (state === 'idle' || state === 'opening' || state === 'ended') return;
-      saveProgress(ep.number, { t: globalTime(), clip: cur, off: curTime(), done: false, ts: Date.now() });
+      saveProgress(ep.number, { t: globalTime(), clip: cur, off: curTime(), done: false, rev: ep.revision || 1, ts: Date.now() });
     }
     window.addEventListener('pagehide', function(){ save(true); });
     document.addEventListener('visibilitychange', function(){ if (document.hidden) save(true); });
@@ -431,7 +433,7 @@
     }
     function finish(){
       state = 'ended'; playing = false; virtual = null; setPlayUi(); stage.classList.remove('buffering');
-      saveProgress(ep.number, { t: total, clip: n - 1, off: 0, done: true, ts: Date.now() });
+      saveProgress(ep.number, { t: total, clip: n - 1, off: 0, done: true, rev: ep.revision || 1, ts: Date.now() });
       drawList();
       const art = ep.ending && ep.ending.art;
       if (art) { el.end.style.backgroundImage = 'url(' + art + ')'; el.end.style.backgroundSize = 'cover'; }
@@ -491,13 +493,13 @@
     // public
     this.showPoster = function(){
       recompute(); drawList(); updateName();
-      const p = progressOf(ep.number);
+      const p = progressOf(ep.number, ep.revision);
       el.time.textContent = '0:00 / ' + fmt(total);
       const poster = ep.thumbnail; if (poster) stage.style.background = '#000 url(' + poster + ') center/cover no-repeat';
       showOver(el.playOver);
       el.playOver.querySelector('button').onclick = function(e){
         e.stopPropagation();
-        const saved = progressOf(ep.number);
+        const saved = progressOf(ep.number, ep.revision);
         if (saved && !saved.done && saved.t > 5) {
           el.resume.innerHTML = '<h2 style="margin:0;color:var(--gold2)">Resume?</h2><p style="margin:0">You stopped at ' + fmt(saved.t) + ' (clip ' + (saved.clip + 1) + ' of ' + n + ').</p><div class="row"><button class="sr-btn" id="srRes" type="button">▶ Resume</button><button class="sr-btn ghost" id="srFresh" type="button">Start over</button></div>';
           showOver(el.resume); hideOver(el.playOver);

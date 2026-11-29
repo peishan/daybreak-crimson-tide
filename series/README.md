@@ -45,6 +45,10 @@ Episode 002 goes in `ep002/`, and so on. Just drop the files into the folder, no
 - `access.checkUrl`: a URL that returns 200 only for a valid key (the key is added as for clips).
 - If neither is set, the first key entered becomes the key for that device (a soft gate).
 
+## Restructuring an episode
+
+If an episode's clips are added, removed or reordered, set `"revision": N` (a new number) on its registry entry and bump each clip's `version`. Progress saved on a device against the old layout is then ignored (no resume at the wrong clip), and cached durations are re-read, while other episodes are untouched. A clip may also carry `"estimate": 15` (seconds): it is used for the progress bar only until the real length is read from the file.
+
 ## Episode length
 
 Episodes can have any number of clips (Episode 004 has five). List only the clips the episode has, in order; nothing assumes ten.
