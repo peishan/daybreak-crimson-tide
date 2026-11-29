@@ -467,15 +467,32 @@
       "number": 6,
       "arc": 1,
       "title": "The Storm That Was Owed",
-      "description": "In planning. Title, description, source chapters and clip list are proposals.",
-      "chapters": [],
-      "thumbnail": "",
+      "revision": 2,
+      "description": "The Crimson Tide discovers a mysterious flooded temple where Mez is bound by an ancient bargain. Refusing to abandon her, the crew confronts the Drowned Idol and witnesses Mezstorm’s extraordinary transformation. With the debt broken and another family member reunited, a distant lighthouse signals their next destination.",
+      "chapters": [
+        {
+          "arc": 1,
+          "chapter": 17
+        },
+        {
+          "arc": 1,
+          "chapter": 18
+        },
+        {
+          "arc": 1,
+          "chapter": 19
+        }
+      ],
+      "thumbnail": "assets/comics/arc1/ch18-mezstorm-rescue.webp",
+      "artworkAssets": 28,
       "status": {
-        "production": "planned",
-        "approval": "pending"
+        "production": "in_production",
+        "approval": "pending",
+        "note": "Eleven clips registered. Clips 007 and 008 are the revised, trimmed versions (version 2): do not restore the original longer battle videos. Mark production ready only after all eleven files are uploaded and verified (check with: node tests/verify-series-media.js 6)."
       },
       "ending": {
-        "art": ""
+        "art": "",
+        "tagline": "The storm had passed. Another familiar light awaited them beyond the horizon."
       },
       "clips": [
         {
@@ -483,65 +500,128 @@
           "title": "Familiar Without Remembering",
           "duration": null,
           "estimate": 10,
+          "platform": "Gemini",
           "version": 1
         },
         {
           "id": "006-02",
-          "title": "A Storm on the Horizon",
+          "title": "Still Missing",
           "duration": null,
           "estimate": 10,
+          "platform": "Wizstar",
           "version": 1
         },
         {
           "id": "006-03",
-          "title": "The Storm Mage",
+          "title": "The Drowned Hall",
           "duration": null,
-          "estimate": 15,
+          "estimate": 10,
+          "platform": "Gemini",
           "version": 1
         },
         {
           "id": "006-04",
-          "title": "The Fury of the Sea",
+          "title": "The Bargain",
           "duration": null,
-          "estimate": 10,
+          "estimate": 15,
+          "platform": "Wizstar",
           "version": 1
         },
         {
           "id": "006-05",
-          "title": "Storm Overload",
+          "title": "San’s Answer",
           "duration": null,
           "estimate": 15,
+          "platform": "Wizstar",
           "version": 1
         },
         {
           "id": "006-06",
-          "title": "What Just Happened?",
+          "title": "The Storm Takes Form",
           "duration": null,
           "estimate": 15,
+          "platform": "Wizstar",
           "version": 1
         },
         {
           "id": "006-07",
-          "title": "A Mother and Daughter",
+          "title": "The Drowned Idol",
           "duration": null,
-          "estimate": 15,
-          "version": 1
+          "estimate": 10.33,
+          "platform": "Wizstar",
+          "version": 2,
+          "note": "Trimmed version (about 10.33 s): final repetitive battle sequence and character duplication removed."
         },
         {
           "id": "006-08",
-          "title": "The Crew We Choose",
+          "title": "The Debt Is Broken",
           "duration": null,
-          "estimate": 10,
-          "version": 1
+          "estimate": 9,
+          "platform": "Gemini",
+          "version": 2,
+          "note": "Revised Mezstorm-focused battle (about 9 s): camera move to Mezstorm, individual combat, the idol’s destruction."
         },
         {
           "id": "006-09",
-          "title": "Towards Another Horizon",
+          "title": "Welcome Home, Mezstorm",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "version": 1
+        },
+        {
+          "id": "006-10",
+          "title": "The Crew We Choose",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "version": 1
+        },
+        {
+          "id": "006-11",
+          "title": "The Hanoi Lighthouse",
           "duration": null,
           "estimate": 10,
+          "platform": "Gemini",
           "version": 1
         }
       ]
+    },
+    {
+      "number": 7,
+      "arc": 1,
+      "title": "The Light That Guided Us",
+      "workingTitle": true,
+      "revision": 1,
+      "description": "Coming soon. In production. The crew reaches the Hanoi Lighthouse: Senedra and Zaki, Mezstorm’s continued development and regeneration, and an expanding Crimson Tide crew.",
+      "chapters": [
+        {
+          "arc": 1,
+          "chapter": 20
+        },
+        {
+          "arc": 1,
+          "chapter": 21
+        },
+        {
+          "arc": 1,
+          "chapter": 22
+        },
+        {
+          "arc": 1,
+          "chapter": 23
+        }
+      ],
+      "thumbnail": "assets/comics/arc1/ch20-senedra.webp",
+      "status": {
+        "production": "in_production",
+        "approval": "pending",
+        "note": "Placeholder. Title, clip list and durations are supplied during artwork and animation production. Continues directly from Episode 006’s lighthouse approach."
+      },
+      "ending": {
+        "art": ""
+      },
+      "clips": []
     }
   ]
 }

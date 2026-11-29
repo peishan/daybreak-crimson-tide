@@ -53,6 +53,13 @@ If an episode's clips are added, removed or reordered, set `"revision": N` (a ne
 
 Episodes can have any number of clips (Episode 004 has five). List only the clips the episode has, in order; nothing assumes ten.
 
+## Closing tagline, platform and placeholders
+
+- `ending.tagline` (per episode, optional) replaces the series tagline on that episode's closing card. Episode 006 uses its own line.
+- A clip may carry `platform` (the generator it came from) and `note`; the player ignores them.
+- A placeholder episode (`status.production: "in_production"` with `clips: []`) shows as a card with an "in production" badge and, when opened, "In production. Coming soon." It is not offered as the "Next episode" until it has clips. Episode 007 is one: add its clips (ids `007-01`, ...) and bump `revision` when production supplies them.
+- Check what is actually uploaded with `node tests/verify-series-media.js 6` (files found, real durations from the file, anything unplayable or far from its estimate).
+
 ## Adding an episode
 
 Add an entry to `registry.json`:

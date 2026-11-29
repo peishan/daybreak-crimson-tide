@@ -53,6 +53,66 @@
         "note": "Prepared, switched off. Set start and side after video review (clear of faces and magical effects), then set enabled to true. No role or relationship.",
         "category": "Object"
       }
+    ],
+    "006-03": [
+      {
+        "category": "Location",
+        "name": "THE DROWNED HALL",
+        "subtitle": "Ancient coastal ruins",
+        "start": 0,
+        "duration": 2.8,
+        "side": "left",
+        "enabled": false,
+        "note": "Prepared, switched off. Set start and side after video review (clear of faces, dialogue and magical effects), then set enabled to true."
+      }
+    ],
+    "006-04": [
+      {
+        "category": "Character",
+        "name": "MEZ",
+        "subtitle": "Storm Mage",
+        "start": 0,
+        "duration": 2.8,
+        "side": "right",
+        "enabled": false,
+        "note": "Prepared, switched off. Set start and side after video review (clear of faces, dialogue and magical effects), then set enabled to true."
+      }
+    ],
+    "006-06": [
+      {
+        "category": "Character",
+        "name": "MEZSTORM",
+        "subtitle": "Storm Form",
+        "start": 0,
+        "duration": 2.8,
+        "side": "left",
+        "enabled": false,
+        "note": "Prepared, switched off. Set start and side after video review (clear of faces, dialogue and magical effects), then set enabled to true."
+      }
+    ],
+    "006-07": [
+      {
+        "category": "Ability",
+        "name": "THUNDERCLAP",
+        "subtitle": "Storm Magic",
+        "start": 0,
+        "duration": 2.8,
+        "side": "right",
+        "enabled": false,
+        "note": "Prepared, switched off. Set start and side after video review (clear of faces, dialogue and magical effects), then set enabled to true."
+      }
+    ],
+    "006-11": [
+      {
+        "category": "Location",
+        "name": "THE HANOI LIGHTHOUSE",
+        "subtitle": "A familiar signal",
+        "start": 0,
+        "duration": 2.8,
+        "side": "left",
+        "enabled": false,
+        "note": "Prepared, switched off. Set start and side after video review (clear of faces, dialogue and magical effects), then set enabled to true."
+      }
     ]
   }
 }

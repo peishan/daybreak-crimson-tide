@@ -1,0 +1,30 @@
+// Report which clip files of an episode are present and playable, with real durations (needs ffprobe). Not part of CI (the videos are not in CI).
+// Run: node tests/verify-series-media.js 6        (episode number; omit for every episode)
+const fs = require('fs'), path = require('path'), cp = require('child_process');
+const root = path.resolve(__dirname, '..');
+const reg = JSON.parse(fs.readFileSync(path.join(root, 'series/registry.json'), 'utf8'));
+const want = process.argv[2] ? Number(process.argv[2]) : null;
+let hasProbe = true; try { cp.execSync('ffprobe -version', { stdio: 'ignore' }); } catch (e) { hasProbe = false; }
+let bad = 0;
+for (const ep of reg.episodes) {
+  if (want && ep.number !== want) continue;
+  const dir = 'ep' + String(ep.number).padStart(3, '0');
+  let found = 0, total = 0, est = 0; const lines = [];
+  ep.clips.forEach((c, i) => {
+    const f = path.join(root, 'series/media', dir, String(i + 1).padStart(3, '0') + '.mp4');
+    est += c.estimate || 0;
+    if (!fs.existsSync(f)) { lines.push('  ' + c.id + '  MISSING  ' + c.title); return; }
+    if (!hasProbe) { found++; lines.push('  ' + c.id + '  present (ffprobe not installed: not checked)  ' + c.title); return; }
+    try {
+      const j = JSON.parse(cp.execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration:stream=codec_type', '-of', 'json', f], { encoding: 'utf8' }));
+      const dur = Number(j.format.duration), audio = (j.streams || []).some(s => s.codec_type === 'audio'), video = (j.streams || []).some(s => s.codec_type === 'video');
+      if (!(dur > 0) || !video) { bad++; lines.push('  ' + c.id + '  NOT PLAYABLE  ' + c.title); return; }
+      found++; total += dur;
+      const off = c.estimate && Math.abs(dur - c.estimate) > 0.75 ? '  <-- expected about ' + c.estimate + ' s' : '';
+      lines.push('  ' + c.id + '  ' + dur.toFixed(2) + ' s' + (audio ? '' : '  (no audio track)') + off + '  ' + c.title);
+    } catch (e) { bad++; lines.push('  ' + c.id + '  NOT PLAYABLE  ' + c.title); }
+  });
+  console.log('Episode ' + String(ep.number).padStart(3, '0') + ' · ' + ep.title + ': ' + found + ' of ' + ep.clips.length + ' files found' + (found ? ', runtime ' + total.toFixed(2) + ' s' : '') + (est ? ' (expected about ' + est.toFixed(2) + ' s)' : ''));
+  lines.forEach(l => console.log(l));
+}
+process.exit(bad ? 1 : 0);

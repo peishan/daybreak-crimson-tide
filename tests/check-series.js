@@ -9,7 +9,7 @@ if (!cfg.access || cfg.access.required !== true) problems.push('config.access.re
 for (const e of reg.episodes) {
   if (nums.has(e.number)) problems.push('duplicate episode number ' + e.number); nums.add(e.number);
   if (!e.title) problems.push('episode ' + e.number + ' has no title');
-  if (!Array.isArray(e.clips) || !e.clips.length) { if (!e.file) problems.push('episode ' + e.number + ' has no clips'); continue; }
+  if (!Array.isArray(e.clips) || !e.clips.length) { if (!e.file && !(e.status && e.status.production === 'in_production')) problems.push('episode ' + e.number + ' has no clips'); continue; }   // an in-production placeholder may have none yet
   e.clips.forEach((c, i) => {
     const want = String(e.number).padStart(3, '0') + '-' + String(i + 1).padStart(2, '0');
     if (!c.id) problems.push('episode ' + e.number + ' clip ' + (i + 1) + ' has no id');
