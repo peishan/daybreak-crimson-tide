@@ -126,7 +126,19 @@
         "note": "Prepared, switched off. Set start and side after video review (clear of faces, dialogue and combat action), then set enabled to true."
       }
     ],
-    "008-02": [
+    "008-03": [
+      {
+        "category": "Enemy",
+        "name": "THE DROWNED ADMIRAL",
+        "subtitle": "Guardian of the passage",
+        "start": 0,
+        "duration": 2.8,
+        "side": "right",
+        "enabled": false,
+        "note": "Prepared, switched off. Set start and side after video review (clear of faces, dialogue and combat action), then set enabled to true."
+      }
+    ],
+    "008-07": [
       {
         "category": "Character",
         "name": "SER ALDRIC",
@@ -141,30 +153,6 @@
         "category": "Character",
         "name": "SISTER WREN",
         "subtitle": "Healer",
-        "start": 0,
-        "duration": 2.8,
-        "side": "right",
-        "enabled": false,
-        "note": "Prepared, switched off. Set start and side after video review (clear of faces, dialogue and combat action), then set enabled to true."
-      }
-    ],
-    "008-03": [
-      {
-        "category": "Location",
-        "name": "THE DROWNED PASSAGE",
-        "subtitle": "Beyond the known charts",
-        "start": 0,
-        "duration": 2.8,
-        "side": "left",
-        "enabled": false,
-        "note": "Prepared, switched off. Set start and side after video review (clear of faces, dialogue and combat action), then set enabled to true."
-      }
-    ],
-    "008-04": [
-      {
-        "category": "Enemy",
-        "name": "THE DROWNED ADMIRAL",
-        "subtitle": "Guardian of the passage",
         "start": 0,
         "duration": 2.8,
         "side": "right",

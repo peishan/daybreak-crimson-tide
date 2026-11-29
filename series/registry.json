@@ -675,8 +675,8 @@
       "arc": 1,
       "title": "The Drowned Passage",
       "classification": "Arc I Finale",
-      "revision": 1,
-      "description": "With Senedra and Zaki reunited with the Crimson Tide, the crew encounters Ser Aldric and Sister Wren before venturing into the mysterious Drowned Passage. The Drowned Admiral stands between them and the unexplored waters beyond their charts. Together, they must overcome the guardian and prepare for a new beginning.",
+      "revision": 2,
+      "description": "With Senedra and Zaki reunited with the Crimson Tide, the crew sails beyond their charted ports to the Drowned Passage, where the Drowned Admiral stands between them and the unexplored waters beyond. Together, they overcome the guardian, meet Ser Aldric and Sister Wren, and prepare for a new beginning.",
       "chapters": [
         {
           "arc": 1,
@@ -685,11 +685,11 @@
       ],
       "thumbnail": "assets/comics/arc1/ch24-drowned-passage.webp",
       "artworkAssets": 20,
-      "expectedRuntime": 100,
+      "expectedRuntime": 105,
       "status": {
         "production": "in_production",
         "approval": "pending",
-        "note": "Planned: 8 clips, 20 artwork assets, about 100 s. Titles, durations and clip count are provisional while the episode is adapted; clip summaries are provisional. Stays in production until all final media files are uploaded and verified (node tests/verify-series-media.js 8)."
+        "note": "Planned: 8 clips, 20 artwork assets, about 105 s. Titles, durations and clip count are provisional while the episode is adapted. Stays in production until all final media files are uploaded and verified (node tests/verify-series-media.js 8)."
       },
       "ending": {
         "heading": "ARC I COMPLETE",
@@ -703,71 +703,74 @@
           "duration": null,
           "estimate": 15,
           "platform": "Wizstar",
+          "assets": 2,
           "version": 1,
           "summary": "Senedra and Zaki are welcomed aboard the Crimson Tide."
         },
         {
           "id": "008-02",
-          "title": "The Knight and the Healer",
-          "duration": null,
-          "estimate": 15,
-          "platform": "Wizstar",
-          "version": 1,
-          "summary": "Introduction of Ser Aldric and Sister Wren."
-        },
-        {
-          "id": "008-03",
-          "title": "The Drowned Passage",
+          "title": "Beyond the Charted Ports",
           "duration": null,
           "estimate": 10,
           "platform": "Gemini",
-          "version": 1,
-          "summary": "The Crimson Tide approaches the mysterious maritime passage."
+          "assets": 2,
+          "version": 1
         },
         {
-          "id": "008-04",
+          "id": "008-03",
           "title": "The Drowned Admiral",
           "duration": null,
           "estimate": 10,
           "platform": "Gemini",
+          "assets": 2,
           "version": 1,
           "summary": "The Drowned Admiral is revealed as the guardian blocking their progress."
         },
         {
-          "id": "008-05",
-          "title": "Stand Together",
+          "id": "008-04",
+          "title": "The Battle for the Passage",
           "duration": null,
           "estimate": 15,
           "platform": "Wizstar",
-          "version": 1,
-          "summary": "The expanded party coordinates its attacks against the guardian."
+          "assets": 3,
+          "version": 1
+        },
+        {
+          "id": "008-05",
+          "title": "The Admiral Falls",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "assets": 3,
+          "version": 1
         },
         {
           "id": "008-06",
-          "title": "Beyond the Guard",
+          "title": "Beyond the Darkness",
           "duration": null,
-          "estimate": 15,
-          "platform": "Wizstar",
-          "version": 1,
-          "summary": "The decisive stage of the battle showcases the party’s combined strength and support abilities."
+          "estimate": 10,
+          "platform": "Gemini",
+          "assets": 2,
+          "version": 1
         },
         {
           "id": "008-07",
-          "title": "The Passage Opens",
+          "title": "The Knight and the Healer",
           "duration": null,
-          "estimate": 10,
-          "platform": "Gemini",
+          "estimate": 15,
+          "platform": "Wizstar",
+          "assets": 3,
           "version": 1,
-          "summary": "The guardian is overcome and the passage becomes accessible."
+          "summary": "Introduction of Ser Aldric and Sister Wren."
         },
         {
           "id": "008-08",
-          "title": "Beyond the Charts",
+          "title": "Ten Hearts, One Crew",
           "duration": null,
-          "estimate": 10,
-          "platform": "Gemini",
-          "version": 1,
-          "summary": "The Crimson Tide sails beyond familiar waters, concluding Arc I."
+          "estimate": 15,
+          "platform": "Wizstar",
+          "assets": 3,
+          "version": 1
         }
       ]
     },
