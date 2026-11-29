@@ -118,6 +118,8 @@
     if (typeof toast === 'function') toast('⚔️ ' + NAMES[kind] + ': boss ' + (run.idx + 1) + ' of ' + BOSSES[kind].length + ', ' + def.name, 3200);
     startCombat({ kind: 'crimson_horizon', key: 'gg:' + kind + ':' + run.idx, enemy: enemyFor(kind, run.idx) });
   }
+  // For tests/balance-sim.js: the group bosses as they are built for a fight.
+  window.ggSimBosses = function(){ const o = []; Object.keys(BOSSES).forEach(function(kind){ BOSSES[kind].forEach(function(b, i){ try { o.push({ kind: 'group', key: kind + ':' + i, label: NAMES[kind] + ' · ' + b.name, arc: 30, enemies: [enemyFor(kind, i)] }); } catch (e) {} }); }); return o; };
   window.ggStartRun = function(kind){
     if (!sequel() || !BOSSES[kind]) return;
     const g = weekCheck();
