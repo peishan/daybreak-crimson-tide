@@ -60,6 +60,14 @@ Episodes can have any number of clips (Episode 004 has five). List only the clip
 - A placeholder episode (`status.production: "in_production"` with `clips: []`) shows as a card with an "in production" badge and, when opened, "In production. Coming soon." It is not offered as the "Next episode" until it has clips. Episode 007 is one: add its clips (ids `007-01`, ...) and bump `revision` when production supplies them.
 - Check what is actually uploaded with `node tests/verify-series-media.js 6` (files found, real durations from the file, anything unplayable or far from its estimate).
 
+## Arc finales, labels and older file names
+
+- `ending.heading` (optional) adds a heading such as "ARC I COMPLETE" above the closing tagline and on the end panel. Episode 008 uses it.
+- `status.label` (optional) replaces the production badge text, for example "coming soon" on a not yet started placeholder (production `planned`, no clips).
+- `classification`, `artworkAssets`, `expectedRuntime`, `adaptationNote` and a clip's `summary` are notes for the producer; the player ignores them.
+- New episodes use three-digit names (`ep008/001.mp4`). If a three-digit file is not found, the player tries the two-digit name once (`ep008/01.mp4`) before treating the clip as missing, so older uploads still play and no saved progress changes. `tests/verify-series-media.js` does the same lookup.
+- Replacing a file (for example a regenerated clip): upload over the same name and bump that clip's `version`; its URL changes (`?v=`) and its stored duration is read again.
+
 ## Adding an episode
 
 Add an entry to `registry.json`:

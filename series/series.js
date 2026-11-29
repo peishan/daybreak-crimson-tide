@@ -56,9 +56,9 @@
   }
   // File naming convention: with no explicit src, clip N of episode E lives at naming.pattern
   // (default "ep{ep}/{clip}.mp4" -> ep001/001.mp4), so files can be uploaded straight into the episode folder.
-  function conventionPath(epNum, n){
+  function conventionPath(epNum, n, digits){
     const pat = (config.naming && config.naming.pattern) || 'ep{ep}/{clip}.mp4';
-    return pat.replace('{ep}', String(epNum).padStart(3, '0')).replace('{clip}', String(n).padStart(3, '0'));
+    return pat.replace('{ep}', String(epNum).padStart(3, '0')).replace('{clip}', String(n).padStart(digits || 3, '0'));
   }
   function clipUrl(clip){
     let u = /^https?:\/\//i.test(clip.src) ? clip.src : storageBase() + String(clip.src).replace(/^\//, '');
@@ -154,7 +154,8 @@
     if (ep.file && !ep.clips) { const full = await loadJson(ep.file, /^https?:/i.test(ep.file)); Object.assign(ep, full); }
     ep.clips = ep.clips || [];
     const im = await getIntros(), dflt = Number((config.player && config.player.introSeconds) || 3);
-    ep.clips.forEach(function(c, i){ if (!c.src) c.src = conventionPath(ep.number, i + 1); c.intros = normIntros(c.intros || im[c.id], dflt); });
+    ep.clips.forEach(function(c, i){ if (!c.src) { c.src = conventionPath(ep.number, i + 1); c._alt = conventionPath(ep.number, i + 1, 2); }   // _alt: a two-digit name (ep001/01.mp4) is tried once if the three-digit file is not there
+       c.intros = normIntros(c.intros || im[c.id], dflt); });
     ep.status = ep.status || { production: 'planned', approval: 'pending' };
     return ep;
   }
@@ -169,7 +170,7 @@
   function badges(ep){
     const p = (ep.status && ep.status.production) || 'planned', a = (ep.status && ep.status.approval) || 'pending';
     const pc = p === 'ready' ? 'ok' : p === 'in_production' ? 'warn' : '', ac = a === 'approved' ? 'ok' : a === 'rejected' ? 'bad' : 'warn';
-    return '<span class="sr-badge ' + pc + '">' + esc(p.replace('_', ' ')) + '</span><span class="sr-badge ' + ac + '">' + esc(a) + '</span>';
+    return '<span class="sr-badge ' + pc + '">' + esc((ep.status && ep.status.label) || p.replace('_', ' ')) + '</span><span class="sr-badge ' + ac + '">' + esc(a) + '</span>';
   }
 
   // ---------- list view ----------
@@ -218,7 +219,7 @@
       '<div class="sr-over sr-miss" id="srMiss"></div>' +
       '<div class="sr-over sr-play" id="srPlayOver"><button type="button" aria-label="Play">▶</button></div>' +
       '<div class="sr-over sr-open" id="srOpen"><div class="kick">' + esc(config.seriesTitle) + '</div><div class="num">EPISODE ' + pad3(ep.number) + '</div><div class="ttl">' + esc(ep.title) + '</div><div class="skip">tap to skip</div></div>' +
-      '<div class="sr-over sr-end" id="srEnd"><div class="tag">' + esc((ep.ending && ep.ending.tagline) || config.tagline) + '</div></div>' +
+      '<div class="sr-over sr-end" id="srEnd">' + (ep.ending && ep.ending.heading ? '<div class="hd">' + esc(ep.ending.heading) + '</div>' : '') + '<div class="tag">' + esc((ep.ending && ep.ending.tagline) || config.tagline) + '</div></div>' +
       '<div class="sr-fade"></div>' +
       '<div class="sr-over sr-endpanel" id="srEndPanel"></div>' +
       '<div class="sr-over sr-resume" id="srResume"></div>' +
@@ -273,6 +274,14 @@
       });
       v.addEventListener('canplay', function(){ slot.ready = true; if (k === active) stage.classList.remove('buffering'); });
       v.addEventListener('error', function(){
+        const c0 = slot.idx >= 0 ? clips[slot.idx] : null;
+        if (c0 && c0._alt) {                                               // older uploads may use two-digit names: try that file once before treating the clip as missing
+          const i = slot.idx, isAct = k === active && i === cur;
+          c0.src = c0._alt; c0._alt = null; caps[i] = undefined;
+          prep(slot, i);
+          if (isAct) startClip(i, 0, playing || state === 'playing'); else recompute();
+          return;
+        }
         slot.err = true;
         if (slot.idx < 0) return;
         if (k === active && slot.idx === cur) onClipFailed();
@@ -365,7 +374,7 @@
       tick();
     }
     function showMissing(idx){ const c = clips[idx]; el.miss.innerHTML = '<b>Clip ' + String(idx + 1).padStart(2, '0') + ' · ' + esc(c.title || '') + '</b><span>' + (c && c.src ? 'This clip is not available yet.' : 'No file is set for this clip.') + '</span>'; showOver(el.miss); }
-    function showNoFiles(){ el.miss.innerHTML = '<b>Episode ' + pad3(ep.number) + ' · ' + esc(ep.title) + '</b><span>' + (n ? 'This episode is not available yet.' : 'In production. Coming soon.') + '</span>'; slots.forEach(function(x){ x.v.classList.remove('on'); }); showOver(el.miss); stage.classList.remove('buffering'); }
+    function showNoFiles(){ el.miss.innerHTML = '<b>Episode ' + pad3(ep.number) + ' · ' + esc(ep.title) + '</b><span>' + (n ? 'This episode is not available yet.' : ((ep.status && ep.status.production) === 'planned' ? 'Coming soon.' : 'In production. Coming soon.')) + '</span>'; slots.forEach(function(x){ x.v.classList.remove('on'); }); showOver(el.miss); stage.classList.remove('buffering'); }
     function onClipFailed(){
       clips[cur]._failed = true; recompute(); drawList(); stage.classList.remove('buffering');
       if (state !== 'playing' && state !== 'paused') return;     // behind the title card: it is skipped when playback starts
@@ -445,7 +454,7 @@
           if (destroyed || state !== 'ended') return;
           hideOver(el.end);
           const nextEp = (registry.episodes || []).filter(function(e){ return e.number > ep.number && ((e.clips && e.clips.length) || e.file); }).sort(function(a, b){ return a.number - b.number; })[0];
-          el.endPanel.innerHTML = '<h2>Episode ' + pad3(ep.number) + ' · ' + esc(ep.title) + '</h2><div class="row">' +
+          el.endPanel.innerHTML = (ep.ending && ep.ending.heading ? '<div class="sr-arcdone">' + esc(ep.ending.heading) + '</div>' : '') + '<h2>Episode ' + pad3(ep.number) + ' · ' + esc(ep.title) + '</h2><div class="row">' +
             (nextEp ? '<a class="sr-btn" href="#/ep/' + nextEp.number + '">▶ Next episode</a>' : '') +
             '<button class="sr-btn ghost" id="srReplay" type="button">↻ Replay</button><a class="sr-btn ghost" href="#">☰ All episodes</a></div>';
           showOver(el.endPanel);

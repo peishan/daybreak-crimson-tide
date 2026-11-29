@@ -11,7 +11,8 @@ for (const ep of reg.episodes) {
   const dir = 'ep' + String(ep.number).padStart(3, '0');
   let found = 0, total = 0, est = 0; const lines = [];
   ep.clips.forEach((c, i) => {
-    const f = path.join(root, 'series/media', dir, String(i + 1).padStart(3, '0') + '.mp4');
+    let f = path.join(root, 'series/media', dir, String(i + 1).padStart(3, '0') + '.mp4');
+    if (!fs.existsSync(f)) { const f2 = path.join(root, 'series/media', dir, String(i + 1).padStart(2, '0') + '.mp4'); if (fs.existsSync(f2)) f = f2; }   // older two-digit name
     est += c.estimate || 0;
     if (!fs.existsSync(f)) { lines.push('  ' + c.id + '  MISSING  ' + c.title); return; }
     if (!hasProbe) { found++; lines.push('  ' + c.id + '  present (ffprobe not installed: not checked)  ' + c.title); return; }
