@@ -4,7 +4,7 @@
   //
   // Found with the balance simulator (tests/balance-sim.js): with a sensible party most sequel fights were won in two or three rounds, because enemy
   // health did not keep up with a late-game party. Every Crimson Horizon fight (story, optional and group bosses) now has its enemy's health and damage
-  // multiplied by the chosen difficulty when the fight starts. Standard is the new default; Story is roughly how the fights used to play.
+  // multiplied by the chosen difficulty when the fight starts. Standard is the new default; Story is a little easier than the fights used to be.
   // The three practice bouts (Ch.348, 391 to 393) are left alone. Change it on the Log screen. State: game.sequelDifficulty.
   //
   // The fix: Soel (cannot fall below 1 HP) and the twins (protected while they are still growing) can never be knocked out. With only those three left
@@ -12,10 +12,13 @@
   // member who CAN fall is down, as raids already did.
   // All numbers are first guesses: tune LEVELS below.
   // -------------------------------------------------------------------
+  // `hp` / `dmg` scale ordinary fights; `rhp` / `rdmg` scale the rule bosses (the ones with a round rule or stages: the mending Hollow Elk, the cold
+  // Counsel, the beat-keeping Cantor...). Those are already tuned as puzzles, and the simulator showed they flip from winnable to unwinnable with small
+  // changes, so they move by smaller steps.
   const LEVELS = {
-    story:    { label: 'Story',    hp: 1.0, dmg: 1.0, text: 'Fights play about as they did before: quick and forgiving.' },
-    standard: { label: 'Standard', hp: 2.4, dmg: 1.15, text: 'Longer fights where healing, buffs and abilities matter.' },
-    hard:     { label: 'Hard',     hp: 3.6, dmg: 1.35, text: 'Tough bosses that punish a careless party.' }
+    story:    { label: 'Story',    hp: 1.0, dmg: 0.85, rhp: 0.8, rdmg: 0.8, text: 'Quick and forgiving fights, a little gentler than they used to be.' },
+    standard: { label: 'Standard', hp: 1.6, dmg: 1.0, rhp: 1.25, rdmg: 1.0, text: 'Longer fights where healing, buffs and abilities matter.' },
+    hard:     { label: 'Hard',     hp: 2.4, dmg: 1.15, rhp: 1.6, rdmg: 1.1, text: 'Tough bosses that punish a careless party.' }
   };
   const SKIP_KEYS = ['349', '392', '393', '394'];   // friendly practice bouts
   window.SEQUEL_DIFFICULTY = LEVELS;
@@ -26,9 +29,10 @@
     try {
       const e = enc && enc.kind === 'crimson_horizon' && game.arc42Complete ? enc.enemy : null;
       if (e && !e._diffApplied && SKIP_KEYS.indexOf(String(enc.key)) === -1) {
-        const m = LEVELS[window.sequelDifficulty()];
-        e.hp = Math.round(e.hp * m.hp); if (e.maxHp) e.maxHp = Math.round(e.maxHp * m.hp);
-        e.dmg = Math.round(e.dmg * m.dmg); if (e.baseDmg) e.baseDmg = Math.round(e.baseDmg * m.dmg);
+        const m = LEVELS[window.sequelDifficulty()], special = !!(e.rule || (e.phases && e.phases.length));
+        const fh = special ? m.rhp : m.hp, fd = special ? m.rdmg : m.dmg;
+        e.hp = Math.round(e.hp * fh); if (e.maxHp) e.maxHp = Math.round(e.maxHp * fh);
+        e.dmg = Math.round(e.dmg * fd); if (e.baseDmg) e.baseDmg = Math.round(e.baseDmg * fd);
         e._diffApplied = true;
       }
     } catch (er) { if (window.console) console.warn('difficulty', er); }

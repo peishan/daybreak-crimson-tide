@@ -71,6 +71,22 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   }), new Promise(r => setTimeout(() => r({ TIMEOUT: 1 }), 30000))]);
   check('a fight advances under auto-battle', !fight.ERROR && !fight.TIMEOUT && fight.round >= 2, JSON.stringify(fight));
 
+  // 3b. new comfort features: difficulty scaling, snapshots, the recap
+  const feat = await page.evaluate(async () => {
+    const o = {};
+    try {
+      o.diff = window.sequelDifficulty ? window.sequelDifficulty() : null;
+      game.inCombat = false; game.combatResolved = true; game.sequelDifficulty = 'standard';
+      startCombat({ kind: 'crimson_horizon', key: 'smoke-diff', enemy: { name: 'Dummy', icon: '🪨', hp: 1000, dmg: 10, xp: 1, gold: 1, desc: 'x' } });
+      o.hp = game.combatEnemyHp; game.inCombat = false; game.combatResolved = true;
+      o.recap = typeof window.openPreviously === 'function';
+      o.snap = typeof window.ctSnapshotNow === 'function';
+    } catch (e) { o.ERROR = e.message; }
+    return o;
+  });
+  check('difficulty scaling applies to sequel fights', !feat.ERROR && feat.hp === 1600, JSON.stringify(feat));
+  check('the recap and save snapshots are loaded', feat.recap && feat.snap);
+
   // 4. save and load round trip
   await page.evaluate(() => { game.inCombat = false; game.combatResolved = true; game.gold = 424242; if (typeof saveGameQuiet === 'function') saveGameQuiet(); else if (typeof saveGame === 'function') saveGame(); });
   const stored = await page.evaluate(() => { try { return JSON.parse(localStorage.getItem('daybreak_crimson_tide_v2') || 'null'); } catch (e) { return null; } });
