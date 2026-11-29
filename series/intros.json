@@ -1,4 +1,38 @@
 {
   "note": "Cinematic introductions, keyed by clip id (see README). Nothing is added automatically: add an entry only for a name, role or title you have approved. Each entry: category, name, optional subtitle, start (seconds into the clip), duration (default 3), side ('left' or 'right'), enabled (default true).",
-  "clips": {}
+  "clips": {
+    "005-01": [
+      {
+        "category": "Character",
+        "name": "AISYAH",
+        "start": 0,
+        "duration": 3,
+        "side": "left",
+        "enabled": false,
+        "note": "Prepared, switched off. Set start and side after video review, then set enabled to true. No role or relationship."
+      }
+    ],
+    "005-04": [
+      {
+        "category": "Character",
+        "name": "ELIZ",
+        "start": 0,
+        "duration": 3,
+        "side": "left",
+        "enabled": false,
+        "note": "Prepared, switched off. Set start and side after video review, then set enabled to true. No role or relationship."
+      }
+    ],
+    "005-05": [
+      {
+        "category": "Object",
+        "name": "THE MATCHING PENDANTS",
+        "start": 0,
+        "duration": 3,
+        "side": "right",
+        "enabled": false,
+        "note": "Prepared, switched off. Set start and side after video review, then set enabled to true."
+      }
+    ]
+  }
 }
