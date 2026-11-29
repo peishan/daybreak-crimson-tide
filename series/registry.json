@@ -486,9 +486,9 @@
       "thumbnail": "assets/comics/arc1/ch18-mezstorm-rescue.webp",
       "artworkAssets": 28,
       "status": {
-        "production": "in_production",
+        "production": "ready",
         "approval": "pending",
-        "note": "Eleven clips registered. Clips 007 and 008 are the revised, trimmed versions (version 2): do not restore the original longer battle videos. Mark production ready only after all eleven files are uploaded and verified (check with: node tests/verify-series-media.js 6)."
+        "note": "All eleven files uploaded and verified (134.91 s). Clips 001-008 were replaced after the first upload, so their versions were bumped; 007 and 008 are the trimmed versions."
       },
       "ending": {
         "art": "",
@@ -501,7 +501,7 @@
           "duration": null,
           "estimate": 10,
           "platform": "Gemini",
-          "version": 1
+          "version": 2
         },
         {
           "id": "006-02",
@@ -509,7 +509,7 @@
           "duration": null,
           "estimate": 10,
           "platform": "Wizstar",
-          "version": 1
+          "version": 2
         },
         {
           "id": "006-03",
@@ -517,7 +517,7 @@
           "duration": null,
           "estimate": 10,
           "platform": "Gemini",
-          "version": 1
+          "version": 2
         },
         {
           "id": "006-04",
@@ -525,7 +525,7 @@
           "duration": null,
           "estimate": 15,
           "platform": "Wizstar",
-          "version": 1
+          "version": 2
         },
         {
           "id": "006-05",
@@ -533,7 +533,7 @@
           "duration": null,
           "estimate": 15,
           "platform": "Wizstar",
-          "version": 1
+          "version": 2
         },
         {
           "id": "006-06",
@@ -541,7 +541,7 @@
           "duration": null,
           "estimate": 15,
           "platform": "Wizstar",
-          "version": 1
+          "version": 2
         },
         {
           "id": "006-07",
@@ -549,7 +549,7 @@
           "duration": null,
           "estimate": 10.33,
           "platform": "Wizstar",
-          "version": 2,
+          "version": 3,
           "note": "Trimmed version (about 10.33 s): final repetitive battle sequence and character duplication removed."
         },
         {
@@ -558,7 +558,7 @@
           "duration": null,
           "estimate": 9,
           "platform": "Gemini",
-          "version": 2,
+          "version": 3,
           "note": "Revised Mezstorm-focused battle (about 9 s): camera move to Mezstorm, individual combat, the idol’s destruction."
         },
         {
@@ -591,8 +591,8 @@
       "number": 7,
       "arc": 1,
       "title": "The Light That Guided Us",
-      "revision": 2,
-      "description": "At the Hanoi Lighthouse a woman keeps signalling the sea while others speak of her in the tavern. Elsewhere a man works off a debt on a prison hulk, fighting to survive and planning his way out. When the two come together, they spot a sign they understand, and a familiarity neither can explain leads them toward the Crimson Tide.",
+      "revision": 3,
+      "description": "At the Hanoi Lighthouse a scout keeps a watchful signal and makes a promise. On a prison hulk a fighter survives and plans his way out. Brother and sister come together, recognise a familiar ship and, remembering what the crew cannot, turn toward the Crimson Tide.",
       "chapters": [
         {
           "arc": 1,
@@ -604,18 +604,17 @@
         },
         {
           "arc": 1,
-          "chapter": 22
-        },
-        {
-          "arc": 1,
           "chapter": 23
         }
       ],
+      "adaptationNote": "Chapter 22 is intentionally omitted from this episode as an adaptation decision. It is unchanged in the playable main campaign.",
       "thumbnail": "assets/comics/arc1/ch20-senedra.webp",
+      "artworkAssets": 18,
+      "expectedRuntime": 100,
       "status": {
         "production": "in_production",
         "approval": "pending",
-        "note": "Ten clips registered; no files uploaded yet. Durations are read from the files. Mark production ready after all ten are uploaded and verified (node tests/verify-series-media.js 7)."
+        "note": "Eight clips registered; files not uploaded yet. Clip 003 may be regenerated for Zaki’s visual continuity: upload over the old file and bump that clip’s version. Mark ready after all eight are uploaded and verified (node tests/verify-series-media.js 7)."
       },
       "ending": {
         "art": ""
@@ -623,83 +622,174 @@
       "clips": [
         {
           "id": "007-01",
-          "title": "The Woman Who Signals",
+          "title": "The Watchful Signal",
           "duration": null,
           "version": 1
         },
         {
           "id": "007-02",
-          "title": "Rumours in the Tavern",
+          "title": "The Scout’s Promise",
           "duration": null,
           "version": 1
         },
         {
           "id": "007-03",
-          "title": "A Scout’s Heart",
+          "title": "The Prison Hulk",
           "duration": null,
           "version": 1
         },
         {
           "id": "007-04",
-          "title": "A Debt Paid in Blood and Sweat",
+          "title": "The Fighter",
           "duration": null,
           "version": 1
         },
         {
           "id": "007-05",
-          "title": "The Rules Are Simple",
+          "title": "The Planner",
           "duration": null,
           "version": 1
         },
         {
           "id": "007-06",
-          "title": "Brother. Sister.",
+          "title": "Brother and Sister",
           "duration": null,
           "version": 1
         },
         {
           "id": "007-07",
-          "title": "A Sign They Understand",
+          "title": "A Familiar Ship",
           "duration": null,
           "version": 1
         },
         {
           "id": "007-08",
-          "title": "Questions Without Answers",
-          "duration": null,
-          "version": 1
-        },
-        {
-          "id": "007-09",
-          "title": "Toward the Crimson Tide",
-          "duration": null,
-          "version": 1
-        },
-        {
-          "id": "007-10",
           "title": "The Two Who Remembered",
           "duration": null,
           "version": 1
         }
+      ]
+    },
+    {
+      "number": 8,
+      "arc": 1,
+      "title": "The Drowned Passage",
+      "classification": "Arc I Finale",
+      "revision": 1,
+      "description": "With Senedra and Zaki reunited with the Crimson Tide, the crew encounters Ser Aldric and Sister Wren before venturing into the mysterious Drowned Passage. The Drowned Admiral stands between them and the unexplored waters beyond their charts. Together, they must overcome the guardian and prepare for a new beginning.",
+      "chapters": [
+        {
+          "arc": 1,
+          "chapter": 24
+        }
       ],
-      "chapterClips": {
-        "20": [
-          1,
-          2,
-          3
-        ],
-        "21": [
-          4,
-          5
-        ],
-        "23": [
-          6,
-          7,
-          8,
-          9,
-          10
-        ]
-      }
+      "thumbnail": "assets/comics/arc1/ch24-drowned-passage.webp",
+      "artworkAssets": 20,
+      "expectedRuntime": 100,
+      "status": {
+        "production": "in_production",
+        "approval": "pending",
+        "note": "Planned: 8 clips, 20 artwork assets, about 100 s. Titles, durations and clip count are provisional while the episode is adapted; clip summaries are provisional. Stays in production until all final media files are uploaded and verified (node tests/verify-series-media.js 8)."
+      },
+      "ending": {
+        "heading": "ARC I COMPLETE",
+        "art": "",
+        "tagline": "They had found each other. Now it was time to discover what lay beyond the world they knew."
+      },
+      "clips": [
+        {
+          "id": "008-01",
+          "title": "The Reunited Crew",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "version": 1,
+          "summary": "Senedra and Zaki are welcomed aboard the Crimson Tide."
+        },
+        {
+          "id": "008-02",
+          "title": "The Knight and the Healer",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "version": 1,
+          "summary": "Introduction of Ser Aldric and Sister Wren."
+        },
+        {
+          "id": "008-03",
+          "title": "The Drowned Passage",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "version": 1,
+          "summary": "The Crimson Tide approaches the mysterious maritime passage."
+        },
+        {
+          "id": "008-04",
+          "title": "The Drowned Admiral",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "version": 1,
+          "summary": "The Drowned Admiral is revealed as the guardian blocking their progress."
+        },
+        {
+          "id": "008-05",
+          "title": "Stand Together",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "version": 1,
+          "summary": "The expanded party coordinates its attacks against the guardian."
+        },
+        {
+          "id": "008-06",
+          "title": "Beyond the Guard",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "version": 1,
+          "summary": "The decisive stage of the battle showcases the party’s combined strength and support abilities."
+        },
+        {
+          "id": "008-07",
+          "title": "The Passage Opens",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "version": 1,
+          "summary": "The guardian is overcome and the passage becomes accessible."
+        },
+        {
+          "id": "008-08",
+          "title": "Beyond the Charts",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "version": 1,
+          "summary": "The Crimson Tide sails beyond familiar waters, concluding Arc I."
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "arc": 2,
+      "title": "Arc II: New Beginning",
+      "workingTitle": true,
+      "revision": 1,
+      "description": "Coming soon. The next chapter of the series begins in Arc II.",
+      "chapters": [],
+      "thumbnail": "",
+      "status": {
+        "production": "planned",
+        "label": "coming soon",
+        "approval": "pending",
+        "note": "Placeholder. Source: Arc II, New Beginning. Title, clip list and durations are not set yet."
+      },
+      "ending": {
+        "art": ""
+      },
+      "clips": []
     }
   ]
 }

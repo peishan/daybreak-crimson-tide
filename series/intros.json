@@ -113,6 +113,76 @@
         "enabled": false,
         "note": "Prepared, switched off. Set start and side after video review (clear of faces, dialogue and magical effects), then set enabled to true."
       }
+    ],
+    "008-01": [
+      {
+        "category": "Characters",
+        "name": "SENEDRA & ZAKI",
+        "subtitle": "Scout & Fighter",
+        "start": 0,
+        "duration": 2.8,
+        "side": "left",
+        "enabled": false,
+        "note": "Prepared, switched off. Set start and side after video review (clear of faces, dialogue and combat action), then set enabled to true."
+      }
+    ],
+    "008-02": [
+      {
+        "category": "Character",
+        "name": "SER ALDRIC",
+        "subtitle": "Knight",
+        "start": 0,
+        "duration": 2.8,
+        "side": "left",
+        "enabled": false,
+        "note": "Prepared, switched off. Set start and side after video review (clear of faces, dialogue and combat action), then set enabled to true."
+      },
+      {
+        "category": "Character",
+        "name": "SISTER WREN",
+        "subtitle": "Healer",
+        "start": 0,
+        "duration": 2.8,
+        "side": "right",
+        "enabled": false,
+        "note": "Prepared, switched off. Set start and side after video review (clear of faces, dialogue and combat action), then set enabled to true."
+      }
+    ],
+    "008-03": [
+      {
+        "category": "Location",
+        "name": "THE DROWNED PASSAGE",
+        "subtitle": "Beyond the known charts",
+        "start": 0,
+        "duration": 2.8,
+        "side": "left",
+        "enabled": false,
+        "note": "Prepared, switched off. Set start and side after video review (clear of faces, dialogue and combat action), then set enabled to true."
+      }
+    ],
+    "008-04": [
+      {
+        "category": "Enemy",
+        "name": "THE DROWNED ADMIRAL",
+        "subtitle": "Guardian of the passage",
+        "start": 0,
+        "duration": 2.8,
+        "side": "right",
+        "enabled": false,
+        "note": "Prepared, switched off. Set start and side after video review (clear of faces, dialogue and combat action), then set enabled to true."
+      }
+    ],
+    "008-08": [
+      {
+        "category": "Arc I",
+        "name": "ARC I COMPLETE",
+        "subtitle": "A new beginning awaits",
+        "start": 0,
+        "duration": 2.8,
+        "side": "left",
+        "enabled": false,
+        "note": "Prepared, switched off. Set start and side after video review (clear of faces, dialogue and combat action), then set enabled to true."
+      }
     ]
   }
 }
