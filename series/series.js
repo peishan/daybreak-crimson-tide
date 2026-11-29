@@ -218,7 +218,7 @@
       '<div class="sr-over sr-miss" id="srMiss"></div>' +
       '<div class="sr-over sr-play" id="srPlayOver"><button type="button" aria-label="Play">▶</button></div>' +
       '<div class="sr-over sr-open" id="srOpen"><div class="kick">' + esc(config.seriesTitle) + '</div><div class="num">EPISODE ' + pad3(ep.number) + '</div><div class="ttl">' + esc(ep.title) + '</div><div class="skip">tap to skip</div></div>' +
-      '<div class="sr-over sr-end" id="srEnd"><div class="tag">' + esc(config.tagline) + '</div></div>' +
+      '<div class="sr-over sr-end" id="srEnd"><div class="tag">' + esc((ep.ending && ep.ending.tagline) || config.tagline) + '</div></div>' +
       '<div class="sr-fade"></div>' +
       '<div class="sr-over sr-endpanel" id="srEndPanel"></div>' +
       '<div class="sr-over sr-resume" id="srResume"></div>' +
@@ -238,7 +238,7 @@
     function skipClip(i){ return isMissing(clips[i]) && !allMissing(); }
     function nextAvail(i){ for (let j = Math.max(0, i); j < n; j++) if (!skipClip(j)) return j; return -1; }
     function prevAvail(i){ for (let j = i; j >= 0; j--) if (!skipClip(j)) return j; return -1; }
-    function dur(i){ if (skipClip(i)) return 0; const c = clips[i]; return knownDuration(c) || probed[clipDurKey(c)] || (isMissing(c) ? cfg.missingClipSeconds : (Number(c.estimate) > 0 ? Number(c.estimate) : cfg.defaultClipSeconds)); }
+    function dur(i){ const c = clips[i]; if (!c || skipClip(i)) return 0; return knownDuration(c) || probed[clipDurKey(c)] || (isMissing(c) ? cfg.missingClipSeconds : (Number(c.estimate) > 0 ? Number(c.estimate) : cfg.defaultClipSeconds)); }
     function recompute(){ offsets = []; total = 0; for (let i = 0; i < n; i++) { offsets.push(total); total += dur(i); } drawTicks(); }
     function drawTicks(){ el.ticks.innerHTML = offsets.slice(1).map(function(o){ return '<u style="left:' + (o / total * 100) + '%"></u>'; }).join(''); }
     function curTime(){ const s = slots[active]; const t = s && s.idx === cur && !s.missing ? (s.v.currentTime || 0) : (virtual ? virtual.off : 0); return Math.min(dur(cur), t); }
@@ -365,7 +365,7 @@
       tick();
     }
     function showMissing(idx){ const c = clips[idx]; el.miss.innerHTML = '<b>Clip ' + String(idx + 1).padStart(2, '0') + ' · ' + esc(c.title || '') + '</b><span>' + (c && c.src ? 'This clip is not available yet.' : 'No file is set for this clip.') + '</span>'; showOver(el.miss); }
-    function showNoFiles(){ el.miss.innerHTML = '<b>Episode ' + pad3(ep.number) + ' · ' + esc(ep.title) + '</b><span>This episode is not available yet.</span>'; slots.forEach(function(x){ x.v.classList.remove('on'); }); showOver(el.miss); stage.classList.remove('buffering'); }
+    function showNoFiles(){ el.miss.innerHTML = '<b>Episode ' + pad3(ep.number) + ' · ' + esc(ep.title) + '</b><span>' + (n ? 'This episode is not available yet.' : 'In production. Coming soon.') + '</span>'; slots.forEach(function(x){ x.v.classList.remove('on'); }); showOver(el.miss); stage.classList.remove('buffering'); }
     function onClipFailed(){
       clips[cur]._failed = true; recompute(); drawList(); stage.classList.remove('buffering');
       if (state !== 'playing' && state !== 'paused') return;     // behind the title card: it is skipped when playback starts
@@ -444,7 +444,7 @@
         setTimeout(function(){
           if (destroyed || state !== 'ended') return;
           hideOver(el.end);
-          const nextEp = (registry.episodes || []).filter(function(e){ return e.number > ep.number; }).sort(function(a, b){ return a.number - b.number; })[0];
+          const nextEp = (registry.episodes || []).filter(function(e){ return e.number > ep.number && ((e.clips && e.clips.length) || e.file); }).sort(function(a, b){ return a.number - b.number; })[0];
           el.endPanel.innerHTML = '<h2>Episode ' + pad3(ep.number) + ' · ' + esc(ep.title) + '</h2><div class="row">' +
             (nextEp ? '<a class="sr-btn" href="#/ep/' + nextEp.number + '">▶ Next episode</a>' : '') +
             '<button class="sr-btn ghost" id="srReplay" type="button">↻ Replay</button><a class="sr-btn ghost" href="#">☰ All episodes</a></div>';
@@ -496,6 +496,7 @@
       const p = progressOf(ep.number, ep.revision);
       el.time.textContent = '0:00 / ' + fmt(total);
       const poster = ep.thumbnail; if (poster) stage.style.background = '#000 url(' + poster + ') center/cover no-repeat';
+      if (!n) { showNoFiles(); el.ticks.innerHTML = ''; return; }           // a placeholder episode (no clips yet): "In production. Coming soon."
       showOver(el.playOver);
       el.playOver.querySelector('button').onclick = function(e){
         e.stopPropagation();

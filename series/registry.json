@@ -467,15 +467,32 @@
       "number": 6,
       "arc": 1,
       "title": "The Storm That Was Owed",
-      "description": "In planning. Title, description, source chapters and clip list are proposals.",
-      "chapters": [],
-      "thumbnail": "",
+      "revision": 2,
+      "description": "The Crimson Tide discovers a mysterious flooded temple where Mez is bound by an ancient bargain. Refusing to abandon her, the crew confronts the Drowned Idol and witnesses Mezstorm’s extraordinary transformation. With the debt broken and another family member reunited, a distant lighthouse signals their next destination.",
+      "chapters": [
+        {
+          "arc": 1,
+          "chapter": 17
+        },
+        {
+          "arc": 1,
+          "chapter": 18
+        },
+        {
+          "arc": 1,
+          "chapter": 19
+        }
+      ],
+      "thumbnail": "assets/comics/arc1/ch18-mezstorm-rescue.webp",
+      "artworkAssets": 28,
       "status": {
-        "production": "planned",
-        "approval": "pending"
+        "production": "in_production",
+        "approval": "pending",
+        "note": "Eleven clips registered. Clips 007 and 008 are the revised, trimmed versions (version 2): do not restore the original longer battle videos. Mark production ready only after all eleven files are uploaded and verified (check with: node tests/verify-series-media.js 6)."
       },
       "ending": {
-        "art": ""
+        "art": "",
+        "tagline": "The storm had passed. Another familiar light awaited them beyond the horizon."
       },
       "clips": [
         {
@@ -483,65 +500,206 @@
           "title": "Familiar Without Remembering",
           "duration": null,
           "estimate": 10,
+          "platform": "Gemini",
           "version": 1
         },
         {
           "id": "006-02",
-          "title": "A Storm on the Horizon",
+          "title": "Still Missing",
           "duration": null,
           "estimate": 10,
+          "platform": "Wizstar",
           "version": 1
         },
         {
           "id": "006-03",
-          "title": "The Storm Mage",
+          "title": "The Drowned Hall",
           "duration": null,
-          "estimate": 15,
+          "estimate": 10,
+          "platform": "Gemini",
           "version": 1
         },
         {
           "id": "006-04",
-          "title": "The Fury of the Sea",
+          "title": "The Bargain",
           "duration": null,
-          "estimate": 10,
+          "estimate": 15,
+          "platform": "Wizstar",
           "version": 1
         },
         {
           "id": "006-05",
-          "title": "Storm Overload",
+          "title": "San’s Answer",
           "duration": null,
           "estimate": 15,
+          "platform": "Wizstar",
           "version": 1
         },
         {
           "id": "006-06",
-          "title": "What Just Happened?",
+          "title": "The Storm Takes Form",
           "duration": null,
           "estimate": 15,
+          "platform": "Wizstar",
           "version": 1
         },
         {
           "id": "006-07",
-          "title": "A Mother and Daughter",
+          "title": "The Drowned Idol",
           "duration": null,
-          "estimate": 15,
-          "version": 1
+          "estimate": 10.33,
+          "platform": "Wizstar",
+          "version": 2,
+          "note": "Trimmed version (about 10.33 s): final repetitive battle sequence and character duplication removed."
         },
         {
           "id": "006-08",
-          "title": "The Crew We Choose",
+          "title": "The Debt Is Broken",
           "duration": null,
-          "estimate": 10,
-          "version": 1
+          "estimate": 9,
+          "platform": "Gemini",
+          "version": 2,
+          "note": "Revised Mezstorm-focused battle (about 9 s): camera move to Mezstorm, individual combat, the idol’s destruction."
         },
         {
           "id": "006-09",
-          "title": "Towards Another Horizon",
+          "title": "Welcome Home, Mezstorm",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "version": 1
+        },
+        {
+          "id": "006-10",
+          "title": "The Crew We Choose",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "version": 1
+        },
+        {
+          "id": "006-11",
+          "title": "The Hanoi Lighthouse",
           "duration": null,
           "estimate": 10,
+          "platform": "Gemini",
           "version": 1
         }
       ]
+    },
+    {
+      "number": 7,
+      "arc": 1,
+      "title": "The Light That Guided Us",
+      "revision": 2,
+      "description": "At the Hanoi Lighthouse a woman keeps signalling the sea while others speak of her in the tavern. Elsewhere a man works off a debt on a prison hulk, fighting to survive and planning his way out. When the two come together, they spot a sign they understand, and a familiarity neither can explain leads them toward the Crimson Tide.",
+      "chapters": [
+        {
+          "arc": 1,
+          "chapter": 20
+        },
+        {
+          "arc": 1,
+          "chapter": 21
+        },
+        {
+          "arc": 1,
+          "chapter": 22
+        },
+        {
+          "arc": 1,
+          "chapter": 23
+        }
+      ],
+      "thumbnail": "assets/comics/arc1/ch20-senedra.webp",
+      "status": {
+        "production": "in_production",
+        "approval": "pending",
+        "note": "Ten clips registered; no files uploaded yet. Durations are read from the files. Mark production ready after all ten are uploaded and verified (node tests/verify-series-media.js 7)."
+      },
+      "ending": {
+        "art": ""
+      },
+      "clips": [
+        {
+          "id": "007-01",
+          "title": "The Woman Who Signals",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "007-02",
+          "title": "Rumours in the Tavern",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "007-03",
+          "title": "A Scout’s Heart",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "007-04",
+          "title": "A Debt Paid in Blood and Sweat",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "007-05",
+          "title": "The Rules Are Simple",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "007-06",
+          "title": "Brother. Sister.",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "007-07",
+          "title": "A Sign They Understand",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "007-08",
+          "title": "Questions Without Answers",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "007-09",
+          "title": "Toward the Crimson Tide",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "007-10",
+          "title": "The Two Who Remembered",
+          "duration": null,
+          "version": 1
+        }
+      ],
+      "chapterClips": {
+        "20": [
+          1,
+          2,
+          3
+        ],
+        "21": [
+          4,
+          5
+        ],
+        "23": [
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      }
     }
   ]
 }
