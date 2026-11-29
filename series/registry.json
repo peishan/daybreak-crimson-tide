@@ -277,8 +277,8 @@
       ],
       "thumbnail": "assets/comics/arc1/ch11-day-we-chose.webp",
       "status": {
-        "production": "in_production",
-        "approval": "pending"
+        "production": "ready",
+        "approval": "approved"
       },
       "ending": {
         "art": ""
@@ -288,29 +288,108 @@
           "id": "004-01",
           "title": "Life Aboard",
           "duration": null,
-          "version": 1
+          "version": 1,
+          "approved": true
         },
         {
           "id": "004-02",
           "title": "The Day the Sea Rested",
           "duration": null,
-          "version": 1
+          "version": 1,
+          "approved": true
         },
         {
           "id": "004-03",
           "title": "A Familiar Feeling",
           "duration": null,
-          "version": 1
+          "version": 1,
+          "approved": true
         },
         {
           "id": "004-04",
           "title": "What If We Never Remember?",
           "duration": null,
-          "version": 1
+          "version": 1,
+          "approved": true
         },
         {
           "id": "004-05",
           "title": "The Day We Chose",
+          "duration": null,
+          "version": 1,
+          "approved": true
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "arc": 1,
+      "title": "Two Sisters, One Ship",
+      "description": "When San encounters a woman burdened by a false debt, her instinct to protect her reveals an inexplicable familiarity. Aisyah and Eliz gradually find their places aboard the Crimson Tide, while three matching pendants hint at a deeper connection between the scattered crew.",
+      "chapters": [
+        {
+          "arc": 1,
+          "chapter": 12
+        },
+        {
+          "arc": 1,
+          "chapter": 13
+        },
+        {
+          "arc": 1,
+          "chapter": 14
+        },
+        {
+          "arc": 1,
+          "chapter": 15
+        },
+        {
+          "arc": 1,
+          "chapter": 16
+        }
+      ],
+      "thumbnail": "assets/comics/arc1/ch14-two-sisters-one-ship.webp",
+      "status": {
+        "production": "in_production",
+        "approval": "pending"
+      },
+      "ending": {
+        "art": ""
+      },
+      "clips": [
+        {
+          "id": "005-01",
+          "title": "The Debt That Wasn’t Hers",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "005-02",
+          "title": "The Debt Collector",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "005-03",
+          "title": "Two Sisters, One Ship",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "005-04",
+          "title": "The One Who Stayed",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "005-05",
+          "title": "The Mark We Carried",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "005-06",
+          "title": "A Family Without Memories",
           "duration": null,
           "version": 1
         }
