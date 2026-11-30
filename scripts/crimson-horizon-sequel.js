@@ -3623,7 +3623,8 @@
         if (e && e.twist && e.kind === 'crimson_horizon') {
           e.twistRounds = (e.twistRounds || 0) + 1;
           if (e.twist === 'frenzy') e.dmg = Math.round((e.baseDmg || e.dmg) * (1 + 0.06 * Math.min(e.twistRounds, 8)));
-          if (e.twist === 'mender') game.combatEnemyHp = Math.min(e.hp, game.combatEnemyHp + Math.round(e.hp * 0.03));
+          // once per ROUND (this runs after every crew member's turn, so a full crew used to trigger it a dozen times a round and the boss out-healed the party)
+          if (e.twist === 'mender' && e.menderRound !== (game.combatRound || 1)) { e.menderRound = game.combatRound || 1; game.combatEnemyHp = Math.min(e.hp, game.combatEnemyHp + Math.round(e.hp * 0.03)); }
         }
       } catch (er) {}
       return oldEnemyCounter.apply(this, arguments);
