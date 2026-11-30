@@ -159,6 +159,51 @@
         "enabled": false,
         "note": "Prepared, switched off. Set start to when Wren actually appears in the clip, later than or apart from Aldric’s card, and side clear of her face."
       }
+    ],
+    "009-01": [
+      {
+        "category": "Arc II",
+        "name": "ARC II",
+        "subtitle": "New Shores",
+        "start": 0,
+        "duration": 2.8,
+        "side": "left",
+        "enabled": false,
+        "note": "Prepared, switched off. Set start and side after video review (clear of faces, dialogue and combat action), then set enabled to true."
+      }
+    ],
+    "009-02": [
+      {
+        "category": "Chapter",
+        "name": "THE GHOST SHIP",
+        "start": 0,
+        "duration": 2.8,
+        "side": "right",
+        "enabled": false,
+        "note": "Prepared, switched off. Set start and side after video review (clear of faces, dialogue and combat action), then set enabled to true."
+      }
+    ],
+    "009-05": [
+      {
+        "category": "Chapter",
+        "name": "THE SEA MONSTER",
+        "start": 0,
+        "duration": 2.8,
+        "side": "left",
+        "enabled": false,
+        "note": "Prepared, switched off. Set start and side after video review (clear of faces, dialogue and combat action), then set enabled to true."
+      }
+    ],
+    "009-09": [
+      {
+        "category": "Chapter",
+        "name": "SECRETS OF THE DEPTHS",
+        "start": 0,
+        "duration": 2.8,
+        "side": "right",
+        "enabled": false,
+        "note": "Prepared, switched off. Set start and side after video review (clear of faces, dialogue and combat action), then set enabled to true."
+      }
     ]
   }
 }

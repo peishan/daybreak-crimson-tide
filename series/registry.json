@@ -687,9 +687,9 @@
       "artworkAssets": 20,
       "expectedRuntime": 105,
       "status": {
-        "production": "in_production",
+        "production": "ready",
         "approval": "pending",
-        "note": "8 clips, 20 artwork assets, planned about 105 s (5 Wizstar, 3 Gemini). Stays in production, and the Arc I completion screen stays off, until every clip file is uploaded and verified (node tests/verify-series-media.js 8)."
+        "note": "All eight files uploaded and verified (105.46 s, no black frames, audio present). Clip 002 is the exploration clip and 007 is the Aldric and Wren clip. Clip 007’s dialogue still needs a listen for any future-tense warning about the Admiral; nothing is edited without approval."
       },
       "ending": {
         "art": "",
@@ -807,22 +807,176 @@
     {
       "number": 9,
       "arc": 2,
-      "title": "Pending",
+      "arcTitle": "New Shores",
+      "title": "The Uncharted Sea",
+      "revision": 2,
+      "description": "The Crimson Tide ventures into uncharted waters, encountering an abandoned ghost ship and a colossal sea monster. Through coordinated combat, the crew repels the creature, revealing the remnants of an ancient underwater civilisation. A mysterious maritime map promises new discoveries beyond the horizon.",
+      "chapters": [],
+      "thumbnail": "assets/comics/arc2-cover-new-shores.webp",
+      "expectedRuntime": 120,
+      "adaptationNote": "Minor sea monster anatomical differences between the Gemini and Wizstar clips are accepted for this episode; the clips are not to be regenerated or edited to correct them.",
+      "status": {
+        "production": "in_production",
+        "approval": "pending",
+        "note": "Ten clips registered; no files uploaded yet. Mark ready only after all ten are uploaded and verified (node tests/verify-series-media.js 9). The Arc II completion screen appears only when every clip file is present."
+      },
+      "ending": {
+        "art": "",
+        "screen": {
+          "kind": "arc",
+          "title": "END OF ARC II",
+          "subtitle": "NEW SHORES",
+          "stanzas": [
+            [
+              "Beyond every horizon lay another mystery."
+            ],
+            [
+              "But the greatest discoveries were yet to come."
+            ]
+          ],
+          "closing": [
+            "Next — Arc III: Origins"
+          ]
+        }
+      },
+      "clips": [
+        {
+          "id": "009-01",
+          "title": "A Quiet Voyage",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "version": 1
+        },
+        {
+          "id": "009-02",
+          "title": "The Ghost Ship",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "version": 1
+        },
+        {
+          "id": "009-03",
+          "title": "Echoes of the Dead",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "version": 1
+        },
+        {
+          "id": "009-04",
+          "title": "Something Beneath Us",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "version": 1
+        },
+        {
+          "id": "009-05",
+          "title": "The Sea Monster",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "version": 1
+        },
+        {
+          "id": "009-06",
+          "title": "Defend the Crimson Tide",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "version": 1
+        },
+        {
+          "id": "009-07",
+          "title": "The Storm Strikes Back",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "version": 1
+        },
+        {
+          "id": "009-08",
+          "title": "The Monster Retreats",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "version": 1
+        },
+        {
+          "id": "009-09",
+          "title": "Secrets of the Depths",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "version": 1
+        },
+        {
+          "id": "009-10",
+          "title": "A Map Without a Destination",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "arc": 3,
+      "arcTitle": "Origins",
+      "title": "What Are We?",
       "workingTitle": true,
       "revision": 1,
-      "description": "Arc II. Coming soon.",
+      "description": "Arc III: Origins. Coming soon.",
       "chapters": [],
       "thumbnail": "",
       "status": {
         "production": "planned",
         "label": "coming soon",
         "approval": "pending",
-        "note": "Placeholder only. Title, clip count and chapter adaptations are pending; the Arc II roadmap is not set."
+        "note": "Placeholder. The title is provisional and subject to comic review. No clips, durations or media are set."
       },
       "ending": {
         "art": ""
       },
       "clips": []
     }
-  ]
+  ],
+  "reserved": {
+    "note": "Provisional Arc III titles, reserved but not shown in the player. Subject to comic review. Add a full entry to episodes when production starts.",
+    "episodes": [
+      {
+        "number": 10,
+        "arc": 3,
+        "title": "What Are We?",
+        "provisional": true
+      },
+      {
+        "number": 11,
+        "arc": 3,
+        "title": "More Than a Crew",
+        "provisional": true
+      },
+      {
+        "number": 12,
+        "arc": 3,
+        "title": "The Choice We Made",
+        "provisional": true
+      },
+      {
+        "number": 13,
+        "arc": 3,
+        "title": "Echoes of the Past",
+        "provisional": true
+      },
+      {
+        "number": 14,
+        "arc": 3,
+        "title": "You’re Here Now",
+        "provisional": true
+      }
+    ]
+  }
 }
