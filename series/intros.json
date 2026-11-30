@@ -204,6 +204,61 @@
         "enabled": false,
         "note": "Prepared, switched off. Set start and side after video review (clear of faces, dialogue and combat action), then set enabled to true."
       }
+    ],
+    "010-01": [
+      {
+        "category": "Arc III",
+        "name": "ARC III: ORIGINS",
+        "start": 0,
+        "duration": 2.8,
+        "side": "left",
+        "enabled": false,
+        "note": "Prepared, switched off. Set start and side after video review (clear of faces, romantic conversation and combat choreography), then set enabled to true."
+      }
+    ],
+    "010-05": [
+      {
+        "category": "Chapter",
+        "name": "WHAT ARE WE?",
+        "start": 0,
+        "duration": 2.8,
+        "side": "right",
+        "enabled": false,
+        "note": "Prepared, switched off. Set start and side after video review (clear of faces, romantic conversation and combat choreography), then set enabled to true."
+      }
+    ],
+    "010-09": [
+      {
+        "category": "Chapter",
+        "name": "FRAGMENTS OF US",
+        "start": 0,
+        "duration": 2.8,
+        "side": "left",
+        "enabled": false,
+        "note": "Prepared, switched off. Set start and side after video review (clear of faces, romantic conversation and combat choreography), then set enabled to true."
+      }
+    ],
+    "010-13": [
+      {
+        "category": "Chapter",
+        "name": "TOGETHER IN BATTLE",
+        "start": 0,
+        "duration": 2.8,
+        "side": "right",
+        "enabled": false,
+        "note": "Prepared, switched off. Set start and side after video review (clear of faces, romantic conversation and combat choreography), then set enabled to true."
+      }
+    ],
+    "010-15": [
+      {
+        "category": "Chapter",
+        "name": "FIRST MATE",
+        "start": 0,
+        "duration": 2.8,
+        "side": "left",
+        "enabled": false,
+        "note": "Prepared, switched off. Set start and side after video review (clear of faces, romantic conversation and combat choreography), then set enabled to true."
+      }
     ]
   }
 }
