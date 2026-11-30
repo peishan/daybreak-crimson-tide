@@ -976,7 +976,7 @@
         "production": "in_production",
         "label": "coming soon",
         "approval": "pending",
-        "note": "Sixteen clips registered (13 Wizstar R1, 3 Gemini, about 225 s; 46 artwork assets). Clips 001 to 014 are uploaded (195.91 s); 015 and 016 are not uploaded yet. The regenerated final clip (016) was visually approved by the creator and the earlier artwork anatomy error is corrected; final audio verification is still pending. Shows as coming soon until all sixteen files are uploaded and verified (node tests/verify-series-media.js 10)."
+        "note": "All sixteen files uploaded and technically checked (226.06 s, audio present on every clip, no black frames, plays through to the closing screen). The regenerated final clip (016) was visually approved by the creator and the earlier artwork anatomy error is corrected. Clip 016 is quieter than the rest (about -29 LUFS against roughly -21), and the final audio review by the creator is still pending, so the episode stays as coming soon until that is done."
       },
       "ending": {
         "art": "",
