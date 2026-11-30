@@ -140,3 +140,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sr-arc .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 @keyframes srArcIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.sr-arcpanel .sr-arc{animation:none;opacity:1}}
+
+.arcl{display:block;font-size:clamp(.62rem,1.9vmin,.8rem);letter-spacing:.38em;text-indent:.38em;color:var(--gold);margin-bottom:10px}
+.sr-stage.empty .sr-ctl{display:none}
+.sr-stage.empty .sr-miss{background:linear-gradient(rgba(5,11,16,.84),rgba(5,11,16,.94));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}

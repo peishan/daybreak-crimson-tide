@@ -927,16 +927,56 @@
       "arc": 3,
       "arcTitle": "Origins",
       "title": "What Are We?",
-      "workingTitle": true,
-      "revision": 1,
-      "description": "Arc III: Origins. Coming soon.",
-      "chapters": [],
-      "thumbnail": "",
+      "revision": 2,
+      "genre": "Fantasy adventure, romance, character drama",
+      "protagonists": [
+        "San",
+        "Joel"
+      ],
+      "description": "Following their adventures across the uncharted seas, San and Joel begin questioning the relationship they have developed aboard the Crimson Tide. Although neither fully remembers their previous life, their growing familiarity, mutual trust and affection suggest that their connection extends beyond their responsibilities as captain and first mate. Rather than allowing their forgotten past to determine their future, they begin discovering what they mean to each other in this new world.",
+      "chapters": [
+        {
+          "arc": 3,
+          "chapter": 1,
+          "title": "The Night at the Tavern"
+        },
+        {
+          "arc": 3,
+          "chapter": 2,
+          "title": "What Are We?"
+        },
+        {
+          "arc": 3,
+          "chapter": 3,
+          "title": "Familiar"
+        },
+        {
+          "arc": 3,
+          "chapter": 4,
+          "title": "The First Encounter"
+        },
+        {
+          "arc": 3,
+          "chapter": 5,
+          "title": "Together in Battle"
+        },
+        {
+          "arc": 3,
+          "chapter": 6,
+          "title": "First Mate"
+        }
+      ],
+      "adaptationNote": "Final clip sequence to be supplied after comic review. Do not assign one clip per chapter automatically. San and Joel are the two principal protagonists, with balanced prominence. Do not reveal or resolve their full past; the five major memory encounters come later in Arc III.",
+      "thumbnail": "assets/comics/arc3/ch02-what-are-we.webp",
+      "platforms": {
+        "Wizstar R1": "Dialogue, romance, emotional scenes and combat",
+        "Gemini": "Environmental shots, silent sequences and atmospheric transitions"
+      },
       "status": {
-        "production": "planned",
+        "production": "in_production",
         "label": "coming soon",
         "approval": "pending",
-        "note": "Placeholder. The title is provisional and subject to comic review. No clips, durations or media are set."
+        "note": "Registered; the final clip list follows the comic review. Shows as coming soon until verified media is supplied. No clip count, durations or files are set."
       },
       "ending": {
         "art": ""
@@ -947,12 +987,6 @@
   "reserved": {
     "note": "Provisional Arc III titles, reserved but not shown in the player. Subject to comic review. Add a full entry to episodes when production starts.",
     "episodes": [
-      {
-        "number": 10,
-        "arc": 3,
-        "title": "What Are We?",
-        "provisional": true
-      },
       {
         "number": 11,
         "arc": 3,

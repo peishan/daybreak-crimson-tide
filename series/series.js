@@ -13,6 +13,7 @@
   function lsSet(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function fmt(t){ t = Math.max(0, Math.floor(t || 0)); const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s).padStart(2, '0'); }
+  function arcLine(ep){ if (!ep.arcTitle) return ''; const r = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'][Number(ep.arc)] || String(ep.arc); return 'ARC ' + r + ' \u2014 ' + String(ep.arcTitle).toUpperCase(); }
   function pad3(n){ return String(n).padStart(3, '0'); }
   function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
   function sha256(str){
@@ -218,7 +219,7 @@
       '<div class="sr-intro left" id="srIntroL"></div><div class="sr-intro right" id="srIntroR"></div>' +
       '<div class="sr-over sr-miss" id="srMiss"></div>' +
       '<div class="sr-over sr-play" id="srPlayOver"><button type="button" aria-label="Play">▶</button></div>' +
-      '<div class="sr-over sr-open" id="srOpen"><div class="kick">' + esc(config.seriesTitle) + '</div><div class="num">EPISODE ' + pad3(ep.number) + '</div><div class="ttl">' + esc(ep.title) + '</div><div class="skip">tap to skip</div></div>' +
+      '<div class="sr-over sr-open" id="srOpen"><div class="kick">' + esc(config.seriesTitle) + '</div>' + (arcLine(ep) ? '<div class="arcl">' + esc(arcLine(ep)) + '</div>' : '') + '<div class="num">EPISODE ' + pad3(ep.number) + '</div><div class="ttl">' + esc(ep.title) + '</div><div class="skip">tap to skip</div></div>' +
       '<div class="sr-over sr-end" id="srEnd">' + (ep.ending && ep.ending.heading ? '<div class="hd">' + esc(ep.ending.heading) + '</div>' : '') + '<div class="tag">' + esc((ep.ending && ep.ending.tagline) || config.tagline) + '</div></div>' +
       '<div class="sr-fade"></div>' +
       '<div class="sr-over sr-endpanel" id="srEndPanel"></div>' +
@@ -374,7 +375,7 @@
       tick();
     }
     function showMissing(idx){ const c = clips[idx]; el.miss.innerHTML = '<b>Clip ' + String(idx + 1).padStart(2, '0') + ' · ' + esc(c.title || '') + '</b><span>' + (c && c.src ? 'This clip is not available yet.' : 'No file is set for this clip.') + '</span>'; showOver(el.miss); }
-    function showNoFiles(){ el.miss.innerHTML = '<b>Episode ' + pad3(ep.number) + ' · ' + esc(ep.title) + '</b><span>' + (n ? 'This episode is not available yet.' : ((ep.status && ep.status.production) === 'planned' ? 'Coming soon.' : 'In production. Coming soon.')) + '</span>'; slots.forEach(function(x){ x.v.classList.remove('on'); }); showOver(el.miss); stage.classList.remove('buffering'); }
+    function showNoFiles(){ el.miss.innerHTML = (arcLine(ep) ? '<small class="arcl">' + esc(arcLine(ep)) + '</small>' : '') + '<b>Episode ' + pad3(ep.number) + ' · ' + esc(ep.title) + '</b><span>' + (n ? 'This episode is not available yet.' : ((ep.status && ep.status.production) === 'planned' ? 'Coming soon.' : 'In production. Coming soon.')) + '</span>'; slots.forEach(function(x){ x.v.classList.remove('on'); }); showOver(el.miss); stage.classList.remove('buffering'); }
     function onClipFailed(){
       clips[cur]._failed = true; recompute(); drawList(); stage.classList.remove('buffering');
       if (state !== 'playing' && state !== 'paused') return;     // behind the title card: it is skipped when playback starts
@@ -550,7 +551,7 @@
       const p = progressOf(ep.number, ep.revision);
       el.time.textContent = '0:00 / ' + fmt(total);
       const poster = ep.thumbnail; if (poster) stage.style.background = '#000 url(' + poster + ') center/cover no-repeat';
-      if (!n) { showNoFiles(); el.ticks.innerHTML = ''; return; }           // a placeholder episode (no clips yet): "In production. Coming soon."
+      if (!n) { stage.classList.add('empty'); showNoFiles(); el.ticks.innerHTML = ''; return; }           // a placeholder episode (no clips yet): "In production. Coming soon."
       showOver(el.playOver);
       el.playOver.querySelector('button').onclick = function(e){
         e.stopPropagation();
