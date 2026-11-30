@@ -5291,7 +5291,11 @@ function renderCombat() {
   }
 
   document.getElementById('combatRound').textContent = game.combatRound;
-  const actor = aliveParty[game.combatTurn];
+  let actor = aliveParty[game.combatTurn];
+  // Safety net: damage that lands after the turn pointer has moved on (a rule's echo, a reflected hit) can drop a crew member and leave the
+  // pointer past the end of the living crew. With nobody "up" the battle would sit on "Waiting for next able crew member..." forever,
+  // so wrap to the start of the next round instead.
+  if (!actor && aliveParty.length && game.inCombat && !game.combatResolved) { game.combatTurn = 0; game.combatRound++; actor = aliveParty[0]; }
   document.getElementById('currentActor').textContent = actor ? actor.name : '---';
 
   const partyGrid = document.getElementById('combatParty');
