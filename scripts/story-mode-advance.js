@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V724 · Arc XXXV The Garden Behind the Walls (battle freeze fix)';
+window.__CT_BUILD__='V725 · Arc XXXV The Garden Behind the Walls (boss mending fix)';

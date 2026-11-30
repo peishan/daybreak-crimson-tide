@@ -35,7 +35,7 @@ const BASE_LEVEL = 600, LEVELS_PER_ARC = 6;
 
   const rows = [];
   for (const f of todo) {
-    const L = f.arc ? BASE_LEVEL + LEVELS_PER_ARC * (f.arc - 1) + 10 : BASE_LEVEL + 100;
+    const L = process.env.LEVEL ? Number(process.env.LEVEL) : (f.arc ? BASE_LEVEL + LEVELS_PER_ARC * (f.arc - 1) + 10 : BASE_LEVEL + 100);
     const row = { f, L, res: {} };
     for (const preset of PRESETS) {
       let wins = 0, rounds = 0, hp = 0, partySize = 0;
