@@ -818,7 +818,7 @@
       "status": {
         "production": "in_production",
         "approval": "pending",
-        "note": "Ten clips registered; no files uploaded yet. Mark ready only after all ten are uploaded and verified (node tests/verify-series-media.js 9). The Arc II completion screen appears only when every clip file is present."
+        "note": "Ten clips registered. Clips 001 to 005 are uploaded and verified (55.18 s, audio present, no black frames); 006 to 010 are not uploaded yet. Mark ready only after all ten are uploaded and verified (node tests/verify-series-media.js 9). The Arc II completion screen appears only when every clip file is present."
       },
       "ending": {
         "art": "",
@@ -976,7 +976,7 @@
         "production": "in_production",
         "label": "coming soon",
         "approval": "pending",
-        "note": "Sixteen clips registered (13 Wizstar R1, 3 Gemini, about 225 s; 46 artwork assets). Shows as coming soon until all sixteen files are uploaded and verified (node tests/verify-series-media.js 10). Clip 016 may still be generating."
+        "note": "Sixteen clips registered (13 Wizstar R1, 3 Gemini, about 225 s; 46 artwork assets). The regenerated final clip (016) was visually approved by the creator and the earlier artwork anatomy error is corrected; final audio verification is still pending. Shows as coming soon until all sixteen files are uploaded and verified (node tests/verify-series-media.js 10)."
       },
       "ending": {
         "art": "",
@@ -1237,6 +1237,323 @@
       "arc": 3,
       "arcTitle": "Origins",
       "title": "More Than a Crew",
+      "revision": 3,
+      "genre": "Fantasy romance adventure with action, magic, exploration and family relationships",
+      "protagonists": [
+        "San",
+        "Joel"
+      ],
+      "description": "With their romantic relationship established, San and Joel continue their adventures aboard the Crimson Tide. San begins reconnecting with her middle sister, Mez, while the crew learns to accept the fragments of their forgotten past. Unexpected romantic attention at a bustling harbour brings out San and Joel’s playful jealousy, strengthening their understanding of one another. When a dangerous storm threatens the Crimson Tide, the crew demonstrates its growing experience, coordination and mutual trust. Through adventure, humour, romance and everyday acts of care, they discover that they have become more than simply a travelling crew.",
+      "chapters": [
+        {
+          "arc": 3,
+          "chapter": 7,
+          "title": "The Middle Sister"
+        },
+        {
+          "arc": 3,
+          "chapter": 8,
+          "title": "What We Don’t Remember"
+        },
+        {
+          "arc": 3,
+          "chapter": 9,
+          "title": "The Men at the Port"
+        },
+        {
+          "arc": 3,
+          "chapter": 10,
+          "title": "Closer"
+        },
+        {
+          "arc": 3,
+          "chapter": 11,
+          "title": "You Said I Could"
+        },
+        {
+          "arc": 3,
+          "chapter": 12,
+          "title": "Us"
+        },
+        {
+          "arc": 3,
+          "chapter": 13,
+          "title": "Steady Hands"
+        },
+        {
+          "arc": 3,
+          "chapter": 14,
+          "title": "The Things We Don’t Say"
+        }
+      ],
+      "chapterClips": {
+        "07": [
+          1,
+          2
+        ],
+        "08": [
+          3
+        ],
+        "09": [
+          4,
+          5
+        ],
+        "10": [
+          6,
+          7
+        ],
+        "11": [
+          8
+        ],
+        "12": [
+          9
+        ],
+        "13": [
+          10,
+          11,
+          12
+        ],
+        "14": [
+          13,
+          14,
+          15
+        ]
+      },
+      "plannedClips": 15,
+      "expectedRuntime": 210,
+      "artworkAssets": 43,
+      "platformCounts": {
+        "Wizstar R1": 12,
+        "Gemini": 3
+      },
+      "previousEpisode": 10,
+      "nextEpisode": 12,
+      "acts": [
+        {
+          "act": "I",
+          "title": "Familiar Strangers",
+          "clips": "001-003",
+          "summary": "San and Mez discuss their complicated sisterhood; the relationship begins improving without an immediate or complete reconciliation. The family acknowledges that incomplete memories do not prevent meaningful relationships in the present."
+        },
+        {
+          "act": "II",
+          "title": "A Little Jealousy",
+          "clips": "004-007",
+          "summary": "San meets unwanted romantic attention at a harbour and sets her own boundaries before Joel steps in when a man refuses to respect them. Later another woman shows interest in Joel. They tease each other about it; natural humour, not serious relationship conflict."
+        },
+        {
+          "act": "III",
+          "title": "Being Us",
+          "clips": "008-009",
+          "summary": "San takes the romantic initiative and shares an affectionate kiss with Joel. The crew acknowledges their established relationship, with Aisyah teasing. Do not repeat EP010's relationship-establishment storyline."
+        },
+        {
+          "act": "IV",
+          "title": "Steady Hands",
+          "clips": "010-012",
+          "summary": "A dangerous storm develops. San navigates the Crimson Tide while Joel independently coordinates crew, sails and equipment; the supporting crew contribute according to their abilities. The storm shows the crew's growth since the start of the series."
+        },
+        {
+          "act": "V",
+          "title": "More Than a Crew",
+          "clips": "013-015",
+          "summary": "Everyday acts of care: Joel reminds San to eat, Aisyah teases them, Wren assists Aldric, the family shares ordinary moments. San and Joel end with a quiet, affectionate conversation."
+        }
+      ],
+      "continuityNotes": [
+        "San and Joel remain equally important protagonists. San is captain, sorceress, romantic partner and the central family connection; Joel is first mate, guardian, romantic partner and an independently capable leader.",
+        "Their relationship was established in EP010: EP011 is not their first romantic encounter or declaration. It should feel natural, affectionate and grounded in everyday companionship, mutual respect, humour and occasional disagreements, and not dependent on supernatural destiny (the magical Bond is not discovered until Arc V).",
+        "Both experience playful jealousy; neither deliberately encourages another person's romantic interest.",
+        "Mez's relationship with San stays complicated; the emotional distance is not completely resolved. Mez is female in ordinary scenes; the male form is reserved for intentional transformations.",
+        "Eliz's relationship with San develops gradually. Preserve her individual personality, neurodivergence and reserved nature, without equating autism with unhappiness or treating it as something to cure.",
+        "San's interactions with Senedra and Zaki feel more naturally comfortable.",
+        "The crew's memories are not restored; major family memory encounters are reserved for later Origins episodes.",
+        "The episode concludes only Chapters 7 to 14. Arc III is not complete."
+      ],
+      "adaptationNote": "Not required to reproduce every comic panel: scenes may be expanded, combined, rearranged or omitted for stronger pacing. A fantasy romance adventure with action, family, humour, magic and exploration, not a science-fiction or technical investigation series. Repetitive game exposition, routine progression and lengthy research sequences may be condensed; comic inconsistencies may be corrected and beneficial improvisations kept. Clip titles, durations and asset counts remain editable during production.",
+      "thumbnail": "",
+      "thumbnailNote": "To be supplied or chosen from completed EP011 artwork. Do not use unrelated artwork permanently.",
+      "status": {
+        "production": "in_production",
+        "approval": "pending",
+        "note": "Planned: 15 clips, 43 artwork assets, about 210 s (12 Wizstar R1, 3 Gemini). The clip list is the working production plan; titles, durations and scenes may be revised. No files uploaded yet. Stays in production until all fifteen files are uploaded and verified (node tests/verify-series-media.js 11)."
+      },
+      "ending": {
+        "art": "",
+        "screen": {
+          "kind": "episode",
+          "stanzas": [
+            [
+              "Family isn’t built on perfect memory."
+            ],
+            [
+              "It’s built on showing up."
+            ]
+          ],
+          "epLine": "EP011 — More Than a Crew",
+          "tbc": "TO BE CONTINUED",
+          "nextLabel": "Next episode",
+          "next": "EP012 — The Choice We Made"
+        }
+      },
+      "clips": [
+        {
+          "id": "011-01",
+          "title": "The Middle Sister",
+          "chapter": 7,
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar R1",
+          "assets": 3,
+          "version": 1
+        },
+        {
+          "id": "011-02",
+          "title": "You’re Still Here",
+          "chapter": 7,
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar R1",
+          "assets": 3,
+          "version": 1
+        },
+        {
+          "id": "011-03",
+          "title": "What Remains",
+          "chapter": 8,
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "assets": 2,
+          "version": 1
+        },
+        {
+          "id": "011-04",
+          "title": "The Men at the Port",
+          "chapter": 9,
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar R1",
+          "assets": 3,
+          "version": 1
+        },
+        {
+          "id": "011-05",
+          "title": "Just Being Careful",
+          "chapter": 9,
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar R1",
+          "assets": 3,
+          "version": 1
+        },
+        {
+          "id": "011-06",
+          "title": "The Tables Turn",
+          "chapter": 10,
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar R1",
+          "assets": 3,
+          "version": 1
+        },
+        {
+          "id": "011-07",
+          "title": "A Little Closer",
+          "chapter": 10,
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar R1",
+          "assets": 3,
+          "version": 1
+        },
+        {
+          "id": "011-08",
+          "title": "You Said I Could",
+          "chapter": 11,
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar R1",
+          "assets": 3,
+          "version": 1
+        },
+        {
+          "id": "011-09",
+          "title": "Took You Long Enough",
+          "chapter": 12,
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar R1",
+          "assets": 3,
+          "version": 1
+        },
+        {
+          "id": "011-10",
+          "title": "A Change in the Wind",
+          "chapter": 13,
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "assets": 2,
+          "version": 1
+        },
+        {
+          "id": "011-11",
+          "title": "All Hands, Stations!",
+          "chapter": 13,
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar R1",
+          "assets": 3,
+          "version": 1
+        },
+        {
+          "id": "011-12",
+          "title": "Against the Storm",
+          "chapter": 13,
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar R1",
+          "assets": 3,
+          "version": 1
+        },
+        {
+          "id": "011-13",
+          "title": "You Haven’t Eaten",
+          "chapter": 14,
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar R1",
+          "assets": 3,
+          "version": 1
+        },
+        {
+          "id": "011-14",
+          "title": "Little Things",
+          "chapter": 14,
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "assets": 3,
+          "version": 1
+        },
+        {
+          "id": "011-15",
+          "title": "The Things We Don’t Say",
+          "chapter": 14,
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar R1",
+          "assets": 3,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "arc": 3,
+      "arcTitle": "Origins",
+      "title": "The Choice We Made",
       "workingTitle": true,
       "revision": 1,
       "description": "Arc III: Origins. Coming soon.",
@@ -1257,12 +1574,6 @@
   "reserved": {
     "note": "Provisional Arc III titles, reserved but not shown in the player. Subject to comic review. Add a full entry to episodes when production starts.",
     "episodes": [
-      {
-        "number": 12,
-        "arc": 3,
-        "title": "The Choice We Made",
-        "provisional": true
-      },
       {
         "number": 13,
         "arc": 3,

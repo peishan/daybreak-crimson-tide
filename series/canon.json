@@ -96,10 +96,26 @@
   },
   "appearance": {
     "San": "Navy-blue and gold captain's outfit, long black hair, deep blue-violet eyes, gold floral hair ornament, blue gemstone pendant. Voice reference S01.",
-    "Joel": "Dark guardian attire, signature red scarf, slightly wavy black hair, tan complexion, clean-shaven, no spectacles, same height as San. Voice reference J01."
+    "Joel": "Slightly wavy black hair, warm tan complexion, clean-shaven, dark guardian attire, signature red scarf, no spectacles, same height as San. Voice reference J01.",
+    "Aisyah": "Mature appearance, established dark attire, hoop earrings.",
+    "Mez": "Female by default in ordinary scenes (dark purple hair, purple attire); the male form is reserved for intentional transformations.",
+    "Eliz": "Short black bob, round spectacles, green-and-cream clothing. Reserved and neurodivergent: never treat autism as unhappiness or something to cure.",
+    "Zaki": "Tall, athletic, no spectacles.",
+    "Wren": "Short silver-white bob.",
+    "Soel": "Grey-white coat, amber eyes, blue pendant. No tabby stripes.",
+    "Senedra": "Established scout appearance with long dark hair.",
+    "Aldric": "Established animated knight appearance."
   },
   "platforms": {
     "Wizstar R1": "Dialogue, romance, emotional scenes and combat",
     "Gemini": "Environmental shots, silent sequences and atmospheric transitions"
-  }
+  },
+  "adaptationRules": [
+    "The animated series is primarily a fantasy romance adventure with action, magic, exploration and family relationships.",
+    "The game and comics are narrative foundations, not compulsory frame-by-frame storyboards. The adaptation may expand romance and emotion, improve dialogue, expand action, combine repetitive scenes, condense gameplay and technical exposition, correct older artwork and add original scenes that strengthen established development.",
+    "Preserve major story events, relationships and long-term continuity. No unrelated science-fiction presentation; no change to the underlying game canon.",
+    "The magical Bond is not discovered until Arc V.",
+    "Not a science-fiction or technical investigation series. Repetitive game exposition, routine progression and lengthy research sequences may be condensed; original comic inconsistencies may be corrected and beneficial improvisations retained."
+  ],
+  "shipEmblem": "Ivory crescent, compass star and two waves on crimson sails. No dragon emblem."
 }

@@ -553,7 +553,17 @@
       const p = progressOf(ep.number, ep.revision);
       el.time.textContent = '0:00 / ' + fmt(total);
       const poster = ep.thumbnail; if (poster) stage.style.background = '#000 url(' + poster + ') center/cover no-repeat';
-      if (!n) { stage.classList.add('empty'); showNoFiles(); el.ticks.innerHTML = ''; return; }           // a placeholder episode (no clips yet): "In production. Coming soon."
+      if (!n) { stage.classList.add('empty'); showNoFiles(); el.ticks.innerHTML = ''; return; }
+      // Find clips whose file is not uploaded yet (404) right away, so the clip list, timeline and runtime reflect what can really play.
+      // A one-byte range request is aborted as soon as the headers arrive; any other result leaves the clip alone.
+      clips.forEach(function(c){
+        if (isMissing(c) || probed[clipDurKey(c)]) return;
+        const ac = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        fetch(clipUrl(c), { headers: { Range: 'bytes=0-0' }, signal: ac ? ac.signal : undefined }).then(function(r){
+          if (ac) ac.abort();
+          if (!destroyed && (r.status === 404 || r.status === 410)) { c._failed = true; recompute(); drawList(); el.time.textContent = '0:00 / ' + fmt(total); }
+        }).catch(function(){});
+      });           // a placeholder episode (no clips yet): "In production. Coming soon."
       showOver(el.playOver);
       el.playOver.querySelector('button').onclick = function(e){
         e.stopPropagation();
