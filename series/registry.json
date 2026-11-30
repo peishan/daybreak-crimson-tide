@@ -1237,13 +1237,13 @@
       "arc": 3,
       "arcTitle": "Origins",
       "title": "More Than a Crew",
-      "revision": 2,
+      "revision": 3,
       "genre": "Fantasy romance adventure with action, magic, exploration and family relationships",
       "protagonists": [
         "San",
         "Joel"
       ],
-      "description": "With their romantic relationship established, San and Joel begin discovering what it means to build a life together. San gradually reconnects with her family, while playful jealousy, romantic initiative and everyday acts of affection bring the couple closer. When a dangerous storm threatens the Crimson Tide, the crew demonstrates how much stronger and more coordinated they have become. Although their memories remain incomplete, their relationships continue growing through the experiences they share.",
+      "description": "With their romantic relationship established, San and Joel continue their adventures aboard the Crimson Tide. San begins reconnecting with her middle sister, Mez, while the crew learns to accept the fragments of their forgotten past. Unexpected romantic attention at a bustling harbour brings out San and Joel’s playful jealousy, strengthening their understanding of one another. When a dangerous storm threatens the Crimson Tide, the crew demonstrates its growing experience, coordination and mutual trust. Through adventure, humour, romance and everyday acts of care, they discover that they have become more than simply a travelling crew.",
       "chapters": [
         {
           "arc": 3,
@@ -1361,15 +1361,16 @@
         }
       ],
       "continuityNotes": [
-        "San and Joel remain the two central protagonists: San is captain, sorceress and the family connection; Joel is first mate, guardian, romantic partner and an independently capable leader.",
-        "Their romance is an established adult relationship (humour, affection, mutual care, occasional misunderstandings, shared responsibilities). It is not dependent on supernatural destiny; the magical Bond has not been discovered yet (that is Arc V).",
-        "Mez is female in ordinary scenes; her masculine Storm Caller form is reserved for transformations or intentional story situations.",
-        "Eliz remains somewhat reserved; her relationship with San develops gradually without premature emotional resolution.",
-        "Senedra and Zaki are more relaxed and comfortable with San as family.",
-        "The crew's memories are not fully restored.",
+        "San and Joel remain equally important protagonists. San is captain, sorceress, romantic partner and the central family connection; Joel is first mate, guardian, romantic partner and an independently capable leader.",
+        "Their relationship was established in EP010: EP011 is not their first romantic encounter or declaration. It should feel natural, affectionate and grounded in everyday companionship, mutual respect, humour and occasional disagreements, and not dependent on supernatural destiny (the magical Bond is not discovered until Arc V).",
+        "Both experience playful jealousy; neither deliberately encourages another person's romantic interest.",
+        "Mez's relationship with San stays complicated; the emotional distance is not completely resolved. Mez is female in ordinary scenes; the male form is reserved for intentional transformations.",
+        "Eliz's relationship with San develops gradually. Preserve her individual personality, neurodivergence and reserved nature, without equating autism with unhappiness or treating it as something to cure.",
+        "San's interactions with Senedra and Zaki feel more naturally comfortable.",
+        "The crew's memories are not restored; major family memory encounters are reserved for later Origins episodes.",
         "The episode concludes only Chapters 7 to 14. Arc III is not complete."
       ],
-      "adaptationNote": "The comics and game are narrative foundations, not frame-by-frame storyboards. The adaptation may expand romantic and emotional scenes, improve dialogue, expand action, combine repetitive scenes, condense gameplay and technical exposition, correct older artwork inconsistencies and add original scenes that strengthen established development, while keeping major events, relationships and long-term continuity.",
+      "adaptationNote": "Not required to reproduce every comic panel: scenes may be expanded, combined, rearranged or omitted for stronger pacing. A fantasy romance adventure with action, family, humour, magic and exploration, not a science-fiction or technical investigation series. Repetitive game exposition, routine progression and lengthy research sequences may be condensed; comic inconsistencies may be corrected and beneficial improvisations kept. Clip titles, durations and asset counts remain editable during production.",
       "thumbnail": "",
       "thumbnailNote": "To be supplied or chosen from completed EP011 artwork. Do not use unrelated artwork permanently.",
       "status": {
