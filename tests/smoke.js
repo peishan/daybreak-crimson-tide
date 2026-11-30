@@ -71,6 +71,22 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   }), new Promise(r => setTimeout(() => r({ TIMEOUT: 1 }), 30000))]);
   check('a fight advances under auto-battle', !fight.ERROR && !fight.TIMEOUT && fight.round >= 2, JSON.stringify(fight));
 
+  // 3a. a turn pointer left past the end of the living crew (a rule's echo drops a crewmate after the turn advanced) must not freeze the battle
+  const stuck = await page.evaluate(async () => {
+    const o = {}; const sleep = ms => new Promise(r => setTimeout(r, ms));
+    try {
+      startCombat({ kind: 'crimson_horizon', key: 'smoke-ptr', enemy: { name: 'Ptr Dummy', icon: '🪨', hp: 200000, dmg: 1, xp: 1, gold: 1, desc: 'x' } });
+      await sleep(300);
+      game.autoBattle = false; game.combatTurn = getCrimsonCombatParty().filter(m => partyHpOf(m) > 0).length;
+      renderCombat(); await sleep(100);
+      o.waiting = /Waiting for next able/.test(document.getElementById('combatActions').innerText);
+      o.buttons = document.querySelectorAll('#combatActions button').length;
+      game.inCombat = false; game.combatResolved = true;
+    } catch (e) { o.ERROR = e.message; }
+    return o;
+  });
+  check('a battle never freezes on "Waiting for next able crew member"', !stuck.ERROR && !stuck.waiting && stuck.buttons >= 5, JSON.stringify(stuck));
+
   // 3b. new comfort features: difficulty scaling, snapshots, the recap
   const feat = await page.evaluate(async () => {
     const o = {};
