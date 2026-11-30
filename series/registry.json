@@ -927,13 +927,13 @@
       "arc": 3,
       "arcTitle": "Origins",
       "title": "What Are We?",
-      "revision": 2,
+      "revision": 3,
       "genre": "Fantasy adventure, romance, character drama",
       "protagonists": [
         "San",
         "Joel"
       ],
-      "description": "Following their adventures across the uncharted seas, San and Joel begin questioning the relationship they have developed aboard the Crimson Tide. Although neither fully remembers their previous life, their growing familiarity, mutual trust and affection suggest that their connection extends beyond their responsibilities as captain and first mate. Rather than allowing their forgotten past to determine their future, they begin discovering what they mean to each other in this new world.",
+      "description": "A quiet evening at the Salt & Star tavern changes the relationship between San and Joel. Despite their incomplete memories, the two discover an unmistakable familiarity in each other’s company. Their growing affection develops into a relationship they consciously choose, rather than one dictated by their forgotten past. Through quiet conversations, playful sword training, coordinated combat and the everyday responsibilities of commanding the Crimson Tide, San and Joel discover what it means to stand beside one another as captain, first mate and romantic partners.",
       "chapters": [
         {
           "arc": 3,
@@ -976,12 +976,258 @@
         "production": "in_production",
         "label": "coming soon",
         "approval": "pending",
-        "note": "Registered; the final clip list follows the comic review. Shows as coming soon until verified media is supplied. No clip count, durations or files are set."
+        "note": "Sixteen clips reserved from the comic review (13 Wizstar R1, 3 Gemini, about 225 s). Shows as coming soon until the required videos are uploaded and verified (node tests/verify-series-media.js 10). The clip list stays editable if production needs more clips."
       },
       "ending": {
-        "art": ""
+        "art": "",
+        "screen": {
+          "kind": "episode",
+          "title": "END OF EPISODE 010",
+          "stanzas": [
+            [
+              "Different roles.",
+              "The same direction.",
+              "A stronger tomorrow, together."
+            ]
+          ],
+          "closing": [
+            "Next — EP011: More Than a Crew"
+          ]
+        }
       },
-      "clips": []
+      "clips": [
+        {
+          "id": "010-01",
+          "title": "The Salt & Star",
+          "chapter": 1,
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "version": 1
+        },
+        {
+          "id": "010-02",
+          "title": "To the Crimson Tide",
+          "chapter": 1,
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "version": 1
+        },
+        {
+          "id": "010-03",
+          "title": "Just Us",
+          "chapter": 1,
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "version": 1
+        },
+        {
+          "id": "010-04",
+          "title": "A Quiet Night",
+          "chapter": 1,
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "version": 1
+        },
+        {
+          "id": "010-05",
+          "title": "About Last Night",
+          "chapter": 2,
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "version": 1
+        },
+        {
+          "id": "010-06",
+          "title": "The Man I Choose",
+          "chapter": 2,
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "version": 1
+        },
+        {
+          "id": "010-07",
+          "title": "Captain, First Mate and Partner",
+          "chapter": 2,
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "version": 1
+        },
+        {
+          "id": "010-08",
+          "title": "Strangely Familiar",
+          "chapter": 3,
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "version": 1
+        },
+        {
+          "id": "010-09",
+          "title": "Fragments of Us",
+          "chapter": 3,
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "version": 1
+        },
+        {
+          "id": "010-10",
+          "title": "We’re Together Now",
+          "chapter": 3,
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "version": 1
+        },
+        {
+          "id": "010-11",
+          "title": "Try Harder",
+          "chapter": 4,
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "version": 1
+        },
+        {
+          "id": "010-12",
+          "title": "Piece by Piece",
+          "chapter": 4,
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "version": 1
+        },
+        {
+          "id": "010-13",
+          "title": "Together in Battle",
+          "chapter": 5,
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "version": 1
+        },
+        {
+          "id": "010-14",
+          "title": "Always There",
+          "chapter": 5,
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "version": 1
+        },
+        {
+          "id": "010-15",
+          "title": "First Mate",
+          "chapter": 6,
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "version": 1
+        },
+        {
+          "id": "010-16",
+          "title": "You Don’t Have To",
+          "chapter": 6,
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "version": 1,
+          "note": "Preserve the final conversation. San: “Couldn’t do this without you.” Joel: “You don’t have to.”"
+        }
+      ],
+      "plannedClips": 16,
+      "artworkAssets": 36,
+      "artworkAssetsApproximate": true,
+      "expectedRuntime": 225,
+      "platformCounts": {
+        "Wizstar R1": 13,
+        "Gemini": 3
+      },
+      "protagonistNote": "San and Joel are the central protagonists. San remains the captain, central narrative perspective and family connection. Joel is the co-protagonist, first mate and romantic partner, with independent initiative, leadership, practical intelligence and emotional development. The romance does not diminish either character's professional responsibilities or agency; presentation, descriptions, thumbnails and promotional artwork should reflect their shared status. Arc III begins a stronger romantic fantasy drama direction.",
+      "milestones": [
+        {
+          "chapter": 1,
+          "note": "First intimate night in their new world."
+        },
+        {
+          "chapter": 2,
+          "note": "Joel initiates the relationship conversation."
+        },
+        {
+          "chapter": 2,
+          "note": "San explicitly chooses Joel as her romantic partner."
+        },
+        {
+          "chapter": 2,
+          "note": "San asks Joel to take the romantic lead."
+        },
+        {
+          "chapter": 2,
+          "note": "Romantic relationship formally established."
+        },
+        {
+          "chapter": 3,
+          "note": "Both acknowledge their unexplained familiarity."
+        },
+        {
+          "chapter": 3,
+          "note": "Incomplete shared memory fragments. These are not a memory restoration."
+        },
+        {
+          "chapter": 3,
+          "note": "Both choose their present relationship."
+        },
+        {
+          "chapter": 4,
+          "note": "Mutual trust demonstrated through sword training."
+        },
+        {
+          "chapter": 5,
+          "note": "Complementary combat abilities demonstrated."
+        },
+        {
+          "chapter": 6,
+          "note": "Joel's independent leadership as first mate reinforced."
+        }
+      ],
+      "milestonesNote": "Production notes only. Not linked to RPG progression. The five major memory encounters come later in Arc III.",
+      "chapterClips": {
+        "01": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "02": [
+          5,
+          6,
+          7
+        ],
+        "03": [
+          8,
+          9,
+          10
+        ],
+        "04": [
+          11,
+          12
+        ],
+        "05": [
+          13,
+          14
+        ],
+        "06": [
+          15,
+          16
+        ]
+      }
     }
   ],
   "reserved": {
