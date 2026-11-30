@@ -11,16 +11,58 @@
     ]
   },
   "crew": [
-    { "name": "San", "role": "Captain / Sorcerer", "signature": "Navy blue and gold" },
-    { "name": "Joel", "role": "First Mate / Guardian", "signature": "Dark armour and red scarf" },
-    { "name": "Aisyah", "role": "Quartermaster / Shadow Walker", "signature": "Black" },
-    { "name": "Mez / Mezstorm", "role": "Storm Mage", "signature": "Purple" },
-    { "name": "Eliz", "role": "Divine Support", "signature": "Green" },
-    { "name": "Senedra", "role": "Scout / Archer", "signature": "Green" },
-    { "name": "Zaki", "role": "Fighter", "signature": "Black" },
-    { "name": "Ser Aldric", "role": "Knight", "signature": "Steel and navy", "joins": "Episode 008" },
-    { "name": "Sister Wren", "role": "Healer", "signature": "Ivory", "joins": "Episode 008" },
-    { "name": "Soel", "role": "Companion (cat)", "signature": "Grey and white" }
+    {
+      "name": "San",
+      "role": "Captain / Sorcerer",
+      "signature": "Navy blue and gold"
+    },
+    {
+      "name": "Joel",
+      "role": "First Mate / Guardian",
+      "signature": "Dark armour and red scarf"
+    },
+    {
+      "name": "Aisyah",
+      "role": "Quartermaster / Shadow Walker",
+      "signature": "Black"
+    },
+    {
+      "name": "Mez / Mezstorm",
+      "role": "Storm Mage",
+      "signature": "Purple"
+    },
+    {
+      "name": "Eliz",
+      "role": "Divine Support",
+      "signature": "Green"
+    },
+    {
+      "name": "Senedra",
+      "role": "Scout / Archer",
+      "signature": "Green"
+    },
+    {
+      "name": "Zaki",
+      "role": "Fighter",
+      "signature": "Black"
+    },
+    {
+      "name": "Ser Aldric",
+      "role": "Knight",
+      "signature": "Steel and navy",
+      "joins": "Episode 008"
+    },
+    {
+      "name": "Sister Wren",
+      "role": "Healer",
+      "signature": "Ivory",
+      "joins": "Episode 008"
+    },
+    {
+      "name": "Soel",
+      "role": "Companion (cat)",
+      "signature": "Grey and white"
+    }
   ],
   "visualCanon": [
     "San keeps navy blue and gold throughout the current animated series. Her red-and-gold costume may be introduced after Fair Tide is established; the timing is undecided.",
@@ -34,5 +76,30 @@
     "San and Joel are approximately the same height.",
     "Soel is grey and white, with amber eyes and a blue pendant.",
     "The Crimson Tide emblem is an ivory crescent, compass star and two waves."
-  ]
+  ],
+  "protagonists": {
+    "note": "San and Joel are the two central protagonists of the animated series. Their partnership is a central narrative thread. Other crew are important recurring characters with their own storylines.",
+    "San": {
+      "role": "Primary protagonist and Captain",
+      "notes": [
+        "Central narrative perspective; Sorcerer and expedition leader; the central connection between the established family members.",
+        "Makes meaningful independent decisions; gradual emotional development and returning memories."
+      ]
+    },
+    "Joel": {
+      "role": "Co-protagonist and First Mate",
+      "notes": [
+        "Guardian and protector of the Crimson Tide; San's closest companion and developing romantic partner.",
+        "Has his own personality, memories, motivations and emotional development; actively contributes to decisions and adventures; never presented merely as San's subordinate."
+      ]
+    }
+  },
+  "appearance": {
+    "San": "Navy-blue and gold captain's outfit, long black hair, deep blue-violet eyes, gold floral hair ornament, blue gemstone pendant. Voice reference S01.",
+    "Joel": "Dark guardian attire, signature red scarf, slightly wavy black hair, tan complexion, clean-shaven, no spectacles, same height as San. Voice reference J01."
+  },
+  "platforms": {
+    "Wizstar R1": "Dialogue, romance, emotional scenes and combat",
+    "Gemini": "Environmental shots, silent sequences and atmospheric transitions"
+  }
 }
