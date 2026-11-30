@@ -259,6 +259,61 @@
         "enabled": false,
         "note": "Prepared, switched off. Set start and side after video review (clear of faces, romantic conversation and combat choreography), then set enabled to true."
       }
+    ],
+    "011-01": [
+      {
+        "category": "Chapter",
+        "name": "THE MIDDLE SISTER",
+        "start": 0,
+        "duration": 2.8,
+        "side": "left",
+        "enabled": false,
+        "note": "Prepared, switched off. Set start and side after video review (clear of faces, dialogue and action), then set enabled to true."
+      }
+    ],
+    "011-04": [
+      {
+        "category": "Chapter",
+        "name": "A LITTLE JEALOUSY",
+        "start": 0,
+        "duration": 2.8,
+        "side": "right",
+        "enabled": false,
+        "note": "Prepared, switched off. Set start and side after video review (clear of faces, dialogue and action), then set enabled to true."
+      }
+    ],
+    "011-08": [
+      {
+        "category": "Chapter",
+        "name": "BEING US",
+        "start": 0,
+        "duration": 2.8,
+        "side": "left",
+        "enabled": false,
+        "note": "Prepared, switched off. Set start and side after video review (clear of faces, dialogue and action), then set enabled to true."
+      }
+    ],
+    "011-10": [
+      {
+        "category": "Chapter",
+        "name": "STEADY HANDS",
+        "start": 0,
+        "duration": 2.8,
+        "side": "right",
+        "enabled": false,
+        "note": "Prepared, switched off. Set start and side after video review (clear of faces, dialogue and action), then set enabled to true."
+      }
+    ],
+    "011-13": [
+      {
+        "category": "Chapter",
+        "name": "THE THINGS WE DON’T SAY",
+        "start": 0,
+        "duration": 2.8,
+        "side": "left",
+        "enabled": false,
+        "note": "Prepared, switched off. Set start and side after video review (clear of faces, dialogue and action), then set enabled to true."
+      }
     ]
   }
 }
