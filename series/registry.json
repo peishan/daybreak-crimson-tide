@@ -1556,6 +1556,212 @@
       "arc": 3,
       "arcTitle": "Origins",
       "title": "The Choice We Made",
+      "revision": 2,
+      "description": "Arc III: Origins, chapters 15 to 21. In production; the synopsis will be supplied.",
+      "chapters": [
+        {
+          "arc": 3,
+          "chapter": 15,
+          "title": "What We Carry"
+        },
+        {
+          "arc": 3,
+          "chapter": 16,
+          "title": "The Fight We Remember"
+        },
+        {
+          "arc": 3,
+          "chapter": 17,
+          "title": "Captain and First Mate"
+        },
+        {
+          "arc": 3,
+          "chapter": 18,
+          "title": "The Memory We Leave Behind"
+        },
+        {
+          "arc": 3,
+          "chapter": 19,
+          "title": "Something Beneath the Familiar"
+        },
+        {
+          "arc": 3,
+          "chapter": 20,
+          "title": "Neither Without the Other"
+        },
+        {
+          "arc": 3,
+          "chapter": 21,
+          "title": "The Choice We Made"
+        }
+      ],
+      "plannedClips": 14,
+      "expectedRuntime": 185,
+      "artworkAssets": 37,
+      "platformCounts": {
+        "Wizstar": 9,
+        "Gemini": 5
+      },
+      "previousEpisode": 11,
+      "nextEpisode": 13,
+      "acts": [
+        {
+          "act": "I",
+          "title": "What We Carry",
+          "clips": "001-003"
+        },
+        {
+          "act": "II",
+          "title": "Different Roles",
+          "clips": "004-005"
+        },
+        {
+          "act": "III",
+          "title": "Traces of the Past",
+          "clips": "006-007"
+        },
+        {
+          "act": "IV",
+          "title": "Beneath the Familiar",
+          "clips": "008-011"
+        },
+        {
+          "act": "V",
+          "title": "The Choice We Made",
+          "clips": "012-014"
+        }
+      ],
+      "adaptationNote": "Arc III continues into the original memory encounters after this episode (EP013). Planned clip counts, titles and durations stay editable until production is finalised.",
+      "thumbnail": "",
+      "status": {
+        "production": "in_production",
+        "label": "coming soon",
+        "approval": "pending",
+        "note": "Initialised. Shows as coming soon until final production approval; no files uploaded yet and nothing is published. Runtime will come from the real file durations (node tests/verify-series-media.js 12)."
+      },
+      "ending": {
+        "art": ""
+      },
+      "clips": [
+        {
+          "id": "012-01",
+          "title": "What We Carry",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "version": 1
+        },
+        {
+          "id": "012-02",
+          "title": "Echoes of Battle",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "version": 1
+        },
+        {
+          "id": "012-03",
+          "title": "This Time, Together",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "version": 1
+        },
+        {
+          "id": "012-04",
+          "title": "The Northern Route",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "version": 1
+        },
+        {
+          "id": "012-05",
+          "title": "Different Opinions",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "version": 1
+        },
+        {
+          "id": "012-06",
+          "title": "Someone’s Keepsake",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "version": 1
+        },
+        {
+          "id": "012-07",
+          "title": "A Passing Crew",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "version": 1
+        },
+        {
+          "id": "012-08",
+          "title": "The Hidden Path",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "version": 1
+        },
+        {
+          "id": "012-09",
+          "title": "Soel Senses Something",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "version": 1
+        },
+        {
+          "id": "012-10",
+          "title": "Beneath the Familiar",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "version": 1
+        },
+        {
+          "id": "012-11",
+          "title": "Knowledge Comes with Risks",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "version": 1
+        },
+        {
+          "id": "012-12",
+          "title": "Neither Without the Other",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "version": 1
+        },
+        {
+          "id": "012-13",
+          "title": "No Regrets",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "version": 1
+        },
+        {
+          "id": "012-14",
+          "title": "The Next Horizon",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "arc": 3,
+      "arcTitle": "Origins",
+      "title": "Echoes of the Past",
       "workingTitle": true,
       "revision": 1,
       "description": "Arc III: Origins. Coming soon.",
@@ -1565,7 +1771,7 @@
         "production": "planned",
         "label": "coming soon",
         "approval": "pending",
-        "note": "Placeholder. The title is provisional and subject to comic review. No clips, durations or media are set."
+        "note": "Placeholder. The title is provisional. No clips, durations or media are set. The original memory encounters begin here."
       },
       "ending": {
         "art": ""
@@ -1576,12 +1782,6 @@
   "reserved": {
     "note": "Provisional Arc III titles, reserved but not shown in the player. Subject to comic review. Add a full entry to episodes when production starts.",
     "episodes": [
-      {
-        "number": 13,
-        "arc": 3,
-        "title": "Echoes of the Past",
-        "provisional": true
-      },
       {
         "number": 14,
         "arc": 3,
