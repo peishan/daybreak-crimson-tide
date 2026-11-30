@@ -816,9 +816,9 @@
       "expectedRuntime": 120,
       "adaptationNote": "Minor sea monster anatomical differences between the Gemini and Wizstar clips are accepted for this episode; the clips are not to be regenerated or edited to correct them.",
       "status": {
-        "production": "in_production",
+        "production": "ready",
         "approval": "pending",
-        "note": "Ten clips registered. Clips 001 to 005 are uploaded and verified (55.18 s, audio present, no black frames); 006 to 010 are not uploaded yet. Mark ready only after all ten are uploaded and verified (node tests/verify-series-media.js 9). The Arc II completion screen appears only when every clip file is present."
+        "note": "All ten files uploaded and verified (120.46 s, audio on every clip, no black frames; clip 005 is much louder than the quiet opening clips, left as generated). The Arc II completion screen plays after clip 010."
       },
       "ending": {
         "art": "",
@@ -976,7 +976,7 @@
         "production": "in_production",
         "label": "coming soon",
         "approval": "pending",
-        "note": "Sixteen clips registered (13 Wizstar R1, 3 Gemini, about 225 s; 46 artwork assets). The regenerated final clip (016) was visually approved by the creator and the earlier artwork anatomy error is corrected; final audio verification is still pending. Shows as coming soon until all sixteen files are uploaded and verified (node tests/verify-series-media.js 10)."
+        "note": "Sixteen clips registered (13 Wizstar R1, 3 Gemini, about 225 s; 46 artwork assets). Clips 001 to 014 are uploaded (195.91 s); 015 and 016 are not uploaded yet. The regenerated final clip (016) was visually approved by the creator and the earlier artwork anatomy error is corrected; final audio verification is still pending. Shows as coming soon until all sixteen files are uploaded and verified (node tests/verify-series-media.js 10)."
       },
       "ending": {
         "art": "",
@@ -1237,7 +1237,7 @@
       "arc": 3,
       "arcTitle": "Origins",
       "title": "More Than a Crew",
-      "revision": 3,
+      "revision": 4,
       "genre": "Fantasy romance adventure with action, magic, exploration and family relationships",
       "protagonists": [
         "San",
@@ -1320,7 +1320,7 @@
         ]
       },
       "plannedClips": 15,
-      "expectedRuntime": 210,
+      "expectedRuntime": 207,
       "artworkAssets": 43,
       "platformCounts": {
         "Wizstar R1": 12,
@@ -1375,8 +1375,8 @@
       "thumbnailNote": "To be supplied or chosen from completed EP011 artwork. Do not use unrelated artwork permanently.",
       "status": {
         "production": "in_production",
-        "approval": "pending",
-        "note": "Planned: 15 clips, 43 artwork assets, about 210 s (12 Wizstar R1, 3 Gemini). The clip list is the working production plan; titles, durations and scenes may be revised. No files uploaded yet. Stays in production until all fifteen files are uploaded and verified (node tests/verify-series-media.js 11)."
+        "approval": "approved",
+        "note": "Reported complete and approved by the creator (15 clips, 43 artwork assets, adjusted estimate about 207 s). The fifteen files are not in the repo yet, so nothing is verified and the episode is not marked released. Upload 001.mp4 to 015.mp4 (013 is the approved trimmed file, about 12.06 s) and run node tests/verify-series-media.js 11. Mark ready when all fifteen pass."
       },
       "ending": {
         "art": "",
@@ -1390,9 +1390,9 @@
               "It’s built on showing up."
             ]
           ],
-          "epLine": "EP011 — More Than a Crew",
+          "epLine": "EPISODE 011 · MORE THAN A CREW",
           "tbc": "TO BE CONTINUED",
-          "nextLabel": "Next episode",
+          "nextLabel": "Next",
           "next": "EP012 — The Choice We Made"
         }
       },
@@ -1522,10 +1522,11 @@
           "title": "You Haven’t Eaten",
           "chapter": 14,
           "duration": null,
-          "estimate": 15,
+          "estimate": 12.06,
           "platform": "Wizstar R1",
           "assets": 3,
-          "version": 1
+          "version": 2,
+          "note": "Approved trimmed version (about 12.06 s instead of 15.08 s): upload EP011_013_trimmed.mp4 as 013.mp4. Do not restore the removed opening or extend the clip."
         },
         {
           "id": "011-14",
@@ -1547,7 +1548,8 @@
           "assets": 3,
           "version": 1
         }
-      ]
+      ],
+      "originalPlannedRuntime": 210
     },
     {
       "number": 12,
