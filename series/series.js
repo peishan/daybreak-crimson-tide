@@ -447,9 +447,11 @@
       const compass = '<svg class="sr-compass" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="60" cy="60" r="52"/><circle cx="60" cy="60" r="44" stroke-width=".6"/><circle cx="60" cy="60" r="8"/></g><g fill="currentColor"><path d="M60 6 L66 54 L60 60 L54 54Z"/><path d="M60 114 L54 66 L60 60 L66 66Z" opacity=".7"/><path d="M6 60 L54 54 L60 60 L54 66Z" opacity=".7"/><path d="M114 60 L66 66 L60 60 L66 54Z" opacity=".7"/></g><g fill="none" stroke="currentColor" stroke-width=".8"><path d="M60 60 L90 30 M60 60 L90 90 M60 60 L30 90 M60 60 L30 30" opacity=".6"/></g></svg>';
       const div = '<div class="sr-div"><i></i><b></b><i></i></div>';
       const stanzas = (sc.stanzas || []).map(function(st){ return '<p class="st">' + st.map(esc).join('<br>') + '</p>'; }).join('');
+      const tail = (sc.epLine ? '<div class="ep">' + esc(sc.epLine) + '</div>' : '') + (sc.tbc ? '<div class="tbc">' + esc(sc.tbc) + '</div>' : '') +
+        (sc.next ? '<div class="nx">' + (sc.nextLabel ? '<small>' + esc(sc.nextLabel) + '</small>' : '') + esc(sc.next) + '</div>' : '');
       const closing = (sc.closing || []).length ? '<p class="cl">' + sc.closing.map(esc).join('<br>') + '</p>' : '';
       return '<div class="sr-arc">' + compass + (sc.kicker ? '<div class="kk">' + esc(sc.kicker) + '</div>' : '') + (sc.title ? '<h2 class="tt">' + esc(sc.title) + '</h2>' : '') +
-        (sc.subtitle ? '<div class="sb">' + esc(sc.subtitle) + '</div>' : '') + div + stanzas + div + closing + '<div class="row" id="srArcRow"></div></div>';
+        (sc.subtitle ? '<div class="sb">' + esc(sc.subtitle) + '</div>' : '') + (sc.title || sc.subtitle || sc.kicker ? div : '') + stanzas + div + closing + tail + '<div class="row" id="srArcRow"></div></div>';
     }
     function finish(){
       state = 'ended'; playing = false; virtual = null; setPlayUi(); stage.classList.remove('buffering');

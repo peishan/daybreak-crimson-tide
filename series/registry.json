@@ -927,13 +927,13 @@
       "arc": 3,
       "arcTitle": "Origins",
       "title": "What Are We?",
-      "revision": 3,
+      "revision": 4,
       "genre": "Fantasy adventure, romance, character drama",
       "protagonists": [
         "San",
         "Joel"
       ],
-      "description": "A quiet evening at the Salt & Star tavern changes the relationship between San and Joel. Despite their incomplete memories, the two discover an unmistakable familiarity in each other’s company. Their growing affection develops into a relationship they consciously choose, rather than one dictated by their forgotten past. Through quiet conversations, playful sword training, coordinated combat and the everyday responsibilities of commanding the Crimson Tide, San and Joel discover what it means to stand beside one another as captain, first mate and romantic partners.",
+      "description": "Following their adventures at sea, San and Joel discover that their connection extends beyond their responsibilities as captain and first mate. As fragments of forgotten memories emerge, they choose to build their relationship in the present. Through romance, sword training, coordinated combat and independent leadership, they discover that their greatest strength lies in standing beside one another.",
       "chapters": [
         {
           "arc": 3,
@@ -966,7 +966,7 @@
           "title": "First Mate"
         }
       ],
-      "adaptationNote": "Final clip sequence to be supplied after comic review. Do not assign one clip per chapter automatically. San and Joel are the two principal protagonists, with balanced prominence. Do not reveal or resolve their full past; the five major memory encounters come later in Arc III.",
+      "adaptationNote": "Episode 010 concludes only Chapters 1 to 6 of the Origins arc; Arc III is not complete. No memory restoration: only incomplete fragments. Clip 016 plays the whole final scene, including the closing kiss, without interruption.",
       "thumbnail": "assets/comics/arc3/ch02-what-are-we.webp",
       "platforms": {
         "Wizstar R1": "Dialogue, romance, emotional scenes and combat",
@@ -976,23 +976,25 @@
         "production": "in_production",
         "label": "coming soon",
         "approval": "pending",
-        "note": "Sixteen clips reserved from the comic review (13 Wizstar R1, 3 Gemini, about 225 s). Shows as coming soon until the required videos are uploaded and verified (node tests/verify-series-media.js 10). The clip list stays editable if production needs more clips."
+        "note": "Sixteen clips registered (13 Wizstar R1, 3 Gemini, about 225 s; 46 artwork assets). Shows as coming soon until all sixteen files are uploaded and verified (node tests/verify-series-media.js 10). Clip 016 may still be generating."
       },
       "ending": {
         "art": "",
         "screen": {
           "kind": "episode",
-          "title": "END OF EPISODE 010",
           "stanzas": [
             [
               "Different roles.",
-              "The same direction.",
+              "The same direction."
+            ],
+            [
               "A stronger tomorrow, together."
             ]
           ],
-          "closing": [
-            "Next — EP011: More Than a Crew"
-          ]
+          "epLine": "EP010 — What Are We?",
+          "tbc": "TO BE CONTINUED",
+          "nextLabel": "Next episode",
+          "next": "EP011 — More Than a Crew"
         }
       },
       "clips": [
@@ -1143,8 +1145,7 @@
         }
       ],
       "plannedClips": 16,
-      "artworkAssets": 36,
-      "artworkAssetsApproximate": true,
+      "artworkAssets": 46,
       "expectedRuntime": 225,
       "platformCounts": {
         "Wizstar R1": 13,
@@ -1227,18 +1228,35 @@
           15,
           16
         ]
-      }
+      },
+      "previousEpisode": 9,
+      "nextEpisode": 11
+    },
+    {
+      "number": 11,
+      "arc": 3,
+      "arcTitle": "Origins",
+      "title": "More Than a Crew",
+      "workingTitle": true,
+      "revision": 1,
+      "description": "Arc III: Origins. Coming soon.",
+      "chapters": [],
+      "thumbnail": "",
+      "status": {
+        "production": "planned",
+        "label": "coming soon",
+        "approval": "pending",
+        "note": "Placeholder. The title is provisional and subject to comic review. No clips, durations or media are set."
+      },
+      "ending": {
+        "art": ""
+      },
+      "clips": []
     }
   ],
   "reserved": {
     "note": "Provisional Arc III titles, reserved but not shown in the player. Subject to comic review. Add a full entry to episodes when production starts.",
     "episodes": [
-      {
-        "number": 11,
-        "arc": 3,
-        "title": "More Than a Crew",
-        "provisional": true
-      },
       {
         "number": 12,
         "arc": 3,

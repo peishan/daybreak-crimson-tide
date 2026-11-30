@@ -144,3 +144,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .arcl{display:block;font-size:clamp(.62rem,1.9vmin,.8rem);letter-spacing:.38em;text-indent:.38em;color:var(--gold);margin-bottom:10px}
 .sr-stage.empty .sr-ctl{display:none}
 .sr-stage.empty .sr-miss{background:linear-gradient(rgba(5,11,16,.84),rgba(5,11,16,.94));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+
+.sr-arc .ep{font-size:clamp(.72rem,2.1vmin,.95rem);letter-spacing:.3em;text-indent:.3em;color:var(--gold);margin-top:2px}
+.sr-arc .tbc{margin:clamp(8px,2vmin,14px) 0;font-size:clamp(1.2rem,4.6vmin,2rem);letter-spacing:.3em;text-indent:.3em;color:#f6efdc}
+.sr-arc .nx{margin-bottom:clamp(14px,3vmin,22px);font-size:clamp(.82rem,2.3vmin,1rem);letter-spacing:.06em;color:var(--gold2)}
+.sr-arc .nx small{display:block;font-size:.8em;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);margin-bottom:3px}
+@media (orientation:landscape) and (max-height:520px){.sr-stage.arcdone{min-height:0;height:calc(100vh - 12px)}}
