@@ -117,5 +117,30 @@
     "The magical Bond is not discovered until Arc V.",
     "Not a science-fiction or technical investigation series. Repetitive game exposition, routine progression and lengthy research sequences may be condensed; original comic inconsistencies may be corrected and beneficial improvisations retained."
   ],
-  "shipEmblem": "Ivory crescent, compass star and two waves on crimson sails. No dragon emblem."
+  "shipEmblem": "Ivory crescent, compass star and two waves on crimson sails. No dragon emblem.",
+  "voices": {
+    "note": "Continuity references only. No audio is generated during integration; the embedded audio of approved clips is kept as is.",
+    "San": {
+      "id": "S01",
+      "description": "Warm female voice, medium pitch, slightly airy. Neutral English accent.",
+      "pronunciation": "As in San Andreas."
+    },
+    "Joel": {
+      "id": "J01",
+      "description": "Vocal age 25 to 30. Medium-low masculine register, not excessively deep. Warm, clear, smooth, naturally confident; neutral international English accent; natural conversational rhythm, youthful yet mature. Protective authority comes from delivery, not an artificially lowered pitch.",
+      "pronunciation": "Jole, one syllable."
+    },
+    "Aisyah": {
+      "id": "AS01",
+      "description": "Mature female, medium-low pitch, cheerful. Neutral English accent."
+    },
+    "Mez": {
+      "id": "M01",
+      "description": "Female form: mature feminine voice, medium-low pitch, energetic, confident, occasionally sarcastic. Neutral English accent."
+    },
+    "Eliz": {
+      "id": "EL01",
+      "description": "Light, youthful, clear feminine voice. Neutral English accent."
+    }
+  }
 }

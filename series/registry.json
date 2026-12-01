@@ -1763,23 +1763,26 @@
       "arc": 3,
       "arcTitle": "Origins",
       "title": "Echoes of the Past",
-      "revision": 2,
-      "description": "Arc III: Origins, chapters 22 to 24. In production; the synopsis will be supplied.",
+      "revision": 3,
+      "description": "As the Crimson Tide crew continues exploring Veyren, familiar surroundings begin awakening fragments of San’s former life. Her encounters with Joel, Aisyah and Mez reveal different aspects of their shared history: love, generosity, misunderstandings and emotional distance. Rather than attempting to reconstruct everything she has forgotten, San begins accepting that her present relationships are not defined solely by the past. Eliz offers her own perspective on Joel’s kindness, giving Mez another reason to reconsider her concerns. The episode concludes with gradual understanding and emotional growth, without complete memory recovery or miraculous reconciliation.",
       "chapters": [
         {
           "arc": 3,
           "chapter": 22,
-          "title": "Joel: Familiar Streets"
+          "title": "Joel: Familiar Streets",
+          "encounter": "Joel’s memory encounter"
         },
         {
           "arc": 3,
           "chapter": 23,
-          "title": "Aisyah: The House"
+          "title": "Aisyah: The House",
+          "encounter": "Aisyah’s memory encounter"
         },
         {
           "arc": 3,
           "chapter": 24,
-          "title": "Mezstorm: The Weather Between Them"
+          "title": "Mezstorm: The Weather Between Them",
+          "encounter": "Mez’s memory encounter"
         }
       ],
       "plannedClips": 15,
@@ -1813,12 +1816,29 @@
       "thumbnail": "",
       "status": {
         "production": "in_production",
-        "label": "coming soon",
         "approval": "pending",
-        "note": "Initialised: 15 clips reserved in three acts (planned about 3 to 4 minutes). No files uploaded and nothing is published; clips with no file are skipped. Not complete. Upload approved batches as 001.mp4 to 015.mp4 and run node tests/verify-series-media.js 13."
+        "note": "Integration prepared: description, act and chapter mapping, continuity notes, ending tagline and EP014 preview. The fifteen approved MP4 files are not in the repo yet, so nothing is verified and the episode is not marked complete. Upload 001.mp4 to 015.mp4 and run node tests/verify-series-media.js 13; the closing screen appears only when every clip is present."
       },
       "ending": {
-        "art": ""
+        "art": "",
+        "screen": {
+          "kind": "episode",
+          "stanzas": [
+            [
+              "The past may explain who we were,",
+              "but it does not decide who we choose to become."
+            ]
+          ],
+          "epLine": "EPISODE 013 · ECHOES OF THE PAST",
+          "tbc": "TO BE CONTINUED",
+          "nextLabel": "Next episode",
+          "next": "EP014 — You’re Here Now",
+          "nextSub": [
+            "Arc III — Origins",
+            "Chapters 25–26"
+          ],
+          "nextQuote": "Not every memory needs to return. Sometimes, being here now is enough."
+        }
       },
       "clips": [
         {
@@ -1964,7 +1984,14 @@
           14,
           15
         ]
-      }
+      },
+      "continuityNotes": [
+        "Follows the original game-derived memory encounters, with cinematic restructuring allowed. It must conclude with emotional acceptance, not complete recovery of the past.",
+        "Act I (Joel): San experiences unsettling fragments of their former relationship. Joel reassures her that some painful memories are better left behind. San chooses Joel for their present relationship, not their forgotten history. Keep their established romantic dynamic.",
+        "Act II (Aisyah): Aisyah is 15 years older than San. Tamu Kianggeh is a location tied to San’s childhood. The former Kianggeh residence was accommodation provided by San’s father's employer and did not belong to the family. Meragang was acquired by their mother during San’s adulthood and must not be described as their childhood home. Earth flashbacks show adult family memories, domestic animals and Aisyah's generosity. The fictional childhood mathematics lesson is removed. Aisyah's kindness reinforces the eldest-sister and younger-sister bond.",
+        "Act III (Mez and Eliz): Mez stays female throughout. San resolves the debt-runner confrontation through composure and restraint, not immediate violence, and Mez begins to see her emotional maturity. Earth memories show their complicated relationship without making either sister a villain. Eliz remembers disliking San’s ex; she is relatively neutral about Joel but acknowledges he is kind and gets things for her. Mez becomes more receptive to San’s present relationship without abandoning her concerns. No complete reconciliation.",
+        "The episode concludes only Chapters 22 to 24. Arc III is not complete (EP014 concludes it)."
+      ]
     },
     {
       "number": 14,
@@ -1972,22 +1999,33 @@
       "arcTitle": "Origins",
       "title": "You’re Here Now",
       "workingTitle": true,
-      "revision": 1,
-      "description": "Arc III: Origins. Coming soon.",
-      "chapters": [],
+      "revision": 2,
+      "description": "Arc III: Origins, chapters 25 and 26. Coming soon. Senedra and Zaki’s combined memory encounter, then Eliz’s, concluding Arc III.",
+      "chapters": [
+        {
+          "arc": 3,
+          "chapter": 25,
+          "title": "Senedra & Zaki: Grown Before Their Time"
+        },
+        {
+          "arc": 3,
+          "chapter": 26,
+          "title": "Eliz: Small Hands, Long Memory"
+        }
+      ],
       "thumbnail": "",
-      "previousEpisode": 13,
+      "previousEpisode": 12,
       "status": {
         "production": "planned",
         "label": "coming soon",
         "approval": "pending",
-        "note": "Placeholder. The title is provisional. No clips, durations or media are set."
+        "note": "Upcoming. Covers Chapter 25 (Senedra and Zaki’s combined memory encounter) and Chapter 26 (Eliz’s memory encounter), concluding Arc III. The title is provisional; no clips, durations or media are set and the episode is not playable."
       },
       "ending": {
         "art": ""
       },
       "clips": [],
-      "previousEpisode": 12
+      "previewQuote": "Not every memory needs to return. Sometimes, being here now is enough."
     }
   ],
   "reserved": {

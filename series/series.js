@@ -14,6 +14,19 @@
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function fmt(t){ t = Math.max(0, Math.floor(t || 0)); const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s).padStart(2, '0'); }
   function arcLine(ep){ if (!ep.arcTitle) return ''; const r = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'][Number(ep.arc)] || String(ep.arc); return 'ARC ' + r + ' \u2014 ' + String(ep.arcTitle).toUpperCase(); }
+  // The game's soundtrack lives in another tab. While a clip is playing, tell that tab (a ping every few seconds) so it pauses its music;
+  // when playback stops, pauses, ends or the page closes, tell it to resume. Nothing listens in the series page itself.
+  const audioChan = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('ct_series_audio') : null;
+  let audioPing = 0;
+  function audioSignal(on){
+    try {
+      clearInterval(audioPing); audioPing = 0;
+      if (!audioChan) return;
+      audioChan.postMessage({ t: on ? 'playing' : 'stopped' });
+      if (on) audioPing = setInterval(function(){ try { audioChan.postMessage({ t: 'playing' }); } catch (e) {} }, 3000);
+    } catch (e) {}
+  }
+  window.addEventListener('pagehide', function(){ audioSignal(false); });
   function pad3(n){ return String(n).padStart(3, '0'); }
   function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
   function sha256(str){
@@ -190,7 +203,7 @@
     const clips = ep.clips, n = clips.length;
     let probed = durCache(), offsets = [], total = 0;
     let active = 0, cur = 0, state = 'idle', playing = false, dragging = false, destroyed = false, virtual = null, idleTimer = null, lastSave = 0, openingTimer = null;
-    let slots = [];
+    let slots = [], audioOn = false;
 
     stage.innerHTML =
       '<video playsinline webkit-playsinline preload="auto"></video><video playsinline webkit-playsinline preload="auto"></video>' +
@@ -351,7 +364,7 @@
       else { playing = true; state = 'playing'; if (virtual) virtual.last = performance.now(); else { const p = s.v.play(); if (p && p.catch) p.catch(function(){}); } }
       setPlayUi(); wake();
     }
-    function setPlayUi(){ el.pp.textContent = playing ? '⏸' : '▶'; if (playing || state !== 'paused') hideOver(el.playOver); }
+    function setPlayUi(){ el.pp.textContent = playing ? '⏸' : '▶'; if (playing || state !== 'paused') hideOver(el.playOver); if (audioOn !== !!playing) { audioOn = !!playing; audioSignal(audioOn); } }
     function updateName(){ el.name.textContent = String(cur + 1) + '/' + n + ' · ' + (clips[cur] && clips[cur].title || ''); }
 
     // the single heartbeat: UI, missing-clip timing, preloading, progress saving
@@ -405,7 +418,7 @@
       const div = '<div class="sr-div"><i></i><b></b><i></i></div>';
       const stanzas = (sc.stanzas || []).map(function(st){ return '<p class="st">' + st.map(esc).join('<br>') + '</p>'; }).join('');
       const tail = (sc.epLine ? '<div class="ep">' + esc(sc.epLine) + '</div>' : '') + (sc.tbc ? '<div class="tbc">' + esc(sc.tbc) + '</div>' : '') +
-        (sc.next ? '<div class="nx">' + (sc.nextLabel ? '<small>' + esc(sc.nextLabel) + '</small>' : '') + esc(sc.next) + '</div>' : '');
+        (sc.next ? '<div class="nx">' + (sc.nextLabel ? '<small>' + esc(sc.nextLabel) + '</small>' : '') + esc(sc.next) + (sc.nextSub ? sc.nextSub.map(function(l){ return '<span class="ns">' + esc(l) + '</span>'; }).join('') : '') + (sc.nextQuote ? '<em class="nq">' + esc(sc.nextQuote) + '</em>' : '') + '</div>' : '');
       const closing = (sc.closing || []).length ? '<p class="cl">' + sc.closing.map(esc).join('<br>') + '</p>' : '';
       return '<div class="sr-arc">' + compass + (sc.kicker ? '<div class="kk">' + esc(sc.kicker) + '</div>' : '') + (sc.title ? '<h2 class="tt">' + esc(sc.title) + '</h2>' : '') +
         (sc.subtitle ? '<div class="sb">' + esc(sc.subtitle) + '</div>' : '') + (sc.title || sc.subtitle || sc.kicker ? div : '') + stanzas + div + closing + tail + '<div class="row" id="srArcRow"></div></div>';
@@ -535,7 +548,7 @@
       void p;
     };
     this.destroy = function(){
-      destroyed = true; clearInterval(heartbeat); clearTimeout(idleTimer); clearTimeout(openingTimer); save(true);
+      destroyed = true; audioSignal(false); clearInterval(heartbeat); clearTimeout(idleTimer); clearTimeout(openingTimer); save(true);
       slots.forEach(function(s){ try { s.v.pause(); s.v.removeAttribute('src'); s.v.load(); } catch (e) {} });
       if (document.fullscreenElement) { try { document.exitFullscreen(); } catch (e) {} }
       try { if (lock) lock.release(); } catch (e) {}
