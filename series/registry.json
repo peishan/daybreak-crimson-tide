@@ -1376,7 +1376,7 @@
       "status": {
         "production": "in_production",
         "approval": "approved",
-        "note": "Reported complete and approved by the creator (15 clips, 43 artwork assets, adjusted estimate about 207 s). The fifteen files are not in the repo yet, so nothing is verified and the episode is not marked released. Upload 001.mp4 to 015.mp4 (013 is the approved trimmed file, about 12.06 s) and run node tests/verify-series-media.js 11. Mark ready when all fifteen pass."
+        "note": "Reported complete and approved by the creator (15 clips, 43 artwork assets, adjusted estimate about 207 s). Clips 001 to 008 are uploaded and checked (115.55 s, 1280x720, audio on every clip); 009 to 015 are not in the repo yet, including the approved trimmed clip 013 (upload EP011_013_trimmed.mp4 as 013.mp4, about 12.06 s). Clip 003 has about 0.7 s of black (4.3 s to 5.0 s), possibly an intentional fade; worth a look. Not marked released until all fifteen pass (node tests/verify-series-media.js 11)."
       },
       "ending": {
         "art": "",
@@ -1556,7 +1556,7 @@
       "arc": 3,
       "arcTitle": "Origins",
       "title": "The Choice We Made",
-      "revision": 2,
+      "revision": 3,
       "description": "Arc III: Origins, chapters 15 to 21. In production; the synopsis will be supplied.",
       "chapters": [
         {
@@ -1597,7 +1597,7 @@
       ],
       "plannedClips": 14,
       "expectedRuntime": 185,
-      "artworkAssets": 37,
+      "artworkAssets": 40,
       "platformCounts": {
         "Wizstar": 9,
         "Gemini": 5
@@ -1637,7 +1637,7 @@
         "production": "in_production",
         "label": "coming soon",
         "approval": "pending",
-        "note": "Initialised. Shows as coming soon until final production approval; no files uploaded yet and nothing is published. Runtime will come from the real file durations (node tests/verify-series-media.js 12)."
+        "note": "Registered: 14 clips, 40 artwork assets, original plan 3:05 (185 s). No video files are in the repo yet, so nothing is verified and the episode is not finalised. Upload 001.mp4 to 014.mp4 and run node tests/verify-series-media.js 12 for the real runtime. Approved trims or production changes will be recorded here. Finalise only after verification corrections are resolved and approval is given."
       },
       "ending": {
         "art": ""
@@ -1755,7 +1755,8 @@
           "platform": "Gemini",
           "version": 1
         }
-      ]
+      ],
+      "originalPlannedRuntime": 185
     },
     {
       "number": 13,
@@ -1776,7 +1777,8 @@
       "ending": {
         "art": ""
       },
-      "clips": []
+      "clips": [],
+      "previousEpisode": 12
     }
   ],
   "reserved": {
