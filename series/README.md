@@ -91,10 +91,6 @@ For many episodes, keep the registry small and give each episode its own file: `
 - `production`: `planned`, `in_production` or `ready`. `approval`: `pending`, `approved` or `rejected`.
 - `ending.art`: an optional image to show behind the closing tagline; otherwise the last frame is held.
 
-## Captions
-
-Put a WebVTT file next to a clip with the same number: `ep001/001.mp4` gets `ep001/001.vtt`. Captions are on by default; the CC button (or the C key) turns them off and the choice is remembered on that device. A clip with no .vtt simply plays without captions. A clip may set `"captions": "path/or/url.vtt"` to override the location.
-
 ## Cinematic introductions
 
 An optional name card that fades in over a clip to introduce a character, companion, place, item, ability or settlement. It never touches the video file, audio or playback: it is drawn from the clip's current time, so seeking, pausing, replaying and resuming all stay in step. **Nothing is added automatically**; add a card only for a name, role or title you have approved.
