@@ -1998,34 +1998,223 @@
       "arc": 3,
       "arcTitle": "Origins",
       "title": "You’re Here Now",
-      "workingTitle": true,
-      "revision": 2,
-      "description": "Arc III: Origins, chapters 25 and 26. Coming soon. Senedra and Zaki’s combined memory encounter, then Eliz’s, concluding Arc III.",
+      "revision": 3,
+      "description": "San continues her journey through the memories of her family. In a Veyren trading district inspired by Bandar Seri Begawan, she explores with Senedra and Zaki, witnessing their scouting, entrepreneurial and combat abilities. Their teamwork reminds San of their earlier years at the Jangsak residence on Earth and how much they have grown. Their encounter concludes with an affirmation of their family bond. San subsequently explores a Singapore-inspired Veyren trading district with Eliz. Following a brief encounter with the Back Lane Toughs, Eliz heals San’s minor injury. Her caring gesture triggers memories of their earlier closeness in Singapore and San’s subsequent absence. Eliz speaks about losing two father figures and missing her aunt. San acknowledges that she was not there during those difficult years. Rather than dwelling on the past, Eliz appreciates that San is here now. The episode concludes with both continuing their journey together.",
       "chapters": [
         {
           "arc": 3,
           "chapter": 25,
-          "title": "Senedra & Zaki: Grown Before Their Time"
+          "title": "Senedra & Zaki: Grown Before Their Time",
+          "encounter": "Senedra and Zaki’s memory encounter; Old Quarter Runners"
         },
         {
           "arc": 3,
           "chapter": 26,
-          "title": "Eliz: Small Hands, Long Memory"
+          "title": "Eliz: Small Hands, Long Memory",
+          "encounter": "Eliz’s memory encounter; Back Lane Toughs"
         }
       ],
       "thumbnail": "",
-      "previousEpisode": 12,
+      "previousEpisode": 13,
+      "status": {
+        "production": "in_production",
+        "label": "coming soon",
+        "approval": "pending",
+        "note": "Implemented: 10 clips (6 Wizstar, 4 Gemini, 130 s), two acts, chapter mapping, closing screen. The ten MP4 files are not in the repo yet, so nothing is verified and the episode is not marked complete or released. Upload 001.mp4 to 010.mp4 and run node tests/verify-series-media.js 14; the closing screen appears only when every clip is present."
+      },
+      "ending": {
+        "art": "",
+        "screen": {
+          "kind": "arc",
+          "kicker": "EPISODE 014 · YOU’RE HERE NOW",
+          "title": "END OF ARC III",
+          "subtitle": "ORIGINS",
+          "stanzas": [
+            [
+              "It’s not just where we go...",
+              "It’s the people who make the journey matter."
+            ]
+          ],
+          "closing": [
+            "Same crew. A brighter tomorrow."
+          ],
+          "nextLabel": "Next episode",
+          "next": "EP015 — Coming soon"
+        }
+      },
+      "clips": [
+        {
+          "id": "014-01",
+          "title": "Familiar Ground",
+          "chapter": 25,
+          "act": "I",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "version": 1
+        },
+        {
+          "id": "014-02",
+          "title": "Plans and Responsibilities",
+          "chapter": 25,
+          "act": "I",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "version": 1
+        },
+        {
+          "id": "014-03",
+          "title": "Old Quarter Runners",
+          "chapter": 25,
+          "act": "I",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "version": 1
+        },
+        {
+          "id": "014-04",
+          "title": "Grown Before Their Time",
+          "chapter": 25,
+          "act": "I",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "version": 1
+        },
+        {
+          "id": "014-05",
+          "title": "Family, Always",
+          "chapter": 25,
+          "act": "I",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "version": 1
+        },
+        {
+          "id": "014-06",
+          "title": "A Quiet Catch-up",
+          "chapter": 26,
+          "act": "II",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "version": 1
+        },
+        {
+          "id": "014-07",
+          "title": "Back Lane Toughs",
+          "chapter": 26,
+          "act": "II",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "version": 1
+        },
+        {
+          "id": "014-08",
+          "title": "Small Hands, Long Memory",
+          "chapter": 26,
+          "act": "II",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "version": 1
+        },
+        {
+          "id": "014-09",
+          "title": "Things Left Unsaid",
+          "chapter": 26,
+          "act": "II",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "version": 1
+        },
+        {
+          "id": "014-10",
+          "title": "You’re Here Now",
+          "chapter": 26,
+          "act": "II",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "version": 1
+        }
+      ],
+      "previewQuote": "Not every memory needs to return. Sometimes, being here now is enough.",
+      "classification": "Arc finale",
+      "aspectRatio": "16:9",
+      "chapterClips": {
+        "25": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "26": [
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      "acts": [
+        {
+          "act": "I",
+          "title": "Grown Before Their Time",
+          "clips": "001-005",
+          "seconds": 65,
+          "chapter": 25
+        },
+        {
+          "act": "II",
+          "title": "Small Hands, Long Memory",
+          "clips": "006-010",
+          "seconds": 65,
+          "chapter": 26
+        }
+      ],
+      "plannedClips": 10,
+      "expectedRuntime": 130,
+      "platformCounts": {
+        "Wizstar": 6,
+        "Gemini": 4
+      },
+      "nextEpisode": 15,
+      "continuityNotes": [
+        "Concludes Arc III, Origins. Present-day scenes are in Veyren; Earth appears only in memory sequences: clip 004 (the Jangsak household, earlier versions of San, Senedra and Zaki) and clip 008 (a Singapore household around 2009 to 2010, San and childhood Eliz, a symbolic picture of San’s growing absence).",
+        "Senedra and Zaki are siblings and San’s niece and nephew; Eliz is San’s niece. San stays the central family connection. Joel does not take part in the principal encounters.",
+        "Joel’s shorter hair in earlier animated footage is an intentional temporary haircut; when San reunites with him in EP015 his fuller, slightly wavy hair has grown back. Do not flag it as a continuity error or regenerate footage for it.",
+        "Wizstar clips carry dialogue and music; Gemini clips carry environmental sound and instrumental music with no dialogue. No synthetic narration.",
+        "The animated episode complements the playable Chapters 25 and 26 and does not change their objectives, combat, XP, unlock conditions, rewards or saves.",
+        "EP015 continues after the family memory encounters, with San reuniting with Joel. Origins is concluded; no further mandatory memory encounters without more story planning."
+      ]
+    },
+    {
+      "number": 15,
+      "arc": 4,
+      "title": "Pending",
+      "workingTitle": true,
+      "revision": 1,
+      "description": "Coming soon.",
+      "chapters": [],
+      "thumbnail": "",
+      "previousEpisode": 14,
       "status": {
         "production": "planned",
         "label": "coming soon",
         "approval": "pending",
-        "note": "Upcoming. Covers Chapter 25 (Senedra and Zaki’s combined memory encounter) and Chapter 26 (Eliz’s memory encounter), concluding Arc III. The title is provisional; no clips, durations or media are set and the episode is not playable."
+        "note": "Placeholder. Continues after the conclusion of San’s family memory encounters; San reunites with Joel. Title, arc and story details are unconfirmed. No clips, durations or media are set."
       },
       "ending": {
         "art": ""
       },
-      "clips": [],
-      "previewQuote": "Not every memory needs to return. Sometimes, being here now is enough."
+      "clips": []
     }
   ],
   "reserved": {
