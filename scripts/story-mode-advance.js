@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V726 · Arc XXXV The Garden Behind the Walls (series sound handoff)';
+window.__CT_BUILD__='V727 · Arc XXXV The Garden Behind the Walls (daily chapter cap)';
