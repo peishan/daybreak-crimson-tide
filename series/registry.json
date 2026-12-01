@@ -1763,33 +1763,234 @@
       "arc": 3,
       "arcTitle": "Origins",
       "title": "Echoes of the Past",
+      "revision": 2,
+      "description": "Arc III: Origins, chapters 22 to 24. In production; the synopsis will be supplied.",
+      "chapters": [
+        {
+          "arc": 3,
+          "chapter": 22,
+          "title": "Joel: Familiar Streets"
+        },
+        {
+          "arc": 3,
+          "chapter": 23,
+          "title": "Aisyah: The House"
+        },
+        {
+          "arc": 3,
+          "chapter": 24,
+          "title": "Mezstorm: The Weather Between Them"
+        }
+      ],
+      "plannedClips": 15,
+      "plannedRuntimeSeconds": {
+        "min": 180,
+        "max": 240
+      },
+      "previousEpisode": 12,
+      "nextEpisode": 14,
+      "acts": [
+        {
+          "act": "I",
+          "title": "Familiar Streets",
+          "clips": "001-005",
+          "chapter": 22
+        },
+        {
+          "act": "II",
+          "title": "The House at Meragang",
+          "clips": "006-010",
+          "chapter": 23
+        },
+        {
+          "act": "III",
+          "title": "The Weather Between Them",
+          "clips": "011-015",
+          "chapter": 24
+        }
+      ],
+      "adaptationNote": "Follows the original game-derived memory encounters, with cinematic restructuring allowed. Memories return only as fragments and echoes; do not portray complete memory recovery. Clip durations, platforms and production allocations stay editable until final verification, and approved videos arrive in production batches.",
+      "thumbnail": "",
+      "status": {
+        "production": "in_production",
+        "label": "coming soon",
+        "approval": "pending",
+        "note": "Initialised: 15 clips reserved in three acts (planned about 3 to 4 minutes). No files uploaded and nothing is published; clips with no file are skipped. Not complete. Upload approved batches as 001.mp4 to 015.mp4 and run node tests/verify-series-media.js 13."
+      },
+      "ending": {
+        "art": ""
+      },
+      "clips": [
+        {
+          "id": "013-01",
+          "title": "Familiar Streets",
+          "chapter": 22,
+          "act": "I",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "013-02",
+          "title": "Portside Rogues",
+          "chapter": 22,
+          "act": "I",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "013-03",
+          "title": "Fragments of Before",
+          "chapter": 22,
+          "act": "I",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "013-04",
+          "title": "Some Things Are Better Left Behind",
+          "chapter": 22,
+          "act": "I",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "013-05",
+          "title": "I Choose You",
+          "chapter": 22,
+          "act": "I",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "013-06",
+          "title": "The Older Sister",
+          "chapter": 23,
+          "act": "II",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "013-07",
+          "title": "Market Row Toughs",
+          "chapter": 23,
+          "act": "II",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "013-08",
+          "title": "The House We Knew",
+          "chapter": 23,
+          "act": "II",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "013-09",
+          "title": "Without Keeping Score",
+          "chapter": 23,
+          "act": "II",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "013-10",
+          "title": "That’s What an Oldest Sister Does",
+          "chapter": 23,
+          "act": "II",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "013-11",
+          "title": "An Uncomfortable Distance",
+          "chapter": 24,
+          "act": "III",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "013-12",
+          "title": "Quay Row Debt Runners",
+          "chapter": 24,
+          "act": "III",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "013-13",
+          "title": "A Different San",
+          "chapter": 24,
+          "act": "III",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "013-14",
+          "title": "The Weather Between Them",
+          "chapter": 24,
+          "act": "III",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "013-15",
+          "title": "Not the Same Person",
+          "chapter": 24,
+          "act": "III",
+          "duration": null,
+          "version": 1
+        }
+      ],
+      "chapterClips": {
+        "22": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "23": [
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "24": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      }
+    },
+    {
+      "number": 14,
+      "arc": 3,
+      "arcTitle": "Origins",
+      "title": "You’re Here Now",
       "workingTitle": true,
       "revision": 1,
       "description": "Arc III: Origins. Coming soon.",
       "chapters": [],
       "thumbnail": "",
+      "previousEpisode": 13,
       "status": {
         "production": "planned",
         "label": "coming soon",
         "approval": "pending",
-        "note": "Placeholder. The title is provisional. No clips, durations or media are set. The original memory encounters begin here."
+        "note": "Placeholder. The title is provisional. No clips, durations or media are set."
       },
       "ending": {
         "art": ""
       },
-      "clips": [],
-      "previousEpisode": 12
+      "clips": []
     }
   ],
   "reserved": {
     "note": "Provisional Arc III titles, reserved but not shown in the player. Subject to comic review. Add a full entry to episodes when production starts.",
-    "episodes": [
-      {
-        "number": 14,
-        "arc": 3,
-        "title": "You’re Here Now",
-        "provisional": true
-      }
-    ]
+    "episodes": []
   }
 }
