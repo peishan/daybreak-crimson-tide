@@ -87,6 +87,25 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('a battle never freezes on "Waiting for next able crew member"', !stuck.ERROR && !stuck.waiting && stuck.buttons >= 5, JSON.stringify(stuck));
 
+  // 3a2. sequel pacing: 3 chapters per sail, and at most 10 per real day however often you sail
+  const pace = await page.evaluate(() => {
+    const o = {};
+    try {
+      const keep = { arc: game.arc42Complete, pace: game.chPace, day: game.day };
+      game.arc42Complete = true; game.day = 5; game.chPace = undefined;
+      o.fresh = [window.chaptersLeftToday(), window.pacingHold()];
+      game.chPace.n = 3; o.sailCap = [window.chaptersLeftToday(), window.pacingHold(), /Set Sail/.test(window.pacingNoticeHtml())];
+      game.day = 6; o.newSail = [window.chaptersLeftToday(), window.pacingHold()];
+      game.chPace.real.n = 10; o.realCap = [window.chaptersLeftToday(), window.pacingHold(), window.pacingRealHold(), /Set Sail/.test(window.pacingNoticeHtml())];
+      game.day = 7; o.sailAgain = [window.pacingHold(), window.pacingRealHold()];
+      game.chPace.real.n = 8; game.chPace.n = 0; game.chPace.day = game.day; o.nearCap = window.chaptersLeftToday();
+      game.chPace.real.key = '1999-1-1'; o.newRealDay = [window.pacingHold(), window.chaptersLeftToday()];
+      game.arc42Complete = keep.arc; game.chPace = keep.pace; game.day = keep.day;
+    } catch (e) { o.ERROR = e.message; }
+    return o;
+  });
+  check('chapter pacing: 3 per sail, 10 per real day', !pace.ERROR && JSON.stringify(pace.fresh) === '[3,false]' && JSON.stringify(pace.sailCap) === '[0,true,true]' && JSON.stringify(pace.newSail) === '[3,false]' && JSON.stringify(pace.realCap) === '[0,true,true,false]' && JSON.stringify(pace.sailAgain) === '[true,true]' && pace.nearCap === 2 && JSON.stringify(pace.newRealDay) === '[false,3]', JSON.stringify(pace));
+
   // 3b. new comfort features: difficulty scaling, snapshots, the recap
   const feat = await page.evaluate(async () => {
     const o = {};
