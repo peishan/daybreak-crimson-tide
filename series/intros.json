@@ -314,6 +314,39 @@
         "enabled": false,
         "note": "Prepared, switched off. Set start and side after video review (clear of faces, dialogue and action), then set enabled to true."
       }
+    ],
+    "013-01": [
+      {
+        "category": "Chapter",
+        "name": "FAMILIAR STREETS",
+        "start": 0,
+        "duration": 2.8,
+        "side": "left",
+        "enabled": false,
+        "note": "Prepared, switched off. Set start and side after video review (clear of faces, dialogue and action), then set enabled to true."
+      }
+    ],
+    "013-06": [
+      {
+        "category": "Chapter",
+        "name": "THE HOUSE AT MERAGANG",
+        "start": 0,
+        "duration": 2.8,
+        "side": "right",
+        "enabled": false,
+        "note": "Prepared, switched off. Set start and side after video review (clear of faces, dialogue and action), then set enabled to true."
+      }
+    ],
+    "013-11": [
+      {
+        "category": "Chapter",
+        "name": "THE WEATHER BETWEEN THEM",
+        "start": 0,
+        "duration": 2.8,
+        "side": "left",
+        "enabled": false,
+        "note": "Prepared, switched off. Set start and side after video review (clear of faces, dialogue and action), then set enabled to true."
+      }
     ]
   }
 }
