@@ -15,11 +15,11 @@
 7. Check an episode plays and seeks, then remove the videos from the repo: `git rm -r --cached series/media` (keep the `.gitkeep` files), add `series/media/*/*.mp4` to `.gitignore`, and commit.
 8. Optional: set `ALLOW_ORIGIN` in `wrangler.toml` to your site's address.
 
-After that, new clips go to the bucket instead of GitHub (`upload.sh`), and nothing needs changing in the registry. Captions (`.vtt`) work the same way.
+After that, new clips go to the bucket instead of GitHub (`upload.sh`), and nothing needs changing in the registry.
 
 ## What it protects
 
-Someone without the key gets a 403 for every video and caption. Someone with the key can watch (and, of course, copy what they watch). Old copies of the videos stay in Git history until it is rewritten; if privacy of the already-published episodes matters, rewrite history after the move (ask and I will walk through it).
+Someone without the key gets a 403 for every video. Someone with the key can watch (and, of course, copy what they watch). Old copies of the videos stay in Git history until it is rewritten; if privacy of the already-published episodes matters, rewrite history after the move (ask and I will walk through it).
 
 ## Not done yet
 

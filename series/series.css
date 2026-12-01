@@ -37,11 +37,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sr-badge.warn{color:var(--warn);border-color:rgba(232,178,74,.5)}
 .sr-badge.bad{color:var(--bad);border-color:rgba(224,106,106,.5)}
 /* captions */
-.sr-cap{position:absolute;left:5%;right:5%;bottom:13%;z-index:3;text-align:center;pointer-events:none;white-space:pre-line;font-size:clamp(.85rem,2.7vw,1.5rem);line-height:1.35;color:#fff;text-shadow:0 1px 3px #000,0 0 6px #000;transition:bottom .25s}
-.sr-cap:not(:empty){background:none}
-.sr-stage.idle .sr-cap{bottom:5%}
-.sr-row button#srCC{font-size:.72rem;font-weight:700;letter-spacing:.04em;border:1.5px solid rgba(255,255,255,.55);border-radius:5px;padding:3px 6px;opacity:.6}
-.sr-row button#srCC.on{opacity:1;border-color:var(--gold2);color:var(--gold2)}
 /* cinematic introductions: name cards that fade in over the picture */
 .sr-intro{isolation:isolate;position:absolute;bottom:20%;max-width:40%;z-index:3;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .7s ease,transform .7s ease;font-family:'Cinzel','Cormorant Garamond',Georgia,'Times New Roman',serif}
 .sr-intro.on{opacity:1;transform:none}
@@ -123,7 +118,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* Arc finale completion screen (ending.screen) */
 .sr-stage.arcdone{aspect-ratio:auto;min-height:clamp(700px,92vh,780px)}
-.sr-stage.arcdone .sr-ctl,.sr-stage.arcdone .sr-cap{display:none}
+.sr-stage.arcdone .sr-ctl{display:none}
 .sr-stage.pseudo-fs.arcdone,.sr-stage:fullscreen.arcdone{min-height:0}
 .sr-arcpanel{justify-content:flex-start;overflow-y:auto;padding:0;background:radial-gradient(ellipse at 50% 28%,#12283f 0%,#0a1624 52%,#050b12 100%);-webkit-overflow-scrolling:touch}
 .sr-arcpanel .sr-arc{margin:auto;width:100%;max-width:560px;padding:clamp(22px,5vmin,48px) 22px;display:flex;flex-direction:column;align-items:center;color:#f1e9d4;opacity:0;animation:srArcIn 2.4s ease .3s forwards}
