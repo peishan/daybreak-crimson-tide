@@ -12,7 +12,7 @@
   function enabled(){ try { return typeof ctMusicEnabled !== 'undefined' && !!ctMusicEnabled; } catch(e) { return false; } }
   function haveAudio(){ try { return typeof ctAudio !== 'undefined' && !!ctAudio; } catch(e) { return false; } }
   function inSession(){ return typeof gameSessionActive !== 'undefined' && !!gameSessionActive; }
-  function videoPlaying(){ return !!document.getElementById('ctCinema'); }
+  function videoPlaying(){ return !!document.getElementById('ctCinema') || !!window.__ctSeriesPlaying; }
   function screenKey(){
     const el = document.querySelector('.screen.active'), id = el ? el.id : '';
     if (id === 'introScreen' || id === '') return 'landing';
@@ -40,6 +40,24 @@
     if (haveAudio() && !ctAudio.paused) unlocked = true;
   }
   ['pointerdown', 'touchend', 'keydown', 'click'].forEach(function(ev){ document.addEventListener(ev, onGesture, { capture: true, passive: true }); });
+
+  // The animated series plays in its own tab and tells this one (BroadcastChannel) while a clip is playing: the soundtrack steps aside,
+  // and comes back when the series pauses, ends or closes, or if its pings stop for a few seconds (a crashed or frozen tab).
+  try {
+    if (typeof BroadcastChannel !== 'undefined') {
+      let seriesTimer = 0;
+      const chan = new BroadcastChannel('ct_series_audio');
+      const seriesDone = function(){ clearTimeout(seriesTimer); if (window.__ctSeriesPlaying) { window.__ctSeriesPlaying = false; setTimeout(resume, 300); } };
+      chan.onmessage = function(ev){
+        const t = ev && ev.data && ev.data.t;
+        if (t === 'playing') {
+          window.__ctSeriesPlaying = true;
+          try { if (haveAudio() && !ctAudio.paused) ctAudio.pause(); } catch(e) {}
+          clearTimeout(seriesTimer); seriesTimer = setTimeout(seriesDone, 8000);
+        } else if (t === 'stopped') seriesDone();
+      };
+    }
+  } catch(e) {}
 
   // coming back to the app
   document.addEventListener('visibilitychange', function(){ if (!document.hidden) setTimeout(resume, 250); });

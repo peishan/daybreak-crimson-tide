@@ -150,3 +150,5 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sr-arc .nx{margin-bottom:clamp(14px,3vmin,22px);font-size:clamp(.82rem,2.3vmin,1rem);letter-spacing:.06em;color:var(--gold2)}
 .sr-arc .nx small{display:block;font-size:.8em;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);margin-bottom:3px}
 @media (orientation:landscape) and (max-height:520px){.sr-stage.arcdone{min-height:0;height:calc(100vh - 12px)}}
+.sr-arc .nx .ns{display:block;font-size:.82em;letter-spacing:.12em;color:var(--mute);margin-top:3px}
+.sr-arc .nx .nq{display:block;margin-top:10px;font-size:.92em;font-style:italic;letter-spacing:.02em;color:#efe5cc;line-height:1.5}
