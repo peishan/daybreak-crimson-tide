@@ -211,7 +211,7 @@
       '<div class="sr-intro left" id="srIntroL"></div><div class="sr-intro right" id="srIntroR"></div>' +
       '<div class="sr-over sr-miss" id="srMiss"></div>' +
       '<div class="sr-over sr-play" id="srPlayOver"><button type="button" aria-label="Play">▶</button></div>' +
-      '<div class="sr-over sr-open" id="srOpen"><div class="kick">' + esc(config.seriesTitle) + '</div>' + (arcLine(ep) ? '<div class="arcl">' + esc(arcLine(ep)) + '</div>' : '') + '<div class="num">EPISODE ' + pad3(ep.number) + '</div><div class="ttl">' + esc(ep.title) + '</div><div class="skip">tap to skip</div></div>' +
+      '<div class="sr-over sr-open' + (ep.opening && ep.opening.lines && ep.opening.lines.length ? ' has-theme' : '') + '" id="srOpen"><div class="kick">' + esc(config.seriesTitle) + '</div>' + (arcLine(ep) ? '<div class="arcl">' + esc(arcLine(ep)) + '</div>' : '') + '<div class="num">EPISODE ' + pad3(ep.number) + '</div><div class="ttl">' + esc(ep.title) + '</div>' + (ep.opening && ep.opening.lines && ep.opening.lines.length ? '<div class="theme">' + ep.opening.lines.map(function(l){ return '<span>' + esc(l) + '</span>'; }).join('') + '</div>' : '') + '<div class="skip">tap to skip</div></div>' +
       '<div class="sr-over sr-end" id="srEnd">' + (ep.ending && ep.ending.heading ? '<div class="hd">' + esc(ep.ending.heading) + '</div>' : '') + '<div class="tag">' + esc((ep.ending && ep.ending.tagline) || config.tagline) + '</div></div>' +
       '<div class="sr-fade"></div>' +
       '<div class="sr-over sr-endpanel" id="srEndPanel"></div>' +
@@ -408,7 +408,7 @@
       state = 'opening'; showOver(el.open);
       { const f0 = nextAvail(0); if (f0 >= 0) prep(slots[active], f0); }     // preload the first playable clip behind the title card
       const proceed = function(){ if (state !== 'opening') return; clearTimeout(openingTimer); hideOver(el.open); state = 'playing'; setTimeout(function(){ if (!destroyed && state === 'playing') startClip(0, 0, true); }, 500); wake(); };
-      openingTimer = setTimeout(proceed, cfg.openingSeconds * 1000);
+      openingTimer = setTimeout(proceed, ((ep.opening && Number(ep.opening.seconds)) || cfg.openingSeconds) * 1000);   // an opening theme may ask for a little longer
       el.open.onclick = proceed;
     }
     // Arc finale: a dedicated completion screen (ending.screen) in place of the tagline card. It is shown only when every clip of the episode is available,

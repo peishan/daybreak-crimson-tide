@@ -147,3 +147,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media (orientation:landscape) and (max-height:520px){.sr-stage.arcdone{min-height:0;height:calc(100vh - 12px)}}
 .sr-arc .nx .ns{display:block;font-size:.82em;letter-spacing:.12em;color:var(--mute);margin-top:3px}
 .sr-arc .nx .nq{display:block;margin-top:10px;font-size:.92em;font-style:italic;letter-spacing:.02em;color:#efe5cc;line-height:1.5}
+.sr-open .theme{margin-top:clamp(14px,3vmin,24px);display:flex;flex-direction:column;gap:4px;font-style:italic;font-size:clamp(.82rem,2.6vmin,1.1rem);letter-spacing:.04em;color:#efe5cc;line-height:1.5;animation:srThemeIn 1.6s ease .6s both}
+@keyframes srThemeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.sr-open .theme{animation:none}}
+@media (max-width:640px){
+  .sr-open.has-theme{justify-content:flex-start;padding:12px 12px 66px}
+  .sr-open.has-theme .kick{font-size:.56rem;letter-spacing:.26em}
+  .sr-open.has-theme .arcl{font-size:.54rem;margin-bottom:2px}
+  .sr-open.has-theme .num{font-size:1.2rem;margin:.1em 0 0}
+  .sr-open.has-theme .ttl{font-size:.92rem}
+  .sr-open.has-theme .theme{margin-top:8px;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:0 10px;font-size:.7rem;line-height:1.35}
+  .sr-open.has-theme .skip{display:none}
+}
