@@ -2685,20 +2685,204 @@
     },
     {
       "number": 17,
-      "arc": 4,
-      "arcTitle": "The Gathering Tide",
+      "arc": 5,
+      "arcTitle": "The Bond",
       "title": "Bonded by the Tide",
+      "revision": 2,
+      "aspectRatio": "16:9",
+      "description": "Arc V: The Bond, chapters 1 to 9. In production; the synopsis will be supplied.",
+      "chapters": [
+        {
+          "arc": 5,
+          "chapter": 1,
+          "title": "The Hidden Cove"
+        },
+        {
+          "arc": 5,
+          "chapter": 2,
+          "title": "Something Changed"
+        },
+        {
+          "arc": 5,
+          "chapter": 3,
+          "title": "Shield Wall"
+        },
+        {
+          "arc": 5,
+          "chapter": 4,
+          "title": "The Mark"
+        },
+        {
+          "arc": 5,
+          "chapter": 5,
+          "title": "First Mate’s Aegis"
+        },
+        {
+          "arc": 5,
+          "chapter": 6,
+          "title": "The Mage Who Stole the Wind"
+        },
+        {
+          "arc": 5,
+          "chapter": 7,
+          "title": "Tricks of the Trade"
+        },
+        {
+          "arc": 5,
+          "chapter": 8,
+          "title": "Aboard the Crimson Tide"
+        },
+        {
+          "arc": 5,
+          "chapter": 9,
+          "title": "Why Renn Stays"
+        }
+      ],
+      "plannedClips": 12,
+      "expectedRuntime": 170,
+      "previousEpisode": 16,
+      "nextEpisode": 18,
+      "opening": {
+        "lines": [
+          "Some bonds run deeper than blood.",
+          "Some are written in magic."
+        ],
+        "seconds": 6
+      },
+      "continuityNotes": [
+        "Bonded by the Tide establishes enhanced recovery and combat synergy between San and Joel. The rune activates only when they stand within it together.",
+        "Shield Wall strengthens San’s magical abilities. Joel’s tattoo appears in clip 006: a circular arcane seal over his left pectoral, charcoal-grey when dormant and amber-orange when activated. First Mate’s Aegis is introduced in clip 007 as a once-per-day protective ability.",
+        "Renn joins the Crimson Tide in clip 012. Keep his animation-exclusive youthful appearance and the RN01 voice.",
+        "Keep the original animated-series Crimson Tide emblem throughout; the canonical emblem reveal is reserved for EP018.",
+        "Robin and Jeff have not yet been formally captured.",
+        "Regenerated versions are in use for clip 001 (rune engraved into the cavern floor) and clip 002 (restrained activation sounds); account for them when checking durations. The clip-to-chapter mapping is not fixed."
+      ],
+      "thumbnail": "assets/comics/arc5-cover-the-bond.webp",
+      "status": {
+        "production": "in_production",
+        "label": "coming soon",
+        "approval": "pending",
+        "note": "Implemented: 12 clips (about 170 s planned), opening theme, closing card and the EP018 preview. The twelve MP4 files are not in the repo yet, so nothing is verified and the episode is not marked complete or released. Upload 001.mp4 to 012.mp4 (the corrected 001 and the revised 002) and run node tests/verify-series-media.js 17. Per-clip durations and platforms were not supplied; the real runtime comes from the files. The closing screen appears only when every clip is present."
+      },
+      "ending": {
+        "art": "",
+        "screen": {
+          "kind": "episode",
+          "stanzas": [
+            [
+              "Some bonds are written in magic."
+            ],
+            [
+              "Others are strengthened by choice."
+            ]
+          ],
+          "closing": [
+            "Same crew. A brighter tomorrow."
+          ],
+          "epLine": "EPISODE 017 · BONDED BY THE TIDE",
+          "tbc": "TO BE CONTINUED",
+          "nextLabel": "Next episode",
+          "next": "EP018 — The Tide We Build",
+          "nextQuote": "A ship brought them together. A harbour would become their home."
+        }
+      },
+      "clips": [
+        {
+          "id": "017-01",
+          "title": "The Hidden Cove",
+          "duration": null,
+          "version": 2,
+          "note": "Use the corrected version: the rune is engraved into the cavern floor. It activates only when San and Joel stand within it together."
+        },
+        {
+          "id": "017-02",
+          "title": "The Ancient Rune",
+          "duration": null,
+          "version": 2,
+          "note": "Use the revised version with restrained magical activation sounds."
+        },
+        {
+          "id": "017-03",
+          "title": "Something Changed",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "017-04",
+          "title": "Shield Wall",
+          "duration": null,
+          "version": 1,
+          "note": "Shield Wall strengthens San’s magical abilities."
+        },
+        {
+          "id": "017-05",
+          "title": "Beyond the Limit",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "017-06",
+          "title": "The Mark",
+          "duration": null,
+          "version": 1,
+          "note": "Joel’s tattoo appears: a circular arcane seal over his left pectoral, charcoal-grey when dormant and amber-orange when activated."
+        },
+        {
+          "id": "017-07",
+          "title": "First Mate’s Aegis",
+          "duration": null,
+          "version": 1,
+          "note": "First Mate’s Aegis is introduced as a once-per-day protective ability."
+        },
+        {
+          "id": "017-08",
+          "title": "The Mage Who Stole the Wind",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "017-09",
+          "title": "Meet Renn",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "017-10",
+          "title": "Tricks of the Trade",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "017-11",
+          "title": "Where Did the Ship Go?",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "017-12",
+          "title": "Why Renn Stays",
+          "duration": null,
+          "version": 1,
+          "note": "Renn joins the Crimson Tide."
+        }
+      ]
+    },
+    {
+      "number": 18,
+      "arc": 5,
+      "arcTitle": "The Bond",
+      "title": "The Tide We Build",
       "workingTitle": true,
       "revision": 1,
-      "description": "Coming soon. Some bonds run deeper than blood. Some are written in magic.",
+      "description": "Coming soon. A ship brought them together. A harbour would become their home.",
       "chapters": [],
       "thumbnail": "",
-      "previousEpisode": 16,
+      "previousEpisode": 17,
       "status": {
         "production": "planned",
         "label": "coming soon",
         "approval": "pending",
-        "note": "Placeholder. No clips, durations or media are set."
+        "note": "Placeholder. The canonical emblem reveal is reserved for this episode. No clips, durations or media are set."
       },
       "ending": {
         "art": ""
