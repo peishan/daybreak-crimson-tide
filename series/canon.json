@@ -108,7 +108,9 @@
     "Aldric": "Established animated knight appearance.",
     "Robin": "Robin of R&C: sunglasses, wavy dark hair, black-and-gold attire. Uses frost-based binding magic. Unresolved antagonist.",
     "Iris": "Scout who travels with her white fox, Ash.",
-    "KW Liang": "Navigator who travels with his white rabbit, Snowball."
+    "KW Liang": "Navigator who travels with his white rabbit, Snowball.",
+    "Joel tattoo": "Circular arcane seal over his left pectoral: charcoal-grey when dormant, amber-orange when activated. Appears in EP017 clip 006.",
+    "Renn": "Animation-exclusive youthful appearance. Voice reference RN01."
   },
   "platforms": {
     "Wizstar R1": "Dialogue, romance, emotional scenes and combat",
@@ -121,7 +123,7 @@
     "The magical Bond is not discovered until Arc V.",
     "Not a science-fiction or technical investigation series. Repetitive game exposition, routine progression and lengthy research sequences may be condensed; original comic inconsistencies may be corrected and beneficial improvisations retained."
   ],
-  "shipEmblem": "Ivory crescent, compass star and two waves on crimson sails. No dragon emblem. Keep the existing animated-series emblem in EP015; do not replace emblems in completed footage.",
+  "shipEmblem": "Ivory crescent, compass star and two waves on crimson sails. No dragon emblem. Keep the existing animated-series emblem through EP017; the canonical emblem reveal is reserved for EP018.",
   "voices": {
     "note": "Continuity references only. No audio is generated during integration; the embedded audio of approved clips is kept as is.",
     "San": {
@@ -145,6 +147,10 @@
     "Eliz": {
       "id": "EL01",
       "description": "Light, youthful, clear feminine voice. Neutral English accent."
+    },
+    "Renn": {
+      "id": "RN01",
+      "description": "Voice reference for Renn. Keep the animation-exclusive youthful appearance."
     }
   }
 }
