@@ -139,6 +139,27 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('the quest board offers the new contract kinds', !board.ERROR && Object.keys(board.kinds || {}).filter(k => k.indexOf('v:') === 0).length >= 2 && board.bumped, JSON.stringify(board));
 
+  // 3a5. Arc V story battles are San and Joel only; spars are basic attacks only and skip the cat and the little ones
+  const duo = await page.evaluate(() => {
+    const o = {};
+    try {
+      game.foundCompanions = game.foundCompanions || {}; game.foundCompanions.joel = true;
+      try { window.restoreLateRecruits && window.restoreLateRecruits(); window.grantCanonFiveIfDue && window.grantCanonFiveIfDue(); } catch (e) {}
+      game.inCombat = false; game.combatResolved = true;
+      const f = ARC5_FIGHTS[3], enemy = Object.assign({}, scaleCrimsonEnemy(f.enemy, 'harbor'), { name: f.enemy.name, icon: f.enemy.icon, desc: f.enemy.desc });
+      const base = enemy.hp; startCombat({ kind: 'arc5_story', key: 'arc5_ch3', enemy });
+      o.duoIds = getCrimsonCombatParty().map(m => m.id).join(','); o.easier = game.combatEnemy.hp <= base;
+      game.inCombat = false; game.combatResolved = true; try { closeModal(); } catch (e) {}
+      const partner = getActiveParty().find(m => m.id === 'joel');
+      trainingState().lastDay = -99; startTrainingBout('soel'); o.soelRefused = !game.inCombat;
+      startTrainingBout(partner.id); renderCombat();
+      o.sparButtons = [...document.querySelectorAll('#combatActions button')].map(b => b.textContent.trim()).join('|');
+      game.inCombat = false; game.combatResolved = true; try { closeModal(); } catch (e) {}
+    } catch (e) { o.ERROR = e.message; }
+    return o;
+  });
+  check('Arc V story fights are San and Joel only; spars are basic attacks with sensible partners', !duo.ERROR && duo.duoIds === 'san,joel' && duo.easier && duo.soelRefused && /Attack/.test(duo.sparButtons) && !/Spell|Skill|Item/.test(duo.sparButtons), JSON.stringify(duo));
+
   // 3b. new comfort features: difficulty scaling, snapshots, the recap
   const feat = await page.evaluate(async () => {
     const o = {};

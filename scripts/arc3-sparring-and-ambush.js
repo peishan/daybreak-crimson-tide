@@ -19,7 +19,7 @@
       '<div style="font-size:.82rem;opacity:.85;margin-bottom:8px;">A bout with a crewmate on the deck. Nothing is lost if you fall, and everyone still sharpens up. One bout a day.' +
       (fairTideOpen() ? ' (The Training Room at Fair Tide shares this limit.)' : '') + '</div>';
     if (!canTrain) return html + '<div class="story-chip">Already trained today. Come back tomorrow.</div></div>';
-    const party = (typeof getActiveParty === 'function') ? getActiveParty().filter(function(m){ return m.id !== 'san'; }) : [];
+    const party = (typeof getActiveParty === 'function') ? getActiveParty().filter(function(m){ return m.id !== 'san' && (window.NOT_SPARRING_PARTNERS || []).indexOf(m.id) < 0; }) : [];
     if (!party.length) return html + '<div class="story-chip">No one is aboard to spar with yet.</div></div>';
     return html + party.map(function(m){
       return '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid rgba(196,163,90,.14);"><span><strong>' + esc(m.name) + '</strong> <span style="font-size:.78rem;opacity:.75;">' + esc(m.role || '') + '</span></span>' +
