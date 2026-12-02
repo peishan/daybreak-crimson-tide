@@ -250,6 +250,7 @@ const PRECACHE_URLS = [
   './scripts/arc3-sparring-and-ambush.js',
   './scripts/horizon-engine-upgrades.js',
   './scripts/quest-board-lock.js',
+  './scripts/contract-variety.js',
   './scripts/splash-defer.js',
   './scripts/crimson-horizon-music.js',
   './scripts/fair-tide-mood.js',

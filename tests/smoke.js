@@ -125,6 +125,19 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     return o;
   });
   check('a harbour fight can be a group of enemies', !grp.ERROR && grp.units >= 2 && grp.strip === grp.units && grp.targeted && grp.resolved && grp.stripGone, JSON.stringify(grp));
+  // 3a3. Tavern contracts: new kinds appear, and the board keeps its mix
+  const board = await page.evaluate(() => {
+    const o = {};
+    try {
+      const keep = game.activeQuests; game.activeQuests = []; refreshQuests();
+      const kinds = {}; game.activeQuests.forEach(q => { const k = q.type === 'variety' ? 'v:' + q.vtype : q.type; kinds[k] = (kinds[k] || 0) + 1; });
+      o.kinds = kinds; o.size = game.activeQuests.length;
+      const v = game.activeQuests.find(q => q.type === 'variety'); const c0 = v && v.c; if (v) window.contractVarietyBump(v.vtype, 1, v.good); o.bumped = !!v && (v.c > c0 || !game.activeQuests.includes(v));
+      game.activeQuests = keep || [];
+    } catch (e) { o.ERROR = e.message; }
+    return o;
+  });
+  check('the quest board offers the new contract kinds', !board.ERROR && Object.keys(board.kinds || {}).filter(k => k.indexOf('v:') === 0).length >= 2 && board.bumped, JSON.stringify(board));
 
   // 3b. new comfort features: difficulty scaling, snapshots, the recap
   const feat = await page.evaluate(async () => {
