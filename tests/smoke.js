@@ -106,6 +106,20 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('chapter pacing: 3 per sail, 10 per real day', !pace.ERROR && JSON.stringify(pace.fresh) === '[3,false]' && JSON.stringify(pace.sailCap) === '[0,true,true]' && JSON.stringify(pace.newSail) === '[3,false]' && JSON.stringify(pace.realCap) === '[0,true,true,false]' && JSON.stringify(pace.sailAgain) === '[true,true]' && pace.nearCap === 2 && JSON.stringify(pace.newRealDay) === '[false,3]', JSON.stringify(pace));
 
+  // 3a3. Tavern contracts: new kinds appear, and the board keeps its mix
+  const board = await page.evaluate(() => {
+    const o = {};
+    try {
+      const keep = game.activeQuests; game.activeQuests = []; refreshQuests();
+      const kinds = {}; game.activeQuests.forEach(q => { const k = q.type === 'variety' ? 'v:' + q.vtype : q.type; kinds[k] = (kinds[k] || 0) + 1; });
+      o.kinds = kinds; o.size = game.activeQuests.length;
+      const v = game.activeQuests.find(q => q.type === 'variety'); const c0 = v && v.c; if (v) window.contractVarietyBump(v.vtype, 1, v.good); o.bumped = !!v && (v.c > c0 || !game.activeQuests.includes(v));
+      game.activeQuests = keep || [];
+    } catch (e) { o.ERROR = e.message; }
+    return o;
+  });
+  check('the quest board offers the new contract kinds', !board.ERROR && Object.keys(board.kinds || {}).filter(k => k.indexOf('v:') === 0).length >= 2 && board.bumped, JSON.stringify(board));
+
   // 3b. new comfort features: difficulty scaling, snapshots, the recap
   const feat = await page.evaluate(async () => {
     const o = {};
