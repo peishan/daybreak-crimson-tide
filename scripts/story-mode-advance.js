@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V728 · Arc XXXV The Garden Behind the Walls (contract variety)';
+window.__CT_BUILD__='V729 · Arc XXXV The Garden Behind the Walls (enemy groups)';

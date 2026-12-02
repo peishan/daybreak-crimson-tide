@@ -106,6 +106,25 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('chapter pacing: 3 per sail, 10 per real day', !pace.ERROR && JSON.stringify(pace.fresh) === '[3,false]' && JSON.stringify(pace.sailCap) === '[0,true,true]' && JSON.stringify(pace.newSail) === '[3,false]' && JSON.stringify(pace.realCap) === '[0,true,true,false]' && JSON.stringify(pace.sailAgain) === '[true,true]' && pace.nearCap === 2 && JSON.stringify(pace.newRealDay) === '[false,3]', JSON.stringify(pace));
 
+  // 3a4. enemy groups: a harbour fight can arrive as several enemies; targeting, drop-out and a single payout work
+  const grp = await page.evaluate(async () => {
+    const o = {}; const sleep = ms => new Promise(r => setTimeout(r, ms));
+    try {
+      const port = PORTS.find(p => p.harbor && p.harbor.length >= 2) || PORTS[0], key = port.harbor[0];
+      game.groupFights = true; game.autoBattle = false; game.inCombat = false; game.combatResolved = true;
+      const real = Math.random; let first = true; Math.random = () => { if (first) { first = false; return 0.05; } return real(); };
+      startCombat({ kind: 'harbor', key, portId: port.id, enemy: scaledEnemyForExplore(key, 'harbor') });
+      Math.random = real;
+      const g = game.combatGroup; o.units = g ? g.units.length : 0; o.strip = document.querySelectorAll('#ctEnemyGroup button').length;
+      if (g) { window.combatTargetEnemy(g.units.length - 1); o.targeted = game.combatEnemy.name === g.units[g.units.length - 1].enemy.name; }
+      let steps = 0;
+      while (game.inCombat && !game.combatResolved && steps++ < 300) { const P = getCrimsonCombatParty().filter(m => partyHpOf(m) > 0); if (!P[game.combatTurn]) { renderCombat(); continue; } combatAction('ATTACK'); await sleep(5); }
+      o.resolved = !!game.combatResolved; o.stripGone = !document.getElementById('ctEnemyGroup');
+      game.inCombat = false; game.combatResolved = true; try { closeModal(); } catch (e) {}
+    } catch (e) { o.ERROR = e.message; }
+    return o;
+  });
+  check('a harbour fight can be a group of enemies', !grp.ERROR && grp.units >= 2 && grp.strip === grp.units && grp.targeted && grp.resolved && grp.stripGone, JSON.stringify(grp));
   // 3a3. Tavern contracts: new kinds appear, and the board keeps its mix
   const board = await page.evaluate(() => {
     const o = {};
