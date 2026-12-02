@@ -149,6 +149,12 @@
     const im = await getIntros(), dflt = Number((config.player && config.player.introSeconds) || 3);
     ep.clips.forEach(function(c, i){ if (!c.src) { c.src = conventionPath(ep.number, i + 1); c._alt = conventionPath(ep.number, i + 1, 2); }   // _alt: a two-digit name (ep001/01.mp4) is tried once if the three-digit file is not there
        c.intros = normIntros(c.intros || im[c.id], dflt); });
+    // clips with no estimate share what is left of the episode's expected runtime, so the timeline is close before the real durations are read
+    if (Number(ep.expectedRuntime) > 0) {
+      const blank = ep.clips.filter(function(c){ return !(Number(c.estimate) > 0) && !(typeof c.duration === 'number' && c.duration > 0); });
+      const known = ep.clips.reduce(function(a, c){ return a + (Number(c.estimate) > 0 ? Number(c.estimate) : (typeof c.duration === 'number' && c.duration > 0 ? c.duration : 0)); }, 0);
+      if (blank.length && ep.expectedRuntime > known) blank.forEach(function(c){ c.estimate = (ep.expectedRuntime - known) / blank.length; });
+    }
     ep.status = ep.status || { production: 'planned', approval: 'pending' };
     return ep;
   }

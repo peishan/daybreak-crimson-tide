@@ -25,7 +25,7 @@ for (const ep of reg.episodes) {
       lines.push('  ' + c.id + '  ' + dur.toFixed(2) + ' s' + (audio ? '' : '  (no audio track)') + off + '  ' + c.title);
     } catch (e) { bad++; lines.push('  ' + c.id + '  NOT PLAYABLE  ' + c.title); }
   });
-  console.log('Episode ' + String(ep.number).padStart(3, '0') + ' · ' + ep.title + ': ' + found + ' of ' + ep.clips.length + ' files found' + (found ? ', runtime ' + total.toFixed(2) + ' s' : '') + (est ? ' (expected about ' + est.toFixed(2) + ' s)' : ''));
+  console.log('Episode ' + String(ep.number).padStart(3, '0') + ' · ' + ep.title + ': ' + found + ' of ' + ep.clips.length + ' files found' + (found ? ', runtime ' + total.toFixed(2) + ' s' : '') + ((ep.expectedRuntime || est) ? ' (expected about ' + Number(ep.expectedRuntime || est).toFixed(2) + ' s)' : ''));
   lines.forEach(l => console.log(l));
 }
 process.exit(bad ? 1 : 0);
