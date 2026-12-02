@@ -795,6 +795,7 @@
     if (!window.canTrainToday()) { toast('🗡️ Already trained today. Come back tomorrow.'); return; }
     const partner = (typeof ALL_PARTY!=='undefined') ? ALL_PARTY.find(m=>m.id===partnerId) : null;
     if (!partner) { toast('That crew member isn\'t available to spar.'); return; }
+    if ((window.NOT_SPARRING_PARTNERS||[]).includes(partnerId)) { toast('Not a sparring partner. Pick someone else.'); return; }
     // Locks the moment the bout starts, win or lose — one attempt per
     // day, matching the free-rest-site convention. This assignment was
     // missing entirely before: trainingState().lastDay was declared but
@@ -841,7 +842,7 @@
     if (!canTrain) {
       html += '<div class="story-chip">Already trained today. Come back tomorrow.</div>';
     } else {
-      const party = (typeof getActiveParty==='function') ? getActiveParty().filter(m=>m.id!=='san') : [];
+      const party = (typeof getActiveParty==='function') ? getActiveParty().filter(m=>m.id!=='san' && !(window.NOT_SPARRING_PARTNERS||[]).includes(m.id)) : [];
       if (!party.length) {
         html += '<div class="story-chip">No one\'s available to spar with yet.</div>';
       } else {
