@@ -2461,12 +2461,239 @@
       "arc": 4,
       "arcTitle": "The Gathering Tide",
       "title": "The Gathering Tide",
+      "revision": 2,
+      "aspectRatio": "16:9",
+      "description": "Arc IV: The Gathering Tide, chapters 9 to 21. In production; the synopsis will be supplied.",
+      "chapters": [
+        {
+          "arc": 4,
+          "chapter": 9,
+          "title": "The Doctor on Shore"
+        },
+        {
+          "arc": 4,
+          "chapter": 10,
+          "title": "The Diviner’s Path"
+        },
+        {
+          "arc": 4,
+          "chapter": 11,
+          "title": "Two Who Choose Each Other"
+        },
+        {
+          "arc": 4,
+          "chapter": 12,
+          "title": "A Better Offer"
+        },
+        {
+          "arc": 4,
+          "chapter": 13,
+          "title": "The First Mate’s Answer"
+        },
+        {
+          "arc": 4,
+          "chapter": 14,
+          "title": "The Night Raid"
+        },
+        {
+          "arc": 4,
+          "chapter": 15,
+          "title": "Stand With Who’s Right"
+        },
+        {
+          "arc": 4,
+          "chapter": 16,
+          "title": "The Tide Gathers"
+        },
+        {
+          "arc": 4,
+          "chapter": 17,
+          "title": "What We Recognise"
+        },
+        {
+          "arc": 4,
+          "chapter": 18,
+          "title": "The Port Becomes Ours"
+        },
+        {
+          "arc": 4,
+          "chapter": 19,
+          "title": "The Rivals Return"
+        },
+        {
+          "arc": 4,
+          "chapter": 20,
+          "title": "A Crew Worth Following"
+        },
+        {
+          "arc": 4,
+          "chapter": 21,
+          "title": "Beyond the Next Horizon"
+        }
+      ],
+      "plannedClips": 16,
+      "expectedRuntime": 212.5,
+      "previousEpisode": 15,
+      "nextEpisode": 17,
+      "opening": {
+        "lines": [
+          "Some offers come with gold.",
+          "Others come with promises.",
+          "But loyalty isn’t for sale."
+        ],
+        "seconds": 6
+      },
+      "continuityNotes": [
+        "San watches Joel’s conversation with Jeff from afar but does not hear his offensive remark. Joel chooses the Crimson Tide freely.",
+        "Robin and Jeff each rebuild independently; neither rival is permanently captured yet.",
+        "Keep the existing sea-voyage interception mechanics. Renn, Joel’s magical tattoo and Aegis belong to Arc V and are not shown.",
+        "Keep the original animated-series Crimson Tide emblem.",
+        "Production choices: clip 005 uses the revised Wizstar version if available; clip 013 uses the trimmed 7.5 s version, which removes Gemini’s unintended San and Joel scene.",
+        "The clip-to-chapter mapping is not fixed."
+      ],
+      "thumbnail": "assets/comics/arc4/ch16-the-tide-gathers.webp",
+      "status": {
+        "production": "in_production",
+        "label": "coming soon",
+        "approval": "pending",
+        "note": "Implemented: 16 clips, opening theme, closing card and the EP017 preview. The sixteen MP4 files are not in the repo yet, so nothing is verified and the episode is not marked complete or released. Upload 001.mp4 to 016.mp4 (005 the revised Wizstar version; 013 the trimmed 7.5 s version) and run node tests/verify-series-media.js 16. Per-clip durations and platforms were not supplied; the real runtime (about 212.5 s expected) comes from the files. The closing screen appears only when every clip is present."
+      },
+      "ending": {
+        "art": "",
+        "screen": {
+          "kind": "episode",
+          "stanzas": [
+            [
+              "Loyalty cannot be bought."
+            ],
+            [
+              "It is earned, chosen and worth protecting."
+            ]
+          ],
+          "closing": [
+            "Same crew. A brighter tomorrow."
+          ],
+          "epLine": "EPISODE 016 · THE GATHERING TIDE",
+          "tbc": "TO BE CONTINUED",
+          "nextLabel": "Next episode",
+          "next": "EP017 — Bonded by the Tide",
+          "nextQuote": "Some bonds run deeper than blood. Some are written in magic."
+        }
+      },
+      "clips": [
+        {
+          "id": "016-01",
+          "title": "Recovery on Shore",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "016-02",
+          "title": "The Diviner’s Path",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "016-03",
+          "title": "A Better Offer",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "016-04",
+          "title": "The First Mate’s Answer",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "016-05",
+          "title": "Shadows on the Shore",
+          "duration": null,
+          "version": 1,
+          "note": "Use the revised Wizstar version if available.",
+          "platform": "Wizstar"
+        },
+        {
+          "id": "016-06",
+          "title": "Joel Stands His Ground",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "016-07",
+          "title": "Hold the Line",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "016-08",
+          "title": "This Isn’t Over",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "016-09",
+          "title": "After the Raid",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "016-10",
+          "title": "A Genuine Opportunity",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "016-11",
+          "title": "What Matters Most",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "016-12",
+          "title": "Stand With Who’s Right",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "016-13",
+          "title": "The Port Becomes Ours",
+          "duration": null,
+          "version": 1,
+          "estimate": 7.5,
+          "note": "Trimmed 7.5 s version: removes Gemini’s unintended San and Joel scene."
+        },
+        {
+          "id": "016-14",
+          "title": "An Unfinished Threat",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "016-15",
+          "title": "A Crew Worth Following",
+          "duration": null,
+          "version": 1
+        },
+        {
+          "id": "016-16",
+          "title": "Beyond the Next Horizon",
+          "duration": null,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "number": 17,
+      "arc": 4,
+      "arcTitle": "The Gathering Tide",
+      "title": "Bonded by the Tide",
       "workingTitle": true,
       "revision": 1,
-      "description": "Arc IV: The Gathering Tide. Coming soon. Some offers come with gold. Others come with promises. But loyalty isn’t for sale.",
+      "description": "Coming soon. Some bonds run deeper than blood. Some are written in magic.",
       "chapters": [],
       "thumbnail": "",
-      "previousEpisode": 15,
+      "previousEpisode": 16,
       "status": {
         "production": "planned",
         "label": "coming soon",
