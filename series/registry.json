@@ -1374,9 +1374,9 @@
       "thumbnail": "",
       "thumbnailNote": "To be supplied or chosen from completed EP011 artwork. Do not use unrelated artwork permanently.",
       "status": {
-        "production": "in_production",
+        "production": "ready",
         "approval": "approved",
-        "note": "Reported complete and approved by the creator (15 clips, 43 artwork assets, adjusted estimate about 207 s). Clips 001 to 008 are uploaded and checked (115.55 s, 1280x720, audio on every clip); 009 to 015 are not in the repo yet, including the approved trimmed clip 013 (upload EP011_013_trimmed.mp4 as 013.mp4, about 12.06 s). Clip 003 has about 0.7 s of black (4.3 s to 5.0 s), possibly an intentional fade; worth a look. Not marked released until all fifteen pass (node tests/verify-series-media.js 11)."
+        "note": "All fifteen files verified (207.97 s, 1280x720, audio on every clip, levels about -19 to -24 LUFS, plays through to the closing screen). Clip 013 is the approved trimmed version (12.06 s). Clip 003 has about 0.7 s of black (4.3 s to 5.0 s), possibly an intentional fade."
       },
       "ending": {
         "art": "",
@@ -1637,7 +1637,7 @@
         "production": "in_production",
         "label": "coming soon",
         "approval": "pending",
-        "note": "Registered: 14 clips, 40 artwork assets, original plan 3:05 (185 s). No video files are in the repo yet, so nothing is verified and the episode is not finalised. Upload 001.mp4 to 014.mp4 and run node tests/verify-series-media.js 12 for the real runtime. Approved trims or production changes will be recorded here. Finalise only after verification corrections are resolved and approval is given."
+        "note": "Registered: 14 clips, 40 artwork assets, original plan 3:05 (185 s). Clips 001 to 008 are uploaded (105.46 s); 009 to 014 are not in the repo yet. Not finalised: upload the rest and run node tests/verify-series-media.js 12, record any approved trims here, and finalise only after verification corrections are resolved and approval is given."
       },
       "ending": {
         "art": ""
@@ -2198,18 +2198,280 @@
     {
       "number": 15,
       "arc": 4,
-      "title": "Pending",
+      "arcTitle": "The Gathering Tide",
+      "title": "A Port Between Horizons",
+      "revision": 2,
+      "aspectRatio": "16:9",
+      "description": "San reunites with Joel and Soel before the Crimson Tide reaches Fair Tide, the harbour that becomes the crew’s home port. The crew discovers the harbour's potential and begins to help its restoration, and meets new allies: Iris and her white fox Ash, then KW Liang and his white rabbit Snowball, who widen the crew’s scouting and navigation. Then Robin of R&C, who sees the Crimson Tide’s commercial and magical potential, tries to take its ship and crew by coercion. San refuses. After a frost-bound retreat, San’s golden light and Mezstorm’s blue lightning break Robin’s bindings in a second confrontation. Robin retreats, still an open threat, and the episode ends with San and Joel overlooking Fair Tide.",
+      "chapters": [
+        {
+          "arc": 4,
+          "chapter": 1,
+          "title": "A Port Between Horizons"
+        },
+        {
+          "arc": 4,
+          "chapter": 2,
+          "title": "New Faces, Old Familiarity"
+        },
+        {
+          "arc": 4,
+          "chapter": 3,
+          "title": "The Scout and the Fox"
+        },
+        {
+          "arc": 4,
+          "chapter": 4,
+          "title": "The Rabbit at the Lookout"
+        },
+        {
+          "arc": 4,
+          "chapter": 5,
+          "title": "A Familiar Kind of Trouble"
+        },
+        {
+          "arc": 4,
+          "chapter": 6,
+          "title": "The Ship Worth Taking"
+        },
+        {
+          "arc": 4,
+          "chapter": 7,
+          "title": "Terms of Capture"
+        },
+        {
+          "arc": 4,
+          "chapter": 8,
+          "title": "The Contract"
+        }
+      ],
+      "acts": [
+        {
+          "act": "I",
+          "title": "A New Home Port",
+          "clips": "001-006",
+          "seconds": 70
+        },
+        {
+          "act": "II",
+          "title": "New Allies",
+          "clips": "007-008",
+          "seconds": 30
+        },
+        {
+          "act": "III",
+          "title": "The Contract",
+          "clips": "009-015",
+          "seconds": 100
+        }
+      ],
+      "plannedClips": 15,
+      "expectedRuntime": 200,
+      "platformCounts": {
+        "Wizstar": 10,
+        "Gemini": 5
+      },
+      "previousEpisode": 14,
+      "nextEpisode": 16,
+      "opening": {
+        "lines": [
+          "A place to rest.",
+          "A place to rebuild.",
+          "A place to begin again."
+        ],
+        "seconds": 6
+      },
+      "continuityNotes": [
+        "Source: Arc IV chapters 1 to 8. The clip-to-chapter mapping is not fixed; clips are grouped by act (I: 001-006, II: 007-008, III: 009-015).",
+        "San reunites with Joel and Soel before the Crimson Tide reaches Fair Tide, which is established as the crew’s future home port. Joel keeps his restored fuller wavy hair, clean-shaven, established costume; San and Joel are about the same height.",
+        "Iris with her white fox Ash, then KW Liang with his white rabbit Snowball, join and expand scouting and maritime navigation.",
+        "Robin of R&C (sunglasses, wavy dark hair, black-and-gold attire) tries to acquire the ship and crew by coercion, uses frost-based binding magic, and retreats at the end as an unresolved antagonist. Male Mezstorm stays masculine through the combat; San’s golden light and his blue lightning overcome the bindings.",
+        "Closing dialogue stays in the video: Joel: “We won today. But he’ll be back.” San: “Then we’ll be ready.”",
+        "Keep the existing animated-series Crimson Tide emblem; do not alter completed footage to add absent characters. Arc IV continues in EP016."
+      ],
+      "thumbnail": "assets/comics/arc4-cover-gathering-tide.webp",
+      "status": {
+        "production": "in_production",
+        "label": "coming soon",
+        "approval": "pending",
+        "note": "Implemented: 15 clips (10 Wizstar, 5 Gemini, 200 s), three acts, opening theme, closing card and EP016 preview. The fifteen MP4 files are not in the repo yet, so nothing is verified and the episode is not marked complete or released. Upload 001.mp4 to 015.mp4 and run node tests/verify-series-media.js 15; the closing screen appears only when every clip is present."
+      },
+      "ending": {
+        "art": "",
+        "screen": {
+          "kind": "episode",
+          "stanzas": [
+            [
+              "Every journey needs a place to return to."
+            ],
+            [
+              "And some places are worth fighting for."
+            ]
+          ],
+          "closing": [
+            "Same crew. A brighter tomorrow."
+          ],
+          "epLine": "EPISODE 015 · A PORT BETWEEN HORIZONS",
+          "tbc": "TO BE CONTINUED",
+          "nextLabel": "Next episode",
+          "next": "EP016 — The Gathering Tide",
+          "nextQuote": "Some offers come with gold. Others come with promises. But loyalty isn’t for sale."
+        }
+      },
+      "clips": [
+        {
+          "id": "015-01",
+          "title": "Returning to Crimson Tide",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "I",
+          "version": 1
+        },
+        {
+          "id": "015-02",
+          "title": "Your Hair’s Grown",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "I",
+          "version": 1
+        },
+        {
+          "id": "015-03",
+          "title": "A Port Between Horizons",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "I",
+          "version": 1
+        },
+        {
+          "id": "015-04",
+          "title": "A Place to Stay",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "I",
+          "version": 1
+        },
+        {
+          "id": "015-05",
+          "title": "A Port Full of Possibilities",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "I",
+          "version": 1
+        },
+        {
+          "id": "015-06",
+          "title": "Helping Fair Tide",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "I",
+          "version": 1
+        },
+        {
+          "id": "015-07",
+          "title": "The Scout and the Fox",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "II",
+          "version": 1
+        },
+        {
+          "id": "015-08",
+          "title": "The Rabbit at the Lookout",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "II",
+          "version": 1
+        },
+        {
+          "id": "015-09",
+          "title": "The Ship Worth Taking",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "III",
+          "version": 1
+        },
+        {
+          "id": "015-10",
+          "title": "Terms of Capture",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "III",
+          "version": 1
+        },
+        {
+          "id": "015-11",
+          "title": "Chains of Frost",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "III",
+          "version": 1
+        },
+        {
+          "id": "015-12",
+          "title": "Tactical Retreat",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "III",
+          "version": 1
+        },
+        {
+          "id": "015-13",
+          "title": "The Breaking",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "III",
+          "version": 1
+        },
+        {
+          "id": "015-14",
+          "title": "Debts Always Return",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "III",
+          "version": 1
+        },
+        {
+          "id": "015-15",
+          "title": "Then We’ll Be Ready",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "III",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "number": 16,
+      "arc": 4,
+      "arcTitle": "The Gathering Tide",
+      "title": "The Gathering Tide",
       "workingTitle": true,
       "revision": 1,
-      "description": "Coming soon.",
+      "description": "Arc IV: The Gathering Tide. Coming soon. Some offers come with gold. Others come with promises. But loyalty isn’t for sale.",
       "chapters": [],
       "thumbnail": "",
-      "previousEpisode": 14,
+      "previousEpisode": 15,
       "status": {
         "production": "planned",
         "label": "coming soon",
         "approval": "pending",
-        "note": "Placeholder. Continues after the conclusion of San’s family memory encounters; San reunites with Joel. Title, arc and story details are unconfirmed. No clips, durations or media are set."
+        "note": "Placeholder. No clips, durations or media are set."
       },
       "ending": {
         "art": ""

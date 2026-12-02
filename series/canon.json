@@ -105,7 +105,10 @@
     "Wren": "Short silver-white bob.",
     "Soel": "Grey-white coat, amber eyes, blue pendant. No tabby stripes.",
     "Senedra": "Established scout appearance with long dark hair.",
-    "Aldric": "Established animated knight appearance."
+    "Aldric": "Established animated knight appearance.",
+    "Robin": "Robin of R&C: sunglasses, wavy dark hair, black-and-gold attire. Uses frost-based binding magic. Unresolved antagonist.",
+    "Iris": "Scout who travels with her white fox, Ash.",
+    "KW Liang": "Navigator who travels with his white rabbit, Snowball."
   },
   "platforms": {
     "Wizstar R1": "Dialogue, romance, emotional scenes and combat",
@@ -118,7 +121,7 @@
     "The magical Bond is not discovered until Arc V.",
     "Not a science-fiction or technical investigation series. Repetitive game exposition, routine progression and lengthy research sequences may be condensed; original comic inconsistencies may be corrected and beneficial improvisations retained."
   ],
-  "shipEmblem": "Ivory crescent, compass star and two waves on crimson sails. No dragon emblem.",
+  "shipEmblem": "Ivory crescent, compass star and two waves on crimson sails. No dragon emblem. Keep the existing animated-series emblem in EP015; do not replace emblems in completed footage.",
   "voices": {
     "note": "Continuity references only. No audio is generated during integration; the embedded audio of approved clips is kept as is.",
     "San": {
