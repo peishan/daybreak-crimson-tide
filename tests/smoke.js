@@ -183,6 +183,24 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check("Renn's six Tidewind abilities work in battle and on the Sail screen", !renn.ERROR && renn.book && renn.reflected && renn.panel, JSON.stringify(renn));
 
+  // 3a7. Weapons are universal; San carries an arcane sword and Eliz a light crossbow; an older save's starter weapons are switched over
+  const gear = await page.evaluate(() => {
+    const o = {};
+    try {
+      const W = EQUIPMENT_CATALOG.filter(i => i.slot === 'weapon');
+      o.sanSword = gearCanEquip('san', W.find(i => i.id === 'flaming_longsword')) && gearCanEquip('san', W.find(i => i.id === 'arcane_blade_runesteel'));
+      o.bladesPersonal = !gearCanEquip('mezstorm', W.find(i => i.id === 'arcane_blade_runesteel'));
+      o.elizBolt = gearCanEquip('eliz', W.find(i => i.id === 'eliz_crossbow_harbor'));
+      game.equippedGear = game.equippedGear || {}; game.equippedGear.san = game.equippedGear.san || {}; game.equippedGear.eliz = game.equippedGear.eliz || {};
+      game.equippedGear.san.weapon = { name: 'Apprentice Staff', slot: 'weapon', family: 'san_focus', atk: 2, magic: 1, id: 'starter_san_weapon', tier: 1 };
+      game.equippedGear.eliz.weapon = { name: "Healer's Resolve", slot: 'weapon', family: 'mace', atk: 14, defense: 10, id: 'starter_eliz_weapon', tier: 1 };
+      seedCompleteStarterGear();
+      o.migrated = game.equippedGear.san.weapon.family === 'arcane_sword' && game.equippedGear.eliz.weapon.family === 'light_crossbow';
+    } catch (e) { o.ERROR = e.message; }
+    return o;
+  });
+  check("weapons are universal; San's arcane sword and Eliz's light crossbow (older saves migrate)", !gear.ERROR && gear.sanSword && gear.bladesPersonal && gear.elizBolt && gear.migrated, JSON.stringify(gear));
+
   // 3b. new comfort features: difficulty scaling, snapshots, the recap
   const feat = await page.evaluate(async () => {
     const o = {};
