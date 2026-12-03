@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V733 · Arc XXXV The Garden Behind the Walls (save slots, Joel and Zaki gear)';
+window.__CT_BUILD__='V734 · Arc XXXV The Garden Behind the Walls (series unlocks at level 50)';
