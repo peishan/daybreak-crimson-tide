@@ -2872,17 +2872,278 @@
       "arc": 5,
       "arcTitle": "The Bond",
       "title": "The Tide We Build",
+      "revision": 1,
+      "aspectRatio": "16:9",
+      "description": "Arc V: The Bond, chapters 10 to 24, and the finale of the arc. In production; the synopsis will be supplied.",
+      "chapters": [
+        {
+          "arc": 5,
+          "chapter": 10,
+          "title": "The Woman Behind the Counter"
+        },
+        {
+          "arc": 5,
+          "chapter": 11,
+          "title": "Something Joel Remembers"
+        },
+        {
+          "arc": 5,
+          "chapter": 12,
+          "title": "The Medical Box"
+        },
+        {
+          "arc": 5,
+          "chapter": 13,
+          "title": "Here, Now"
+        },
+        {
+          "arc": 5,
+          "chapter": 14,
+          "title": "A Port Worth Keeping"
+        },
+        {
+          "arc": 5,
+          "chapter": 15,
+          "title": "Gino’s Galley"
+        },
+        {
+          "arc": 5,
+          "chapter": 16,
+          "title": "Cloth and Cargo"
+        },
+        {
+          "arc": 5,
+          "chapter": 17,
+          "title": "The Supply Quarter"
+        },
+        {
+          "arc": 5,
+          "chapter": 18,
+          "title": "Imah"
+        },
+        {
+          "arc": 5,
+          "chapter": 19,
+          "title": "Nurul"
+        },
+        {
+          "arc": 5,
+          "chapter": 20,
+          "title": "Coffee Before the Storm"
+        },
+        {
+          "arc": 5,
+          "chapter": 21,
+          "title": "The Tinkerer"
+        },
+        {
+          "arc": 5,
+          "chapter": 22,
+          "title": "The People Jorvin Knows"
+        },
+        {
+          "arc": 5,
+          "chapter": 23,
+          "title": "Everyone Has a Place"
+        },
+        {
+          "arc": 5,
+          "chapter": 24,
+          "title": "The Tide We Build"
+        }
+      ],
+      "acts": [
+        {
+          "act": "I",
+          "title": "Friends from Another Life",
+          "clips": "001-004",
+          "seconds": 60
+        },
+        {
+          "act": "II",
+          "title": "Building Fair Tide",
+          "clips": "005-008",
+          "seconds": 45
+        },
+        {
+          "act": "III",
+          "title": "A Permanent Home",
+          "clips": "009-010",
+          "seconds": 25
+        }
+      ],
+      "plannedClips": 10,
+      "expectedRuntime": 130,
+      "platformCounts": {
+        "Wizstar": 6,
+        "Gemini": 4
+      },
+      "previousEpisode": 17,
+      "nextEpisode": 19,
+      "opening": {
+        "lines": [
+          "A ship brought them together.",
+          "A harbour would become their home."
+        ],
+        "seconds": 6
+      },
+      "continuityNotes": [
+        "Primary focus: Fair Tide’s development into a permanent settlement. Secondary: reconnecting with familiar people, new livelihoods, and the adoption of Crimson Tide’s canonical emblem.",
+        "The canonical main campaign emblem is adopted in clip 009 (the “009-C” beat). From then on the ship uses the original main campaign flag. Renn’s spectral dragon is a temporary magical manifestation, never the permanent emblem.",
+        "Fair Tide keeps its separate blue-and-gold anchor flag. Earlier episodes are not retroactively changed.",
+        "Aisy (Shadow Walker) is not Aisyah. Zul is a transporter; Lewis and Jonathan are travelling vendors.",
+        "Joel’s magical seal stays on his left pectoral, over his heart. Renn keeps his animation-exclusive youthful appearance. Dr AA: dark hair, rectangular spectacles, white medical coat, blue shirt.",
+        "Some Gemini clips (005, 006, 007, 010) may be replaced by 15-second Wizstar versions; the real runtime comes from the files."
+      ],
+      "thumbnail": "assets/comics/arc5-cover-the-bond.webp",
+      "status": {
+        "production": "in_production",
+        "label": "coming soon",
+        "approval": "pending",
+        "note": "Implemented: 10 clips (6 Wizstar, 4 Gemini, 130 s planned), three acts, chapters 10 to 24, opening theme, Arc V completion screen and the EP019 preview. The ten MP4 files are not in the repo yet, so nothing is verified and the episode is not marked complete or released. Upload 001.mp4 to 010.mp4 and run node tests/verify-series-media.js 18; the closing screen appears only when every clip is present."
+      },
+      "ending": {
+        "art": "",
+        "screen": {
+          "kind": "arc",
+          "kicker": "EPISODE 018 · THE TIDE WE BUILD",
+          "title": "END OF ARC V",
+          "subtitle": "THE BOND",
+          "stanzas": [
+            [
+              "They had found more than a harbour."
+            ],
+            [
+              "They had built somewhere to belong."
+            ]
+          ],
+          "closing": [
+            "Same crew. A brighter tomorrow."
+          ],
+          "nextLabel": "COMING NEXT",
+          "next": "ARC VI",
+          "nextSub": [
+            "EPISODE 019 — THE PRICE OF FREEDOM"
+          ],
+          "nextQuote": "Those who once commanded others must now face the consequences of their choices."
+        }
+      },
+      "clips": [
+        {
+          "id": "018-01",
+          "title": "A Familiar Face",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "I",
+          "version": 1
+        },
+        {
+          "id": "018-02",
+          "title": "Something Joel Remembers",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "I",
+          "version": 1,
+          "note": "Joel remembers working with Jovie in their former world. His memories remain incomplete."
+        },
+        {
+          "id": "018-03",
+          "title": "The Medical Box",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "I",
+          "version": 1,
+          "note": "Dr AA: dark hair, rectangular spectacles, white medical coat and blue shirt."
+        },
+        {
+          "id": "018-04",
+          "title": "Here, Now",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "I",
+          "version": 1
+        },
+        {
+          "id": "018-05",
+          "title": "A Port Worth Keeping",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "II",
+          "version": 1,
+          "note": "May be replaced by a 15-second Wizstar version."
+        },
+        {
+          "id": "018-06",
+          "title": "Skills of the Past",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "II",
+          "version": 1,
+          "note": "Gino (assistant cook), Wahyu (clothing and textiles), Dudin (military and expedition supplies). May be replaced by a 15-second Wizstar version."
+        },
+        {
+          "id": "018-07",
+          "title": "Familiar Faces",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "II",
+          "version": 1,
+          "note": "Imah (administration), Nurul (clerical and commercial work); Dre and her partner reconnect with San over coffee. May be replaced by a 15-second Wizstar version."
+        },
+        {
+          "id": "018-08",
+          "title": "The Tinkerer",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "II",
+          "version": 1,
+          "note": "Jorvin establishes himself as a mechanic and reveals connections to Aisy (a Shadow Walker), Zul (a transporter), and Lewis and Jonathan (travelling vendors). Aisy is not Aisyah."
+        },
+        {
+          "id": "018-09",
+          "title": "A Flag of Our Own",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "III",
+          "version": 1,
+          "note": "Renn presents Crimson Tide’s canonical emblem; the original main campaign flag is used for the ship from this point. His spectral dragon is a temporary magical manifestation and is not the emblem. Fair Tide keeps its separate blue-and-gold anchor flag."
+        },
+        {
+          "id": "018-10",
+          "title": "The Tide We Build",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "III",
+          "version": 1,
+          "note": "May be replaced by a 15-second Wizstar version."
+        }
+      ]
+    },
+    {
+      "number": 19,
+      "arc": 6,
+      "title": "The Price of Freedom",
       "workingTitle": true,
       "revision": 1,
-      "description": "Coming soon. A ship brought them together. A harbour would become their home.",
+      "description": "Coming soon.",
       "chapters": [],
       "thumbnail": "",
-      "previousEpisode": 17,
+      "previousEpisode": 18,
       "status": {
         "production": "planned",
         "label": "coming soon",
         "approval": "pending",
-        "note": "Placeholder. The canonical emblem reveal is reserved for this episode. No clips, durations or media are set."
+        "note": "Placeholder. Arc VI, not playable: no clips, durations or media are set until its implementation and assets are ready."
       },
       "ending": {
         "art": ""
