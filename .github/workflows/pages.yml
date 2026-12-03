@@ -3,6 +3,7 @@ name: Deploy static site to Pages
 on:
   push:
     branches: [ main ]   # change if your default branch is different
+  workflow_dispatch:      # lets a failed deploy be re-run from the Actions tab
 
 permissions:
   contents: write
