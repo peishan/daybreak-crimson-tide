@@ -432,10 +432,15 @@
     function finish(){
       state = 'ended'; playing = false; virtual = null; setPlayUi(); stage.classList.remove('buffering');
       const sc = ep.ending && ep.ending.screen ? ep.ending.screen : null;
-      saveProgress(ep.number, { t: total, clip: n - 1, off: 0, done: true, rev: ep.revision || 1, ts: Date.now() });
-      drawList();
-      if (sc) allClipsReal(function(ok){ if (destroyed || state !== 'ended') return; if (!ok) { standardEnding(); return; } arcEnding(sc); });
-      else standardEnding();
+      // An episode counts as watched only when every clip is really there: playing the clips that exist does not complete an episode that has gaps.
+      allClipsReal(function(ok){
+        if (destroyed) return;
+        if (ok) saveProgress(ep.number, { t: total, clip: n - 1, off: 0, done: true, rev: ep.revision || 1, ts: Date.now() });
+        else saveProgress(ep.number, null);
+        drawList();
+        if (state !== 'ended') return;
+        if (sc && ok) arcEnding(sc); else standardEnding(ok);
+      });
     }
     // true only when every clip's file is really there (a clip that never played, or was skipped by a seek, is checked with a one-byte request)
     function allClipsReal(cb){
@@ -467,7 +472,7 @@
         }, 2000);
       }
     }
-    function standardEnding(){
+    function standardEnding(complete){
       const art = ep.ending && ep.ending.art;
       if (art) { el.end.style.backgroundImage = 'url(' + art + ')'; el.end.style.backgroundSize = 'cover'; }
       showOver(el.end);                                                // the tagline over the held final frame
@@ -478,7 +483,7 @@
           if (destroyed || state !== 'ended') return;
           hideOver(el.end);
           const nextEp = (registry.episodes || []).filter(function(e){ return e.number > ep.number && ((e.clips && e.clips.length) || e.file); }).sort(function(a, b){ return a.number - b.number; })[0];
-          el.endPanel.innerHTML = (ep.ending && ep.ending.heading ? '<div class="sr-arcdone">' + esc(ep.ending.heading) + '</div>' : '') + '<h2>Episode ' + pad3(ep.number) + ' · ' + esc(ep.title) + '</h2><div class="row">' +
+          el.endPanel.innerHTML = (ep.ending && ep.ending.heading ? '<div class="sr-arcdone">' + esc(ep.ending.heading) + '</div>' : '') + '<h2>Episode ' + pad3(ep.number) + ' · ' + esc(ep.title) + '</h2>' + (complete === false ? '<p style="opacity:.8;margin:0 0 10px;">Some clips are not available yet, so this episode is not complete.</p>' : '') + '<div class="row">' +
             (nextEp ? '<a class="sr-btn" href="#/ep/' + nextEp.number + '">▶ Next episode</a>' : '') +
             '<button class="sr-btn ghost" id="srReplay" type="button">↻ Replay</button><a class="sr-btn ghost" href="#">☰ All episodes</a></div>';
           showOver(el.endPanel);

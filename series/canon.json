@@ -106,16 +106,18 @@
     "Soel": "Grey-white coat, amber eyes, blue pendant. No tabby stripes.",
     "Senedra": "Established scout appearance with long dark hair.",
     "Aldric": "Established animated knight appearance.",
-    "Robin": "Robin of R&C: sunglasses, wavy dark hair, black-and-gold attire. Uses frost-based binding magic. Unresolved antagonist.",
+    "Robin": "Robin of R&C: youthful Veyren appearance, sunglasses, wavy dark hair, recognisable black-and-gold attire. Frost-based binding magic. Childish, sarcastic, believes everyone is replaceable. Punished by loss of wealth, ships, workers and status. His 20-day community service and departure are reserved for EP020.",
     "Iris": "Scout who travels with her white fox, Ash.",
     "KW Liang": "Navigator who travels with his white rabbit, Snowball.",
     "Joel tattoo": "Circular arcane seal over his left pectoral: charcoal-grey when dormant, amber-orange when activated. Appears in EP017 clip 006.",
-    "Renn": "Animation-exclusive youthful appearance. Voice reference RN01.",
+    "Renn": "Animation-exclusive youthful appearance with spectacles. Voice reference RN01. Arcane maritime trickster: wind manipulation, spell reversal, harmless magical distortion, illusions and magical unbinding.",
     "Jovie": "Established EP018 appearance (reference to be confirmed from the footage). Retains medical knowledge from her former world; joins the Fair Tide clinic.",
     "Dr AA": "Dark hair, rectangular spectacles, white medical coat and blue shirt.",
     "Jorvin": "Fair Tide mechanic. Knows Aisy, Zul, Lewis and Jonathan from before. Appearance to be confirmed from the footage.",
     "Aisy": "A Shadow Walker. Not Aisyah: do not confuse the two. Mentioned in EP018 clip 008.",
-    "Zul, Lewis, Jonathan": "Zul is a transporter; Lewis and Jonathan are travelling vendors. Mentioned in EP018 clip 008."
+    "Zul, Lewis, Jonathan": "Zul is a transporter; Lewis and Jonathan are travelling vendors. Mentioned in EP018 clip 008.",
+    "Jeff": "Entitled, demanding and obsessed with authority. Heavier appearance (a consequence of Veyren’s karmic system, never explained on screen) through EP019 clips 001–010; stress-aged appearance after the rice confrontation. Voice profile unchanged. Permanent community service is not revealed in EP019.",
+    "Joel smartphone": "Joel’s old smartphone is functional but disconnected: no service, no new notifications or messages from the former world (EP019 clip 015)."
   },
   "platforms": {
     "Wizstar R1": "Dialogue, romance, emotional scenes and combat",
@@ -126,7 +128,8 @@
     "The game and comics are narrative foundations, not compulsory frame-by-frame storyboards. The adaptation may expand romance and emotion, improve dialogue, expand action, combine repetitive scenes, condense gameplay and technical exposition, correct older artwork and add original scenes that strengthen established development.",
     "Preserve major story events, relationships and long-term continuity. No unrelated science-fiction presentation; no change to the underlying game canon.",
     "The magical Bond is not discovered until Arc V.",
-    "Not a science-fiction or technical investigation series. Repetitive game exposition, routine progression and lengthy research sequences may be condensed; original comic inconsistencies may be corrected and beneficial improvisations retained."
+    "Not a science-fiction or technical investigation series. Repetitive game exposition, routine progression and lengthy research sequences may be condensed; original comic inconsistencies may be corrected and beneficial improvisations retained.",
+    "Animated combat preferences, not equipment restrictions: San uses swordsmanship with her magic; Joel can fight and raise protective barriers without always carrying a shield; Eliz may use a magical crossbow. The game’s flexible weapon equipment system is unchanged."
   ],
   "shipEmblem": "Ivory crescent, compass star and two waves on crimson sails. No dragon emblem. The original animated-series emblem stays in earlier episodes (not retroactively changed). EP018 clip 009 introduces the canonical main campaign emblem; from there the ship uses the original main campaign flag. Renn’s spectral dragon is only a temporary magical manifestation. Fair Tide keeps its separate blue-and-gold anchor flag.",
   "voices": {
