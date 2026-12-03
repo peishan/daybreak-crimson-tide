@@ -237,6 +237,23 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('the animated series unlocks at level 50 and not before', !sg.ERROR && sg.at49 === false && sg.at50 === true, JSON.stringify(sg));
 
+  // 3a10. the Guide teaches the Shipyard once Zaki has joined, and tips the animated series at level 50
+  const tip = await page.evaluate(() => {
+    const o = {};
+    try {
+      const keep = { xp: game.xpTotal, tier: game.shipTier, zaki: game.foundCompanions && game.foundCompanions.zaki, shown: game.seriesTipShown };
+      const was = typeof gameSessionActive !== 'undefined' ? gameSessionActive : false;
+      gameSessionActive = true; game.foundCompanions = game.foundCompanions || {};
+      game.shipTier = 0; o.sloopCap = getShipFieldCap(); game.shipTier = 2; o.galleonCap = getShipFieldCap();
+      game.shipTier = keep.tier;
+      game.seriesTipShown = false; game.xpTotal = xpForLevel(49); window.checkSeriesTip(); o.early = game.seriesTipShown;
+      game.xpTotal = xpForLevel(50); window.checkSeriesTip(); o.at50 = game.seriesTipShown;
+      game.xpTotal = keep.xp; game.seriesTipShown = keep.shown; gameSessionActive = was;
+    } catch (e) { o.ERROR = e.message; }
+    return o;
+  });
+  check('the Guide shipyard step matches the hull (galleon fields six) and the series tip fires at level 50 only', !tip.ERROR && tip.sloopCap === 4 && tip.galleonCap === 6 && tip.early === false && tip.at50 === true, JSON.stringify(tip));
+
   // 3b. new comfort features: difficulty scaling, snapshots, the recap
   const feat = await page.evaluate(async () => {
     const o = {};

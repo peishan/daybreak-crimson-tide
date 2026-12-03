@@ -4,7 +4,7 @@
 // NOTE: this does NOT cover runtime-cached assets like portraits/comics/
 // audio (see below) — those now self-update via stale-while-revalidate,
 // so swapping a portrait file no longer requires a version bump at all.
-const CACHE_VERSION = 'crimson-tide-v512';
+const CACHE_VERSION = 'crimson-tide-v513';
 const PRECACHE = `${CACHE_VERSION}-precache`;
 // BUG FIX (San's report — "images loading very slowly with this
 // refresh"): RUNTIME used to be derived from CACHE_VERSION too
@@ -187,6 +187,7 @@ const PRECACHE_URLS = [
   './scripts/joel-shield-wall.js',
   './scripts/save-slots.js',
   './scripts/series-gate.js',
+  './scripts/series-tip.js',
   './scripts/spar-rules.js',
   './scripts/bestiary-choices.js',
   './scripts/soel-away.js',
