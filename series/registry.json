@@ -3435,18 +3435,282 @@
     {
       "number": 20,
       "arc": 6,
+      "arcTitle": "The Price of Freedom",
       "title": "The Last Excuse",
+      "revision": 1,
+      "aspectRatio": "16:9",
+      "description": "Arc VI, chapters 9 to 16. Robin and Jeff meet very different endings, and the people they once ruled build their own futures. In production; the synopsis will be supplied.",
+      "chapters": [
+        {
+          "arc": 6,
+          "chapter": 9,
+          "title": "The Crew That Chose Us"
+        },
+        {
+          "arc": 6,
+          "chapter": 10,
+          "title": "The First Voyage"
+        },
+        {
+          "arc": 6,
+          "chapter": 11,
+          "title": "Something in the Cargo"
+        },
+        {
+          "arc": 6,
+          "chapter": 12,
+          "title": "The Price of a Ship"
+        },
+        {
+          "arc": 6,
+          "chapter": 13,
+          "title": "The People Who Left"
+        },
+        {
+          "arc": 6,
+          "chapter": 14,
+          "title": "The People Who Stayed"
+        },
+        {
+          "arc": 6,
+          "chapter": 15,
+          "title": "Robin’s Last Day"
+        },
+        {
+          "arc": 6,
+          "chapter": 16,
+          "title": "Jeff’s Last Excuse"
+        }
+      ],
+      "acts": [
+        {
+          "act": "I",
+          "title": "A Future of Their Own",
+          "clips": "001-003",
+          "seconds": 40
+        },
+        {
+          "act": "II",
+          "title": "The Responsibilities of Authority",
+          "clips": "004-005",
+          "seconds": 30
+        },
+        {
+          "act": "III",
+          "title": "Freedom Means Choice",
+          "clips": "006-007",
+          "seconds": 25
+        },
+        {
+          "act": "IV",
+          "title": "Two Different Endings",
+          "clips": "008-011",
+          "seconds": 55
+        },
+        {
+          "act": "V",
+          "title": "Moving Forward",
+          "clips": "012",
+          "seconds": 10
+        }
+      ],
+      "plannedClips": 12,
+      "expectedRuntime": 160,
+      "platformCounts": {
+        "Wizstar": 8,
+        "Gemini": 4
+      },
+      "previousEpisode": 19,
+      "nextEpisode": 21,
+      "opening": {
+        "lines": [
+          "Everyone was given another chance.",
+          "Not everyone chose to change."
+        ],
+        "seconds": 6
+      },
+      "continuityNotes": [
+        "Themes: freedom, accountability and the consequences of personal choices; community independence, shared responsibility and the start of arcane research. Not the finale of Arc VI: do not trigger Arc VI completion. EP021 concludes Arc VI and prepares Arc VII (The Farseer).",
+        "Veyren offers opportunities and does not decide anyone’s morals. San and Joel choose cooperation, family, friendship and community; Robin and Jeff choose greed and try to rebuild their authority. San and Joel are not infallible leaders: their success depends on the skills of others. Do not explain the karmic system; no new game mechanics from it.",
+        "Robin keeps his youthful Veyren appearance; he loses wealth, vessels, workers and status. His 20-day service is done, and working under someone else’s authority ends his animated storyline with no repentance or reconciliation required.",
+        "Jeff stays heavyset with a visibly stress-aged look (from EP019). Personality and original JF01 voice unchanged. His community service is permanent.",
+        "Animated maritime canon: ship wheels are double-sided and a helmsman may stand on either side (Crimson Tide, Fair Tide’s commercial fleet, other Veyren vessels). Natural hands and consistent wheel rotation. Not a continuity error; do not regenerate earlier footage for it.",
+        "Fair Tide’s refitted commercial vessels may keep blue-and-gold hulls and show the blue-and-gold anchor flag; refits cover repairs, new equipment, sail changes and removal of pirate insignia. Secondary vessels may differ in build and decoration; no flagship-level consistency is required.",
+        "The Crimson Tide flagship keeps its established design and the canonical main campaign flag. Never swap its emblem for Fair Tide’s anchor or a dragon.",
+        "The artifact’s purpose stays unknown: no portal, no origin named. Renn’s magic is blue-green.",
+        "Memory: San has her family and Joel-related memories; others are incomplete. Joel’s old job memories are fragmentary. Robin’s and Jeff’s recovery is uncertain. No complete old-world recall. N’s involvement in the storm stays unresolved and the storm’s proximate cause is not revealed.",
+        "Platforms and durations are planned (8 Wizstar, 4 Gemini, 160 s). Alternative renders and edited clips are allowed without changing the story order; the real runtime comes from the files."
+      ],
+      "thumbnail": "assets/comics/arc6/arc6-cover-the-price-of-freedom.webp",
+      "status": {
+        "production": "in_production",
+        "label": "coming soon",
+        "approval": "pending",
+        "note": "Implemented: 12 clips (8 Wizstar, 4 Gemini, 160 s planned), five acts, chapters 9 to 16, opening theme, closing card and the EP021 preview. The twelve MP4 files are not in the repo yet, so nothing is verified and the episode is not marked complete or released. Upload 001.mp4 to 012.mp4 and run node tests/verify-series-media.js 20; the closing screen appears only when every clip is present."
+      },
+      "ending": {
+        "art": "",
+        "screen": {
+          "kind": "episode",
+          "stanzas": [
+            [
+              "The past no longer held authority over their future."
+            ],
+            [
+              "There was a whole world waiting beyond the harbour."
+            ]
+          ],
+          "closing": [
+            "Same crew. A brighter tomorrow."
+          ],
+          "epLine": "EPISODE 020 · THE LAST EXCUSE",
+          "tbc": "TO BE CONTINUED",
+          "nextLabel": "COMING NEXT",
+          "next": "EPISODE 021",
+          "nextSub": [
+            "BEYOND THE MAP"
+          ],
+          "nextQuote": "Some discoveries lead beyond everything we thought we knew."
+        }
+      },
+      "clips": [
+        {
+          "id": "020-01",
+          "title": "The Crew That Chose Us",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "I",
+          "version": 1,
+          "note": "Former workers settle at Fair Tide of their own accord. Aisyah organises work by individual skill and preference; San reassures them they are free to choose their own livelihoods."
+        },
+        {
+          "id": "020-02",
+          "title": "The First Voyage",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "I",
+          "version": 1,
+          "note": "A refitted commercial vessel makes its first voyage under its new crew; the former workers do their jobs confidently, without intimidation. Fair Tide commercial vessels may keep blue-and-gold hulls and the blue-and-gold anchor flag; former pirate insignia is removed. Double-sided wheels are animated-series canon."
+        },
+        {
+          "id": "020-03",
+          "title": "Something in the Cargo",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "I",
+          "version": 1,
+          "note": "Renn examines the metallic artifact from the captured vessels; his blue-green arcane magic draws an unfamiliar response from its engraved markings. Its purpose stays unknown: no portal, and its origin is not identified."
+        },
+        {
+          "id": "020-04",
+          "title": "The Price of a Ship",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "II",
+          "version": 1,
+          "note": "San and Joel meet the paperwork for registering the captured vessels as legitimate commercial ships. Joel jokes that capturing them was the easy part."
+        },
+        {
+          "id": "020-05",
+          "title": "Negotiating the Future",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "II",
+          "version": 1,
+          "note": "Aisyah applies her quartermaster expertise to the documents and the registration. San and Joel depend on their family and community; they do not have every skill themselves."
+        },
+        {
+          "id": "020-06",
+          "title": "The People Who Left",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "III",
+          "version": 1,
+          "note": "Silent montage: former workers leave Fair Tide of their own will, reunite with family and build independent livelihoods elsewhere."
+        },
+        {
+          "id": "020-07",
+          "title": "The People Who Stayed",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "III",
+          "version": 1,
+          "note": "Other former workers choose to stay and start their own businesses; San and Joel appreciate the growing prosperity. Neither staying nor leaving shows greater loyalty: both are legitimate choices."
+        },
+        {
+          "id": "020-08",
+          "title": "Robin’s Last Day",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "IV",
+          "version": 1,
+          "note": "Robin finishes his twenty days of community service and is released through an ordinary administrative process. He sees his former vessel working independently before he leaves. Youthful appearance unchanged."
+        },
+        {
+          "id": "020-09",
+          "title": "Starting from Zero",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "IV",
+          "version": 1,
+          "note": "Robin leaves Fair Tide and starts again from zero, eventually working under another merchant’s authority. An ordinary administrative job, not deliberate humiliation; no repentance or reconciliation required. Youthful appearance unchanged. This concludes Robin’s animated storyline."
+        },
+        {
+          "id": "020-10",
+          "title": "Jeff’s Last Excuse",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "IV",
+          "version": 1,
+          "note": "Jeff is back on community service in his stress-aged appearance (after EP019). He still tries to order his former workers around and refuses responsibility. His voice (JF01, medium-high pitched, irritating) is unchanged. He stays heavyset."
+        },
+        {
+          "id": "020-11",
+          "title": "A Man Without Authority",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "IV",
+          "version": 1,
+          "note": "Jeff learns his community service is permanent. Disbelieving, he must return to his gardening, while the community carries on without recognising his former authority. This concludes Jeff’s antagonist storyline. Do not explain the karmic mechanism."
+        },
+        {
+          "id": "020-12",
+          "title": "Our Own Future",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "V",
+          "version": 1,
+          "note": "Silent closing montage: Fair Tide’s thriving harbour, San and Joel sharing a quiet affectionate moment, Renn continuing his artifact research. Warmth and companionship turning to curiosity and discovery. Apply the established closing transition after Renn’s final scene."
+        }
+      ]
+    },
+    {
+      "number": 21,
+      "arc": 6,
+      "title": "Beyond the Map",
       "workingTitle": true,
       "revision": 1,
       "description": "Coming soon.",
       "chapters": [],
       "thumbnail": "",
-      "previousEpisode": 19,
+      "previousEpisode": 20,
       "status": {
         "production": "planned",
         "label": "coming soon",
         "approval": "pending",
-        "note": "Placeholder. Arc VI, not playable: no clips, durations or media are set until its implementation and assets are ready. Robin’s 20-day community service and departure are reserved for this episode."
+        "note": "Placeholder. Concludes Arc VI and prepares Arc VII, The Farseer. Not playable: no clips, durations or media are set until its implementation and assets are ready."
       },
       "ending": {
         "art": ""
