@@ -82,6 +82,33 @@
   }
   function isMissing(clip){ return !clip || !clip.src || clip.status === 'pending' || clip.status === 'missing' || !!clip._failed; }
 
+  // ---------- story gate ----------
+  // Episodes follow the player's own game: EP001..freeThroughEpisode are always open; later ones open as the matching chapters are read in the game (the save in
+  // this browser's localStorage, the active save slot). It is a spoiler guard, not security (config.progressGate; ownerKeyHash bypasses it).
+  let gateOwner = false, gateSave;
+  function gameSave(){
+    if (gateSave !== undefined) return gateSave;
+    try { const raw = localStorage.getItem('daybreak_crimson_tide_v2'); gateSave = raw ? JSON.parse(raw) : null; } catch (e) { gateSave = null; }
+    return gateSave;
+  }
+  function progressMap(arc){ const g = gameSave(); return g ? g[Number(arc) === 1 ? 'comicProgress' : 'comicProgress' + arc] : null; }
+  function chapterRead(arc, ch){ const m = progressMap(arc); return !!(m && m[ch]); }
+  function arcReached(arc){
+    for (let a = Number(arc); a <= 12; a++) { const m = progressMap(a); if (m && Object.keys(m).some(function(k){ return m[k]; })) return true; }
+    return false;
+  }
+  function lockOf(ep){
+    const g = config.progressGate;
+    if (!g || !g.enabled || gateOwner) return null;
+    if (ep.number <= (Number(g.freeThroughEpisode) || 0)) return null;
+    const chs = ep.chapters && ep.chapters.length ? ep.chapters : null;
+    if (g.mode !== 'arc' && chs) {
+      const last = chs[chs.length - 1];
+      return chapterRead(last.arc, last.chapter) ? null : { hint: 'Read Arc ' + last.arc + ', Chapter ' + last.chapter + ' in the game to unlock this episode.' };
+    }
+    return arcReached(ep.arc) ? null : { hint: 'Reach Arc ' + ep.arc + ' in the game to unlock this episode.' };
+  }
+
   // ---------- access ----------
   async function authorised(){
     const acc = config.access || {};
@@ -175,11 +202,14 @@
   // ---------- list view ----------
   function renderList(){
     if (player) { player.destroy(); player = null; }
+    gateSave = undefined;                                              // the save is read fresh each time the list or an episode is opened
     lockBtn.hidden = !(config.access && config.access.required);
     const eps = (registry.episodes || []).slice().sort(function(a, b){ return a.number - b.number; });
     app.innerHTML = '<h1 class="sr-h1">' + esc(config.seriesTitle) + '</h1><p class="sr-sub">Animated Series · ' + eps.length + ' episode' + (eps.length === 1 ? '' : 's') + '</p><div class="sr-grid">' +
       eps.map(function(ep){
         const p = progressOf(ep.number, ep.revision), total = epDuration(ep), pct = p && total ? Math.min(100, Math.round(p.t / total * 100)) : (p && p.done ? 100 : 0);
+        const lk = lockOf(ep);
+        if (lk) return '<div class="sr-card locked" aria-disabled="true"><div class="sr-thumb"><b>EP ' + pad3(ep.number) + '</b></div><div class="sr-body"><h3>🔒 Locked</h3><p>' + esc(lk.hint) + '</p></div></div>';
         return '<a class="sr-card" href="#/ep/' + ep.number + '"><div class="sr-thumb" style="' + (ep.thumbnail ? 'background-image:url(' + esc(ep.thumbnail) + ')' : '') + '"><b>EP ' + pad3(ep.number) + '</b><i style="width:' + pct + '%"></i></div>' +
           '<div class="sr-body"><h3>' + esc(ep.title) + '</h3><p>' + esc(ep.description || '') + '</p><div class="sr-badges">' + badges(ep) + (p && p.done ? '<span class="sr-badge ok">watched</span>' : '') + '</div></div></a>';
       }).join('') + '</div>';
@@ -189,6 +219,9 @@
   async function renderEpisode(n){
     const ep = (registry.episodes || []).find(function(e){ return e.number === n; });
     if (!ep) { location.hash = ''; return; }
+    gateSave = undefined;
+    const lk = lockOf(ep);
+    if (lk) { lockBtn.hidden = !(config.access && config.access.required); app.innerHTML = '<a class="sr-small" href="#">← All episodes</a><h1 class="sr-h1">Episode ' + pad3(ep.number) + ' · Locked</h1><div class="sr-panel"><p style="margin:0;line-height:1.5">' + esc(lk.hint) + '</p></div>'; return; }
     app.innerHTML = '<p class="sr-loading">Loading episode…</p>';
     try { await loadEpisode(ep); } catch (e) { app.innerHTML = '<p class="sr-err">Could not load this episode. ' + esc(e.message) + '</p><a class="sr-btn ghost" href="#">All episodes</a>'; return; }
     lockBtn.hidden = !(config.access && config.access.required);
@@ -576,6 +609,7 @@
   async function start(){
     try { registry = await loadJson(config.registryUrl, /^https?:/i.test(config.registryUrl)); }
     catch (e) { app.innerHTML = '<p class="sr-err">Could not load the episode registry. ' + esc(e.message) + '</p>'; return; }
+    try { const oh = config.progressGate && config.progressGate.ownerKeyHash; const k = lsGet(LS.key, ''); gateOwner = !!(oh && k && (await sha256(k)) === String(oh).toLowerCase()); } catch (e) { gateOwner = false; }
     route();
   }
   window.addEventListener('hashchange', function(){ if (registry) route(); });

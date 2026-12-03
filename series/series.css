@@ -159,3 +159,6 @@ button{font:inherit;color:inherit;cursor:pointer}
   .sr-open.has-theme .theme{margin-top:8px;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:0 10px;font-size:.7rem;line-height:1.35}
   .sr-open.has-theme .skip{display:none}
 }
+
+.sr-card.locked{opacity:.55;cursor:default;filter:grayscale(.6);}
+.sr-card.locked .sr-thumb{background:rgba(255,255,255,.04);}

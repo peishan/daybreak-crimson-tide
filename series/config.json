@@ -28,5 +28,12 @@
     "introSeconds": 3,
     "introsEnabled": true
   },
-  "introsUrl": "series/intros.json"
+  "introsUrl": "series/intros.json",
+  "progressGate": {
+    "enabled": true,
+    "mode": "chapter",
+    "freeThroughEpisode": 3,
+    "ownerKeyHash": "",
+    "note": "Episodes follow the game. freeThroughEpisode: always open (EP001-003 end with Joel's rescue). mode 'chapter': an episode opens once its last chapter is read in the game; mode 'arc': once its arc has been reached. ownerKeyHash: SHA-256 of a key that bypasses the gate (empty = nobody bypasses). The page reads the save in this browser, so it is a spoiler guard, not security."
+  }
 }
