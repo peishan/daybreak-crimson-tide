@@ -201,6 +201,28 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check("weapons are universal; San's arcane sword and Eliz's light crossbow (older saves migrate)", !gear.ERROR && gear.sanSword && gear.bladesPersonal && gear.elizBolt && gear.migrated, JSON.stringify(gear));
 
+  // 3a8. Joel: sword and shield, then Shield Wall needs no physical shield; Zaki carries greatswords, halberds and axes; save slots exist
+  const jz = await page.evaluate(() => {
+    const o = {};
+    try {
+      const W = id => EQUIPMENT_CATALOG.find(i => i.id === id);
+      game.equippedGear = game.equippedGear || {}; game.equippedGear.joel = game.equippedGear.joel || {}; game.equippedGear.zaki = game.equippedGear.zaki || {};
+      game.equippedGear.joel.weapon = { name: 'Joel’s Bulwark', slot: 'weapon', family: 'shield', defense: 3, hp: 20, id: 'starter_joel_weapon', tier: 1 };
+      game.equippedGear.zaki.weapon = { name: 'Iron Discipline', slot: 'weapon', family: 'sword', atk: 22, defense: 8, id: 'starter_zaki_weapon', tier: 1 };
+      seedCompleteStarterGear();
+      o.migrated = game.equippedGear.joel.weapon.family === 'sword_shield' && game.equippedGear.zaki.weapon.family === 'greatsword';
+      game.comicProgress5 = Object.assign({}, game.comicProgress5, { 3: false });
+      const locked = gearBonuses('joel').defense;
+      game.equippedGear.joel.weapon = Object.assign({}, W('joel_oathblade')); const swordLocked = gearBonuses('joel').defense;
+      game.comicProgress5[3] = true; const swordWall = gearBonuses('joel').defense;
+      o.wall = swordWall - swordLocked > 0 && locked > 0;
+      o.zaki = ['iron_halberd', 'woodsplitter_axe', 'ironclad_greatmaul', 'zaki_greatsword_tempered'].every(id => gearCanEquip('zaki', W(id)));
+      o.slots = !!(window.ctSlots && typeof ctSlots.switchTo === 'function') && !!document.getElementById('ctSlotsLandingBtn');
+    } catch (e) { o.ERROR = e.message; }
+    return o;
+  });
+  check("Joel's Shield Wall frees him from a physical shield, Zaki carries heavy weapons, and save slots are available", !jz.ERROR && jz.migrated && jz.wall && jz.zaki && jz.slots, JSON.stringify(jz));
+
   // 3b. new comfort features: difficulty scaling, snapshots, the recap
   const feat = await page.evaluate(async () => {
     const o = {};

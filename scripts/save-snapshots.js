@@ -32,7 +32,7 @@
     return list().then(function(all){
       if (all[0] && all[0].raw === raw) return false;               // nothing changed since the last snapshot
       return open().then(function(db){
-        const rec = { ts: Date.now(), label: label, size: raw.length, build: lastBuild || '', raw: raw, info: summary(raw) };
+        const rec = { ts: Date.now(), label: (label || '') + (window.__ctSlot > 1 ? ' · slot ' + window.__ctSlot : ''), size: raw.length, build: lastBuild || '', raw: raw, info: summary(raw) };
         return tx(db, 'readwrite', function(s){ s.put(rec); all.slice(KEEP - 1).forEach(function(o){ s.delete(o.ts); }); return {}; }).then(function(){ return true; });
       });
     }).catch(function(){ return false; });

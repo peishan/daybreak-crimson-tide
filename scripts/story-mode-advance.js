@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V732 · Arc XXXV The Garden Behind the Walls (universal weapons, arcane swords)';
+window.__CT_BUILD__='V733 · Arc XXXV The Garden Behind the Walls (save slots, Joel and Zaki gear)';

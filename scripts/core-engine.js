@@ -444,12 +444,12 @@ const GEAR_SLOTS = ['weapon','head','armor','hands','feet','ring1','ring2','amul
 
 const GEAR_ROLE_RULES = {
   san:         {weapon:['arcane_sword','san_focus','any'], armor:['robe'], label:'Arcane Sword / Robes'},
-  joel:        {weapon:['shield','sword','any'], armor:['heavy'], label:'Shield / Heavy Armor'},
+  joel:        {weapon:['sword_shield','sword','shield','any'], armor:['heavy'], label:'Sword & Shield / Heavy Armor'},
   aisyah:      {weapon:['dagger','any'], armor:['light'], label:'Dagger / Light Armor'},
   mezstorm:    {weapon:['staff','san_focus','any'], armor:['robe'], label:'Staff / Robes'},
   eliz:        {weapon:['light_crossbow','mace','any'], armor:['robe'], label:'Light Crossbow / Robes'},
   senedra:     {weapon:['bow','any'], armor:['light'], label:'Bow / Light Armor'},
-  zaki:        {weapon:['sword','any'], armor:['heavy'], label:'Sword / Heavy Armor'},
+  zaki:        {weapon:['greatsword','halberd','axe','heavy_weapon','sword','any'], armor:['heavy'], label:'Greatsword · Halberd · Axe / Heavy Armor'},
   ser_aldric:  {weapon:['sword','knight_lance','any'], armor:['heavy'], label:"Knight / Heavy Armor"},
   sister_wren: {weapon:['wren_censer','any'], armor:['robe'], label:"Censer / Robes"},
   soel:        {weapon:['charm','any'], armor:['fur'], hidden:['head','hands','feet','ring2'], labels:{amulet:'Collar',ring1:'Blessing'}, label:'Spirit Charm / Warded Fur'},
@@ -570,6 +570,18 @@ const EQUIPMENT_CATALOG = [
   {id:'eliz_crossbow_harbor', name:'Harbor Light Crossbow', icon:'🎯', slot:'weapon', family:'light_crossbow', atk:18, defense:12, price:250, tier:2, trader:'Deidre', forCompanion:'Eliz', desc:'+18 ATK, +12 DEF. A light crossbow built for steady hands.'},
   {id:'eliz_crossbow_mender', name:"Mender's Light Crossbow", icon:'🎯', slot:'weapon', family:'light_crossbow', atk:24, defense:14, hp:15, price:520, tier:3, trader:'Farrow', forCompanion:'Eliz', desc:'+24 ATK, +14 DEF, +15 HP.'},
   {id:'eliz_crossbow_dawnlight', name:'Dawnlight Crossbow', icon:'🎯', slot:'weapon', family:'light_crossbow', atk:34, defense:18, hp:30, price:4000, tier:5, trader:'Vessa', forCompanion:'Eliz', desc:'+34 ATK, +18 DEF, +30 HP. Every bolt carries a little warmth.'},
+  // Heavy weapons for anyone who can carry them (Zaki's kind): halberds, axes and a maul. Not personal items.
+  {id:'iron_halberd', name:'Iron Halberd', icon:'🪓', slot:'weapon', family:'halberd', atk:9, defense:2, price:150, tier:1, trader:'Nym', desc:'+9 ATK, +2 DEF. Reach to keep a boarding party off the rail.'},
+  {id:'woodsplitter_axe', name:"Woodsplitter's Axe", icon:'🪓', slot:'weapon', family:'axe', atk:13, price:230, tier:2, trader:'Ribald', desc:'+13 ATK. Built for timber, good for most other things.'},
+  {id:'steel_battleaxe', name:'Steel Battleaxe', icon:'🪓', slot:'weapon', family:'axe', atk:19, hp:10, price:430, tier:3, trader:'Farrow', desc:'+19 ATK, +10 HP. A broad, balanced head.'},
+  {id:'wardens_halberd', name:"Warden's Halberd", icon:'🪓', slot:'weapon', family:'halberd', atk:20, defense:8, price:520, tier:3, trader:'Farrow', desc:'+20 ATK, +8 DEF. The gate guard\'s reach and a hook for the unwary.'},
+  {id:'ironclad_greatmaul', name:'Ironclad Greatmaul', icon:'🔨', slot:'weapon', family:'heavy_weapon', atk:30, defense:6, hp:20, price:3300, tier:5, trader:'Vessa', desc:'+30 ATK, +6 DEF, +20 HP. Slow to swing and impossible to ignore.'},
+  {id:'headsmans_greataxe', name:"Headsman's Greataxe", icon:'🪓', slot:'weapon', family:'axe', atk:34, price:3500, tier:5, trader:'Vessa', desc:'+34 ATK. Two hands, one decision.'},
+  // Zaki's own greatswords (two-handed), and Joel's swords for once Shield Wall means he no longer needs a physical shield.
+  {id:'zaki_greatsword_tempered', name:'Tempered Iron Discipline', icon:'⚔️', slot:'weapon', family:'greatsword', atk:30, defense:10, price:480, tier:3, trader:'Farrow', forCompanion:'Zaki', desc:'+30 ATK, +10 DEF. The same discipline, folded and quenched again.'},
+  {id:'zaki_greatsword_unyielding', name:'Unyielding Greatsword', icon:'⚔️', slot:'weapon', family:'greatsword', atk:42, defense:14, hp:30, price:4200, tier:5, trader:'Vessa', forCompanion:'Zaki', desc:'+42 ATK, +14 DEF, +30 HP. Two hands, no hurry.'},
+  {id:'joel_oathblade', name:"Steadfast's Oathblade", icon:'🗡️', slot:'weapon', family:'sword', atk:20, defense:6, hp:15, price:470, tier:3, trader:'Farrow', forCompanion:'Joel', desc:'+20 ATK, +6 DEF, +15 HP. A sword for a first mate whose wall is his own.'},
+  {id:'joel_dawnguard_blade', name:'Dawnguard Blade', icon:'🗡️', slot:'weapon', family:'sword', atk:30, defense:10, hp:30, price:4000, tier:5, trader:'Vessa', forCompanion:'Joel', desc:'+30 ATK, +10 DEF, +30 HP. It guards the light before it cuts.'},
   {id:'platemail_unbroken', name:'Platemail of the Unbroken', icon:'🛡️', slot:'armor', family:'heavy', defense:32, hp:40, price:4400, tier:5, trader:'Vessa', desc:"+32 DEF, +40 HP. Dented, re-forged, dented again. Never once failed to get its wearer home."}
 ];
 
@@ -585,7 +597,7 @@ const CRIMSON_STARTER_GEAR = {
     armor:{name:'Novice Robes',icon:'🥋',slot:'armor',family:'robe',defense:2,magic:1,price:0,desc:'Threadbare robes stained with old spell components.'}
   },
   joel: {
-    weapon:{name:'Joel’s Bulwark',icon:'🛡️',slot:'weapon',family:'shield',atk:0,defense:3,hp:20,price:0,desc:'Shield for Joel. +3 DEF, +20 HP.'},
+    weapon:{name:'Joel’s Bulwark',icon:'🛡️',slot:'weapon',family:'sword_shield',shield:true,atk:0,defense:3,hp:20,price:0,desc:'Sword and shield for Joel. +3 DEF, +20 HP.'},
     armor:{name:'Steadfast’s Bulwark',icon:'🛡️',slot:'armor',family:'heavy',defense:22,price:0,desc:'Heavy armor for Joel. +22 DEF.'}
   },
   aisyah: {
@@ -605,7 +617,7 @@ const CRIMSON_STARTER_GEAR = {
     armor:{name:'Shadowstep Leathers',icon:'🥋',slot:'armor',family:'light',defense:16,spd:6,price:0,desc:'Light armor for Senedra. +16 DEF, +6 SPD.'}
   },
   zaki: {
-    weapon:{name:'Iron Discipline',icon:'⚔️',slot:'weapon',family:'sword',atk:22,defense:8,price:0,desc:'Sword for Zaki. +22 ATK, +8 DEF.'},
+    weapon:{name:'Iron Discipline',icon:'⚔️',slot:'weapon',family:'greatsword',atk:22,defense:8,price:0,desc:'Two-handed sword for Zaki. +22 ATK, +8 DEF.'},
     armor:{name:"Steadfast's Bulwark",icon:'🛡️',slot:'armor',family:'heavy',defense:22,price:0,desc:'Heavy armor for Zaki. +22 DEF.'}
   },
   soel: {
@@ -634,9 +646,9 @@ function seedCompleteStarterGear() {
       }
     }
   }
-  // San's starting staff became an arcane sword and Eliz's mace a light crossbow (as in the series). An older save that still carries the original,
+  // San's starting staff became an arcane sword, Eliz's mace a light crossbow, Zaki's sword a two-handed greatsword and Joel's shield a sword and shield (as in the series). An older save that still carries the original,
   // untouched starter weapon is switched over (same stats); anything the player has changed or upgraded is left alone.
-  [['san', 'Apprentice Staff', 'san_focus'], ['eliz', "Healer's Resolve", 'mace']].forEach(([id, was, fam]) => {
+  [['san', 'Apprentice Staff', 'san_focus'], ['eliz', "Healer's Resolve", 'mace'], ['zaki', 'Iron Discipline', 'sword'], ['joel', 'Joel’s Bulwark', 'shield']].forEach(([id, was, fam]) => {
     const cur = game.equippedGear[id] && game.equippedGear[id].weapon;
     if (cur && cur.id === `starter_${id}_weapon` && cur.name === was && cur.family === fam) {
       game.equippedGear[id].weapon = {...CRIMSON_STARTER_GEAR[id].weapon, id:`starter_${id}_weapon`, tier:1};
@@ -675,18 +687,18 @@ const EQUIPMENT_TRADERS = [
   {id:'lewis', name:'Lewis', title:'Wandering Merchant', zone:'Whispering Woods', minLevel:1,
    greeting:'Lewis has a few practical pieces to get a voyage started.', stock:['traveler_charm','apprentice_robe','recruits_plate','arcane_blade_apprentice']},
   {id:'ribald', name:'Ribald', title:'Adventurers Mart', zone:'Cursed Catacombs', minLevel:2,
-   greeting:'Ribald opens a case of equipment that has seen blood.', stock:['flaming_longsword','cloak_of_protection','ring_of_wizardry','rodofthe_resurrection','joels_bulwark','aisyahs_twin_blades','focus_robe','hardened_cuirass','arcane_blade_runesteel']},
+   greeting:'Ribald opens a case of equipment that has seen blood.', stock:['flaming_longsword','cloak_of_protection','ring_of_wizardry','rodofthe_resurrection','joels_bulwark','aisyahs_twin_blades','focus_robe','hardened_cuirass','arcane_blade_runesteel','woodsplitter_axe']},
   {id:'nym', name:'Nym', title:'Targos Quartermaster', zone:'Stormhold', minLevel:5,
-   greeting:"Nym's prices are fair. His jokes are not.", stock:['gnome_hooked_hammer','leather_armor_plus1','gnomish_goggles','mezstorm_conduit','senedra_hawkeye_lens']},
+   greeting:"Nym's prices are fair. His jokes are not.", stock:['gnome_hooked_hammer','leather_armor_plus1','gnomish_goggles','mezstorm_conduit','senedra_hawkeye_lens','iron_halberd']},
   {id:'deidre', name:'Deidre', title:'Exotic Wares', zone:'Frostspire Ruins', minLevel:6,
    greeting:'Deidre deals in the extraordinary — especially anything with a little frost on it.', stock:['frostbrand','icingdeath_scimitar','belt_hill_giant','eliz_serenity_orb','zaki_temper_band','eliz_crossbow_harbor']},
   {id:'farrow', name:'Farrow', title:'The Reclaimer', zone:'The Static Fields', minLevel:26,
-   greeting:'Farrow rebuilds gear from whatever the road leaves behind.', stock:['bulwark_steadfast','steadfast_bulwark','sisterblades_edge','sisterblades_wraps','tidecallers_vestment','bulwark_of_the_line','arcane_blade_tidecaller','eliz_crossbow_mender']},
+   greeting:'Farrow rebuilds gear from whatever the road leaves behind.', stock:['bulwark_steadfast','steadfast_bulwark','sisterblades_edge','sisterblades_wraps','tidecallers_vestment','bulwark_of_the_line','arcane_blade_tidecaller','eliz_crossbow_mender','steel_battleaxe','wardens_halberd','zaki_greatsword_tempered','joel_oathblade']},
   {id:'ferris', name:'Ferris', title:'The Quartermaster', zone:'The Breaking', minLevel:30,
    greeting:'Ferris keeps a ledger for the crew members who never seem to get a full rack of gear. He finally has something for the wider roster.',
    stock:['aldric_oath_ring','mimi_dreamsight_locket','brada_resonance_charm','brada_moonlit_pipa','brada_performers_coat','dr_aa_steady_gloves','wren_circlet','kw_quick_boots','iris_ash_claw','renn_spectacles','renn_tidereaders_wand']},
   {id:'vessa', name:'Vessa', title:'The Hoardkeeper', zone:"The Architect's Chamber", minLevel:43,
-   greeting:"Vessa deals in nothing less than legendary. A hoard this size doesn't build itself from common finds.", stock:['last_word','vessas_ward','crown_hoardkeeper','gauntlets_unshaken','striders_last_mile','hoarders_signet','heart_hoard','joels_aegis_eternal','robe_of_vecna','platemail_unbroken','farseers_astrolabe','joy_wardens_hammer','caelan_steadying_rod','arcane_blade_daybreak','eliz_crossbow_dawnlight']}
+   greeting:"Vessa deals in nothing less than legendary. A hoard this size doesn't build itself from common finds.", stock:['last_word','vessas_ward','crown_hoardkeeper','gauntlets_unshaken','striders_last_mile','hoarders_signet','heart_hoard','joels_aegis_eternal','robe_of_vecna','platemail_unbroken','farseers_astrolabe','joy_wardens_hammer','caelan_steadying_rod','arcane_blade_daybreak','eliz_crossbow_dawnlight','ironclad_greatmaul','headsmans_greataxe','zaki_greatsword_unyielding','joel_dawnguard_blade']}
 ];
 
 function normalizeGearItem(item) {
