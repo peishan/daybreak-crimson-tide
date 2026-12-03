@@ -443,11 +443,11 @@ function isProtectedFromTargeting(id){
 const GEAR_SLOTS = ['weapon','head','armor','hands','feet','ring1','ring2','amulet'];
 
 const GEAR_ROLE_RULES = {
-  san:         {weapon:['san_focus'], armor:['robe'], label:'Arcane focus / Robes'},
+  san:         {weapon:['arcane_sword','san_focus','any'], armor:['robe'], label:'Arcane Sword / Robes'},
   joel:        {weapon:['shield','sword','any'], armor:['heavy'], label:'Shield / Heavy Armor'},
   aisyah:      {weapon:['dagger','any'], armor:['light'], label:'Dagger / Light Armor'},
   mezstorm:    {weapon:['staff','san_focus','any'], armor:['robe'], label:'Staff / Robes'},
-  eliz:        {weapon:['mace','any'], armor:['robe'], label:'Mace / Robes'},
+  eliz:        {weapon:['light_crossbow','mace','any'], armor:['robe'], label:'Light Crossbow / Robes'},
   senedra:     {weapon:['bow','any'], armor:['light'], label:'Bow / Light Armor'},
   zaki:        {weapon:['sword','any'], armor:['heavy'], label:'Sword / Heavy Armor'},
   ser_aldric:  {weapon:['sword','knight_lance','any'], armor:['heavy'], label:"Knight / Heavy Armor"},
@@ -562,6 +562,14 @@ const EQUIPMENT_CATALOG = [
   {id:'tidecallers_vestment', name:"Tidecaller's Vestment", icon:'🥋', slot:'armor', family:'robe', defense:16, magic:9, price:430, tier:3, trader:'Farrow', desc:'+16 DEF, +9 MAG.'},
   {id:'bulwark_of_the_line', name:'Bulwark of the Line', icon:'🛡️', slot:'armor', family:'heavy', defense:20, hp:15, price:420, tier:3, trader:'Farrow', desc:'+20 DEF, +15 HP.'},
   {id:'robe_of_vecna', name:'Robe of Vecna', icon:'🥋', slot:'armor', family:'robe', defense:26, magic:16, hp:15, price:4300, tier:5, trader:'Vessa', desc:'+26 DEF, +16 MAG, +15 HP. Old robes, carried from a world with a different name for magic like this. Something in the weave still remembers.'},
+  // San's arcane swords (she has carried a sword since the first episode) and Eliz's light crossbows. Both lines are personal to them, like the other signature gear.
+  {id:'arcane_blade_apprentice', name:"Apprentice's Arcane Blade", icon:'🗡️', slot:'weapon', family:'arcane_sword', atk:4, magic:2, price:60, tier:1, trader:'Lewis', forCompanion:'San', desc:'+4 ATK, +2 MAG. A sharper blade for a young sorcerer.'},
+  {id:'arcane_blade_runesteel', name:'Runesteel Arcane Sword', icon:'🗡️', slot:'weapon', family:'arcane_sword', atk:9, magic:5, price:190, tier:2, trader:'Ribald', forCompanion:'San', desc:'+9 ATK, +5 MAG. Runes cut along the fuller.'},
+  {id:'arcane_blade_tidecaller', name:"Tidecaller's Arcanesteel", icon:'🗡️', slot:'weapon', family:'arcane_sword', atk:15, magic:9, price:460, tier:3, trader:'Farrow', forCompanion:'San', desc:'+15 ATK, +9 MAG. The edge hums when the tide turns.'},
+  {id:'arcane_blade_daybreak', name:'Daybreak Edge', icon:'🗡️', slot:'weapon', family:'arcane_sword', atk:24, magic:16, hp:15, price:4400, tier:5, trader:'Vessa', forCompanion:'San', desc:'+24 ATK, +16 MAG, +15 HP. It holds the light of a new morning.'},
+  {id:'eliz_crossbow_harbor', name:'Harbor Light Crossbow', icon:'🎯', slot:'weapon', family:'light_crossbow', atk:18, defense:12, price:250, tier:2, trader:'Deidre', forCompanion:'Eliz', desc:'+18 ATK, +12 DEF. A light crossbow built for steady hands.'},
+  {id:'eliz_crossbow_mender', name:"Mender's Light Crossbow", icon:'🎯', slot:'weapon', family:'light_crossbow', atk:24, defense:14, hp:15, price:520, tier:3, trader:'Farrow', forCompanion:'Eliz', desc:'+24 ATK, +14 DEF, +15 HP.'},
+  {id:'eliz_crossbow_dawnlight', name:'Dawnlight Crossbow', icon:'🎯', slot:'weapon', family:'light_crossbow', atk:34, defense:18, hp:30, price:4000, tier:5, trader:'Vessa', forCompanion:'Eliz', desc:'+34 ATK, +18 DEF, +30 HP. Every bolt carries a little warmth.'},
   {id:'platemail_unbroken', name:'Platemail of the Unbroken', icon:'🛡️', slot:'armor', family:'heavy', defense:32, hp:40, price:4400, tier:5, trader:'Vessa', desc:"+32 DEF, +40 HP. Dented, re-forged, dented again. Never once failed to get its wearer home."}
 ];
 
@@ -573,7 +581,7 @@ const EQUIPMENT_CATALOG = [
 // humanoid equipment user.
 const CRIMSON_STARTER_GEAR = {
   san: {
-    weapon:{name:'Apprentice Staff',icon:'🪄',slot:'weapon',family:'san_focus',atk:2,magic:1,price:0,desc:'A worn wooden staff crackling with faint arcane energy.'},
+    weapon:{name:'Apprentice Arcane Sword',icon:'🗡️',slot:'weapon',family:'arcane_sword',atk:2,magic:1,price:0,desc:'A plain blade that hums with faint arcane energy.'},
     armor:{name:'Novice Robes',icon:'🥋',slot:'armor',family:'robe',defense:2,magic:1,price:0,desc:'Threadbare robes stained with old spell components.'}
   },
   joel: {
@@ -589,7 +597,7 @@ const CRIMSON_STARTER_GEAR = {
     armor:{name:"Lightweaver's Vestment",icon:'🥋',slot:'armor',family:'robe',defense:12,atk:8,price:0,desc:'Robes for Mezstorm. +12 DEF, +8 ATK.'}
   },
   eliz: {
-    weapon:{name:"Healer's Resolve",icon:'⚕️',slot:'weapon',family:'mace',atk:14,defense:10,price:0,desc:'Mace for Eliz. +14 ATK, +10 DEF.'},
+    weapon:{name:"Healer's Resolve",icon:'🎯',slot:'weapon',family:'light_crossbow',atk:14,defense:10,price:0,desc:'Light crossbow for Eliz. +14 ATK, +10 DEF.'},
     armor:{name:"Lightweaver's Vestment",icon:'🥋',slot:'armor',family:'robe',defense:12,atk:8,price:0,desc:'Robes for Eliz. +12 DEF, +8 ATK.'}
   },
   senedra: {
@@ -626,6 +634,14 @@ function seedCompleteStarterGear() {
       }
     }
   }
+  // San's starting staff became an arcane sword and Eliz's mace a light crossbow (as in the series). An older save that still carries the original,
+  // untouched starter weapon is switched over (same stats); anything the player has changed or upgraded is left alone.
+  [['san', 'Apprentice Staff', 'san_focus'], ['eliz', "Healer's Resolve", 'mace']].forEach(([id, was, fam]) => {
+    const cur = game.equippedGear[id] && game.equippedGear[id].weapon;
+    if (cur && cur.id === `starter_${id}_weapon` && cur.name === was && cur.family === fam) {
+      game.equippedGear[id].weapon = {...CRIMSON_STARTER_GEAR[id].weapon, id:`starter_${id}_weapon`, tier:1};
+    }
+  });
 }
 
 function gearBonuses(memberId) {
@@ -657,20 +673,20 @@ function gearSummaryText(memberId) {
 
 const EQUIPMENT_TRADERS = [
   {id:'lewis', name:'Lewis', title:'Wandering Merchant', zone:'Whispering Woods', minLevel:1,
-   greeting:'Lewis has a few practical pieces to get a voyage started.', stock:['traveler_charm','apprentice_robe','recruits_plate']},
+   greeting:'Lewis has a few practical pieces to get a voyage started.', stock:['traveler_charm','apprentice_robe','recruits_plate','arcane_blade_apprentice']},
   {id:'ribald', name:'Ribald', title:'Adventurers Mart', zone:'Cursed Catacombs', minLevel:2,
-   greeting:'Ribald opens a case of equipment that has seen blood.', stock:['flaming_longsword','cloak_of_protection','ring_of_wizardry','rodofthe_resurrection','joels_bulwark','aisyahs_twin_blades','focus_robe','hardened_cuirass']},
+   greeting:'Ribald opens a case of equipment that has seen blood.', stock:['flaming_longsword','cloak_of_protection','ring_of_wizardry','rodofthe_resurrection','joels_bulwark','aisyahs_twin_blades','focus_robe','hardened_cuirass','arcane_blade_runesteel']},
   {id:'nym', name:'Nym', title:'Targos Quartermaster', zone:'Stormhold', minLevel:5,
    greeting:"Nym's prices are fair. His jokes are not.", stock:['gnome_hooked_hammer','leather_armor_plus1','gnomish_goggles','mezstorm_conduit','senedra_hawkeye_lens']},
   {id:'deidre', name:'Deidre', title:'Exotic Wares', zone:'Frostspire Ruins', minLevel:6,
-   greeting:'Deidre deals in the extraordinary — especially anything with a little frost on it.', stock:['frostbrand','icingdeath_scimitar','belt_hill_giant','eliz_serenity_orb','zaki_temper_band']},
+   greeting:'Deidre deals in the extraordinary — especially anything with a little frost on it.', stock:['frostbrand','icingdeath_scimitar','belt_hill_giant','eliz_serenity_orb','zaki_temper_band','eliz_crossbow_harbor']},
   {id:'farrow', name:'Farrow', title:'The Reclaimer', zone:'The Static Fields', minLevel:26,
-   greeting:'Farrow rebuilds gear from whatever the road leaves behind.', stock:['bulwark_steadfast','steadfast_bulwark','sisterblades_edge','sisterblades_wraps','tidecallers_vestment','bulwark_of_the_line']},
+   greeting:'Farrow rebuilds gear from whatever the road leaves behind.', stock:['bulwark_steadfast','steadfast_bulwark','sisterblades_edge','sisterblades_wraps','tidecallers_vestment','bulwark_of_the_line','arcane_blade_tidecaller','eliz_crossbow_mender']},
   {id:'ferris', name:'Ferris', title:'The Quartermaster', zone:'The Breaking', minLevel:30,
    greeting:'Ferris keeps a ledger for the crew members who never seem to get a full rack of gear. He finally has something for the wider roster.',
    stock:['aldric_oath_ring','mimi_dreamsight_locket','brada_resonance_charm','brada_moonlit_pipa','brada_performers_coat','dr_aa_steady_gloves','wren_circlet','kw_quick_boots','iris_ash_claw','renn_spectacles','renn_tidereaders_wand']},
   {id:'vessa', name:'Vessa', title:'The Hoardkeeper', zone:"The Architect's Chamber", minLevel:43,
-   greeting:"Vessa deals in nothing less than legendary. A hoard this size doesn't build itself from common finds.", stock:['last_word','vessas_ward','crown_hoardkeeper','gauntlets_unshaken','striders_last_mile','hoarders_signet','heart_hoard','joels_aegis_eternal','robe_of_vecna','platemail_unbroken','farseers_astrolabe','joy_wardens_hammer','caelan_steadying_rod']}
+   greeting:"Vessa deals in nothing less than legendary. A hoard this size doesn't build itself from common finds.", stock:['last_word','vessas_ward','crown_hoardkeeper','gauntlets_unshaken','striders_last_mile','hoarders_signet','heart_hoard','joels_aegis_eternal','robe_of_vecna','platemail_unbroken','farseers_astrolabe','joy_wardens_hammer','caelan_steadying_rod','arcane_blade_daybreak','eliz_crossbow_dawnlight']}
 ];
 
 function normalizeGearItem(item) {
@@ -705,7 +721,9 @@ function gearCanEquip(memberId, item) {
   if (item.forCompanion && item.forCompanion !== 'any' && item.forCompanion.toLowerCase().replace(/[^a-z]/g,'') !== memberId.toLowerCase().replace(/[^a-z]/g,'')) return false;
   if (item.slot === 'ring1' || item.slot === 'ring2' || item.slot === 'amulet' ||
       item.slot === 'head' || item.slot === 'hands' || item.slot === 'feet') return true;
-  if (item.slot === 'weapon') return (rules.weapon || ['any']).includes('any') || (rules.weapon || []).includes(item.family);
+  // Weapons are universal: anyone can carry any weapon (the family list above is the member's signature type, shown on the crew screen). A weapon made
+  // for one companion (forCompanion) is still theirs alone: that check ran above.
+  if (item.slot === 'weapon') return true;
   if (item.slot === 'armor') return (rules.armor || ['any']).includes('any') || (rules.armor || []).includes(item.family);
   return false;
 }

@@ -765,7 +765,7 @@
     joel: "Joel squares up, already grinning. \"Don't go easy on me.\"",
     aisyah: "Aisyah draws both blades with a flourish. \"Try to keep up.\"",
     mezstorm: "Mezstorm cracks her knuckles. \"Storm's coming either way.\"",
-    eliz: "Eliz raises her mace, a little sheepish. \"I'll try not to heal myself mid-fight out of habit.\"",
+    eliz: "Eliz raises her light crossbow, a little sheepish. \"I'll try not to heal myself mid-fight out of habit.\"",
     senedra: "Senedra rolls her shoulders. \"Paramedic instincts on standby, just in case.\"",
     zaki: "Zaki bounces on his heels, way too excited for a practice bout.",
     ser_aldric: "Ser Aldric offers a formal bow before drawing his blade.",
