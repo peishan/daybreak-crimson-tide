@@ -160,6 +160,29 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('Arc V story fights are San and Joel only; spars are basic attacks with sensible partners', !duo.ERROR && duo.duoIds === 'san,joel' && duo.easier && duo.soelRefused && /Attack/.test(duo.sparButtons) && !/Spell|Skill|Item/.test(duo.sparButtons), JSON.stringify(duo));
 
+  // 3a6. Renn's six Tidewind abilities: in his spellbook, reversal turns the blow on the attacker, the Sail screen offers the sea uses
+  const renn = await page.evaluate(() => {
+    const o = {};
+    try {
+      game.foundCompanions = game.foundCompanions || {}; game.foundCompanions.renn = true; game.xpTotal = xpForLevel(60);
+      try { window.restoreLateRecruits && window.restoreLateRecruits(); } catch (e) {}
+      game.partyMp = game.partyMp || {}; game.partyMp.renn = 500; game.partyHp.renn = 500;
+      const names = kitSpellList(kitFor('renn')).filter(s => (s.levelReq || 1) <= level()).map(s => s.name);
+      o.book = ['Turn the Wind', "Trickster's Breeze", 'Spell Distortion', 'Unbound', 'Arcane Reversal', 'Veil of the Tide'].every(n => names.includes(n));
+      game.inCombat = false; game.combatResolved = true; game.combatPartyOverride = null;
+      startCombat({ kind: 'harbor', key: 'smoke-renn', enemy: { name: 'Dummy', icon: '👹', hp: 5000, dmg: 40, xp: 1, gold: 1, desc: 'x', kind: 'harbor' } });
+      game.combatGroup = null; game.combatPartyOverride = ['san', 'renn'];
+      const alive = getCrimsonCombatParty().filter(m => partyHpOf(m) > 0); game.combatTurn = alive.findIndex(m => m.id === 'renn');
+      const hp0 = game.combatEnemyHp, crew0 = alive.reduce((a, m) => a + partyHpOf(m), 0);
+      castSpell(kitSpellList(kitFor('renn')).filter(s => (s.levelReq || 1) <= level()).findIndex(s => s.name === 'Arcane Reversal'));
+      o.reflected = hp0 - game.combatEnemyHp > 0 && crew0 === getCrimsonCombatParty().reduce((a, m) => a + partyHpOf(m), 0);
+      game.inCombat = false; game.combatResolved = true; game.combatPartyOverride = null;
+      renderNavigation(); o.panel = !!document.getElementById('ctRennSail');
+    } catch (e) { o.ERROR = e.message; }
+    return o;
+  });
+  check("Renn's six Tidewind abilities work in battle and on the Sail screen", !renn.ERROR && renn.book && renn.reflected && renn.panel, JSON.stringify(renn));
+
   // 3b. new comfort features: difficulty scaling, snapshots, the recap
   const feat = await page.evaluate(async () => {
     const o = {};

@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V730 · Arc XXXV The Garden Behind the Walls (duo fights, spar rules)';
+window.__CT_BUILD__='V731 · Arc XXXV The Garden Behind the Walls (Renn Tidewind Arts)';
