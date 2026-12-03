@@ -254,6 +254,25 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('the Guide shipyard step matches the hull (galleon fields six) and the series tip fires at level 50 only', !tip.ERROR && tip.sloopCap === 4 && tip.galleonCap === 6 && tip.early === false && tip.at50 === true, JSON.stringify(tip));
 
+  // 3a11. San, Joel, Aisyah and Soel cannot be sent to Fair Tide (greyed out); an older save that had sent Joel or Aisyah away brings them back
+  const crew4 = await page.evaluate(() => {
+    const o = {};
+    try {
+      const was = typeof gameSessionActive !== 'undefined' ? gameSessionActive : false; gameSessionActive = true;
+      game.foundCompanions = Object.assign({}, game.foundCompanions, { joel: true, aisyah: true, eliz: true });
+      game.fieldedIds = ['san', 'eliz']; game.fieldingDecided = ['san', 'joel', 'aisyah', 'eliz'];
+      const ids = getFieldedIds(); o.back = ids.includes('joel') && ids.includes('aisyah');
+      const before = getFieldedIds().join(','); ['san', 'joel', 'aisyah', 'soel'].forEach(id => toggleFielded(id)); o.stays = getFieldedIds().join(',') === before;
+      renderPartyScreen();
+      const greyed = [...document.querySelectorAll('#partyDetail .roster-card')].filter(c => { const b = c.querySelector('.crew-act button'); return b && b.disabled; }).length;
+      o.greyed = greyed >= 3;
+      toggleFielded('eliz'); o.othersToggle = getFieldedIds().join(',') !== before;
+      gameSessionActive = was;
+    } catch (e) { o.ERROR = e.message; }
+    return o;
+  });
+  check('San, Joel, Aisyah and Soel are always with the crew; the others can still be sent home', !crew4.ERROR && crew4.back && crew4.stays && crew4.greyed && crew4.othersToggle, JSON.stringify(crew4));
+
   // 3b. new comfort features: difficulty scaling, snapshots, the recap
   const feat = await page.evaluate(async () => {
     const o = {};
