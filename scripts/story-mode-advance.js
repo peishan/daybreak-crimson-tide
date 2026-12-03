@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V735 · Arc XXXV The Garden Behind the Walls (guide: shipyard and series tips)';
+window.__CT_BUILD__='V736 · Arc XXXV The Garden Behind the Walls (always-with-the-crew four)';

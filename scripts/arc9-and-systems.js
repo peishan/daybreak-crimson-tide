@@ -798,6 +798,10 @@
   // fielding, which is all getFieldedIds()/toggleFielded below govern.
   const FREE_FIELD_IDS = new Set(['san', 'soel', 'joel', 'vaeren', 'joelle', 'sairen', 'helmsman']);
   window.isFreeFieldId = function(id){ return FREE_FIELD_IDS.has(id); };
+  // San, Joel, Aisyah and Soel are always with the crew: they cannot be sent to Fair Tide (their button on the Crew screen is greyed out). San, Joel and Soel never
+  // count against the fielding cap; Aisyah does, and she is kept aboard through getRequiredFieldedIds() below like any story-required companion.
+  const ALWAYS_CREW = ['san', 'joel', 'aisyah', 'soel'];
+  window.isAlwaysCrew = function(id){ return ALWAYS_CREW.indexOf(id) !== -1; };
 
   // -------------------------------------------------------------------
   // TRAINING LOCK — the mirror image of getRequiredFieldedIds() below:
@@ -896,7 +900,8 @@
     // silently the moment Joel's requirement (below) needed to survive
     // into Arc VI+ without arc6's line explicitly re-listing him. Push
     // instead, so each condition only ever adds its own id.
-    if (typeof window.arc5ObjectiveState === 'function' && window.arc5ObjectiveState() !== null) required.push('joel');
+    required.push('joel', 'aisyah');   // always with the crew
+    if (typeof window.arc5ObjectiveState === 'function' && window.arc5ObjectiveState() !== null && required.indexOf('joel') === -1) required.push('joel');
     if (typeof window.arc6ObjectiveState === 'function' && window.arc6ObjectiveState() !== null) required.push('renn');
     if (typeof window.arc7ObjectiveState === 'function' && window.arc7ObjectiveState() !== null) required.push('erynn');
     if (typeof window.arc8ObjectiveState === 'function' && window.arc8ObjectiveState() !== null) required.push('mimi');
@@ -986,6 +991,7 @@
     // unchosen" — but only San herself was hard-blocked here, so Soel
     // could actually be benched despite that. Blocking him the same way.
     if (id === 'soel') { toast('Soel chose San. He goes wherever she goes.'); return; }
+    if (id === 'joel' || id === 'aisyah') { toast((id === 'joel' ? 'Joel' : 'Aisyah') + ' is always with the crew.'); return; }
     if (typeof window.isTrainingLocked === 'function' && window.isTrainingLocked(id)) {
       const party = (typeof getActiveParty === 'function' ? getActiveParty() : []);
       const member = party.find(m => m.id === id);

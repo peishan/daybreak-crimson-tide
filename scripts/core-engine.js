@@ -6845,7 +6845,7 @@ function renderPartyScreen() {
       ? [...fieldedIds].filter(id => !window.isFreeFieldId(id)).length
       : fieldedIds.size;
     html += '<div class="panel" style="margin-bottom:12px;"><div class="panel-title">⚔️ Fielded for the Voyage</div>'+
-      '<p style="font-size:.85rem;opacity:.85;">'+nonExemptFielded+' / '+fieldCap+' fielded. Everyone else is at Fair Tide — send someone home to make room, or bring someone new aboard. San and Soel are always with the crew and never count against this.</p></div>';
+      '<p style="font-size:.85rem;opacity:.85;">'+nonExemptFielded+' / '+fieldCap+' fielded. Everyone else is at Fair Tide — send someone home to make room, or bring someone new aboard. San, Joel, Aisyah and Soel are always with the crew (San, Joel and Soel never count against this).</p></div>';
   }
   html += '<div class="main-grid">' +
     party.map(m => {
@@ -6872,7 +6872,9 @@ function renderPartyScreen() {
       const statusChip = isTrainingLocked ? '🎓 In Training' : fielded ? '⚔️ Fielded' : '⚓ At Fair Tide';
       const statusColor = isTrainingLocked ? 'opacity:.7;' : fielded ? 'color:var(--success);' : 'opacity:.7;';
       const lvText = (m.id !== 'soel' && typeof characterLevel === 'function') ? ' · Lv.' + characterLevel(m.id) : '';
-      const actionHtml = (isSan ? '' : isTrainingLocked ? `<div style="font-size:.78rem;opacity:.75;">🎓 ${(typeof window.trainingLockLabel === 'function' ? window.trainingLockLabel(m.id) : 'Not fieldable yet.')}</div>` : isRequired ? '<div style="font-size:.78rem;opacity:.75;">📖 Essential to the current story — can\'t be sent to Fair Tide right now.</div>' + freeSlotHint : `<button class="btn btn-small ${fielded?'btn-danger':'btn-success'}" onclick="toggleFielded('${m.id}')">${fielded ? '⚓ Send to Fair Tide' : '⚔️ Field for the Voyage'}</button>${freeSlotHint}`);
+      const alwaysCrew = (typeof window.isAlwaysCrew === 'function') && window.isAlwaysCrew(m.id);
+      const alwaysHtml = '<button class="btn btn-small" disabled title="Always with the crew" style="opacity:.45;cursor:not-allowed;">⚓ Send to Fair Tide</button><div style="font-size:.72rem;opacity:.7;margin-top:4px;">' + (isSan ? '⚓ The captain' : m.id === 'soel' ? '🐾 A familiar' : '💞 Always') + ' — always with the crew.</div>';
+      const actionHtml = (alwaysCrew ? alwaysHtml : isSan ? '' : isTrainingLocked ? `<div style="font-size:.78rem;opacity:.75;">🎓 ${(typeof window.trainingLockLabel === 'function' ? window.trainingLockLabel(m.id) : 'Not fieldable yet.')}</div>` : isRequired ? '<div style="font-size:.78rem;opacity:.75;">📖 Essential to the current story — can\'t be sent to Fair Tide right now.</div>' + freeSlotHint : `<button class="btn btn-small ${fielded?'btn-danger':'btn-success'}" onclick="toggleFielded('${m.id}')">${fielded ? '⚓ Send to Fair Tide' : '⚔️ Field for the Voyage'}</button>${freeSlotHint}`);
       const isNote = actionHtml.indexOf('<button') === -1;
       return `<div class="panel roster-card" style="${fielded?'':'opacity:.72;'}">
         <div class="crew-row">
