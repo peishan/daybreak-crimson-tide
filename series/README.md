@@ -45,6 +45,15 @@ Episode 002 goes in `ep002/`, and so on. Just drop the files into the folder, no
 - `access.checkUrl`: a URL that returns 200 only for a valid key (the key is added as for clips).
 - If neither is set, the first key entered becomes the key for that device (a soft gate).
 
+## Story gate (spoiler guard)
+
+`config.json` → `progressGate` makes the episodes follow the player's own game. The player reads the save in this browser (the active save slot), so a device with no save shows only the free episodes.
+- `freeThroughEpisode` (3): always open. EP001–EP003 end with Joel's rescue.
+- `mode: "chapter"` (default): an episode opens once its LAST chapter (the `chapters` list in the registry) has been read in the game. An episode with no `chapters` listed opens once its arc has been reached.
+- `mode: "arc"`: an episode opens once its arc has been reached (any chapter of that arc or a later one read).
+- `ownerKeyHash`: SHA-256 of a key that skips the gate (empty means nobody does). Use the key-hash box on the unlock screen to make one.
+- Locked episodes show as "🔒 Locked" with a hint, and a direct link shows the same hint. This is a spoiler guard, not security: it reads the browser's own save.
+
 ## Restructuring an episode
 
 If an episode's clips are added, removed or reordered, set `"revision": N` (a new number) on its registry entry and bump each clip's `version`. Progress saved on a device against the old layout is then ignored (no resume at the wrong clip), and cached durations are re-read, while other episodes are untouched. A clip may also carry `"estimate": 15` (seconds): it is used for the progress bar only until the real length is read from the file.
