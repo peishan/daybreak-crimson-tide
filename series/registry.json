@@ -3132,18 +3132,321 @@
     {
       "number": 19,
       "arc": 6,
+      "arcTitle": "The Price of Freedom",
       "title": "The Price of Freedom",
+      "revision": 1,
+      "aspectRatio": "16:9",
+      "description": "Arc VI, chapters 1 to 8. Robin and Jeff meet the people they once ruled, and what freedom means once the tables are turned. In production; the synopsis will be supplied.",
+      "chapters": [
+        {
+          "arc": 6,
+          "chapter": 1,
+          "title": "The Captives"
+        },
+        {
+          "arc": 6,
+          "chapter": 2,
+          "title": "The Ships We Inherit"
+        },
+        {
+          "arc": 6,
+          "chapter": 3,
+          "title": "Didn’t Have Rice?"
+        },
+        {
+          "arc": 6,
+          "chapter": 4,
+          "title": "The People We Keep"
+        },
+        {
+          "arc": 6,
+          "chapter": 5,
+          "title": "A Ship of Our Own"
+        },
+        {
+          "arc": 6,
+          "chapter": 6,
+          "title": "What They Were Good At"
+        },
+        {
+          "arc": 6,
+          "chapter": 7,
+          "title": "The Empty Office"
+        },
+        {
+          "arc": 6,
+          "chapter": 8,
+          "title": "Joel’s Rest"
+        }
+      ],
+      "acts": [
+        {
+          "act": "I",
+          "title": "The Trickster’s Tide",
+          "clips": "001-005",
+          "seconds": 65
+        },
+        {
+          "act": "II",
+          "title": "Freedom to Choose",
+          "clips": "006-008",
+          "seconds": 45
+        },
+        {
+          "act": "III",
+          "title": "The Reversal of Authority",
+          "clips": "009-010",
+          "seconds": 30
+        },
+        {
+          "act": "IV",
+          "title": "Building Something Better",
+          "clips": "011-013",
+          "seconds": 35
+        },
+        {
+          "act": "V",
+          "title": "Letting Go",
+          "clips": "014-016",
+          "seconds": 45
+        }
+      ],
+      "plannedClips": 16,
+      "expectedRuntime": 220,
+      "platformCounts": {
+        "Wizstar": 12,
+        "Gemini": 4
+      },
+      "previousEpisode": 18,
+      "nextEpisode": 20,
+      "opening": {
+        "lines": [
+          "They once commanded through fear.",
+          "Now they must learn what it means to have no authority at all."
+        ],
+        "seconds": 7
+      },
+      "continuityNotes": [
+        "Themes: what people do when the tables turn in their favour; freedom, accountability, interdependence, fragmented memories and emotional companionship. Not the finale of Arc VI: do not trigger Arc VI completion.",
+        "Keep the canonical Crimson Tide main campaign flag adopted in EP018. Fair Tide keeps its blue-and-gold anchor flag.",
+        "Robin keeps his youthful Veyren appearance, sunglasses and recognisable clothing; his punishment is the loss of wealth, ships, workers and status. He is childish, sarcastic and believes everyone is replaceable. His 20-day community service and departure are reserved for EP020.",
+        "Jeff is entitled, demanding and obsessed with authority. His heavier appearance (a consequence of Veyren’s karmic system, never explained on screen) holds through clips 001–010; his stress-aged look applies after the rice confrontation. Do not change his voice profile. His permanent community service is not revealed.",
+        "Renn: youthful arcane trickster, spectacles. Wind manipulation, spell reversal, harmless magical distortion, illusions and unbinding. San uses swordsmanship with her magic, Joel fights and can raise protective barriers without always carrying a shield, Eliz may use a magical crossbow. These are animated combat preferences, not equipment restrictions.",
+        "Memory: San has her family and Joel-related memories but not everything. Joel has fragments of his old job, not full recall. Robin’s recovery is uncertain; Jeff’s familiar remarks do not prove recovery. Do not imply they remember their whole lives in Brunei. The cause of the original storm stays unrevealed, and N’s involvement is not confirmed.",
+        "Joel’s old smartphone works but has no service. No new notifications or messages from the former world. The clip 015 flashback is modern-world: no fantasy costume, no magical tattoo (his seal stays over his left pectoral in the present day).",
+        "Fair Tide belongs to its community. San and Joel rely on friends, relatives and residents; they are not self-sufficient or infallible leaders. Do not explain Veyren’s karmic system.",
+        "Platforms and durations are planned (12 Wizstar, 4 Gemini, 220 s). Alternative renders and edited clips are allowed without changing the story order; the real runtime comes from the files."
+      ],
+      "thumbnail": "assets/comics/arc6/arc6-cover-the-price-of-freedom.webp",
+      "status": {
+        "production": "in_production",
+        "label": "coming soon",
+        "approval": "pending",
+        "note": "Implemented: 16 clips (12 Wizstar, 4 Gemini, 220 s planned), five acts, chapters 1 to 8, opening theme, closing card and the EP020 preview. The sixteen MP4 files are not in the repo yet, so nothing is verified and the episode is not marked complete or released. Upload 001.mp4 to 016.mp4 and run node tests/verify-series-media.js 19; the closing screen appears only when every clip is present."
+      },
+      "ending": {
+        "art": "",
+        "screen": {
+          "kind": "episode",
+          "stanzas": [
+            [
+              "Freedom was more than leaving the past behind."
+            ],
+            [
+              "It was having the choice to build a different tomorrow, together."
+            ]
+          ],
+          "closing": [
+            "Same crew. A brighter tomorrow."
+          ],
+          "epLine": "EPISODE 019 · THE PRICE OF FREEDOM",
+          "tbc": "TO BE CONTINUED",
+          "nextLabel": "COMING NEXT",
+          "next": "EPISODE 020",
+          "nextSub": [
+            "THE LAST EXCUSE"
+          ],
+          "nextQuote": "Everyone was given another chance. Not everyone chose to change."
+        }
+      },
+      "clips": [
+        {
+          "id": "019-01",
+          "title": "Familiar Sails",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "I",
+          "version": 1,
+          "note": "Crimson Tide meets Robin’s and Jeff’s independently rebuilt vessels. Both target Crimson Tide without forming an alliance. Preserve the canonical main campaign flag adopted in EP018."
+        },
+        {
+          "id": "019-02",
+          "title": "A Trick of the Wind",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "I",
+          "version": 1,
+          "note": "Renn redirects the rival ships with controlled magical breezes."
+        },
+        {
+          "id": "019-03",
+          "title": "Magic Gone Wrong",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "I",
+          "version": 1,
+          "note": "Robin’s frost-binding magic is redirected against himself through Renn’s arcane trickery. Robin keeps his youthful appearance, sunglasses and recognisable clothing."
+        },
+        {
+          "id": "019-04",
+          "title": "Fighting the Wrong Enemy",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "I",
+          "version": 1,
+          "note": "Renn redirects another frost attack towards Jeff’s ship. Jeff wrongly believes Robin attacked him deliberately, and the two rivals turn on each other."
+        },
+        {
+          "id": "019-05",
+          "title": "Unbound",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "I",
+          "version": 1,
+          "note": "Renn releases captive workers by unravelling ordinary ropes and dissolving magical restraints. Ingenuity and non-destructive magic, not overwhelming offensive power."
+        },
+        {
+          "id": "019-06",
+          "title": "The Ships We Inherit",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "II",
+          "version": 1,
+          "note": "Both captured vessels reach Fair Tide (blue-and-gold anchor flag). San and Joel consider their future commercial use."
+        },
+        {
+          "id": "019-07",
+          "title": "Freedom to Choose",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "II",
+          "version": 1,
+          "note": "San gives the liberated workers a real choice: stay, leave or pursue independent livelihoods."
+        },
+        {
+          "id": "019-08",
+          "title": "Community Service",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "II",
+          "version": 1,
+          "note": "Robin reluctantly complies; Jeff keeps demanding preferential treatment. Jeff is still in his heavier appearance."
+        },
+        {
+          "id": "019-09",
+          "title": "Didn’t Have Rice?",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "III",
+          "version": 1,
+          "note": "Joel meets Jeff gardening and makes the familiar rice remark. San is present beside Joel throughout. Jeff keeps his heavier appearance through this clip."
+        },
+        {
+          "id": "019-10",
+          "title": "The Workers’ Answer",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "III",
+          "version": 1,
+          "note": "Three former workers approach on their own and refuse Jeff’s orders. Jeff is overwhelmed and collapses; Joel checks on him and San arranges medical help. Accountability without cruelty. Jeff keeps his heavier appearance through this clip. Do not reveal his permanent community service."
+        },
+        {
+          "id": "019-11",
+          "title": "The People We Keep",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "IV",
+          "version": 1,
+          "note": "Former workers choose to stay at Fair Tide; San encourages their individual talents. From here Jeff’s stress-aged appearance applies, with his voice profile unchanged."
+        },
+        {
+          "id": "019-12",
+          "title": "A Ship of Our Own",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "IV",
+          "version": 1,
+          "note": "The inherited vessels are refurbished for legitimate commerce and transport. Renn finds an unusual magical fitting; its purpose stays unexplained."
+        },
+        {
+          "id": "019-13",
+          "title": "What They Were Good At",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "IV",
+          "version": 1,
+          "note": "Former workers build livelihoods in carpentry, cooking, navigation and independent commerce. Gino is in the communal kitchen (continuity from EP018)."
+        },
+        {
+          "id": "019-14",
+          "title": "The Empty Office",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "V",
+          "version": 1,
+          "note": "Robin watches his former workers succeed without him and realises they no longer need his authority. Reluctant self-awareness, not a redemption arc."
+        },
+        {
+          "id": "019-15",
+          "title": "Echoes of Another Life",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "V",
+          "version": 1,
+          "note": "Joel has fragments of his former employment under Jeff, not full recall. He checks his old smartphone: functional but disconnected, no service, no new notifications. San notices and approaches. The flashback stays in the modern-world setting: no fantasy costume, no magical tattoo."
+        },
+        {
+          "id": "019-16",
+          "title": "Joel’s Rest",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "V",
+          "version": 1,
+          "note": "San and Joel share a quiet conversation, an affectionate kiss and a private embrace. The episode ends on their companionship and belonging, not on their former employers’ downfall. Apply the established closing transition after the final embrace."
+        }
+      ]
+    },
+    {
+      "number": 20,
+      "arc": 6,
+      "title": "The Last Excuse",
       "workingTitle": true,
       "revision": 1,
       "description": "Coming soon.",
       "chapters": [],
       "thumbnail": "",
-      "previousEpisode": 18,
+      "previousEpisode": 19,
       "status": {
         "production": "planned",
         "label": "coming soon",
         "approval": "pending",
-        "note": "Placeholder. Arc VI, not playable: no clips, durations or media are set until its implementation and assets are ready."
+        "note": "Placeholder. Arc VI, not playable: no clips, durations or media are set until its implementation and assets are ready. Robin’s 20-day community service and departure are reserved for this episode."
       },
       "ending": {
         "art": ""
