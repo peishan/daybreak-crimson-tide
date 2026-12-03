@@ -223,6 +223,20 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check("Joel's Shield Wall frees him from a physical shield, Zaki carries heavy weapons, and save slots are available", !jz.ERROR && jz.migrated && jz.wall && jz.zaki && jz.slots, JSON.stringify(jz));
 
+  // 3a9. the Animated Series button appears only from level 50
+  const sg = await page.evaluate(() => {
+    const o = {};
+    try {
+      const keep = game.xpTotal, was = typeof gameSessionActive !== 'undefined' ? gameSessionActive : false;
+      gameSessionActive = true;
+      game.xpTotal = xpForLevel(49); o.at49 = window.seriesUnlocked();
+      game.xpTotal = xpForLevel(50); o.at50 = window.seriesUnlocked();
+      game.xpTotal = keep; gameSessionActive = was;
+    } catch (e) { o.ERROR = e.message; }
+    return o;
+  });
+  check('the animated series unlocks at level 50 and not before', !sg.ERROR && sg.at49 === false && sg.at50 === true, JSON.stringify(sg));
+
   // 3b. new comfort features: difficulty scaling, snapshots, the recap
   const feat = await page.evaluate(async () => {
     const o = {};
