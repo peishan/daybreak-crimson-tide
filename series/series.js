@@ -201,6 +201,7 @@
 
   // ---------- list view ----------
   function renderList(){
+    epToken++;
     if (player) { player.destroy(); player = null; }
     gateSave = undefined;                                              // the save is read fresh each time the list or an episode is opened
     lockBtn.hidden = !(config.access && config.access.required);
@@ -216,14 +217,20 @@
   }
 
   // ---------- episode view ----------
+  let epToken = 0;
   async function renderEpisode(n){
+    // Going from one episode to another (the Next episode link, Back and Forward) used to leave the previous player running unseen: its detached video kept
+    // playing, so a device could play sound with nothing moving on screen. The previous player is shut down first, and a slow load that has been
+    // overtaken by a newer navigation is dropped.
+    const tok = ++epToken;
+    if (player) { player.destroy(); player = null; }
     const ep = (registry.episodes || []).find(function(e){ return e.number === n; });
     if (!ep) { location.hash = ''; return; }
     gateSave = undefined;
     const lk = lockOf(ep);
     if (lk) { lockBtn.hidden = !(config.access && config.access.required); app.innerHTML = '<a class="sr-small" href="#">← All episodes</a><h1 class="sr-h1">Episode ' + pad3(ep.number) + ' · Locked</h1><div class="sr-panel"><p style="margin:0;line-height:1.5">' + esc(lk.hint) + '</p></div>'; return; }
     app.innerHTML = '<p class="sr-loading">Loading episode…</p>';
-    try { await loadEpisode(ep); } catch (e) { app.innerHTML = '<p class="sr-err">Could not load this episode. ' + esc(e.message) + '</p><a class="sr-btn ghost" href="#">All episodes</a>'; return; }
+    try { await loadEpisode(ep); if (tok !== epToken) return; } catch (e) { if (tok !== epToken) return; app.innerHTML = '<p class="sr-err">Could not load this episode. ' + esc(e.message) + '</p><a class="sr-btn ghost" href="#">All episodes</a>'; return; }
     lockBtn.hidden = !(config.access && config.access.required);
     const chapters = (ep.chapters || []).map(function(c){ return (c.arc === ep.arc ? '' : 'Arc ' + c.arc + ' · ') + 'Chapter ' + c.chapter; }).join(', ');
     app.innerHTML = '<a class="sr-small" href="#">← All episodes</a>' +
@@ -242,7 +249,7 @@
     const clips = ep.clips, n = clips.length;
     let probed = durCache(), offsets = [], total = 0;
     let active = 0, cur = 0, state = 'idle', playing = false, dragging = false, destroyed = false, virtual = null, idleTimer = null, lastSave = 0, openingTimer = null;
-    let slots = [], audioOn = false;
+    let slots = [], audioOn = false, skipOpening = null;
 
     stage.innerHTML =
       '<video playsinline webkit-playsinline preload="auto"></video><video playsinline webkit-playsinline preload="auto"></video>' +
@@ -398,6 +405,7 @@
     function togglePlay(){
       if (state === 'idle') { beginPlayback({}); return; }
       if (state === 'ended') return;
+      if (state === 'opening') { if (skipOpening) skipOpening(); return; }
       const s = slots[active];
       if (playing) { playing = false; if (!s.missing) s.v.pause(); state = 'paused'; save(true); }
       else { playing = true; state = 'playing'; if (virtual) virtual.last = performance.now(); else { const p = s.v.play(); if (p && p.catch) p.catch(function(){}); } }
@@ -419,6 +427,13 @@
         if (s && s.idx === cur && isFinite(s.v.duration) && playing && s.v.duration - s.v.currentTime < cfg.preloadSeconds) preloadNext();
       }
       if (!dragging) { const g = globalTime(); el.seek.value = total ? Math.round(g / total * 1000) : 0; el.seek.style.setProperty('--p', (total ? g / total * 100 : 0) + '%'); el.time.textContent = fmt(g) + ' / ' + fmt(total); }
+      // safety net: if the clip is playing but its picture is not the one on show (or a title card is still over it), bring the picture forward
+      if (state === 'playing' && playing) {
+        const a = slots[active];
+        if (a && !a.missing && a.idx === cur && !a.v.paused && !a.v.classList.contains('on') && a.v.readyState >= 2) reveal(active);
+        if (el.open.classList.contains('on')) hideOver(el.open);
+        if (el.playOver.classList.contains('on')) hideOver(el.playOver);
+      }
       drawIntros();
       save(false);
     }
@@ -430,8 +445,9 @@
       if (state === 'idle' || state === 'opening' || state === 'ended') return;
       saveProgress(ep.number, { t: globalTime(), clip: cur, off: curTime(), done: false, rev: ep.revision || 1, ts: Date.now() });
     }
-    window.addEventListener('pagehide', function(){ save(true); });
-    document.addEventListener('visibilitychange', function(){ if (document.hidden) save(true); });
+    const onHide = function(){ save(true); }, onVis = function(){ if (document.hidden) save(true); };
+    window.addEventListener('pagehide', onHide);
+    document.addEventListener('visibilitychange', onVis);
 
     // overlays
     function showOver(o){ o.classList.add('on'); }
@@ -446,7 +462,7 @@
       if (opts.skipOpening || idx > 0 || off > 0) { state = 'playing'; startClip(idx, off, true); wake(); return; }
       state = 'opening'; showOver(el.open);
       { const f0 = nextAvail(0); if (f0 >= 0) prep(slots[active], f0); }     // preload the first playable clip behind the title card
-      const proceed = function(){ if (state !== 'opening') return; clearTimeout(openingTimer); hideOver(el.open); state = 'playing'; setTimeout(function(){ if (!destroyed && state === 'playing') startClip(0, 0, true); }, 500); wake(); };
+      const proceed = skipOpening = function(){ if (state !== 'opening') return; clearTimeout(openingTimer); hideOver(el.open); state = 'playing'; setTimeout(function(){ if (!destroyed && state === 'playing') startClip(0, 0, true); }, 500); wake(); };
       openingTimer = setTimeout(proceed, ((ep.opening && Number(ep.opening.seconds)) || cfg.openingSeconds) * 1000);   // an opening theme may ask for a little longer
       el.open.onclick = proceed;
     }
@@ -592,7 +608,7 @@
       void p;
     };
     this.destroy = function(){
-      destroyed = true; audioSignal(false); clearInterval(heartbeat); clearTimeout(idleTimer); clearTimeout(openingTimer); save(true);
+      destroyed = true; audioSignal(false); clearInterval(heartbeat); window.removeEventListener('pagehide', onHide); document.removeEventListener('visibilitychange', onVis); clearTimeout(idleTimer); clearTimeout(openingTimer); save(true);
       slots.forEach(function(s){ try { s.v.pause(); s.v.removeAttribute('src'); s.v.load(); } catch (e) {} });
       if (document.fullscreenElement) { try { document.exitFullscreen(); } catch (e) {} }
       try { if (lock) lock.release(); } catch (e) {}
