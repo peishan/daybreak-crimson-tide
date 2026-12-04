@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V737 · Arc XXXV The Garden Behind the Walls (pirate crews)';
+window.__CT_BUILD__='V738 · Arc XXXV The Garden Behind the Walls (crew capacity, auto-battle spells)';

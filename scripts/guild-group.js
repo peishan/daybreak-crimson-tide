@@ -24,11 +24,11 @@
     ],
     raid: [
       { name: 'The Warden of the Tidegate', icon: '🚪', hp: 8000, dmg: 100, xp: 2400, gold: 1200, rule: 'gate', twistText: 'The gate: open on odd rounds (double damage), shut on even rounds (no damage, harder hits)', desc: 'The old gate-keeper of the Court, opening and closing on its own count.' },
-      { name: 'The Pale Chorister', icon: '🎶', hp: 9000, dmg: 106, xp: 2700, gold: 1350, rule: 'beat', twistText: 'The beat: every fourth round your damage triples; off the beat a fifth of it echoes back', desc: 'A choir of one that sings the Court in and out of session.' },
-      { name: 'The Frostbound Counsel', icon: '❄️', hp: 10500, dmg: 112, xp: 3000, gold: 1500, rule: 'cold', twistText: 'Cold: each round it chills a crew member, who loses their next action unless a crewmate Defends',
+      { name: 'The Pale Chorister', icon: '🎶', hp: 7700, dmg: 96, xp: 2700, gold: 1350, rule: 'beat', twistText: 'The beat: every fourth round your damage triples; off the beat a fifth of it echoes back', desc: 'A choir of one that sings the Court in and out of session.' },
+      { name: 'The Frostbound Counsel', icon: '❄️', hp: 7900, dmg: 96, xp: 3000, gold: 1500, rule: 'cold', twistText: 'Cold: each round it chills a crew member, who loses their next action unless a crewmate Defends',
         phases: [ { at: 0.5, text: '❄️ The Counsel stands. The cold deepens, and it hits much harder.', dmgMult: 1.3 } ], desc: 'A judge of the Court who never leaves its bench, and never warms.' },
-      { name: 'The Sovereign of the Tide Court', icon: '🔱', hp: 13500, dmg: 122, xp: 4000, gold: 2000, rule: 'vault', twistText: 'Three stages: each one mends part of the damage, and the last mends every round',
-        phases: [ { at: 0.67, text: '🔱 The Sovereign rises. The Court answers, and the first stage mends.', heal: 0.05, dmgMult: 1.15 }, { at: 0.34, text: '🔱 The Court kneels. The Sovereign stands alone, and mends every round.', heal: 0.06, dmgMult: 1.3, twist: 'mender', twistText: 'The Sovereign mends every round' } ], desc: 'The one the Court was built around. It has been waiting a long time for someone to come and sit across from it.' }
+      { name: 'The Sovereign of the Tide Court', icon: '🔱', hp: 6600, dmg: 96, xp: 4000, gold: 2000, rule: 'vault', twistText: 'Three stages: each one mends part of the damage, and the last mends every round',
+        phases: [ { at: 0.67, text: '🔱 The Sovereign rises. The Court answers, and the first stage mends.', heal: 0.04, dmgMult: 1.15 }, { at: 0.34, text: '🔱 The Court kneels. The Sovereign stands alone, and mends every round.', heal: 0.05, dmgMult: 1.25, twist: 'mender', twistText: 'The Sovereign mends every round' } ], desc: 'The one the Court was built around. It has been waiting a long time for someone to come and sit across from it.' }
     ]
   };
   // ---- loot (amulets: the one slot every companion can use) ----

@@ -300,6 +300,27 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('a pirate frigate arrives as a crew of classes (surgeon heals, budget in range, off switch gives the single enemy)', !pc.ERROR && pc.crew && pc.budget && pc.heals && pc.offIsSingle, JSON.stringify(pc));
 
+  // 3a13. the hull sets the crew capacity, and Auto-battle revives with a spell and breaks a hex
+  const ag = await page.evaluate(() => {
+    const o = {};
+    try {
+      const was = typeof gameSessionActive !== 'undefined' ? gameSessionActive : false; gameSessionActive = true;
+      const keep = game.shipTier; game.shipTier = 0; const c0 = getShipCrewCapacity(); game.shipTier = 3; const c3 = getShipCrewCapacity(); game.shipTier = keep;
+      o.capacity = c0 === 5 && c3 > c0;
+      game.xpTotal = Math.max(game.xpTotal, xpForLevel(120));
+      game.foundCompanions = Object.assign({}, game.foundCompanions, { joel: true, eliz: true, renn: true });
+      game.inCombat = false; game.combatResolved = true; game.combatPartyOverride = null; game.combatGroup = null;
+      game.fieldedIds = ['san', 'joel', 'eliz', 'renn']; game.fieldingDecided = ['san', 'joel', 'eliz', 'renn'];
+      startCombat({ kind: 'harbor', key: 'bilge_rat', enemy: Object.assign({}, scaledEnemyForExplore('bilge_rat', 'harbor'), { hp: 50000, dmg: 5 }) });
+      const party = getCrimsonCombatParty(); party.forEach(m => { game.partyHp[m.id] = effectiveMaxHp(m); game.partyMp[m.id] = effectiveMaxMp(m); });
+      game.partyHp['joel'] = 0; const alive = party.filter(m => partyHpOf(m) > 0); game.combatTurn = alive.findIndex(m => m.id === 'eliz');
+      autoBattleAction(alive[game.combatTurn]); o.revived = game.partyHp['joel'] > 0;
+      game.inCombat = false; game.combatResolved = true; gameSessionActive = was;
+    } catch (e) { o.ERROR = e.message; }
+    return o;
+  });
+  check('crew capacity follows the hull and Auto-battle casts a revive spell', !ag.ERROR && ag.capacity && ag.revived, JSON.stringify(ag));
+
   // 3b. new comfort features: difficulty scaling, snapshots, the recap
   const feat = await page.evaluate(async () => {
     const o = {};
