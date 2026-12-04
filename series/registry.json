@@ -4680,18 +4680,269 @@
     {
       "number": 25,
       "arc": 8,
-      "title": "Beyond the Known Sea",
+      "arcTitle": "Beyond the Known Sea",
+      "title": "The Island That Remembers",
+      "revision": 1,
+      "aspectRatio": "16:9",
+      "description": "Arc VIII, part I. Something changes in Fair Tide, a second door appears, the maps stop agreeing, and the crew sails past the edge of the known sea to an island that was reported missing. In production; the synopsis will be supplied.",
+      "chapters": [
+        {
+          "arc": 8,
+          "chapter": 1,
+          "title": "Something Changed"
+        },
+        {
+          "arc": 8,
+          "chapter": 2,
+          "title": "The Second Door"
+        },
+        {
+          "arc": 8,
+          "chapter": 3,
+          "title": "The Map That Moves"
+        },
+        {
+          "arc": 8,
+          "chapter": 4,
+          "title": "The Missing Island"
+        },
+        {
+          "arc": 8,
+          "chapter": 5,
+          "title": "Where the Sea Ends"
+        },
+        {
+          "arc": 8,
+          "chapter": 6,
+          "title": "The Island That Remembers"
+        },
+        {
+          "arc": 8,
+          "chapter": 7,
+          "title": "The Farseer Marker"
+        },
+        {
+          "arc": 8,
+          "chapter": 8,
+          "title": "Three Answers"
+        }
+      ],
+      "acts": [
+        {
+          "act": "I",
+          "title": "Something Changed",
+          "clips": "001-003",
+          "seconds": 40
+        },
+        {
+          "act": "II",
+          "title": "Unreliable Geography",
+          "clips": "004-006",
+          "seconds": 40
+        },
+        {
+          "act": "III",
+          "title": "The Island That Remembers",
+          "clips": "007-009",
+          "seconds": 35
+        },
+        {
+          "act": "IV",
+          "title": "Three Answers",
+          "clips": "010",
+          "seconds": 15
+        }
+      ],
+      "chapterMap": {
+        "1": "001-002",
+        "2": "003",
+        "3": "004",
+        "4": "005",
+        "5": "006",
+        "6": "007-008",
+        "7": "009",
+        "8": "010",
+        "note": "Provisional: matched by title; the exact chapter mapping is unverified."
+      },
+      "plannedClips": 10,
+      "expectedRuntime": 130,
+      "platformCounts": {
+        "Wizstar": 6,
+        "Gemini": 4
+      },
+      "previousEpisode": 24,
+      "nextEpisode": 26,
+      "opening": {
+        "lines": [
+          "A map can only tell you where something was.",
+          "Not where it will be tomorrow."
+        ],
+        "seconds": 6
+      },
+      "continuityNotes": [
+        "Arc VIII, part I; not an arc finale (no End of Arc VIII card). Arc VIII stays in progress. Animated Arc VIII completion is never recorded by this episode. It does not change the playable comic campaign or unlock the gameplay expedition system.",
+        "San is captain and the central connecting figure; Joel is her partner and First Mate. San and Joel are about the same height. Joel is clean-shaven with no spectacles. Renn is youthful and enthusiastic; Erynn has silver-white hair, angular masculine features and a mature, scholarly manner, and gradually influences Renn. Mimi keeps her early Diviner look: curly auburn hair, purple-and-gold clothing. The Arcane Trio collaborates, each with a distinct approach. No sudden maturation or redesign.",
+        "Island environment (for EP026 and EP027): lush coastal vegetation, elevated rocky cliffs, a secluded sandy shoreline, ancient Veyren stone ruins, overgrown inland pathways, unusual layered daylight and displaced distant clouds. The Crimson Tide is anchored offshore and a small wooden landing boat rests at the shore. Use assets 007-A, 007-B and 008-A as environment references. The relatively fresh footprint, the artifacts and the ancient marker stay consistent if they are referenced again.",
+        "Safeguards: all exploration stays within Veyren. The second doorway is distinct from Renn’s original maritime doorway and neither establishes travel between worlds. Mimi’s “Veyren is moving” is a hypothesis only. The artifacts do not conclusively establish time travel. The footprint does not confirm a living inhabitant. Varel’s significance stays intact. No confirmed divine intervention, no functioning Horizon Engine, no Aethon System mechanics, no Legends of Daybreak Vision Machine storyline, no revelation of Renn’s origins and no Soel magical identity.",
+        "The dialogue, artifact designs, environmental effects and transitions are animated additions. The exact chapter mapping (clips to chapters 1 to 8 by title) is unverified. Do not rewrite comic chapters to match.",
+        "Platforms and durations are planned (6 Wizstar, 4 Gemini, 130 s). Verify real durations from the files; alternative renders and edited clips are allowed without changing the story order."
+      ],
+      "thumbnail": "assets/comics/arc8/arc8-cover-beyond-the-known-sea.webp",
+      "status": {
+        "production": "in_production",
+        "label": "coming soon",
+        "approval": "pending",
+        "note": "Implemented: 10 clips (6 Wizstar, 4 Gemini, 130 s planned), four acts, chapters 1 to 8, opening card, closing card and the EP026 preview. The ten MP4 files are not in the repo yet, so nothing is verified and the episode is not marked complete or released. Upload 001.mp4 to 010.mp4 and run node tests/verify-series-media.js 25; the closing card appears only when every clip is present."
+      },
+      "ending": {
+        "art": "",
+        "screen": {
+          "kind": "episode",
+          "stanzas": [
+            [
+              "Perhaps the island had never moved at all."
+            ],
+            [
+              "Perhaps they had misunderstood the world itself."
+            ]
+          ],
+          "closing": [
+            "Same crew. A brighter tomorrow."
+          ],
+          "epLine": "END OF EPISODE 025",
+          "tbc": "TO BE CONTINUED",
+          "nextLabel": "COMING NEXT · EP026",
+          "next": "THE PLACE BETWEEN PLACES"
+        }
+      },
+      "clips": [
+        {
+          "id": "025-01",
+          "title": "Another Ordinary Day",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "I",
+          "chapter": 1,
+          "version": 1,
+          "note": "An ordinary day in Fair Tide. Renn notices unusual readings from the recovered artifact."
+        },
+        {
+          "id": "025-02",
+          "title": "Something Is Looking Back",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "I",
+          "chapter": 1,
+          "version": 1,
+          "note": "Erynn searches the records while Mimi senses an unexplained presence."
+        },
+        {
+          "id": "025-03",
+          "title": "The Second Door",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "I",
+          "chapter": 2,
+          "version": 1,
+          "note": "A second magical doorway appears in an ordinary stone passage outside Fair Tide, with inscriptions older than the known records. It is distinct from Renn’s original maritime doorway."
+        },
+        {
+          "id": "025-04",
+          "title": "The Map That Moves",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "II",
+          "chapter": 3,
+          "version": 1,
+          "note": "Renn and Erynn compare conflicting charts. Erynn proposes that both may have been accurate at different times."
+        },
+        {
+          "id": "025-05",
+          "title": "The Missing Island",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "II",
+          "chapter": 4,
+          "version": 1,
+          "note": "A visiting sailor reports a vanished island. Erynn finds a similar historical account."
+        },
+        {
+          "id": "025-06",
+          "title": "Where the Sea Ends",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "II",
+          "chapter": 5,
+          "version": 1,
+          "note": "The Crimson Tide crosses a boundary. The ocean stays continuous but the sky and horizon are distorted."
+        },
+        {
+          "id": "025-07",
+          "title": "An Island Beyond the Boundary",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "III",
+          "chapter": 6,
+          "version": 1,
+          "note": "The missing island emerges. San, Joel, Renn, Erynn and Mimi disembark."
+        },
+        {
+          "id": "025-08",
+          "title": "An Island Collecting Time",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "III",
+          "chapter": 6,
+          "version": 1,
+          "note": "Artifacts of differing craftsmanship and weathering. Joel notices a relatively fresh footprint."
+        },
+        {
+          "id": "025-09",
+          "title": "Before Varel",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "III",
+          "chapter": 7,
+          "version": 1,
+          "note": "Erynn finds an ancient marker that appears to predate Varel."
+        },
+        {
+          "id": "025-10",
+          "title": "What If Veyren Is Moving?",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "IV",
+          "chapter": 8,
+          "version": 1,
+          "note": "Renn proposes a magical explanation, Erynn an ancient geographical boundary, and Mimi questions whether the island is moving. Mimi: “What if the island isn’t moving?” (pause) “What if Veyren is?” Hold reactions briefly, then cut to black before the closing card."
+        }
+      ]
+    },
+    {
+      "number": 26,
+      "arc": 8,
+      "title": "The Place Between Places",
       "workingTitle": true,
       "revision": 1,
       "description": "Coming soon.",
       "chapters": [],
       "thumbnail": "",
-      "previousEpisode": 24,
+      "previousEpisode": 25,
       "status": {
         "production": "planned",
         "label": "coming soon",
         "approval": "pending",
-        "note": "Placeholder. First episode of Arc VIII, Beyond the Known Sea. The episode title and divisions are provisional. Not playable: no clips, durations or media are set until its implementation and assets are ready."
+        "note": "Placeholder. Arc VIII, part II. The episode title and divisions are provisional. Not playable: no clips, durations or media are set until its implementation and assets are ready."
       },
       "ending": {
         "art": ""
