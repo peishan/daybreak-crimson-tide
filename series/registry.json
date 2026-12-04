@@ -4428,18 +4428,270 @@
     {
       "number": 24,
       "arc": 7,
+      "arcTitle": "The Farseer",
       "title": "The Farseer Who Stayed",
+      "revision": 1,
+      "aspectRatio": "16:9",
+      "description": "Arc VII, part III, and the finale of the arc. Erynn sees how Fair Tide keeps knowledge alive, the crew finds an old marker and a warning, and the Farseer stays. In production; the synopsis will be supplied.",
+      "chapters": [
+        {
+          "arc": 7,
+          "chapter": 17,
+          "title": "Fair Tide"
+        },
+        {
+          "arc": 7,
+          "chapter": 18,
+          "title": "What Survives"
+        },
+        {
+          "arc": 7,
+          "chapter": 19,
+          "title": "The Old Marker"
+        },
+        {
+          "arc": 7,
+          "chapter": 20,
+          "title": "The Door Again"
+        },
+        {
+          "arc": 7,
+          "chapter": 21,
+          "title": "Varel’s Warning"
+        },
+        {
+          "arc": 7,
+          "chapter": 22,
+          "title": "Don’t Open It"
+        },
+        {
+          "arc": 7,
+          "chapter": 23,
+          "title": "The Farseer Who Stayed"
+        },
+        {
+          "arc": 7,
+          "chapter": 24,
+          "title": "Veyren"
+        }
+      ],
+      "acts": [
+        {
+          "act": "I",
+          "title": "History Kept Alive",
+          "clips": "001-003",
+          "seconds": 40
+        },
+        {
+          "act": "II",
+          "title": "The Forgotten Marker",
+          "clips": "004-006",
+          "seconds": 35
+        },
+        {
+          "act": "III",
+          "title": "Knowing When to Stop",
+          "clips": "007-008",
+          "seconds": 30
+        },
+        {
+          "act": "IV",
+          "title": "The Farseer Who Stayed",
+          "clips": "009-010",
+          "seconds": 25
+        }
+      ],
+      "chapterMap": {
+        "17": "001-002",
+        "18": "003",
+        "19": "004-005",
+        "20": "006",
+        "21": "007",
+        "22": "008",
+        "23": "009",
+        "24": "010",
+        "note": "Provisional: matched by title; the exact chapter mapping is unverified."
+      },
+      "plannedClips": 10,
+      "expectedRuntime": 130,
+      "platformCounts": {
+        "Wizstar": 6,
+        "Gemini": 4
+      },
+      "previousEpisode": 23,
+      "nextEpisode": 25,
+      "opening": {
+        "lines": [
+          "Some knowledge is preserved in books.",
+          "Some is kept alive by people."
+        ],
+        "seconds": 6
+      },
+      "continuityNotes": [
+        "Finale of Arc VII (EP022 + EP023 + EP024: 30 clips, 400 s planned together). The Arc VII finale card is shown only when every clip is present and the episode is played through; animated Arc VII completion is not recorded without that. It does not change the playable comic campaign or the gameplay expedition unlock conditions.",
+        "San is captain and the central connecting figure; Joel is her partner and First Mate. Renn: youthful appearance, curiosity, playful personality. Erynn: mature, dignified, grounded scholar; his company slowly matures Renn. Mimi keeps her early Diviner look: curly auburn hair, purple-and-gold clothing. The Arcane Trio forms through natural collaboration. Erynn joins Fair Tide without a formal recruitment ceremony. Renn’s origins stay unexplained.",
+        "The dialogue, marker design, magical resonance and transitional scenes are animated additions. The exact chapter mapping (clips to chapters 17 to 24 by title) is unverified. Do not rewrite comic chapters to match.",
+        "Do not introduce: travel between worlds, Horizon Engine development, Renn’s origin, Soel’s full magical identity, direct divine intervention, the Fountain of Youth, or later family or pregnancy milestones. The Horizon Engine has not been developed yet.",
+        "Cross-series safeguards (not new exposition): Legends of Daybreak (ancient magic, no deities, no amnesia, the original Vision Machine built by Daybreak Mimi with Varel Farseer), Daybreak: Crimson Tide (Veyren with its own magic, technology, history and gods; Kota Batu, Manila and Singapore are preserved archives; illusionary memories give closure; Soel is the magical exception to San’s memory loss; the historical Diviner portrait shows the original Legends of Daybreak Mimi, not Crimson Tide Mimi in other clothes) and Aethon Codex (the System and quest mechanics belong only to Aethon: none appear in Crimson Tide).",
+        "Platforms and durations are planned (6 Wizstar, 4 Gemini, 130 s). Verify real durations from the files; alternative renders and edited clips are allowed without changing the story order."
+      ],
+      "thumbnail": "assets/comics/arc7/arc7-cover-the-farseer.webp",
+      "status": {
+        "production": "in_production",
+        "label": "coming soon",
+        "approval": "pending",
+        "note": "Implemented: 10 clips (6 Wizstar, 4 Gemini, 130 s planned), four acts, chapters 17 to 24, opening card, the Arc VII finale screen and the Arc VIII preview. The ten MP4 files are not in the repo yet, so nothing is verified and the episode is not marked complete or released. Upload 001.mp4 to 010.mp4 and run node tests/verify-series-media.js 24; the finale screen appears only when every clip is present."
+      },
+      "ending": {
+        "art": "",
+        "screen": {
+          "kind": "arc",
+          "kicker": "END OF EPISODE 024",
+          "title": "END OF ARC VII",
+          "subtitle": "THE FARSEER",
+          "stanzas": [
+            [
+              "The world finally had a name."
+            ],
+            [
+              "But its story was far from understood."
+            ]
+          ],
+          "closing": [
+            "Same crew. A brighter tomorrow."
+          ],
+          "nextLabel": "COMING NEXT · ARC VIII",
+          "next": "BEYOND THE KNOWN SEA"
+        }
+      },
+      "clips": [
+        {
+          "id": "024-01",
+          "title": "Welcome to Fair Tide",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "I",
+          "chapter": 17,
+          "version": 1,
+          "note": "The Crimson Tide returns to Fair Tide. Renn introduces Erynn to the settlement."
+        },
+        {
+          "id": "024-02",
+          "title": "A Living History",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "I",
+          "chapter": 17,
+          "version": 1,
+          "note": "Erynn watches how residents share knowledge and practical skills."
+        },
+        {
+          "id": "024-03",
+          "title": "What Survives",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "I",
+          "chapter": 18,
+          "version": 1,
+          "note": "San and Erynn talk about what memories and relationships mean, even when memories are incomplete. Keep the cross-series notes in canon as safeguards only; add no new exposition."
+        },
+        {
+          "id": "024-04",
+          "title": "The Old Marker",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "II",
+          "chapter": 19,
+          "version": 1,
+          "note": "The expedition finds an ancient Farseer marker on a remote coastline. The marker design is an animated addition."
+        },
+        {
+          "id": "024-05",
+          "title": "A Connection to the Past",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "II",
+          "chapter": 19,
+          "version": 1,
+          "note": "Renn, Erynn and Mimi investigate the marker with their complementary abilities; the Arcane Trio is established through natural collaboration. Mimi: early Diviner look, curly auburn hair, purple and gold clothing."
+        },
+        {
+          "id": "024-06",
+          "title": "The Door Again",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "II",
+          "chapter": 20,
+          "version": 1,
+          "note": "A mysterious magical resonance links the marker to Renn’s maritime doorway. The resonance is an animated addition. No travel between worlds; no Horizon Engine."
+        },
+        {
+          "id": "024-07",
+          "title": "Varel’s Warning",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "III",
+          "chapter": 21,
+          "version": 1,
+          "note": "Erynn finds a historical warning attributed to Varel."
+        },
+        {
+          "id": "024-08",
+          "title": "Don’t Open It",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "III",
+          "chapter": 22,
+          "version": 1,
+          "note": "Mimi advises caution, and San decides the expedition goes home instead of investigating further: responsible leadership, not disagreement. No direct divine intervention."
+        },
+        {
+          "id": "024-09",
+          "title": "He Just Stayed",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "IV",
+          "chapter": 23,
+          "version": 1,
+          "note": "Erynn brings his manuscripts into Fair Tide’s shared research room and simply becomes part of the community, with no formal recruitment ceremony. His influence on Renn’s maturity continues quietly."
+        },
+        {
+          "id": "024-10",
+          "title": "Veyren",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "IV",
+          "chapter": 24,
+          "version": 1,
+          "note": "San and Joel look out at the horizon while Renn, Erynn and Mimi carry on researching Veyren. End on the horizon, then the established fade to black before the Arc VII finale card."
+        }
+      ]
+    },
+    {
+      "number": 25,
+      "arc": 8,
+      "title": "Beyond the Known Sea",
       "workingTitle": true,
       "revision": 1,
       "description": "Coming soon.",
       "chapters": [],
       "thumbnail": "",
-      "previousEpisode": 23,
+      "previousEpisode": 24,
       "status": {
         "production": "planned",
         "label": "coming soon",
         "approval": "pending",
-        "note": "Placeholder. Arc VII, part III. Title and preview wording are provisional. Erynn’s decision to stay at Fair Tide is reserved for this episode. Not playable: no clips, durations or media are set until its implementation and assets are ready."
+        "note": "Placeholder. First episode of Arc VIII, Beyond the Known Sea. The episode title and divisions are provisional. Not playable: no clips, durations or media are set until its implementation and assets are ready."
       },
       "ending": {
         "art": ""
