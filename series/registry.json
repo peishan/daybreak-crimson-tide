@@ -56,7 +56,7 @@
           "id": "001-06",
           "title": "Do You Remember?",
           "duration": 10.12,
-          "version": 1
+          "version": 2
         },
         {
           "id": "001-07",
@@ -108,25 +108,25 @@
           "id": "002-01",
           "title": "The First Port",
           "duration": 10.12,
-          "version": 1
+          "version": 2
         },
         {
           "id": "002-02",
           "title": "Rumours of a Warrior",
           "duration": 10.12,
-          "version": 1
+          "version": 2
         },
         {
           "id": "002-03",
           "title": "A Crew of Choice",
           "duration": 10.12,
-          "version": 1
+          "version": 2
         },
         {
           "id": "002-04",
           "title": "The Lone Guardian",
           "duration": 10.12,
-          "version": 1
+          "version": 2
         },
         {
           "id": "002-05",
@@ -138,7 +138,7 @@
           "id": "002-06",
           "title": "Bring Him Home",
           "duration": 10.12,
-          "version": 1
+          "version": 2
         },
         {
           "id": "002-07",
@@ -162,7 +162,7 @@
           "id": "002-10",
           "title": "Some Things Survive the Storm",
           "duration": 10.12,
-          "version": 1
+          "version": 2
         }
       ]
     },
@@ -376,9 +376,9 @@
       },
       "thumbnail": "assets/comics/arc1/ch14-two-sisters-one-ship.webp",
       "status": {
-        "production": "in_production",
+        "production": "ready",
         "approval": "pending",
-        "note": "10 of 11 videos generated; clip 010 is pending. Mark complete once all eleven are uploaded and approved."
+        "note": "All 11 files uploaded and technically verified (135.83 s, 1280x720 H.264, audio on every clip, every file decoded without errors); silent stretch over 1 s in clip 02, 06. Playback in the player and visual and audio approval are still the creator’s call."
       },
       "ending": {
         "art": ""
@@ -488,7 +488,7 @@
       "status": {
         "production": "ready",
         "approval": "pending",
-        "note": "All eleven files uploaded and verified (134.91 s). Clips 001-008 were replaced after the first upload, so their versions were bumped; 007 and 008 are the trimmed versions."
+        "note": "All eleven files uploaded and verified (134.91 s). Clips 001-008 were replaced after the first upload, so their versions were bumped; 007 and 008 are the trimmed versions. Re-checked 2026-12-04 against the files now in the repo: (132.46 s, 1280x720 H.264, audio on every clip, every file decoded without errors)."
       },
       "ending": {
         "art": "",
@@ -567,7 +567,7 @@
           "duration": null,
           "estimate": 15,
           "platform": "Wizstar",
-          "version": 1
+          "version": 2
         },
         {
           "id": "006-10",
@@ -575,7 +575,7 @@
           "duration": null,
           "estimate": 15,
           "platform": "Wizstar",
-          "version": 1
+          "version": 2
         },
         {
           "id": "006-11",
@@ -583,7 +583,7 @@
           "duration": null,
           "estimate": 10,
           "platform": "Gemini",
-          "version": 1
+          "version": 2
         }
       ]
     },
@@ -614,7 +614,7 @@
       "status": {
         "production": "ready",
         "approval": "pending",
-        "note": "All eight files uploaded and verified (100.51 s). If clip 003 is regenerated for Zaki’s continuity, upload over the old file and bump that clip’s version."
+        "note": "All eight files uploaded and verified (100.51 s). If clip 003 is regenerated for Zaki’s continuity, upload over the old file and bump that clip’s version. Re-checked 2026-12-04 against the files now in the repo: (100.51 s, 1280x720 H.264, audio on every clip, every file decoded without errors); peaks at 0 dBFS (possible clipping) in clip 02."
       },
       "ending": {
         "art": ""
@@ -689,7 +689,7 @@
       "status": {
         "production": "ready",
         "approval": "pending",
-        "note": "All eight files uploaded and verified (105.46 s, no black frames, audio present). Clip 002 is the exploration clip and 007 is the Aldric and Wren clip. Clip 007’s dialogue still needs a listen for any future-tense warning about the Admiral; nothing is edited without approval."
+        "note": "All eight files uploaded and verified (105.46 s, no black frames, audio present). Clip 002 is the exploration clip and 007 is the Aldric and Wren clip. Clip 007’s dialogue still needs a listen for any future-tense warning about the Admiral; nothing is edited without approval. Re-checked 2026-12-04 against the files now in the repo: (105.46 s, 1280x720 H.264, audio on every clip, every file decoded without errors)."
       },
       "ending": {
         "art": "",
@@ -818,7 +818,7 @@
       "status": {
         "production": "ready",
         "approval": "pending",
-        "note": "All ten files uploaded and verified (120.46 s, audio on every clip, no black frames; clip 005 is much louder than the quiet opening clips, left as generated). The Arc II completion screen plays after clip 010."
+        "note": "All ten files uploaded and verified (120.46 s, audio on every clip, no black frames; clip 005 is much louder than the quiet opening clips, left as generated). The Arc II completion screen plays after clip 010. Re-checked 2026-12-04 against the files now in the repo: (120.46 s, 1280x720 H.264, audio on every clip, every file decoded without errors); peaks at 0 dBFS (possible clipping) in clip 05, 08."
       },
       "ending": {
         "art": "",
@@ -1320,7 +1320,7 @@
         ]
       },
       "plannedClips": 15,
-      "expectedRuntime": 207,
+      "expectedRuntime": 180.69,
       "artworkAssets": 43,
       "platformCounts": {
         "Wizstar R1": 12,
@@ -1376,7 +1376,7 @@
       "status": {
         "production": "ready",
         "approval": "approved",
-        "note": "All fifteen files verified (207.97 s, 1280x720, audio on every clip, levels about -19 to -24 LUFS, plays through to the closing screen). Clip 013 is the approved trimmed version (12.06 s). Clip 003 has about 0.7 s of black (4.3 s to 5.0 s), possibly an intentional fade."
+        "note": "All fifteen files verified (207.97 s, 1280x720, audio on every clip, levels about -19 to -24 LUFS, plays through to the closing screen). Clip 013 is the approved trimmed version (12.06 s). Clip 003 has about 0.7 s of black (4.3 s to 5.0 s), possibly an intentional fade. Clips 007 to 012, 014 and 015 were replaced after that check by shorter 10 s renders (their versions are bumped), so the runtime is now shorter. Re-checked 2026-12-04 against the files now in the repo: (180.69 s, 1280x720 H.264, audio on every clip, every file decoded without errors); black frames: clip 03 4.3-5.0 s."
       },
       "ending": {
         "art": "",
@@ -1465,7 +1465,7 @@
           "estimate": 15,
           "platform": "Wizstar R1",
           "assets": 3,
-          "version": 1
+          "version": 2
         },
         {
           "id": "011-08",
@@ -1475,7 +1475,7 @@
           "estimate": 15,
           "platform": "Wizstar R1",
           "assets": 3,
-          "version": 1
+          "version": 2
         },
         {
           "id": "011-09",
@@ -1485,7 +1485,7 @@
           "estimate": 15,
           "platform": "Wizstar R1",
           "assets": 3,
-          "version": 1
+          "version": 2
         },
         {
           "id": "011-10",
@@ -1495,7 +1495,7 @@
           "estimate": 10,
           "platform": "Gemini",
           "assets": 2,
-          "version": 1
+          "version": 2
         },
         {
           "id": "011-11",
@@ -1505,7 +1505,7 @@
           "estimate": 15,
           "platform": "Wizstar R1",
           "assets": 3,
-          "version": 1
+          "version": 2
         },
         {
           "id": "011-12",
@@ -1515,7 +1515,7 @@
           "estimate": 15,
           "platform": "Wizstar R1",
           "assets": 3,
-          "version": 1
+          "version": 2
         },
         {
           "id": "011-13",
@@ -1536,7 +1536,7 @@
           "estimate": 10,
           "platform": "Gemini",
           "assets": 3,
-          "version": 1
+          "version": 2
         },
         {
           "id": "011-15",
@@ -1546,7 +1546,7 @@
           "estimate": 15,
           "platform": "Wizstar R1",
           "assets": 3,
-          "version": 1
+          "version": 2
         }
       ],
       "originalPlannedRuntime": 210
@@ -1596,7 +1596,7 @@
         }
       ],
       "plannedClips": 14,
-      "expectedRuntime": 185,
+      "expectedRuntime": 165.62,
       "artworkAssets": 40,
       "platformCounts": {
         "Wizstar": 9,
@@ -1634,10 +1634,9 @@
       "adaptationNote": "Arc III continues into the original memory encounters after this episode (EP013). Planned clip counts, titles and durations stay editable until production is finalised.",
       "thumbnail": "",
       "status": {
-        "production": "in_production",
-        "label": "coming soon",
+        "production": "ready",
         "approval": "pending",
-        "note": "Registered: 14 clips, 40 artwork assets, original plan 3:05 (185 s). Clips 001 to 008 are uploaded (105.46 s); 009 to 014 are not in the repo yet. Not finalised: upload the rest and run node tests/verify-series-media.js 12, record any approved trims here, and finalise only after verification corrections are resolved and approval is given."
+        "note": "All 14 files uploaded and technically verified (165.62 s, 1280x720 H.264, audio on every clip, every file decoded without errors). Playback in the player and visual and audio approval are still the creator’s call."
       },
       "ending": {
         "art": ""
@@ -1815,9 +1814,9 @@
       "adaptationNote": "Follows the original game-derived memory encounters, with cinematic restructuring allowed. Memories return only as fragments and echoes; do not portray complete memory recovery. Clip durations, platforms and production allocations stay editable until final verification, and approved videos arrive in production batches.",
       "thumbnail": "",
       "status": {
-        "production": "in_production",
+        "production": "ready",
         "approval": "pending",
-        "note": "Integration prepared: description, act and chapter mapping, continuity notes, ending tagline and EP014 preview. The fifteen approved MP4 files are not in the repo yet, so nothing is verified and the episode is not marked complete. Upload 001.mp4 to 015.mp4 and run node tests/verify-series-media.js 13; the closing screen appears only when every clip is present."
+        "note": "All 15 files uploaded and technically verified (186.13 s, 1280x720 H.264, audio on every clip, every file decoded without errors); silent stretch over 1 s in clip 05; peaks at 0 dBFS (possible clipping) in clip 02. Playback in the player and visual and audio approval are still the creator’s call."
       },
       "ending": {
         "art": "",
@@ -1943,7 +1942,7 @@
           "chapter": 24,
           "act": "III",
           "duration": null,
-          "version": 1
+          "version": 2
         },
         {
           "id": "013-14",
@@ -1951,7 +1950,7 @@
           "chapter": 24,
           "act": "III",
           "duration": null,
-          "version": 1
+          "version": 2
         },
         {
           "id": "013-15",
@@ -2017,10 +2016,9 @@
       "thumbnail": "",
       "previousEpisode": 13,
       "status": {
-        "production": "in_production",
-        "label": "coming soon",
+        "production": "ready",
         "approval": "pending",
-        "note": "Implemented: 10 clips (6 Wizstar, 4 Gemini, 130 s), two acts, chapter mapping, closing screen. The ten MP4 files are not in the repo yet, so nothing is verified and the episode is not marked complete or released. Upload 001.mp4 to 010.mp4 and run node tests/verify-series-media.js 14; the closing screen appears only when every clip is present."
+        "note": "All 10 files uploaded and technically verified (130.56 s, 1280x720 H.264, audio on every clip, every file decoded without errors). Playback in the player and visual and audio approval are still the creator’s call."
       },
       "ending": {
         "art": "",
@@ -2266,7 +2264,7 @@
         }
       ],
       "plannedClips": 15,
-      "expectedRuntime": 200,
+      "expectedRuntime": 206.03,
       "platformCounts": {
         "Wizstar": 10,
         "Gemini": 5
@@ -2291,10 +2289,9 @@
       ],
       "thumbnail": "assets/comics/arc4-cover-gathering-tide.webp",
       "status": {
-        "production": "in_production",
-        "label": "coming soon",
+        "production": "ready",
         "approval": "pending",
-        "note": "Implemented: 15 clips (10 Wizstar, 5 Gemini, 200 s), three acts, opening theme, closing card and EP016 preview. The fifteen MP4 files are not in the repo yet, so nothing is verified and the episode is not marked complete or released. Upload 001.mp4 to 015.mp4 and run node tests/verify-series-media.js 15; the closing screen appears only when every clip is present."
+        "note": "All 15 files uploaded and technically verified (206.03 s, 1280x720 H.264, audio on every clip, every file decoded without errors). Playback in the player and visual and audio approval are still the creator’s call."
       },
       "ending": {
         "art": "",
@@ -2553,10 +2550,9 @@
       ],
       "thumbnail": "assets/comics/arc4/ch16-the-tide-gathers.webp",
       "status": {
-        "production": "in_production",
-        "label": "coming soon",
+        "production": "ready",
         "approval": "pending",
-        "note": "Implemented: 16 clips, opening theme, closing card and the EP017 preview. The sixteen MP4 files are not in the repo yet, so nothing is verified and the episode is not marked complete or released. Upload 001.mp4 to 016.mp4 (005 the revised Wizstar version; 013 the trimmed 7.5 s version) and run node tests/verify-series-media.js 16. Per-clip durations and platforms were not supplied; the real runtime (about 212.5 s expected) comes from the files. The closing screen appears only when every clip is present."
+        "note": "All 16 files uploaded and technically verified (213.43 s, 1280x720 H.264, audio on every clip, every file decoded without errors); silent stretch over 1 s in clip 04. Playback in the player and visual and audio approval are still the creator’s call."
       },
       "ending": {
         "art": "",
@@ -2759,10 +2755,9 @@
       ],
       "thumbnail": "assets/comics/arc5-cover-the-bond.webp",
       "status": {
-        "production": "in_production",
-        "label": "coming soon",
+        "production": "ready",
         "approval": "pending",
-        "note": "Implemented: 12 clips (about 170 s planned), opening theme, closing card and the EP018 preview. The twelve MP4 files are not in the repo yet, so nothing is verified and the episode is not marked complete or released. Upload 001.mp4 to 012.mp4 (the corrected 001 and the revised 002) and run node tests/verify-series-media.js 17. Per-clip durations and platforms were not supplied; the real runtime comes from the files. The closing screen appears only when every clip is present."
+        "note": "All 12 files uploaded and technically verified (170.80 s, 1280x720 H.264, audio on every clip, every file decoded without errors); silent stretch over 1 s in clip 02. Playback in the player and visual and audio approval are still the creator’s call."
       },
       "ending": {
         "art": "",
