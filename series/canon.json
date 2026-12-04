@@ -110,7 +110,7 @@
     "Iris": "Scout who travels with her white fox, Ash.",
     "KW Liang": "Navigator who travels with his white rabbit, Snowball.",
     "Joel tattoo": "Circular arcane seal over his left pectoral: charcoal-grey when dormant, amber-orange when activated. Appears in EP017 clip 006.",
-    "Renn": "Animation-exclusive youthful appearance with spectacles. Voice reference RN01. Arcane maritime trickster: wind manipulation, spell reversal, illusions and magical unbinding, in precise, non-destructive blue-green magic. His research interest does not replace his playfulness.",
+    "Renn": "Animation-exclusive youthful appearance (about 18) with spectacles. Voice RN01. Arcane maritime trickster. In Arc VII he starts to mature intellectually and emotionally with San and Joel’s friendship and Erynn’s influence, as a long-term arc: he keeps his creativity, curiosity and playfulness; Erynn does not suppress his individuality or cause his physical maturation. His origins are unknown and are not invented. Earlier Renn assets are not redesigned.",
     "Jovie": "Established EP018 appearance (reference to be confirmed from the footage). Retains medical knowledge from her former world; joins the Fair Tide clinic.",
     "Dr AA": "Dark hair, rectangular spectacles, white medical coat and blue shirt.",
     "Jorvin": "Fair Tide mechanic. Knows Aisy, Zul, Lewis and Jonathan from before. Appearance to be confirmed from the footage.",
@@ -119,7 +119,8 @@
     "Jeff": "Entitled, demanding and obsessed with authority. Heavier appearance (a consequence of Veyren’s karmic system, never explained on screen) through EP019 clips 001–010; visibly stress-aged from the rice confrontation on. Original JF01 voice (medium-high pitched, irritating) unchanged. Permanent community service (revealed in EP020). His storyline ends in EP020.",
     "Joel smartphone": "Joel’s old smartphone is functional but disconnected: no service, no new notifications or messages from the former world (EP019 clip 015).",
     "Mimi": "Early-campaign diviner appearance. Do not use her later white floral tunic design before it is introduced.",
-    "Doorway (EP021)": "Animated-series addition: a translucent arch of golden runes with blue-green magical currents, revealed (not created) by Renn’s blue-green wind. The artifact gives a faint golden response. Uncrossed in EP021; no destination shown; no Horizon Engine."
+    "Doorway (EP021)": "Animated-series addition: a translucent arch of golden runes with blue-green magical currents, revealed (not created) by Renn’s blue-green wind. The artifact gives a faint golden response. Uncrossed in EP021; no destination shown; no Horizon Engine.",
+    "Erynn": "Introduced in EP022. Silver-white hair, blue-grey eyes, angular masculine features, refined scholarly attire, mature young-adult appearance, dignified posture, restrained natural gestures. Calm, dignified, grounded, learned, analytical, patient, methodical, intellectually humble, approachable, with understated dry humour. Contrasts Renn rather than resembling him. Use the approved EP022 character artwork and the established comic references."
   },
   "platforms": {
     "Wizstar R1": "Dialogue, romance, emotional scenes and combat",
@@ -133,7 +134,8 @@
     "Not a science-fiction or technical investigation series. Repetitive game exposition, routine progression and lengthy research sequences may be condensed; original comic inconsistencies may be corrected and beneficial improvisations retained.",
     "Animated combat preferences, not equipment restrictions: San uses swordsmanship with her magic; Joel can fight and raise protective barriers without always carrying a shield; Eliz may use a magical crossbow. The game’s flexible weapon equipment system is unchanged.",
     "Long-term animated scope: adapt the main narrative through Arc XLI; skip Arc XXXIX (The Steady Reach); Arcs XL and XLI get shorter adaptations where appropriate; skip standalone Memory Archive episodes and standalone interludes; defer Arc XLII and crossovers; Crimson Horizon is a separate future consideration. Dre’s wedding stays a gameplay event (no animated chapter, no Robin cameo). No gameplay content is removed or changed because it falls outside this scope.",
-    "Arc VI (animated) is EP019 The Price of Freedom, EP020 The Last Excuse and EP021 Beyond the Map: 38 clips, 510 s planned together. The animated main campaign is planned to end with Arc XLI, The Ones Who Stay."
+    "Arc VI (animated) is EP019 The Price of Freedom, EP020 The Last Excuse and EP021 Beyond the Map: 38 clips, 510 s planned together. The animated main campaign is planned to end with Arc XLI, The Ones Who Stay.",
+    "Arc VII (The Farseer) is planned in three parts; EP022 is part 1 (chapters 1 to 8) and is not the arc finale. Varel and Tenn appear only through records, with no animated designs; Mimi’s painting discovery is reserved for EP023."
   ],
   "shipEmblem": "Ivory crescent, compass star and two waves on crimson sails. No dragon emblem. The original animated-series emblem stays in earlier episodes (not retroactively changed). EP018 clip 009 introduces the canonical main campaign emblem; from there the ship uses the original main campaign flag. Renn’s spectral dragon is only a temporary magical manifestation. Fair Tide keeps its separate blue-and-gold anchor flag.",
   "voices": {
@@ -162,16 +164,24 @@
     },
     "Renn": {
       "id": "RN01",
-      "description": "Voice reference for Renn. Keep the animation-exclusive youthful appearance."
+      "description": "Youthful male, vocal age 18 to 20, medium-high pitch, light, clear, playful and enthusiastic."
     },
     "Jeff": {
       "id": "JF01",
       "description": "Irritating, medium-high-pitched voice. Keep unchanged when his appearance changes."
+    },
+    "Erynn": {
+      "id": "ERY01",
+      "description": "Mature young-adult male, vocal age 28 to 32, medium-low pitch, smooth, clear and naturally masculine. Calm, dignified, learned and grounded. Measured pacing, precise articulation, subtle warmth and dry humour. Neutral international English: no British, RP, posh or theatrical accents."
     }
   },
   "maritimeCanon": [
     "Ship wheels are double-sided in the animated series and may be operated from either side. Hands and steering movements stay natural and wheel rotation stays mechanically consistent. Unconventional helm positioning is not a continuity error. Applies to the Crimson Tide, Fair Tide’s commercial fleet and other Veyren vessels. Existing game artwork and earlier footage are not regenerated for this.",
     "Fair Tide’s refitted commercial vessels may keep blue-and-gold hulls and display the blue-and-gold anchor flag; refitting covers repairs, equipment, sails and removing pirate insignia. Secondary vessels may differ in construction and decoration; flagship-level consistency is not imposed.",
     "The Crimson Tide keeps its established design and canonical main campaign flag: never Fair Tide’s anchor or a dragon."
-  ]
+  ],
+  "environments": {
+    "note": "Recurring animated-series locations.",
+    "Farseer Archives": "Proposed master reference: EP022 asset 009-A, once its artwork is approved. Cream stone architecture, tall wooden bookshelves, arched windows, historical manuscripts, maritime charts, large wooden research tables, warm natural sunlight. A practical scholarly space, not a magical palace. Keep consistent in later episodes; reuse approved references where possible."
+  }
 }

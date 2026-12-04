@@ -3932,18 +3932,255 @@
     {
       "number": 22,
       "arc": 7,
+      "arcTitle": "The Farseer",
       "title": "The World Called Veyren",
+      "revision": 1,
+      "aspectRatio": "16:9",
+      "description": "Arc VII, part 1 of 3 (chapters 1 to 8). Beyond a hidden boundary, the crew learns the name of their world and meets Erynn Farseer and the archives of his family. In production; the synopsis will be supplied.",
+      "chapters": [
+        {
+          "arc": 7,
+          "chapter": 1,
+          "title": "The Door Renn Found"
+        },
+        {
+          "arc": 7,
+          "chapter": 2,
+          "title": "A World Without a Name"
+        },
+        {
+          "arc": 7,
+          "chapter": 3,
+          "title": "The Man Who Knows the Door"
+        },
+        {
+          "arc": 7,
+          "chapter": 4,
+          "title": "Erynn Farseer"
+        },
+        {
+          "arc": 7,
+          "chapter": 5,
+          "title": "The Name of the World"
+        },
+        {
+          "arc": 7,
+          "chapter": 6,
+          "title": "Varel"
+        },
+        {
+          "arc": 7,
+          "chapter": 7,
+          "title": "Tenn"
+        },
+        {
+          "arc": 7,
+          "chapter": 8,
+          "title": "The Farseer Archives"
+        }
+      ],
+      "acts": [
+        {
+          "act": "I",
+          "title": "Through the Unknown",
+          "clips": "001-003",
+          "seconds": 35
+        },
+        {
+          "act": "II",
+          "title": "The Farseer",
+          "clips": "004-006",
+          "seconds": 45
+        },
+        {
+          "act": "III",
+          "title": "Generations of Knowledge",
+          "clips": "007-009",
+          "seconds": 40
+        },
+        {
+          "act": "IV",
+          "title": "The Beginning of a Friendship",
+          "clips": "010",
+          "seconds": 15
+        }
+      ],
+      "plannedClips": 10,
+      "expectedRuntime": 135,
+      "platformCounts": {
+        "Wizstar": 7,
+        "Gemini": 3
+      },
+      "referenceImages": 22,
+      "previousEpisode": 21,
+      "nextEpisode": 23,
+      "opening": {
+        "lines": [
+          "They had sailed its waters without ever knowing its name."
+        ],
+        "seconds": 6
+      },
+      "continuityNotes": [
+        "Arc VII, part 1 of 3; not the arc finale (no arc-completion card). Focus: Erynn’s introduction and the Farseer family’s accumulated knowledge; the start of Renn’s intellectual and emotional growth. Themes: curiosity, knowledge, friendship, intellectual humility. 22 reference images are planned for this episode (artwork, not part of the manifest).",
+        "Erynn Farseer: silver-white hair, blue-grey eyes, angular masculine features, refined scholarly dress, mature young-adult look, dignified posture, restrained natural gestures. Calm, grounded, learned, analytical, patient, methodical, intellectually humble, approachable, with understated dry humour. He must contrast Renn. Voice ERY01: mature young-adult male, vocal age 28 to 32, medium-low, smooth and clear; measured pace, precise articulation, subtle warmth; neutral international English, no British, RP, posh or theatrical accent. Use the approved EP022 character artwork and the established comic references.",
+        "Renn looks about 18, youthful, spectacles; voice RN01 (youthful male, 18 to 20, medium-high, light, clear, playful, enthusiastic). San and Joel give him friendship and belonging; Erynn adds discipline, patience, structured research and judging evidence independently. They are moving toward equal research partners. Renn keeps his creativity and playfulness; Erynn does not suppress his individuality and does not cause his physical maturation. Renn’s rapid maturation is a long-term character arc. His origins stay unknown and are not invented; earlier Renn assets are not redesigned.",
+        "Farseer Archives environment: proposed master reference is asset 009-A once its artwork is approved. Cream stone, tall wooden bookshelves, arched windows, historical manuscripts, maritime charts, large wooden research tables, warm natural sunlight. A practical scholarly space, kept consistent in later episodes. Reuse approved character and environment references where possible.",
+        "Varel and Tenn are introduced only through records, with no animated designs. Mimi’s painting discovery is reserved for EP023. The Arcane Trio has not formed. Erynn’s decision to stay at Fair Tide is reserved for later. No Horizon Engine, no travel between worlds, no revelation of Renn’s origins or Soel’s spiritual identity, and no explanation of Veyren’s wider cosmology.",
+        "The dialogue, compass malfunction, terrace staging and boundary-crossing visuals are animated-series choices; no matching game mechanics are added. San and Joel remain the central couple, and San the person who connects the family.",
+        "Maritime: the established Crimson Tide flagship with the canonical main campaign flag; double-sided steering wheels. Existing game artwork is not modified for this.",
+        "Platforms and durations are planned (7 Wizstar, 3 Gemini, 135 s). Alternative renders and edited clips are allowed without changing the story order; the real runtime comes from the files."
+      ],
+      "thumbnail": "assets/comics/arc7/arc7-cover-the-farseer.webp",
+      "status": {
+        "production": "in_production",
+        "label": "coming soon",
+        "approval": "pending",
+        "note": "Implemented: 10 clips (7 Wizstar, 3 Gemini, 135 s planned), four acts, chapters 1 to 8, opening theme, closing card and the EP023 preview. The ten MP4 files are not in the repo yet, so nothing is verified and the episode is not marked complete or released. Upload 001.mp4 to 010.mp4 and run node tests/verify-series-media.js 22; the closing card appears only when every clip is present."
+      },
+      "ending": {
+        "art": "",
+        "screen": {
+          "kind": "episode",
+          "stanzas": [
+            [
+              "Knowledge was not the end of discovery."
+            ],
+            [
+              "It was where discovery began."
+            ]
+          ],
+          "closing": [
+            "Same crew. A brighter tomorrow."
+          ],
+          "epLine": "EPISODE 022 · THE WORLD CALLED VEYREN",
+          "tbc": "TO BE CONTINUED",
+          "nextLabel": "COMING NEXT",
+          "next": "EPISODE 023",
+          "nextSub": [
+            "THREE WAYS OF KNOWING",
+            "ARC VII — THE FARSEER"
+          ],
+          "nextQuote": "Not all knowledge comes from books."
+        }
+      },
+      "clips": [
+        {
+          "id": "022-01",
+          "title": "The Compass That Failed",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "I",
+          "version": 1,
+          "note": "The Crimson Tide returns to the magical boundary found in EP021. Renn’s maritime compass stops working reliably. Preserve the Crimson Tide, its canonical main campaign flag and the double-sided wheel canon."
+        },
+        {
+          "id": "022-02",
+          "title": "Beyond the Door",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "I",
+          "version": 1,
+          "note": "The Crimson Tide passes through the translucent boundary into unexplored waters. This is exploration inside Veyren, not travel between worlds."
+        },
+        {
+          "id": "022-03",
+          "title": "A World Without a Name",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "I",
+          "version": 1,
+          "note": "San, Joel and Renn visit an unfamiliar coastal settlement; a local merchant mentions that their world is called Veyren."
+        },
+        {
+          "id": "022-04",
+          "title": "The Man Who Knows the Door",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "II",
+          "version": 1,
+          "note": "Erynn Farseer is introduced: a mature, dignified, knowledgeable scholar studying unusual geographical phenomena. Renn shows him the artifact and finds that Erynn shares his research interests. Erynn contrasts with Renn; he is not another version of him. Voice ERY01."
+        },
+        {
+          "id": "022-05",
+          "title": "Erynn Farseer",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "II",
+          "version": 1,
+          "note": "Erynn introduces himself and the Farseer family’s scholarly tradition, and admits the limits of generations of accumulated knowledge."
+        },
+        {
+          "id": "022-06",
+          "title": "The Name of the World",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "II",
+          "version": 1,
+          "note": "Erynn shows an incomplete map of Veyren. San and Joel see how much of their world is undocumented; Renn responds with enthusiasm."
+        },
+        {
+          "id": "022-07",
+          "title": "Varel’s Legacy",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "III",
+          "version": 1,
+          "note": "Erynn introduces Varel’s research through preserved manuscripts; Renn sees parallels with his own findings. Varel and Tenn appear only through records: no separate character designs."
+        },
+        {
+          "id": "022-08",
+          "title": "Knowledge Is Never Finished",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "III",
+          "version": 1,
+          "note": "Erynn describes Tenn’s later work and his readiness to question earlier conclusions. Renn starts to value judging evidence for himself."
+        },
+        {
+          "id": "022-09",
+          "title": "The Farseer Archives",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "III",
+          "version": 1,
+          "note": "Establishes the Farseer Archives as a recurring scholarly setting: cream stone architecture, tall wooden shelves, arched windows, manuscripts, maritime charts, large research tables, warm natural sunlight. A practical scholarly space, not a magical palace. Renn and Erynn compare old records with recent discoveries."
+        },
+        {
+          "id": "022-10",
+          "title": "Still More to Discover",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "IV",
+          "version": 1,
+          "note": "Renn notices discrepancies between his observations and the records; Erynn takes them seriously and accepts their understanding may be incomplete. Renn: “But this doesn’t match what I found.” Erynn: “Perhaps there’s something neither of us understands yet.” Renn: “You mean we could both be right?” Erynn: “Or we could both be wrong.” Renn grins; Erynn answers with a faint, amused smile. Fade to black before the closing card."
+        }
+      ]
+    },
+    {
+      "number": 23,
+      "arc": 7,
+      "title": "Three Ways of Knowing",
       "workingTitle": true,
       "revision": 1,
       "description": "Coming soon.",
       "chapters": [],
       "thumbnail": "",
-      "previousEpisode": 21,
+      "previousEpisode": 22,
       "status": {
         "production": "planned",
         "label": "coming soon",
         "approval": "pending",
-        "note": "Placeholder. First episode of Arc VII, The Farseer. The title and the episode divisions are provisional. Not playable: no clips, durations or media are set until its implementation and assets are ready."
+        "note": "Placeholder. Arc VII, part 2. Title, preview wording and episode divisions are provisional. Mimi’s painting discovery is reserved for this episode. Not playable: no clips, durations or media are set until its implementation and assets are ready."
       },
       "ending": {
         "art": ""
