@@ -273,6 +273,33 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('San, Joel, Aisyah and Soel are always with the crew; the others can still be sent home', !crew4.ERROR && crew4.back && crew4.stays && crew4.greyed && crew4.othersToggle, JSON.stringify(crew4));
 
+  // 3a12. pirate crews: a frigate arrives as a team of classes with their own abilities
+  const pc = await page.evaluate(() => {
+    const o = {};
+    try {
+      const was = typeof gameSessionActive !== 'undefined' ? gameSessionActive : false; gameSessionActive = true;
+      game.groupFights = true; game.inCombat = false; game.combatResolved = true; game.combatPartyOverride = null;
+      startCombat({ kind: 'sea', key: 'rival_frigate', enemy: scaledEnemyForExplore('rival_frigate', 'sea') });
+      const g = game.combatGroup;
+      o.crew = !!g && g.crew && g.units.length >= 3 && g.units.every(u => u.enemy.cls && PIRATE_CLASSES[u.enemy.cls]);
+      const single = scaledEnemyForExplore('rival_frigate', 'sea');
+      const hp = g.units.reduce((a, u) => a + u.maxHp, 0) / single.hp;
+      o.budget = hp > 1.0 && hp < 1.3;
+      // a surgeon patches the most wounded pirate; a cutpurse's loot comes back when it falls
+      g.st = {}; const sur = g.units.find(u => u.enemy.cls === 'surgeon') || g.units[1];
+      const hurtU = g.units.find(u => u !== sur && u !== g.units[g.cur]) || g.units[2];
+      hurtU.hp = Math.round(hurtU.maxHp * 0.3); sur.enemy.cls = 'surgeon';
+      let healed = false; for (let i = 0; i < 80 && !healed; i++) { const b = hurtU.hp; ctEnemyClassHook.before(Object.assign({}, sur.enemy)); if (hurtU.hp > b) healed = true; }
+      o.heals = healed;
+      game.groupFights = false; game.inCombat = false; game.combatResolved = true;
+      startCombat({ kind: 'sea', key: 'rival_frigate', enemy: scaledEnemyForExplore('rival_frigate', 'sea') });
+      o.offIsSingle = !game.combatGroup;
+      game.inCombat = false; game.combatResolved = true; game.groupFights = true; gameSessionActive = was;
+    } catch (e) { o.ERROR = e.message; }
+    return o;
+  });
+  check('a pirate frigate arrives as a crew of classes (surgeon heals, budget in range, off switch gives the single enemy)', !pc.ERROR && pc.crew && pc.budget && pc.heals && pc.offIsSingle, JSON.stringify(pc));
+
   // 3b. new comfort features: difficulty scaling, snapshots, the recap
   const feat = await page.evaluate(async () => {
     const o = {};

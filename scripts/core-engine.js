@@ -5962,7 +5962,9 @@ function enemyCounterAttack() {
   // protected, so this can't silently no-op.
   const targetable = party.filter(m => !isProtectedFromTargeting(m.id));
   const targetPool = targetable.length ? targetable : party;
-  const target = targetPool[Math.floor(Math.random() * targetPool.length)];
+  let target = targetPool[Math.floor(Math.random() * targetPool.length)];
+  // Aimed shots (a pirate gunner sets game.enemyAim): the most wounded crew member, by share of their health, instead of a random one.
+  if (game.enemyAim === 'lowest') target = targetPool.reduce((a, b) => (partyHpOf(a) / Math.max(1, effectiveMaxHp(a))) <= (partyHpOf(b) / Math.max(1, effectiveMaxHp(b))) ? a : b);
   const gb = gearBonuses(target.id);
   let dmg = enemy.dmg + Math.floor(Math.random() * 10);
   if (gb.defense) dmg = Math.max(1, Math.round(dmg * (1 - Math.min(0.35, gb.defense / 200))));

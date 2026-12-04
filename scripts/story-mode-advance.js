@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V736 · Arc XXXV The Garden Behind the Walls (always-with-the-crew four)';
+window.__CT_BUILD__='V737 · Arc XXXV The Garden Behind the Walls (pirate crews)';
