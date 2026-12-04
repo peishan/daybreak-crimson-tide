@@ -4169,18 +4169,277 @@
     {
       "number": 23,
       "arc": 7,
+      "arcTitle": "The Farseer",
       "title": "Three Ways of Knowing",
+      "revision": 1,
+      "aspectRatio": "16:9",
+      "description": "Arc VII, part II (chapters 9 to 16). Renn, Erynn and Mimi bring three different ways of knowing to a sea that turns ships back, and two muddy researchers are fetched home. In production; the synopsis will be supplied.",
+      "chapters": [
+        {
+          "arc": 7,
+          "chapter": 9,
+          "title": "The Woman in the Painting"
+        },
+        {
+          "arc": 7,
+          "chapter": 10,
+          "title": "Three Ways of Knowing"
+        },
+        {
+          "arc": 7,
+          "chapter": 11,
+          "title": "The Sea That Turns Back"
+        },
+        {
+          "arc": 7,
+          "chapter": 12,
+          "title": "Beyond the Boundary"
+        },
+        {
+          "arc": 7,
+          "chapter": 13,
+          "title": "What Varel Couldn’t Explain"
+        },
+        {
+          "arc": 7,
+          "chapter": 14,
+          "title": "Renn’s Theory"
+        },
+        {
+          "arc": 7,
+          "chapter": 15,
+          "title": "Erynn’s Burden"
+        },
+        {
+          "arc": 7,
+          "chapter": 16,
+          "title": "The Two Researchers"
+        }
+      ],
+      "acts": [
+        {
+          "act": "I",
+          "title": "The Woman in the Painting",
+          "clips": "001-003",
+          "seconds": 45
+        },
+        {
+          "act": "II",
+          "title": "The Impossible Sea",
+          "clips": "004-006",
+          "seconds": 35
+        },
+        {
+          "act": "III",
+          "title": "Beyond Inherited Knowledge",
+          "clips": "007-009",
+          "seconds": 45
+        },
+        {
+          "act": "IV",
+          "title": "The Two Researchers",
+          "clips": "010",
+          "seconds": 10
+        }
+      ],
+      "chapterMap": {
+        "9": "001-002",
+        "10": "003",
+        "11": "004",
+        "12": "005-006",
+        "13": "007",
+        "14": "008",
+        "15": "009",
+        "16": "010"
+      },
+      "plannedClips": 10,
+      "expectedRuntime": 135,
+      "platformCounts": {
+        "Wizstar": 7,
+        "Gemini": 3
+      },
+      "referenceImages": 22,
+      "previousEpisode": 22,
+      "nextEpisode": 24,
+      "opening": {
+        "lines": [
+          "Not everyone understands the world in the same way."
+        ],
+        "seconds": 6
+      },
+      "continuityNotes": [
+        "Arc VII, part II; not the arc finale (no arc-completion card, and no unlocking of EP024 through missing footage). Focus: the developing Arcane Trio; Renn and Erynn’s friendship and growth. Theme: different perspectives, shared discoveries. Tone: mystery, exploration, scholarly friendship, light comedy. 22 reference images are planned (artwork, not in the manifest): usually 2 per clip, 3 for important reveals or transitions, reusing approved character and environment references.",
+        "Original chapters to clips: 9 The Woman in the Painting = 001-002; 10 Three Ways of Knowing = 003; 11 The Sea That Turns Back = 004; 12 Beyond the Boundary = 005-006; 13 What Varel Couldn’t Explain = 007; 14 Renn’s Theory = 008; 15 Erynn’s Burden = 009; 16 The Two Researchers = 010. Outcomes follow the chapters; dialogue and staging may differ.",
+        "Renn (RN01: youthful male, 18 to 20, medium-high, light, clear, playful, enthusiastic): about 18, spectacles, usual clothes, maritime trickster. Growing maturity shows in behaviour, not a physical redesign; he stays playful and inventive. Origins unknown.",
+        "Erynn (ERY01: mature male, 28 to 32, medium-low, smooth, clear, masculine, dignified and grounded; measured delivery, subtle dry humour): keep the approved EP022 look (silver-white hair, blue-grey eyes, angular features). Calm, learned, grounded; gains adventurous enthusiasm through Renn. Never arrogant, cold or incompetent.",
+        "Mimi (MI01: female, 30 to 40, medium pitch, warm, composed, perceptive, gently confident): early-campaign diviner look, no white floral tunic yet. Divination complements evidence and experiment. Her likeness to the historical Diviner is unexplained.",
+        "San (S01: warm female, medium, slightly airy, composed): established captain, responsible leadership without heavy hierarchy, fond exasperation toward the researchers. Joel (J01: male, 25 to 30, medium-low, warm, clear, smooth): First Mate, clean-shaven, no spectacles, practical and protective, retrieves both without lecturing. Neutral international English for every voice: no British, RP, posh or theatrical accents. Use existing approved voice references where available.",
+        "Environments: reuse the Farseer Archives from EP022 (master reference 009-A, once approved). Historical Diviner portrait reference: EP023 image 001-C, the same portrait every time it appears; a static artwork. The repeated coastal landmark (twin rock formations and natural stone arch) in clips 005 and 006 must stay recognisable. No gameplay locations are added for this scenery.",
+        "Not to be introduced or explained: Renn’s origins, the Diviner’s relationship to Mimi, Soel’s spiritual identity, the storm’s cause, Veyren’s full cosmology, the Horizon Engine, travel between worlds, or Erynn’s move to Fair Tide (reserved for EP024).",
+        "Maritime: the Crimson Tide keeps its hull, sails, rigging and canonical main campaign flag; double-sided steering wheels. No new gameplay mechanics, equipment restrictions, abilities or quests; comic artwork is not altered.",
+        "Platforms and durations are planned (7 Wizstar, 3 Gemini, 135 s). Alternative renders and edited clips are allowed without changing the story order; the real runtime comes from the files."
+      ],
+      "thumbnail": "assets/comics/arc7/ch10-three-ways-of-knowing.webp",
+      "status": {
+        "production": "in_production",
+        "label": "coming soon",
+        "approval": "pending",
+        "note": "Implemented: 10 clips (7 Wizstar, 3 Gemini, 135 s planned), four acts, chapters 9 to 16, opening card, closing card and the EP024 preview. The ten MP4 files are not in the repo yet, so nothing is verified and the episode is not marked complete or released. Upload 001.mp4 to 010.mp4 and run node tests/verify-series-media.js 23; the closing card appears only when every clip is present."
+      },
+      "ending": {
+        "art": "",
+        "screen": {
+          "kind": "episode",
+          "stanzas": [
+            [
+              "Some discoveries are worth getting a little muddy for."
+            ],
+            [
+              "Not everyone agreed."
+            ]
+          ],
+          "closing": [
+            "Same crew. A brighter tomorrow."
+          ],
+          "epLine": "EPISODE 023 · THREE WAYS OF KNOWING",
+          "tbc": "TO BE CONTINUED",
+          "nextLabel": "COMING NEXT",
+          "next": "EPISODE 024",
+          "nextSub": [
+            "THE FARSEER WHO STAYED",
+            "ARC VII — THE FARSEER"
+          ],
+          "nextQuote": "Some knowledge is preserved in books. Some is kept alive by people."
+        }
+      },
+      "clips": [
+        {
+          "id": "023-01",
+          "title": "A Familiar Stranger",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "I",
+          "chapter": 9,
+          "version": 1,
+          "note": "Erynn meets Mimi and at once sees her likeness to a historical Diviner in the Farseer Archives; his composed face briefly shows real surprise. Archives per EP022 (master reference 009-A, once approved)."
+        },
+        {
+          "id": "023-02",
+          "title": "I Am Still Myself",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "I",
+          "chapter": 9,
+          "version": 1,
+          "note": "Mimi studies the historical painting (portrait reference 001-C, kept identical in later appearances; a static artwork, not a living or magical one). The records name the Diviner as Mimi, but the present Mimi is her own person. Do not confirm reincarnation, immortality or a shared identity."
+        },
+        {
+          "id": "023-03",
+          "title": "Three Ways of Knowing",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "I",
+          "chapter": 10,
+          "version": 1,
+          "note": "Renn, Erynn and Mimi begin to work together: Renn by experiment and unconventional magic, Erynn by inherited knowledge, evidence and interpretation, Mimi by divination, perception and intuition. Each is incomplete alone; together they make real progress. The Arcane Trio is only starting to form."
+        },
+        {
+          "id": "023-04",
+          "title": "The Sea That Turns Back",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "II",
+          "chapter": 11,
+          "version": 1,
+          "note": "Local sailors describe waters where ships end up back at their start whatever the heading. Erynn recognises it from old Farseer records."
+        },
+        {
+          "id": "023-05",
+          "title": "Beyond the Boundary",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "II",
+          "chapter": 12,
+          "version": 1,
+          "note": "The Crimson Tide deliberately enters the strange waters. It passes a distinctive coastal landmark and meets the same landmark again while sailing straight on. The twin rock formations and natural stone arch are animated additions and must stay recognisable in clips 005 and 006. Keep the Crimson Tide’s hull, sails, rigging, canonical flag and double-sided wheel."
+        },
+        {
+          "id": "023-06",
+          "title": "What Did We See?",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "II",
+          "chapter": 12,
+          "version": 1,
+          "note": "The researchers’ observations disagree. Some boundaries in Veyren bend distance, direction and perception, and the crew cannot agree on what they saw. No definitive explanation. The same landmark as clip 005."
+        },
+        {
+          "id": "023-07",
+          "title": "What Varel Couldn’t Explain",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "III",
+          "chapter": 13,
+          "version": 1,
+          "note": "Erynn finds that Varel studied the same phenomenon generations ago and never solved it: the Farseers inherited a great deal of knowledge, not every answer."
+        },
+        {
+          "id": "023-08",
+          "title": "Renn’s Theory",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "III",
+          "chapter": 14,
+          "version": 1,
+          "note": "Renn proposes a theory; Erynn challenges part of it; Mimi notices what both overlooked. Together they reach a stronger theory, but the wider mystery stays open."
+        },
+        {
+          "id": "023-09",
+          "title": "Erynn’s Burden",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "III",
+          "chapter": 15,
+          "version": 1,
+          "note": "Erynn reflects on his family’s expectations: he has spent years preserving earlier discoveries and wants discoveries of his own. Renn encourages him. Erynn helps Renn gain maturity and discipline; Renn encourages Erynn toward exploration and unconventional ideas. Do not make Erynn arrogant, cold or incompetent. His decision to stay at Fair Tide is reserved for EP024."
+        },
+        {
+          "id": "023-10",
+          "title": "The Two Researchers",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "IV",
+          "chapter": 16,
+          "version": 1,
+          "note": "Renn and Erynn chase an anomaly too far and get stranded; Joel fetches them with an unimpressed face, without lecturing or hostility, and San disapproves. Both are muddy and delighted with what they found. The coastal mud, notebook protection and San’s eventual fond amusement are animated additions. Natural humour; neither researcher is incompetent. Fade to black before the closing card."
+        }
+      ]
+    },
+    {
+      "number": 24,
+      "arc": 7,
+      "title": "The Farseer Who Stayed",
       "workingTitle": true,
       "revision": 1,
       "description": "Coming soon.",
       "chapters": [],
       "thumbnail": "",
-      "previousEpisode": 22,
+      "previousEpisode": 23,
       "status": {
         "production": "planned",
         "label": "coming soon",
         "approval": "pending",
-        "note": "Placeholder. Arc VII, part 2. Title, preview wording and episode divisions are provisional. Mimi’s painting discovery is reserved for this episode. Not playable: no clips, durations or media are set until its implementation and assets are ready."
+        "note": "Placeholder. Arc VII, part III. Title and preview wording are provisional. Erynn’s decision to stay at Fair Tide is reserved for this episode. Not playable: no clips, durations or media are set until its implementation and assets are ready."
       },
       "ending": {
         "art": ""
