@@ -6,8 +6,9 @@
   //   * Erynn's expose spells before the sequel (the sequel's smart auto-battle already casts them): cast when no exposure is up and the fight is not almost over;
   //   * evasion spells (Vanishing Step, Hero of the Night, Smoke Veil): cast when the actor is under 70% health and not already evasive;
   //   * Shared Reserve and its kin (shareMp): top up a crewmate whose MP is under 30% when the caster has plenty;
-  //   * Renn's Tidewind arts: Unbound when a crew member is hexed or chilled; Spell Distortion, Arcane Reversal or the Veil when the crew is under 60% health.
-  // Everything else falls through to the existing auto-battle layers untouched. Training bouts are left alone. Turn off with game.smartAuto = false.
+  //   * Renn's Unbound when a crew member is hexed or chilled. His other arts (Distortion, Reversal, Veil, Breeze) are left to the player: the balance simulator showed that
+  //     spending Auto turns on them made the Tide Court bosses harder, not easier.
+  // In the sequel only the revive spell is added (its fights were tuned against the smart auto-battle). Everything else falls through to the existing auto-battle layers untouched. Training bouts are left alone. Turn off with game.smartAuto = false.
   // -------------------------------------------------------------------
   const old = window.autoBattleAction;
   if (typeof old !== 'function') return;
@@ -25,22 +26,14 @@
     const rv = spells.find(function(s){ return s.effect === 'revive' && pay(s); });
     if (rv && all.some(function(m){ return partyHpOf(m) <= 0 && !UNKILLABLE_IDS.has(m.id); })) return cast(rv);
 
+    // Everything below is for the main game. The sequel's fights were tuned against its own smart auto-battle (auto-battle-smart.js), so only the revive above applies there.
+    if (game.arc42Complete) return false;
     // Renn's arts
     const un = spells.find(function(s){ return s.effect === 'renn_unbound' && pay(s); });
     if (un) {
       const e = game.combatEnemy || {}, chilled = e.chilled && Object.keys(e.chilled).length;
       if (game.pirateHex || chilled) return cast(un);
     }
-    const avg = alive.length ? alive.reduce(function(a, m){ return a + pct(m); }, 0) / alive.length : 1;
-    if (avg < 0.6) {
-      const arts = game.rennArts || {};
-      const want = [['renn_reversal', 'reversal'], ['renn_distort', 'distort'], ['renn_veil', 'veil']];
-      for (let i = 0; i < want.length; i++) {
-        const s = spells.find(function(x){ return x.effect === want[i][0] && pay(x); });
-        if (s && !(arts[want[i][1]] > 0)) return cast(s);
-      }
-    }
-
     // expose, before the sequel (smart auto-battle handles it there)
     if (!game.arc42Complete) {
       const ex = spells.find(function(s){ return s.buffType === 'expose' && pay(s); });
