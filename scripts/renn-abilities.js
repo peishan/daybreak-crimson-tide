@@ -81,7 +81,7 @@
       s.distort = 4;
       log(head + 'The enemy\'s magic comes out as harmless sparks, and its blows land softer.');
     } else if (spell.effect === 'renn_unbound') {
-      let freed = 0;
+      let freed = (typeof window.pirateHexLift === 'function' && window.pirateHexLift()) ? 1 : 0;
       eachEnemyObj(function(e){ if (e.chilled) { freed += Object.keys(e.chilled).length; e.chilled = {}; } });
       s.unbound = 4;
       log(head + (freed ? 'The chill lifts: the crew is free to act.' : 'Nothing binds the crew right now, and nothing will for a while.'));

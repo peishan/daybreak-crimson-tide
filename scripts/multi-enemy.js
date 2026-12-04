@@ -40,6 +40,7 @@
     if (!e || !CHANCE[kind]) return;
     if (e.rule || (e.phases && e.phases.length) || e.twist || e.kind === 'training') return;
     if (kind === 'sea' && SEA_GROUPABLE.indexOf(String(encounter.key)) === -1) return;
+    if (typeof window.ctPirateCrewKey === 'function' && window.ctPirateCrewKey(encounter)) return;   // pirate crews (pirate-crews.js) build their own mixed group
     const roll = Math.random(), c = CHANCE[kind];
     const n = roll < c[1] ? 3 : roll < c[1] + c[0] ? 2 : 1;
     if (n < 2) return;
@@ -77,6 +78,13 @@
     game.enemyStatus = u.status || null; game.enemyVulnerable = u.vuln || 0; game.enemyVulnerablePct = u.vulnPct || 0;
     g.cur = i;
   }
+  // for pirate-crews.js: build a mixed group from a list of ready-made units and make the first one the target
+  window.ctMakeUnit = unitFrom;
+  window.ctSetGroup = function(encounter, units){
+    game.combatGroup = { units: units, cur: 0, xp: 0, gold: 0, kind: encounter.kind, portId: encounter.portId, done: false };
+    applyTarget(game.combatGroup, 0, true);
+    return game.combatGroup;
+  };
   window.combatTargetEnemy = function(i){
     const g = grp(); if (!g || !g.units[i] || !g.units[i].alive || i === g.cur || game.combatResolved) return;
     applyTarget(g, i, false);
@@ -94,9 +102,20 @@
 
   // every living enemy attacks, not only the one being targeted
   const oldCounter = window.enemyCounterAttack;
+  // One enemy's attack. A class hook (window.ctEnemyClassHook, set by pirate-crews.js) may let the enemy use a special action instead of attacking
+  // (before returns {skip:true}), change its damage for this blow, and finish up afterwards.
+  function strike(self, args){
+    const h = window.ctEnemyClassHook, e = game.combatEnemy;
+    let ctl = null;
+    try { ctl = h && h.before && e && e.cls ? h.before(e) : null; } catch (er) { if (window.console) console.warn('class hook', er); }
+    if (ctl && ctl.skip) { try { if (h.after) h.after(e, ctl); } catch (er) {} return; }
+    try { return oldCounter.apply(self, args); }
+    finally { try { if (h && h.after && e && e.cls) h.after(e, ctl); } catch (er) {} }
+  }
   if (typeof oldCounter === 'function') window.enemyCounterAttack = function(){
     const g = grp(), self = this, args = arguments;
-    const res = oldCounter.apply(self, args);
+    try { if (window.ctEnemyClassHook && window.ctEnemyClassHook.tick) window.ctEnemyClassHook.tick(); } catch (er) {}
+    const res = strike(self, args);
     if (!g) return res;
     try {
       g.units.forEach(function(u, i){
@@ -104,7 +123,11 @@
         const saved = game.combatEnemy, savedHp = game.combatEnemyHp;
         game.combatEnemy = Object.assign({}, u.enemy, { kind: saved.kind, key: u.key, portId: saved.portId });
         game.combatEnemyHp = u.hp;
-        try { oldCounter.apply(self, args); } finally { if (game.combatEnemy !== saved && game.inCombat && !game.combatResolved) { game.combatEnemy = saved; game.combatEnemyHp = savedHp; } }
+        g.curHpOverride = savedHp;                       // while another member acts, the target's own health lives here (class hooks may heal it)
+        try { strike(self, args); } finally {
+          if (game.combatEnemy !== saved && game.inCombat && !game.combatResolved) { game.combatEnemy = saved; game.combatEnemyHp = g.curHpOverride != null ? g.curHpOverride : savedHp; }
+          g.curHpOverride = null;
+        }
       });
     } catch (e) { if (window.console) console.warn('group attack failed', e); }
     return res;
@@ -149,7 +172,7 @@
     el.innerHTML = g.units.map(function(u, i){
       const hp = i === g.cur ? Math.max(0, game.combatEnemyHp) : u.hp, pct = Math.max(0, Math.round(hp / Math.max(1, u.maxHp) * 100));
       const art = u.enemy.art || u.enemy.icon || '⚔️';
-      return '<button type="button" ' + (u.alive ? '' : 'disabled ') + 'onclick="combatTargetEnemy(' + i + ')" style="min-width:84px;padding:5px 6px;border-radius:8px;border:1.5px solid ' + (i === g.cur && u.alive ? 'var(--gold)' : 'rgba(255,255,255,.22)') +
+      return '<button type="button" ' + (u.enemy.skillText ? 'title="' + String(u.enemy.skillText).replace(/"/g, '&quot;') + '" ' : '') + (u.alive ? '' : 'disabled ') + 'onclick="combatTargetEnemy(' + i + ')" style="min-width:84px;padding:5px 6px;border-radius:8px;border:1.5px solid ' + (i === g.cur && u.alive ? 'var(--gold)' : 'rgba(255,255,255,.22)') +
         ';background:rgba(0,0,0,.28);color:inherit;opacity:' + (u.alive ? 1 : 0.35) + ';font-size:.72rem;line-height:1.25;cursor:pointer;">' +
         '<div style="font-size:1.1rem;">' + art + (i === g.cur && u.alive ? ' 🎯' : '') + '</div><div>' + u.enemy.name + '</div>' +
         '<div style="height:4px;background:rgba(255,255,255,.15);border-radius:3px;margin-top:3px;"><div style="height:4px;width:' + pct + '%;background:var(--danger);border-radius:3px;"></div></div></button>';
