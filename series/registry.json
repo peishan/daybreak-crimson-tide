@@ -3699,18 +3699,256 @@
     {
       "number": 21,
       "arc": 6,
+      "arcTitle": "The Price of Freedom",
       "title": "Beyond the Map",
+      "revision": 1,
+      "aspectRatio": "16:9",
+      "description": "Arc VI, chapters 17 to 24, and the finale of the arc. Fair Tide grows, an artifact points beyond the charts, and the crew finds a doorway it chooses not to cross yet. In production; the synopsis will be supplied.",
+      "chapters": [
+        {
+          "arc": 6,
+          "chapter": 17,
+          "title": "The Fair Tide Grows"
+        },
+        {
+          "arc": 6,
+          "chapter": 18,
+          "title": "The Strange Cargo"
+        },
+        {
+          "arc": 6,
+          "chapter": 19,
+          "title": "Beyond the Map"
+        },
+        {
+          "arc": 6,
+          "chapter": 20,
+          "title": "The Door Renn Found"
+        },
+        {
+          "arc": 6,
+          "chapter": 21,
+          "title": "Captain’s Choice"
+        },
+        {
+          "arc": 6,
+          "chapter": 22,
+          "title": "The Sea Is Bigger Now"
+        },
+        {
+          "arc": 6,
+          "chapter": 23,
+          "title": "Everyone Has a Place"
+        },
+        {
+          "arc": 6,
+          "chapter": 24,
+          "title": "The Next Horizon"
+        }
+      ],
+      "acts": [
+        {
+          "act": "I",
+          "title": "A Growing Community",
+          "clips": "001-002",
+          "seconds": 25
+        },
+        {
+          "act": "II",
+          "title": "Beyond the Known Routes",
+          "clips": "003-005",
+          "seconds": 40
+        },
+        {
+          "act": "III",
+          "title": "Knowing When to Stop",
+          "clips": "006-007",
+          "seconds": 25
+        },
+        {
+          "act": "IV",
+          "title": "Somewhere to Return To",
+          "clips": "008-010",
+          "seconds": 40
+        }
+      ],
+      "plannedClips": 10,
+      "expectedRuntime": 130,
+      "platformCounts": {
+        "Wizstar": 6,
+        "Gemini": 4
+      },
+      "previousEpisode": 20,
+      "nextEpisode": 22,
+      "opening": {
+        "lines": [
+          "Every map has an edge.",
+          "The world does not necessarily end there."
+        ],
+        "seconds": 6
+      },
+      "continuityNotes": [
+        "Finale of Arc VI (EP019, EP020, EP021: 38 clips, 510 s planned together). Themes: discovery, curiosity, responsible exploration; community, friendship, family, belonging. Animated Arc VI completion is shown only when every clip of this episode is present and the episode is played through; it does not complete the playable comic campaign’s Arc VI.",
+        "San and Joel are an established couple; their affection should feel natural, not a set-piece in every episode. San is the person who connects the family and community; neither she nor Joel is an infallible, self-sufficient leader. Success depends on friends, relatives and Fair Tide residents.",
+        "Renn: youthful maritime trickster, spectacles, RN01 voice; wind manipulation, spell reversal, illusions and unbinding, in precise, non-destructive blue-green magic. His research interest does not replace his playfulness.",
+        "The artifact gives a faint golden response. Its directional behaviour and the doorway’s look are animated-series additions: a translucent arch with golden runes and blue-green currents. Discovered, not crossed; no destination shown. No Horizon Engine; no explanation of Veyren’s boundaries, karmic system or cosmology; the storm’s proximate cause stays unresolved. No new game items, abilities or quest systems.",
+        "Erynn is not introduced. The Arcane Trio has not formed. Mimi keeps her early-campaign diviner appearance (no later white floral tunic). Soel keeps his exact established feline appearance, markings and collar, with natural cat behaviour and no supernatural effects. Robin and Jeff are not reintroduced.",
+        "Maritime canon: double-sided steering wheels, helmsman on either side, natural hands and consistent rotation. Crimson Tide: established hull, sails, rigging and canonical main campaign flag. Fair Tide’s commercial fleet may keep blue-and-gold hulls and the anchor flag; secondary vessels may differ. Do not alter game artwork for this.",
+        "Fair Tide’s architecture and harbour grow gradually and stay recognisably the same settlement.",
+        "Platforms and durations are planned (6 Wizstar, 4 Gemini, 130 s). Alternative renders and edited clips are allowed without changing the story order; the real runtime comes from the files."
+      ],
+      "thumbnail": "assets/comics/arc6/arc6-cover-the-price-of-freedom.webp",
+      "status": {
+        "production": "in_production",
+        "label": "coming soon",
+        "approval": "pending",
+        "note": "Implemented: 10 clips (6 Wizstar, 4 Gemini, 130 s planned), four acts, chapters 17 to 24, opening theme, the Arc VI finale screen and the EP022 preview. The ten MP4 files are not in the repo yet, so nothing is verified and the episode is not marked complete or released. Upload 001.mp4 to 010.mp4 and run node tests/verify-series-media.js 21; the arc screen appears only when every clip is present."
+      },
+      "ending": {
+        "art": "",
+        "screen": {
+          "kind": "arc",
+          "kicker": "EPISODE 021 · BEYOND THE MAP",
+          "title": "END OF ARC VI",
+          "subtitle": "THE PRICE OF FREEDOM",
+          "stanzas": [
+            [
+              "They had built a home."
+            ],
+            [
+              "Now they were ready to discover the world beyond it."
+            ]
+          ],
+          "closing": [
+            "Same crew. A brighter tomorrow."
+          ],
+          "nextLabel": "COMING NEXT",
+          "next": "ARC VII — THE FARSEER",
+          "nextSub": [
+            "EPISODE 022",
+            "THE WORLD CALLED VEYREN"
+          ],
+          "nextQuote": "Beyond the familiar sea lies knowledge waiting to be discovered."
+        }
+      },
+      "clips": [
+        {
+          "id": "021-01",
+          "title": "The Fair Tide Grows",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "I",
+          "version": 1,
+          "note": "Fair Tide grows through its residents’ own work: bigger warehouses, workshops, docks and trade. Jorvin appears in the workshop district with his mechanical skill. Fair Tide’s architecture and harbour develop gradually, still recognisably the same settlement."
+        },
+        {
+          "id": "021-02",
+          "title": "The Strange Cargo",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "I",
+          "version": 1,
+          "note": "Renn finds that the metallic artifact from the captured vessels reacts to an unfamiliar direction (a faint golden response). San and Joel agree to look into it. Its origin and purpose stay unknown. No new game items or quests."
+        },
+        {
+          "id": "021-03",
+          "title": "Following the Unknown",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "II",
+          "version": 1,
+          "note": "The Crimson Tide sails into unfamiliar waters on Renn’s readings. Keep the double-sided steering wheel canon, the established hull, sails and rigging, and the canonical main campaign flag."
+        },
+        {
+          "id": "021-04",
+          "title": "Beyond the Map",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "II",
+          "version": 1,
+          "note": "Renn sees that their charts no longer match their surroundings. The artifact reacts to something beyond the sea mist."
+        },
+        {
+          "id": "021-05",
+          "title": "The Door Renn Found",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "II",
+          "version": 1,
+          "note": "Renn uses precise, non-destructive blue-green arcane wind to reveal a hidden magical boundary: a translucent arch with golden runes and blue-green currents. He reveals an existing doorway, he does not create one. Nobody crosses it; do not show its destination. No Horizon Engine, and no explanation of Veyren’s boundaries."
+        },
+        {
+          "id": "021-06",
+          "title": "Captain’s Choice",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "III",
+          "version": 1,
+          "note": "Renn eagerly proposes going through. San decides the crew should go back to Fair Tide and prepare properly; Joel reassures Renn they will return. Responsible leadership, friendship and shared enthusiasm, not disagreement or heavy hierarchy."
+        },
+        {
+          "id": "021-07",
+          "title": "The Sea Is Bigger Now",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "III",
+          "version": 1,
+          "note": "The Crimson Tide returns to Fair Tide. San and Joel share a quiet affectionate moment while Renn records his observations."
+        },
+        {
+          "id": "021-08",
+          "title": "Everyone Has a Place",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "IV",
+          "version": 1,
+          "note": "An informal evening meal for Fair Tide’s residents. Aisyah, Senedra, Zaki and Eliz share a family moment; Gino serves food; Jovie, Mimi, Jorvin and Dr AA enjoy it. San and Joel are ordinary members of the community, not seated in places of honour. Mimi keeps her early-campaign diviner look (no white floral tunic yet). Erynn does not appear. Robin and Jeff are not reintroduced."
+        },
+        {
+          "id": "021-09",
+          "title": "The People Beside Us",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "IV",
+          "version": 1,
+          "note": "San and Joel spend a tender moment with Soel: he comes to San, is fussed over by both, and settles on her lap. Ordinary domestic cat behaviour, exact established markings, collar and appearance. No supernatural effects and no hint of his spiritual identity (groundwork for his Arc IX storyline)."
+        },
+        {
+          "id": "021-10",
+          "title": "The Next Horizon",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "IV",
+          "version": 1,
+          "note": "The next morning the Crimson Tide prepares to sail again. San: “We don’t even know how big this world is.” Joel: “I suppose we’ll find out.” Renn: “That’s the interesting part!” End on the ship sailing toward the horizon, then the established fade to black before the arc-finale card."
+        }
+      ]
+    },
+    {
+      "number": 22,
+      "arc": 7,
+      "title": "The World Called Veyren",
       "workingTitle": true,
       "revision": 1,
       "description": "Coming soon.",
       "chapters": [],
       "thumbnail": "",
-      "previousEpisode": 20,
+      "previousEpisode": 21,
       "status": {
         "production": "planned",
         "label": "coming soon",
         "approval": "pending",
-        "note": "Placeholder. Concludes Arc VI and prepares Arc VII, The Farseer. Not playable: no clips, durations or media are set until its implementation and assets are ready."
+        "note": "Placeholder. First episode of Arc VII, The Farseer. The title and the episode divisions are provisional. Not playable: no clips, durations or media are set until its implementation and assets are ready."
       },
       "ending": {
         "art": ""
