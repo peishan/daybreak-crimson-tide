@@ -4460,16 +4460,13 @@ function getPermanentCrewCount() {
   return typeof getActiveParty === 'function' ? getActiveParty().length : 1;
 }
 
+// How many temporary hires the ship can carry. This used to read game.shipType / game.ship (an object, never a known name), so it always fell through to 5 and
+// a bigger hull never added room. It now follows the hull (game.shipTier): the Sloop keeps its 5, and each hull above it carries more.
+const SHIP_CREW_CAPACITY = [5, 8, 12, 18, 24, 30, 36, 42, 48, 54, 60, 66];
 function getShipCrewCapacity() {
-  const ship = game.shipType || game.ship || 'cutter';
-  const capacities = {
-    cutter: 5, small_cutter: 5,
-    sloop: 8,
-    brig: 12,
-    galleon: 18,
-    flagship: 25
-  };
-  return capacities[ship] || Number(game.shipCrewCapacity || 5);
+  const tier = Math.max(0, Number(game.shipTier) || 0);
+  const byHull = SHIP_CREW_CAPACITY[Math.min(tier, SHIP_CREW_CAPACITY.length - 1)];
+  return Math.max(byHull, Number(game.shipCrewCapacity || 0));
 }
 
 function getTotalCrewCount() {
