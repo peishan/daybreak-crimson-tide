@@ -321,6 +321,30 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('crew capacity follows the hull and Auto-battle casts a revive spell', !ag.ERROR && ag.capacity && ag.revived, JSON.stringify(ag));
 
+  // 3a14. the trade views: price trend (Market), best deals (Market Intelligence) and the chart map (Sail) draw, and a tap on a port opens the sail step
+  const tv = await page.evaluate(() => {
+    const o = {};
+    try {
+      const was = typeof gameSessionActive !== 'undefined' ? gameSessionActive : false; gameSessionActive = true;
+      const keepOpen = window.isPortUnlocked; window.isPortUnlocked = () => true;
+      game.day = 40; game.gold = 9000; game.location = 'singapore'; game.cargoCapacity = 120; game.cargoUsed = 0;
+      game.priceBook = {};
+      ['malacca', 'bangkok', 'manila'].forEach((pid, i) => { game.priceBook[pid] = {}; Object.keys(GOODS).slice(0, 10).forEach(g => { game.priceBook[pid][g] = { price: Math.round(GOODS[g].basePrice * (1.2 + i * 0.1)), day: game.day - i, avg: GOODS[g].basePrice, n: 2 }; }); });
+      generateMarketPrices(); goScreen('port'); renderMarket(); renderIntel();
+      o.trend = !!document.querySelector('#ctTrend svg path');
+      o.deals = Array.isArray(window.ctBestDeals()) && window.ctBestDeals().length > 0 && !!document.getElementById('ctDeals');
+      goScreen('navigate'); renderNavigation();
+      const chart = document.getElementById('ctChart');
+      o.map = !!chart && chart.querySelectorAll('svg g').length >= 9;
+      const g = chart && chart.querySelector('svg g[onclick]'); if (g) g.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      o.sail = /Set Sail/.test((document.getElementById('modalTitle') || {}).textContent || '');
+      if (typeof closeModal === 'function') closeModal();
+      window.isPortUnlocked = keepOpen; gameSessionActive = was;
+    } catch (e) { o.ERROR = e.message; }
+    return o;
+  });
+  check('trade views: price trend, best deals and chart map draw, and a map tap opens the sail step', !tv.ERROR && tv.trend && tv.deals && tv.map && tv.sail, JSON.stringify(tv));
+
   // 3b. new comfort features: difficulty scaling, snapshots, the recap
   const feat = await page.evaluate(async () => {
     const o = {};
