@@ -3236,7 +3236,7 @@
         "production": "in_production",
         "label": "coming soon",
         "approval": "pending",
-        "note": "Clips 01 to 05 of 16 uploaded and technically verified (65.28 s, 1280x720 H.264, audio on every clip, no black frames, no clipping; each file decoded without errors; two brief quiet gaps of under 0.5 s in clip 03). Clips 03 to 05 have the index at the end of the file (slower first frame). Clips 06 to 16 are not uploaded yet, so the episode is not marked complete or released and the finish card appears only when every clip is present."
+        "note": "Clips 01 to 10 of 16 uploaded and technically verified (140.66 s, 1280x720 H.264, audio on every clip, no black frames, no clipping; each file decoded without errors; only brief quiet gaps of under 1 s, mostly in clip 10). Clips 03 to 10 have the index at the end of the file (slower first frame). Clips 11 to 16 are not uploaded yet, so the episode is not marked complete or released and the finish card appears only when every clip is present."
       },
       "ending": {
         "art": "",
