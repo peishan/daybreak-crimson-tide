@@ -2992,10 +2992,9 @@
       ],
       "thumbnail": "assets/comics/arc5-cover-the-bond.webp",
       "status": {
-        "production": "in_production",
-        "label": "coming soon",
+        "production": "ready",
         "approval": "pending",
-        "note": "Implemented: 10 clips (6 Wizstar, 4 Gemini, 130 s planned), three acts, chapters 10 to 24, opening theme, Arc V completion screen and the EP019 preview. The ten MP4 files are not in the repo yet, so nothing is verified and the episode is not marked complete or released. Upload 001.mp4 to 010.mp4 and run node tests/verify-series-media.js 18; the closing screen appears only when every clip is present."
+        "note": "All 10 files uploaded and technically verified (130.56 s, 1280x720 H.264, audio on every clip, no black frames, no clipping; each file decoded without errors). Short quiet starts of about 1 to 1.5 s in clips 01, 02 and 03 only. Clips 01 to 04, 08 and 09 have the index at the end of the file (slower first frame). Playback in the player and visual and audio approval are still the creator’s call."
       },
       "ending": {
         "art": "",
