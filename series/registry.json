@@ -4931,18 +4931,270 @@
     {
       "number": 26,
       "arc": 8,
+      "arcTitle": "Beyond the Known Sea",
       "title": "The Place Between Places",
+      "revision": 1,
+      "aspectRatio": "16:9",
+      "description": "Arc VIII, part II. The crew finds an abandoned expedition camp on the island, San sets one rule, the paths separate her from Joel, and the centre of the island holds an ancient observation structure they choose not to activate. In production; the synopsis will be supplied.",
+      "chapters": [
+        {
+          "arc": 8,
+          "chapter": 9,
+          "title": "The Old Camp"
+        },
+        {
+          "arc": 8,
+          "chapter": 10,
+          "title": "The Last Entry"
+        },
+        {
+          "arc": 8,
+          "chapter": 11,
+          "title": "San’s Rule"
+        },
+        {
+          "arc": 8,
+          "chapter": 12,
+          "title": "Joel’s Compass"
+        },
+        {
+          "arc": 8,
+          "chapter": 13,
+          "title": "The Place Between Places"
+        },
+        {
+          "arc": 8,
+          "chapter": 14,
+          "title": "What They Were Watching"
+        },
+        {
+          "arc": 8,
+          "chapter": 15,
+          "title": "The Broken Observer"
+        },
+        {
+          "arc": 8,
+          "chapter": 16,
+          "title": "The Thing They Didn’t Activate"
+        }
+      ],
+      "acts": [
+        {
+          "act": "I",
+          "title": "Those Who Came Before",
+          "clips": "001-003",
+          "seconds": 40
+        },
+        {
+          "act": "II",
+          "title": "Finding Each Other",
+          "clips": "004-006",
+          "seconds": 35
+        },
+        {
+          "act": "III",
+          "title": "The Ancient Observer",
+          "clips": "007-009",
+          "seconds": 40
+        },
+        {
+          "act": "IV",
+          "title": "Understand First",
+          "clips": "010",
+          "seconds": 15
+        }
+      ],
+      "chapterMap": {
+        "9": "001",
+        "10": "002",
+        "11": "003",
+        "12": "004-006",
+        "13": "007",
+        "14": "008",
+        "15": "009",
+        "16": "010",
+        "note": "Provisional: matched by title; the exact chapter mapping is unverified."
+      },
+      "plannedClips": 10,
+      "expectedRuntime": 130,
+      "platformCounts": {
+        "Wizstar": 6,
+        "Gemini": 4
+      },
+      "previousEpisode": 25,
+      "nextEpisode": 27,
+      "opening": {
+        "lines": [
+          "When the world stops making sense,",
+          "some things can still guide us home."
+        ],
+        "seconds": 6
+      },
+      "continuityNotes": [
+        "Arc VIII, part II; not an arc finale (no End of Arc VIII card). Arc VIII stays in progress. This episode never records animated Arc VIII completion, does not change the playable comic campaign and does not unlock the gameplay expedition system.",
+        "San is captain and the central connecting figure; Joel is her partner and First Mate. San and Joel are about the same height. Joel is clean-shaven with no spectacles; his voice and manner stay warm, smooth, youthful-mature and protective. Renn keeps his youthful look, curiosity and playful energy; Erynn stays mature, calm, dignified and grounded; Mimi keeps her early Diviner look (curly auburn hair, purple-and-gold clothing). The Arcane Trio keeps developing as a collaborative research unit, with growing mutual respect and Erynn’s influence on Renn. No sudden maturation, redesign or personality shift.",
+        "Relationship continuity: the separation must not make San helpless. Joel finding her shows his practical competence and protective instincts. The reunion in clip 006 is natural, affectionate and understated; their romantic bond is already established, so the embrace is reassurance, not a new confession.",
+        "Island (from EP025): lush coastal vegetation, ancient Veyren stone architecture, overgrown pathways, unusual layered daylight, weathered ruins and a secluded central complex. Abandoned expedition camp (clips 001 and 002): weathered canvas tents, wooden supply crates, a field table, a leather-bound journal and old navigational tools; no bodies and no signs of violence. Ancient Observer (clip 007, the master reference for clips 008 to 010): a monumental circular stone platform, concentric observation rings, engraved pillars, weathered bronze fittings and a dormant central ring around a faint atmospheric distortion. It is ancient Veyren magical technology, not futuristic machinery.",
+        "Safeguards: all exploration stays within Veyren. The island’s shifting paths stay unexplained. Joel finds San by listening to the sea, not by magical tracking, Bond activation or divine help. The earlier expedition’s fate stays unknown. The Ancient Observer is not activated, is not the Horizon Engine, and no functioning Horizon Engine appears. No travel between worlds, no confirmed divine intervention, no Aethon System mechanics, no Legends of Daybreak Vision Machine storyline, no revelation of Renn’s origins and no early Soel reveal.",
+        "The dialogue, camp layout, observation-structure design, separation staging and reunion beats are animated additions. The exact chapter mapping (clips to chapters 9 to 16 by title) is unverified. Do not rewrite comic chapters to match.",
+        "Platforms and durations are planned (6 Wizstar, 4 Gemini, 130 s). Verify real durations from the files; alternative renders and edited clips are allowed without changing the story order."
+      ],
+      "thumbnail": "assets/comics/arc8/ch13-the-place-between-places.webp",
+      "status": {
+        "production": "in_production",
+        "label": "coming soon",
+        "approval": "pending",
+        "note": "Implemented: 10 clips (6 Wizstar, 4 Gemini, 130 s planned), four acts, chapters 9 to 16, opening card, closing card and the EP027 preview. The ten MP4 files are not in the repo yet, so nothing is verified and the episode is not marked complete or released. Upload 001.mp4 to 010.mp4 and run node tests/verify-series-media.js 26; the closing card appears only when every clip is present."
+      },
+      "ending": {
+        "art": "",
+        "screen": {
+          "kind": "episode",
+          "stanzas": [
+            [
+              "Not every discovery needs to be awakened."
+            ],
+            [
+              "Understand first. Build later."
+            ]
+          ],
+          "closing": [
+            "Same crew. A brighter tomorrow."
+          ],
+          "epLine": "END OF EPISODE 026",
+          "tbc": "TO BE CONTINUED",
+          "nextLabel": "COMING NEXT · EP027",
+          "next": "THE NAME OF THE HORIZON"
+        }
+      },
+      "clips": [
+        {
+          "id": "026-01",
+          "title": "The Old Camp",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "I",
+          "chapter": 9,
+          "version": 1,
+          "note": "The crew finds an abandoned expedition camp on the island: weathered canvas tents, wooden supply crates, a field table, a leather-bound journal and old navigational tools. No bodies and no signs of violence."
+        },
+        {
+          "id": "026-02",
+          "title": "The Last Entry",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "I",
+          "chapter": 10,
+          "version": 1,
+          "note": "Erynn examines the expedition journal. The previous expedition’s record ends after it reached the island’s centre; its fate stays unknown."
+        },
+        {
+          "id": "026-03",
+          "title": "San’s Rule",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "I",
+          "chapter": 11,
+          "version": 1,
+          "note": "Before they continue inland, San sets one rule: nobody gets left behind."
+        },
+        {
+          "id": "026-04",
+          "title": "The Path Between Them",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "II",
+          "chapter": 12,
+          "version": 1,
+          "note": "As the group goes deeper inland the island’s pathways become unreliable and San and Joel are abruptly separated. The shifting paths stay unexplained, and San is not portrayed as helpless."
+        },
+        {
+          "id": "026-05",
+          "title": "Joel’s Compass",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "II",
+          "chapter": 12,
+          "version": 1,
+          "note": "Joel’s compass fails. He listens to the sea and follows its sound; no magical tracking, no Bond activation and no divine help."
+        },
+        {
+          "id": "026-06",
+          "title": "I Found You",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "II",
+          "chapter": 12,
+          "version": 1,
+          "note": "Joel finds San. A brief, affectionate, understated reunion (reassurance, not a new confession), and they continue together."
+        },
+        {
+          "id": "026-07",
+          "title": "The Place Between Places",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "III",
+          "chapter": 13,
+          "version": 1,
+          "note": "The reunited expedition reaches the island’s centre and finds an enormous ancient observation structure. Master environmental reference for clips 008 to 010."
+        },
+        {
+          "id": "026-08",
+          "title": "What They Were Watching",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "III",
+          "chapter": 14,
+          "version": 1,
+          "note": "Mimi proposes that the structure was built to observe Veyren’s boundaries, not the island itself."
+        },
+        {
+          "id": "026-09",
+          "title": "The Broken Observer",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "III",
+          "chapter": 15,
+          "version": 1,
+          "note": "Renn notices that some of the structure’s preserved components may still work. Erynn and Mimi urge caution."
+        },
+        {
+          "id": "026-10",
+          "title": "The Thing They Didn’t Activate",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "IV",
+          "chapter": 16,
+          "version": 1,
+          "note": "The Arcane Trio decides to document the structure rather than activate it. RENN: “So we’re leaving it like this?” ERYNN: “For now. We still have much to learn.” MIMI: “Understand first. Build later.” Hold briefly on the researchers contemplating the dormant structure, then transition to the closing card."
+        }
+      ]
+    },
+    {
+      "number": 27,
+      "arc": 8,
+      "title": "The Name of the Horizon",
       "workingTitle": true,
       "revision": 1,
       "description": "Coming soon.",
       "chapters": [],
       "thumbnail": "",
-      "previousEpisode": 25,
+      "previousEpisode": 26,
       "status": {
         "production": "planned",
         "label": "coming soon",
         "approval": "pending",
-        "note": "Placeholder. Arc VIII, part II. The episode title and divisions are provisional. Not playable: no clips, durations or media are set until its implementation and assets are ready."
+        "note": "Placeholder. Arc VIII, part III. The episode title and divisions are provisional. Not playable: no clips, durations or media are set until its implementation and assets are ready."
       },
       "ending": {
         "art": ""
