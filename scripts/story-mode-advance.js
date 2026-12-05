@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V743 · Arc covers for Arcs X to XVI';
+window.__CT_BUILD__='V744 · Soel bonds';

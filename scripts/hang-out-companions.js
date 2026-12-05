@@ -82,6 +82,10 @@
   //     bonus:0 and members:[] for now, until a story chapter gives her
   //     an active role. hideUntilUnlocked keeps her card off the Bonds
   //     tab entirely until then (no spoiler card before she arrives).
+  //   - Soel -- three bonds, all story-only (bonus:0), hidden until they apply. San & Soel and Joel & Soel unlock when Arc IX is complete
+  //     (game.arc9Complete) and start part of the way along (scripts/soel-bonds.js seeds them once: San & Soel at 'The Cat Who Chose', Joel &
+  //     Soel at 'A Warm Spot on the Watch'), because they were built through Arc IX. Soel & Nala unlocks when Nala joins the Fair Tide roster
+  //     (Arc IX Ch.21) and starts from zero: it grows with the time they spend together, and only at Fair Tide, where Nala stays.
   // -------------------------------------------------------------------
 
   window.BOND_TRACKS = window.BOND_TRACKS || {};
@@ -486,6 +490,81 @@
         {id: 'home_stories', icon: '💭', label: 'Swap Stories About Home', flavor: 'Lunareth and Veyren, side by side. Sera keeps finding things they have in common.'},
         {id: 'sunny_bench',  icon: '☀️', label: 'Sit in the Sun',          flavor: 'No agenda. Sera tips her face up to the light and does not pretend otherwise.'},
         {id: 'harbour_lights', icon: '🏮', label: 'Watch the Harbour Lights', flavor: 'Dusk, and a quiet that nobody feels the need to fill.'}
+      ]
+    },
+    {
+      key: 'san_soel', label: 'San & Soel', icon: '🐾', members: [], hideUntilUnlocked: true,
+      actionLabel: 'Spend time with Soel',
+      flavor: 'He chose her before either of them understood what that meant.',
+      tiers: [
+        {threshold:0,    name:'The Kitten She Took In',        bonus:0},
+        {threshold:50,   name:'A Name Before Any Answers',     bonus:0},
+        {threshold:150,  name:'Never Just a Cat',              bonus:0},
+        {threshold:300,  name:'The Cat Who Chose',             bonus:0},
+        {threshold:600,  name:'Home, Wherever She Sails',      bonus:0},
+        {threshold:1000, name:'Beside Her All Along',          bonus:0}
+      ],
+      unlockedFn: function(){ return !!game.arc9Complete; },
+      handlerName: 'hangOutWithSoel',
+      panelTitle: '🐾 Hang Out with Soel',
+      panelBlurb: 'Spend some time with Soel. This still uses today\'s San &amp; Soel time, same as above.',
+      activities: [
+        {id: 'quiet_lap',    icon: '🛋️', label: 'A Quiet Lap',                 flavor: 'No blessings, no boundaries. Just a warm weight and a purr that settles the whole room.'},
+        {id: 'name_story',   icon: '📖', label: 'Tell Him How He Got His Name', flavor: 'San tells it again. He pretends not to listen, and listens the whole way through.'},
+        {id: 'night_rail',   icon: '🌙', label: 'Keep the Night Watch Together', flavor: 'He sits on the rail facing the dark. San sits facing him.'},
+        {id: 'chase',        icon: '🪶', label: 'Chase Something Ridiculous',   flavor: 'A length of string, a leaf, a very small sailor\'s cap. Nothing sacred is spared.'},
+        {id: 'pendant',      icon: '💙', label: 'Polish the Blue Pendant',      flavor: 'He tolerates it with great dignity. The amber eyes have not changed since the first night, and neither, quite, has she.'},
+        {id: 'sunny_deck',   icon: '☀️', label: 'Find the Sunny Spot on Deck',  flavor: 'He always knows where it is. He has never once told her how.'}
+      ]
+    },
+    {
+      key: 'joel_soel', label: 'Joel & Soel', icon: '🥣', members: [], hideUntilUnlocked: true,
+      actionLabel: 'Spend time with Soel',
+      flavor: 'Joel fed his mother before anyone knew there was a kitten.',
+      tiers: [
+        {threshold:0,    name:'The Man Who Fed His Mother',   bonus:0},
+        {threshold:50,   name:'Always Near the Galley',       bonus:0},
+        {threshold:150,  name:'A Warm Spot on the Watch',     bonus:0},
+        {threshold:300,  name:'Trusted Without Asking',       bonus:0},
+        {threshold:600,  name:'Family, Since the Warehouse',  bonus:0},
+        {threshold:1000, name:'There Before He Had a Name',   bonus:0}
+      ],
+      unlockedFn: function(){ return !!game.arc9Complete; },
+      handlerName: 'hangOutWithJoelSoel',
+      panelTitle: '🥣 Joel & Soel',
+      panelBlurb: 'Joel spends time with Soel. This still uses today\'s Joel &amp; Soel time, same as above.',
+      activities: [
+        {id: 'galley_scraps', icon: '🐟', label: 'Save Him the Best Scrap',        flavor: 'Joel says it is the end of the fish. It is the middle, and everyone knows it.'},
+        {id: 'dog_watch',     icon: '🌙', label: 'Take the Dog Watch',             flavor: 'One of them keeps watch. The other keeps the one keeping watch company.'},
+        {id: 'warehouse',     icon: '🏚️', label: 'Remember the Warehouse',         flavor: 'The dormitory, the stray, and a kitten nobody was counting on. Joel tells it plainly, as he tells everything.'},
+        {id: 'twins_guard',   icon: '🛡️', label: 'Compare Notes on Guarding the Twins', flavor: 'Joel stands in front. Soel stands behind. Between them, nothing gets near.'},
+        {id: 'sunny_rail',    icon: '☀️', label: 'Share a Sunny Spot on the Rail', flavor: 'Neither of them is in a hurry. The ship is making her own way.'},
+        {id: 'ear_scratch',   icon: '😌', label: 'The Right Spot Behind the Ear',  flavor: 'Joel found it years ago and has never told anyone where it is.'}
+      ]
+    },
+    {
+      key: 'soel_nala', label: 'Soel & Nala', icon: '🐈', members: [], hideUntilUnlocked: true,
+      actionLabel: 'Spend time with Soel and Nala',
+      flavor: 'Two cats who never needed to explain themselves to each other.',
+      tiers: [
+        {threshold:0,    name:'Across the Room',              bonus:0},
+        {threshold:50,   name:'Looking the Same Way',         bonus:0},
+        {threshold:150,  name:'Sharing the Lighthouse Wall',  bonus:0},
+        {threshold:300,  name:'Two Cats, One Shadow',         bonus:0},
+        {threshold:600,  name:'Each at Their Own Post',       bonus:0},
+        {threshold:1000, name:'Nothing Left to Say',          bonus:0}
+      ],
+      unlockedFn: function(){ return !!(game.fairTideRoster && game.fairTideRoster.nala); },
+      handlerName: 'hangOutWithSoelNala',
+      panelTitle: '🐈 Soel & Nala',
+      panelBlurb: 'Soel and Nala, at Fair Tide. This still uses today\'s Soel &amp; Nala time, same as above.',
+      activities: [
+        {id: 'tower_visit',  icon: '🗼', label: 'Visit Nala\'s Tower',          flavor: 'Soel climbs it as if he built it. Nala allows this, which is not nothing.'},
+        {id: 'roof_watch',   icon: '🌅', label: 'Watch the Harbor from the Roof', flavor: 'Two silhouettes on the ridge, and a good deal of the town looking up.'},
+        {id: 'compare_finds', icon: '💎', label: 'Compare Finds',               flavor: 'Nala brings back ore, or a gem. Soel brings a feather. Both are received with equal ceremony.'},
+        {id: 'night_patrol', icon: '🐾', label: 'Patrol Fair Tide at Night',     flavor: 'They cover the whole quay without once going the same way, and meet at the end.'},
+        {id: 'sun_ledge',    icon: '☀️', label: 'Share a Sunny Ledge',           flavor: 'Nobody is asked to move over. Somebody moves over.'},
+        {id: 'sit_together', icon: '😌', label: 'Sit Together, Saying Nothing',  flavor: 'The two of them have been doing this for a very long time, in the only way that counts.'}
       ]
     }
   ];
