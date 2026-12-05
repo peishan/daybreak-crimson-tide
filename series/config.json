@@ -6,7 +6,7 @@
   },
   "registryUrl": "series/registry.json",
   "storage": {
-    "baseUrl": "",
+    "baseUrl": "https://dct-series-media.peishan-z18.workers.dev/",
     "auth": {
       "type": "query",
       "param": "key"
