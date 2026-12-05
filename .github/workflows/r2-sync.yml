@@ -1,0 +1,51 @@
+name: Sync series media to R2
+
+# Copies series/media/epNNN/*.mp4 (and .vtt) from the repo into the private R2 bucket (dct-series).
+# Needs three repository secrets (Settings > Secrets and variables > Actions):
+#   R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY
+# It only adds or updates files; it never deletes anything from the bucket.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - 'series/media/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: r2-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      BUCKET: dct-series
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+    steps:
+      - name: Check secrets
+        run: |
+          for v in AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY R2_ACCOUNT_ID; do
+            if [ -z "${!v}" ]; then echo "::error::Missing repository secret for $v (see the comment at the top of this file)"; exit 1; fi
+          done
+
+      - uses: actions/checkout@v4
+
+      - name: Upload new and changed media
+        run: |
+          [ -d series/media ] || { echo "No series/media folder; nothing to sync."; exit 0; }
+          aws s3 sync series/media "s3://$BUCKET/" \
+            --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com" \
+            --exclude ".gitkeep" --exclude "*" --include "ep*/*.mp4" --include "ep*/*.vtt" \
+            --size-only --no-progress
+
+      - name: List the bucket
+        run: |
+          aws s3 ls "s3://$BUCKET/" --recursive --summarize --human-readable \
+            --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com" | tail -n 15
