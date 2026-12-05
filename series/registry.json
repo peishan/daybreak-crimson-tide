@@ -3233,10 +3233,9 @@
       ],
       "thumbnail": "assets/comics/arc6/arc6-cover-the-price-of-freedom.webp",
       "status": {
-        "production": "in_production",
-        "label": "coming soon",
+        "production": "ready",
         "approval": "pending",
-        "note": "Clips 01 to 10 of 16 uploaded and technically verified (140.66 s, 1280x720 H.264, audio on every clip, no black frames, no clipping; each file decoded without errors; only brief quiet gaps of under 1 s, mostly in clip 10). Clips 03 to 10 have the index at the end of the file (slower first frame). Clips 11 to 16 are not uploaded yet, so the episode is not marked complete or released and the finish card appears only when every clip is present."
+        "note": "All 16 files uploaded and technically verified (221.01 s, 1280x720 H.264, audio on every clip, no black frames, no clipping; every file decoded without errors). Only brief quiet gaps of under 1 s. Clips 13, 14 and 15 are about 4 to 5 dB quieter on average than the rest, and clip 13 peaks at -0.4 dB (not clipped). Clips 03 to 11 and 14 to 16 have the index at the end of the file (slower first frame). Playback in the player and visual and audio approval are still the creator’s call."
       },
       "ending": {
         "art": "",
