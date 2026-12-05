@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V740 · Arc XXXVII A Seat Beside the Throne';
+window.__CT_BUILD__='V741 · Trade views: price trends, best deals, chart map';
