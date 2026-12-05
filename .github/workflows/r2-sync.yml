@@ -4,6 +4,7 @@ name: Sync series media to R2
 # Needs three repository secrets (Settings > Secrets and variables > Actions):
 #   R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY
 # It only adds or updates files; it never deletes anything from the bucket.
+# After a push-triggered upload it checks that nothing is left to upload, then removes the clips from the repo (the bucket is their home).
 
 on:
   workflow_dispatch:
@@ -13,7 +14,7 @@ on:
       - 'series/media/**'
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: r2-sync
@@ -44,6 +45,25 @@ jobs:
             --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com" \
             --exclude ".gitkeep" --exclude "*" --include "ep*/*.mp4" --include "ep*/*.vtt" \
             --size-only --no-progress
+
+      - name: Remove uploaded clips from the repo
+        if: github.event_name == 'push'
+        run: |
+          ENDPOINT="https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
+          left=$(aws s3 sync series/media "s3://$BUCKET/" --endpoint-url "$ENDPOINT" \
+            --exclude "*" --include "ep*/*.mp4" --include "ep*/*.vtt" --size-only --dryrun)
+          if [ -n "$left" ]; then echo "::error::Some clips are not in the bucket yet; leaving them in the repo."; echo "$left"; exit 1; fi
+          files=$(git ls-files 'series/media/ep*/*.mp4' 'series/media/ep*/*.vtt')
+          if [ -z "$files" ]; then echo "No clips in the repo."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q -- $files
+          git commit -q -m "Move uploaded series clips to R2 [skip ci]"
+          for attempt in 1 2 3 4; do
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((attempt * 4)); git fetch -q origin main; git rebase origin/main || { git rebase --abort; break; }
+          done
+          echo "::error::Could not push the clip removal; the clips are in the bucket and can be removed from the repo by hand."; exit 1
 
       - name: List the bucket
         run: |

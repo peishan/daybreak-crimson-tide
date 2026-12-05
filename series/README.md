@@ -15,6 +15,8 @@ One generic player plays every episode. An episode is only data in `registry.jso
 
 ## Video storage (keep videos out of the repo)
 
+**Current setup:** the clips live in a private Cloudflare R2 bucket (`dct-series`) and are served through a key-checked Worker (`worker/series-media.js`); `storage.baseUrl` in `config.json` points at it. Clips uploaded to `series/media/epNNN/` in this repo are copied to the bucket by the "Sync series media to R2" workflow (`.github/workflows/r2-sync.yml`) and then removed from the repo. The Pages deploy leaves `series/media` out of the site. `node tests/verify-series-media.js` only sees clips that are present locally.
+
 Set `storage.baseUrl` in `config.json` to your private storage, for example `https://media.example.com/daybreak/`. Clips are found by file name (see below), or by an explicit `src` relative to it or a full `https://` URL. Leave `baseUrl` empty to use `series/media/` in this repo (see `series/media/README.md`; files there are public if the site is public).
 
 Authorisation is sent with every clip request: `storage.auth` is `{ "type": "query", "param": "key" }` (the access key is added as `?key=...`) or `{ "type": "none" }`. A base URL containing `{key}` has it replaced by the key. `storage.versionParam` (default `v`) adds the clip's `version` to its URL so a replaced clip is not served from a cache; set it to `""` if your storage uses signed URLs that a changed query would break.
