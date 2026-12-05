@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V738 · Arc XXXV The Garden Behind the Walls (crew capacity, auto-battle spells)';
+window.__CT_BUILD__='V739 · Arc XXXVI The Shore Beneath the Stars';
