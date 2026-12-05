@@ -240,6 +240,13 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v4
 
+      # The series clips are served from the private R2 bucket (through the key-checked Worker), never from the Pages site,
+      # so they are left out of the upload. This keeps the deploy small even if a clip is briefly in the repo.
+      - name: Leave series clips out of the site
+        run: |
+          rm -rf ./series/media
+          mkdir -p ./series/media
+
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
