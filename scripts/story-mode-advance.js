@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V741 · Trade views: price trends, best deals, chart map';
+window.__CT_BUILD__='V742 · Arc XXXVIII The Sea Above the Forest';
