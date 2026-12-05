@@ -5181,18 +5181,268 @@
     {
       "number": 27,
       "arc": 8,
+      "arcTitle": "Beyond the Known Sea",
       "title": "The Name of the Horizon",
+      "revision": 1,
+      "aspectRatio": "16:9",
+      "description": "Arc VIII, part III, and the finale of the arc. The island lets the crew go, something remains in a bronze fragment, the records have gaps, and the Arcane Trio gives its research a name. In production; the synopsis will be supplied.",
+      "chapters": [
+        {
+          "arc": 8,
+          "chapter": 17,
+          "title": "The Island Disappears"
+        },
+        {
+          "arc": 8,
+          "chapter": 18,
+          "title": "What Came Back"
+        },
+        {
+          "arc": 8,
+          "chapter": 19,
+          "title": "The Record That Wasn’t There"
+        },
+        {
+          "arc": 8,
+          "chapter": 20,
+          "title": "The Farseer Question"
+        },
+        {
+          "arc": 8,
+          "chapter": 21,
+          "title": "Renn’s Idea"
+        },
+        {
+          "arc": 8,
+          "chapter": 22,
+          "title": "Three Pieces"
+        },
+        {
+          "arc": 8,
+          "chapter": 23,
+          "title": "The Name of the Horizon"
+        },
+        {
+          "arc": 8,
+          "chapter": 24,
+          "title": "The First Material"
+        }
+      ],
+      "acts": [
+        {
+          "act": "I",
+          "title": "The Island Lets Go",
+          "clips": "001-003",
+          "seconds": 35
+        },
+        {
+          "act": "II",
+          "title": "What Came Home",
+          "clips": "004-006",
+          "seconds": 45
+        },
+        {
+          "act": "III",
+          "title": "A Name for the Work",
+          "clips": "007-008",
+          "seconds": 30
+        },
+        {
+          "act": "IV",
+          "title": "Beyond What We Know",
+          "clips": "009-010",
+          "seconds": 25
+        }
+      ],
+      "chapterMap": {
+        "17": "001-003",
+        "18": "004-005",
+        "19": "006",
+        "20": "006",
+        "21": "007",
+        "22": "008",
+        "23": "008",
+        "24": "009-010",
+        "note": "Provisional: matched by title and content; the exact chapter mapping is unverified."
+      },
+      "plannedClips": 10,
+      "expectedRuntime": 135,
+      "platformCounts": {
+        "Wizstar": 7,
+        "Gemini": 3
+      },
+      "previousEpisode": 26,
+      "nextEpisode": 28,
+      "opening": {
+        "lines": [
+          "Every answer opens another horizon."
+        ],
+        "seconds": 6
+      },
+      "continuityNotes": [
+        "Finale of Arc VIII (EP025 + EP026 + EP027: 30 clips, 66 reference images, 395 s planned together; 19 Wizstar, 11 Gemini). The Arc VIII finale card is shown only when every clip is present and the episode is played through; animated Arc VIII completion is not recorded without that. Pending or missing clips never mark the episode or the arc complete. It does not change the playable comic Story Mode, the Arc VIII expedition unlock or any gameplay progression.",
+        "All five expedition members (San, Joel, Renn, Erynn and Mimi) return safely. San is captain and the central figure; Joel is her partner and First Mate; Renn is youthful and enthusiastic; Erynn is mature and scholarly; Mimi keeps her early Diviner look (curly auburn hair, purple-and-gold clothing). Preserve the original Crimson Tide flag. Do not reveal Soel’s special identity before Arc IX.",
+        "Locks: the Ancient Observer stays dormant. The island’s actual fate stays unknown. The magical residue is an unresolved research subject. The Horizon Engine is only a proposed research project: no functioning Horizon Engine and no inter-world transportation yet, and it is distinct from the Legends of Daybreak Vision Machine. Mimi’s dragon encounter is a vision only: no dragon scales, no Dragon Blood, no divine identity or connection confirmed.",
+        "Animated dialogue and choreography may differ from the playable comic narrative. The exact chapter mapping (clips to chapters 17 to 24) is provisional. Do not rewrite comic chapters to match. Reference images: 22 (artwork, not part of the manifest).",
+        "Platforms and durations are planned (7 Wizstar, 3 Gemini, 135 s). Verify real durations from the files; alternative renders and edited clips are allowed without changing the story order. Media is served from the private storage through the key-checked Worker; the manifest keeps provider-independent paths (ep027/001.mp4)."
+      ],
+      "thumbnail": "assets/comics/arc8/ch23-the-name-of-the-horizon.webp",
+      "status": {
+        "production": "in_production",
+        "label": "coming soon",
+        "approval": "pending",
+        "note": "Implemented: 10 clips (7 Wizstar, 3 Gemini, 135 s planned), four acts, chapters 17 to 24, opening card, the Arc VIII finale screen and the Arc IX preview. The ten MP4 files are not uploaded yet, so nothing is verified and the episode is not marked complete or released. Upload 001.mp4 to 010.mp4 (the sync workflow moves them to private storage) and run node tests/verify-series-media.js 27 before they leave the repo; the finale screen appears only when every clip is present."
+      },
+      "ending": {
+        "art": "",
+        "screen": {
+          "kind": "arc",
+          "kicker": "END OF EPISODE 027",
+          "title": "END OF ARC VIII",
+          "subtitle": "BEYOND THE KNOWN SEA",
+          "stanzas": [
+            [
+              "There was still so much they didn’t know."
+            ],
+            [
+              "And they had a lifetime of discoveries ahead of them."
+            ]
+          ],
+          "closing": [
+            "Same crew. A brighter tomorrow."
+          ],
+          "nextLabel": "COMING NEXT · ARC IX",
+          "next": "THE CAT WHO WAS ALWAYS THERE"
+        }
+      },
+      "clips": [
+        {
+          "id": "027-01",
+          "title": "Something Has Changed",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "I",
+          "chapter": 17,
+          "version": 1,
+          "note": "Mimi senses instability around the Ancient Observer. Erynn recognizes the environmental changes. San orders the expedition to leave. The Observer stays dormant."
+        },
+        {
+          "id": "027-02",
+          "title": "The Way Back",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "I",
+          "chapter": 17,
+          "version": 1,
+          "note": "San, Joel, Renn, Erynn and Mimi retreat together through the unstable island pathways and reach the shoreline."
+        },
+        {
+          "id": "027-03",
+          "title": "The Vanishing Island",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "I",
+          "chapter": 17,
+          "version": 1,
+          "note": "The Crimson Tide crosses the maritime boundary. The island disappears from view, leaving uninterrupted open ocean. Its actual fate stays unknown."
+        },
+        {
+          "id": "027-04",
+          "title": "Everyone Is Here",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "II",
+          "chapter": 18,
+          "version": 1,
+          "note": "San confirms everyone’s safety and Renn confirms their research survived. San and Joel share a reassuring moment. All five expedition members return safely."
+        },
+        {
+          "id": "027-05",
+          "title": "Something Remained",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "II",
+          "chapter": 18,
+          "version": 1,
+          "note": "Back at Fair Tide, Renn finds mysterious magical residue on a recovered bronze fragment. The Arcane Trio begins studying it; the residue stays an unresolved research subject."
+        },
+        {
+          "id": "027-06",
+          "title": "The Missing Records",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "II",
+          "chapter": 19,
+          "version": 1,
+          "note": "Erynn identifies gaps in the surviving historical records. Mimi encourages the researchers to document their own discoveries."
+        },
+        {
+          "id": "027-07",
+          "title": "What If We Built Our Own?",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "III",
+          "chapter": 21,
+          "version": 1,
+          "note": "Renn proposes developing an independent observation mechanism inspired by their research."
+        },
+        {
+          "id": "027-08",
+          "title": "The Horizon Engine",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "III",
+          "chapter": 23,
+          "version": 1,
+          "note": "The Arcane Trio presents its proposal to San and Joel, and Joel suggests the name Horizon Engine. It is only a proposed research project: nothing is built, nothing functions, and it is distinct from the Legends of Daybreak Vision Machine."
+        },
+        {
+          "id": "027-09",
+          "title": "The Dragon Beyond",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "IV",
+          "chapter": 24,
+          "version": 1,
+          "note": "Mimi has a mysterious vision of an enormous dragon above distant mountains. It is a vision only: no dragon scales, no Dragon Blood and no divine connection."
+        },
+        {
+          "id": "027-10",
+          "title": "Beyond What We Know",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "IV",
+          "chapter": 24,
+          "version": 1,
+          "note": "San and Joel share a peaceful sunset aboard the Crimson Tide at Fair Tide, reflecting on the discoveries still ahead of them. Keep the original Crimson Tide flag."
+        }
+      ]
+    },
+    {
+      "number": 28,
+      "arc": 9,
+      "title": "The Cat Who Was Always There",
       "workingTitle": true,
       "revision": 1,
       "description": "Coming soon.",
       "chapters": [],
       "thumbnail": "",
-      "previousEpisode": 26,
+      "previousEpisode": 27,
       "status": {
         "production": "planned",
         "label": "coming soon",
         "approval": "pending",
-        "note": "Placeholder. Arc VIII, part III. The episode title and divisions are provisional. Not playable: no clips, durations or media are set until its implementation and assets are ready."
+        "note": "Placeholder. First episode of Arc IX, The Cat Who Was Always There. The individual episode title and divisions are pending and provisional. Not playable: no clips, durations or media are set until its implementation and assets are ready."
       },
       "ending": {
         "art": ""
