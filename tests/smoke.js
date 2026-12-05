@@ -345,6 +345,29 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('trade views: price trend, best deals and chart map draw, and a map tap opens the sail step', !tv.ERROR && tv.trend && tv.deals && tv.map && tv.sail, JSON.stringify(tv));
 
+  // 3a15. Soel's bonds: hidden before Arc IX, then San & Soel and Joel & Soel appear part of the way along, Soel & Nala starts from zero once Nala is at Fair Tide, and time spent counts
+  const sb = await page.evaluate(() => {
+    const o = {};
+    try {
+      const was = typeof gameSessionActive !== 'undefined' ? gameSessionActive : false; gameSessionActive = true;
+      const keep = { a9: game.arc9Complete, nala: game.fairTideRoster && game.fairTideRoster.nala, loc: game.location, seeded: game.soelBondsSeeded };
+      game.fairTideRoster = game.fairTideRoster || {}; game.soelBondsSeeded = {}; game.location = 'fair_tide';
+      game.arc9Complete = false; delete game.fairTideRoster.nala;
+      const st = bondState(); st.san_soel.points = 0; st.joel_soel.points = 0; st.soel_nala.points = 0;
+      o.hidden = !(BOND_TRACKS.san_soel && window.BOND_TRACKS.san_soel && (function(){ goScreen('fairtide'); renderBondsTab(); const el = document.getElementById('ft-tab-bonds'); return el && /San & Soel/.test(el.innerText); })());
+      game.arc9Complete = true; game.fairTideRoster.nala = { name: 'Nala' };
+      goScreen('fairtide'); renderBondsTab();
+      const txt = (document.getElementById('ft-tab-bonds') || { innerText: '' }).innerText;
+      o.cards = /San & Soel/.test(txt) && /Joel & Soel/.test(txt) && /Soel & Nala/.test(txt);
+      o.seed = st.san_soel.points === 300 && st.joel_soel.points === 150 && st.soel_nala.points === 0;
+      hangOutWithSoel('quiet_lap'); hangOutWithSoelNala('tower_visit');
+      o.spend = st.san_soel.points > 300 && st.soel_nala.points > 0;
+      game.arc9Complete = keep.a9; if (keep.nala) game.fairTideRoster.nala = keep.nala; else delete game.fairTideRoster.nala; game.location = keep.loc; game.soelBondsSeeded = keep.seeded || {}; gameSessionActive = was;
+    } catch (e) { o.ERROR = e.message; }
+    return o;
+  });
+  check("Soel's bonds: hidden before Arc IX, seeded when they appear, Soel & Nala from zero, time spent counts", !sb.ERROR && sb.hidden && sb.cards && sb.seed && sb.spend, JSON.stringify(sb));
+
   // 3b. new comfort features: difficulty scaling, snapshots, the recap
   const feat = await page.evaluate(async () => {
     const o = {};

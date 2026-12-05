@@ -20,7 +20,8 @@
     san_twins: ['vaeren', 'joelle'], san_dre: ['dre'], san_jovie: ['jovie'], san_sera: ['sera'], san_joy: ['ate_joy'],
     san_sairen: ['sairen', 'joel'], sairen_twins: ['sairen', 'vaeren', 'joelle'], sairen_sally: ['sairen', 'sally'], sairen_mirelle: ['sairen'],
     levi_liang: ['levi', 'kw_liang'], levi_senedra: ['levi', 'senedra'], levi_iris: ['levi', 'iris'],
-    devon_joel: ['devon', 'joel'], devon_aldric: ['devon', 'ser_aldric']
+    devon_joel: ['devon', 'joel'], devon_aldric: ['devon', 'ser_aldric'],
+    san_soel: ['soel'], joel_soel: ['joel', 'soel'], soel_nala: ['@fairtide']
     // san_crew: the crew you are travelling with, by definition: not listed, always allowed.
   };
   const HANDLERS = { hangOutWithJoel: 'san_joel', hangOutWithCrew: 'san_crew', hangOutWithTrio: 'san_trio', hangOutWithJoy: 'san_joy' };
@@ -29,6 +30,7 @@
   function away(){ return game.location !== 'fair_tide'; }
   function aboard(id){
     if (id === '@fairtide') return false;
+    if (id === 'soel') return true;   // Soel takes no fielding slot but is always with the crew
     try { return typeof window.isFielded === 'function' ? !!window.isFielded(id) : true; } catch(e) { return true; }
   }
   function nameOf(id){
