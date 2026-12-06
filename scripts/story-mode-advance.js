@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V753 · Firmer fights and a What is new screen';
+window.__CT_BUILD__='V754 · Port at a glance';

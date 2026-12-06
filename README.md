@@ -35,6 +35,7 @@ The game needs to be served over http (not opened as a file) so the service work
 | Story places: chapters that need a sail (Memory Archive, Senedra's tower) and safe story voyages | `story-places.js` | Story, Current Objective |
 | Sequel difficulty (Story / Standard / Hard) | `sequel-difficulty.js` | Log screen |
 | Colour themes | `ui-theme.js`, `assets/ui-theme.css` | Log screen and Settings |
+| Port at a glance (arrival popup and Port screen card) | `port-glance.js` | Port screen, on arrival |
 | What's new | `whats-new.js` | Opens once after an update; Log screen |
 
 Balance numbers (fight health and damage, talents, runes, the muster) were set with `tests/balance-sim.js`; its report is `tests/balance-report.md`.
