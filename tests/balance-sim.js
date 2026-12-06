@@ -57,7 +57,7 @@ const BASE_LEVEL = 600, LEVELS_PER_ARC = 6;
           game.partyHp = {}; game.partyMp = {}; game.inCombat = false; game.combatResolved = true;
           let rounds = 0, win = true, size = 0;
           for (let i = 0; i < enemies.length && win; i++) {
-            startCombat({ kind: 'crimson_horizon', key: 'sim' + i, simKey: enemies.length === 1 ? simKey : '', enemy: JSON.parse(JSON.stringify(enemies[i])) });
+            startCombat({ kind: 'crimson_horizon', key: 'sim' + i, simKey: simKey, enemy: JSON.parse(JSON.stringify(enemies[i])) });
             game.autoBattle = true; renderCombat(); size = getCrimsonCombatParty().length;
             for (let k = 0; k < 4000 && !game.combatResolved && (game.combatRound || 1) <= 60; k++) await wait(3);
             rounds += game.combatRound || 1;

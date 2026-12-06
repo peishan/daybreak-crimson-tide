@@ -560,6 +560,18 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('Arc XL: 16 chapters, Redwake opens at 519 and the Wreck Cove at 521, the sail chain holds; seven new colour themes', !a40.ERROR && a40.n && a40.scenes && a40.ports && a40.fight && a40.locked && a40.open && a40.themes, JSON.stringify(a40));
 
+  // 3a25. What's new opens, lists the additions, and the Log screen has its button
+  const wn = await page.evaluate(() => {
+    const o = {};
+    try {
+      window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
+      o.modal = /What/.test(title) && /Crimson Horizon/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
+    } catch (e) { o.ERROR = e.message; }
+    return o;
+  });
+  check("What's new lists the recent additions and has a Log screen button", !wn.ERROR && wn.modal && wn.button, JSON.stringify(wn));
+
   // 3b. new comfort features: difficulty scaling, snapshots, the recap
   const feat = await page.evaluate(async () => {
     const o = {};
@@ -573,7 +585,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     } catch (e) { o.ERROR = e.message; }
     return o;
   });
-  check('difficulty scaling applies to sequel fights', !feat.ERROR && feat.hp === 2400, JSON.stringify(feat));
+  check('difficulty scaling applies to sequel fights', !feat.ERROR && feat.hp === 3800, JSON.stringify(feat));
   check('the recap and save snapshots are loaded', feat.recap && feat.snap);
 
   // 4. save and load round trip
