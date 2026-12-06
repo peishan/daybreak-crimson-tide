@@ -6,7 +6,7 @@
   //            level you found the piece. Shop gear never rolls one, and taking a piece off and putting it back never re-rolls it.
   //   Sockets  Better gear has sockets: weapon and armour 1 at tier 2, 2 at tier 3, 3 at tier 4+; head, hands, feet, rings and amulet 1 at tier 3+.
   //   Runes    Six kinds (Ember ATK, Tide MAG, Bulwark DEF, Vital HP, Gale SPD, Spring MP) in three tiers. A rune's strength follows YOUR level
-  //            (a few percent of it), so a socketed rune keeps up as you grow. They drop from victories (12%, bosses 50%), are cut at the Rune
+  //            (a small fraction of it), so a socketed rune keeps up as you grow. They drop from victories (12%, bosses 50%), are cut at the Rune
   //            Cutter (gold, tier I only), and three of a kind fuse into the next tier. Socketing is free and a rune can be taken out again.
   //
   // The panel is on the Equipment screen under Craft Gear. State: game.runes = { ember1: 3, ... } (stock) and, on each gear piece, runes: ['ember1'],
@@ -22,7 +22,7 @@
   };
   const TYPE_IDS = Object.keys(TYPES);
   const ROMAN = ['', 'I', 'II', 'III'];
-  const PER_LEVEL = { atk: 0.06, magic: 0.06, defense: 0.05, hp: 0.30, spd: 0.02, mp: 0.15 };   // at tier mult 1, per player level
+  const PER_LEVEL = { atk: 0.01, magic: 0.01, defense: 0.003, hp: 0.05, spd: 0.002, mp: 0.02 };   // at tier mult 1, per player level. A full set of tier III runes is worth about half of what typical gear gives (see tests/balance-sim.js, preset `built`)
   const TIER_MULT = [0, 0.35, 0.7, 1.2];
   const DROP_CHANCE = 0.12, BOSS_DROP_CHANCE = 0.5, FUSE = 3;
   const CUT_BASE = 60, CUT_PER_LEVEL = 2;

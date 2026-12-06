@@ -3,8 +3,8 @@
   // GUILD GROUP CONTENT (a Fair Tide hub tab, sequel only).
   //   Group Finder      builds a party of guild members with a tank, a healer and damage dealers. The group gives your crew an edge in the instance:
   //                     a tank cuts the boss's damage, a healer restores more between bosses, each damage dealer trims the boss's health.
-  //   The Drowned Vault a three-boss dungeon, up to 3 runs a day. Every boss drops loot you roll for (Need, Greed or Pass) against the group.
-  //   The Tide Court    a four-boss weekly raid with a lockout: each boss you kill stays down until Monday, so you can come back for the rest.
+  //   The Drowned Vault a five-boss dungeon, up to 3 runs a day. Every boss drops loot you roll for (Need, Greed or Pass) against the group.
+  //   The Tide Court    a six-boss weekly raid with a lockout: each boss you kill stays down until Monday, so you can come back for the rest.
   //   Event Night       every Saturday: Renown +50% and a themed chest (one per Saturday).
   // Bosses use the combat the game already has (kind 'crimson_horizon') and the round rules from scripts/bestiary-round-rules.js (jam, gate, beat, cold,
   // phases). State: game.guildGroup. All numbers are first guesses; tune BOSSES, MODS and LOOT below.
@@ -18,6 +18,8 @@
     dungeon: [
       { name: 'The Vault Warden', icon: '🗝️', hp: 3600, dmg: 74, xp: 900, gold: 450, twist: 'frenzy', twistText: 'It hits harder every round', desc: 'A drowned keeper still guarding a door that has not opened in years.' },
       { name: 'The Tide-Bound Scribe', icon: '📜', hp: 4400, dmg: 82, xp: 1100, gold: 550, rule: 'jam', twistText: 'Static: on odd rounds skills and spells are jammed', desc: 'A scribe of salt and ink who writes over every spell that is cast near it.' },
+      { name: 'The Sluice-Keeper', icon: '⛓️', hp: 6800, dmg: 96, xp: 1300, gold: 650, rule: 'gate', twistText: 'The gate: open on odd rounds (double damage), shut on even rounds (no damage, harder hits)', desc: 'A drowned lock-hand who still opens and closes the channels on a count nobody remembers.' },
+      { name: 'The Salt-Glass Cantor', icon: '🎼', hp: 5600, dmg: 92, xp: 1450, gold: 720, rule: 'beat', twistText: 'The beat: every fourth round your damage triples; off the beat a fifth of it echoes back', desc: 'It sings the vault’s last hymn through a glass throat, and expects the crew to keep time.' },
       { name: 'The Drowned Regent', icon: '👑', hp: 6500, dmg: 96, xp: 1700, gold: 850, rule: 'vault', twistText: 'Three stages: each one mends part of the damage, and the last mends every round',
         phases: [ { at: 0.67, text: '👑 The Regent rises from the water, and the first stage mends.', heal: 0.05, dmgMult: 1.15 }, { at: 0.34, text: '👑 The Regent drops its crown. The last stage mends every round.', heal: 0.06, dmgMult: 1.25, twist: 'mender', twistText: 'The last stage mends every round' } ],
         desc: 'The last ruler of the vault, wearing what the water left of its court.' }
@@ -25,8 +27,11 @@
     raid: [
       { name: 'The Warden of the Tidegate', icon: '🚪', hp: 8000, dmg: 100, xp: 2400, gold: 1200, rule: 'gate', twistText: 'The gate: open on odd rounds (double damage), shut on even rounds (no damage, harder hits)', desc: 'The old gate-keeper of the Court, opening and closing on its own count.' },
       { name: 'The Pale Chorister', icon: '🎶', hp: 7700, dmg: 96, xp: 2700, gold: 1350, rule: 'beat', twistText: 'The beat: every fourth round your damage triples; off the beat a fifth of it echoes back', desc: 'A choir of one that sings the Court in and out of session.' },
+      { name: 'The Salt Archivist', icon: '📚', hp: 8300, dmg: 98, xp: 2850, gold: 1425, rule: 'jam', twistText: 'Static: on odd rounds skills and spells are jammed', desc: 'The Court’s record-keeper, who strikes out anything written, spoken or cast in its presence.' },
       { name: 'The Frostbound Counsel', icon: '❄️', hp: 7900, dmg: 96, xp: 3000, gold: 1500, rule: 'cold', twistText: 'Cold: each round it chills a crew member, who loses their next action unless a crewmate Defends',
         phases: [ { at: 0.5, text: '❄️ The Counsel stands. The cold deepens, and it hits much harder.', dmgMult: 1.3 } ], desc: 'A judge of the Court who never leaves its bench, and never warms.' },
+      { name: 'The Court Headsman', icon: '🪓', hp: 8800, dmg: 104, xp: 3400, gold: 1700, twist: 'frenzy', twistText: 'It hits harder every round',
+        phases: [ { at: 0.5, text: '🪓 The Headsman lifts the axe with both hands. Every blow now lands heavier.', dmgMult: 1.2 } ], desc: 'The Court’s last sentence, carried out by something that has never once been asked to wait.' },
       { name: 'The Sovereign of the Tide Court', icon: '🔱', hp: 6600, dmg: 96, xp: 4000, gold: 2000, rule: 'vault', twistText: 'Three stages: each one mends part of the damage, and the last mends every round',
         phases: [ { at: 0.67, text: '🔱 The Sovereign rises. The Court answers, and the first stage mends.', heal: 0.04, dmgMult: 1.15 }, { at: 0.34, text: '🔱 The Court kneels. The Sovereign stands alone, and mends every round.', heal: 0.05, dmgMult: 1.25, twist: 'mender', twistText: 'The Sovereign mends every round' } ], desc: 'The one the Court was built around. It has been waiting a long time for someone to come and sit across from it.' }
     ]
@@ -36,12 +41,16 @@
     dungeon: [
       [ { id: 'gg_vault_key', name: 'Vault Warden’s Key', icon: '🗝️', hp: 30, magic: 6, tier: 3, desc: 'A heavy key to a door that is no longer there.' }, { id: 'gg_drowned_signet', name: 'Drowned Signet', icon: '💍', hp: 26, spd: 3, tier: 3, desc: 'A ring that is always cold, and always dry.' } ],
       [ { id: 'gg_ink_vial', name: 'Scribe’s Ink Vial', icon: '🧪', magic: 9, hp: 20, tier: 3, desc: 'Ink that writes itself a little faster than you think.' }, { id: 'gg_ledger_page', name: 'Tidebound Ledger Page', icon: '📃', hp: 28, magic: 7, tier: 3, desc: 'A damp page with the crew’s name already written on it.' } ],
+      [ { id: 'gg_sluice_wheel', name: 'Sluice Wheel Charm', icon: '⚙️', hp: 32, spd: 4, tier: 3, desc: 'A small iron wheel. It turns when the water does, and sometimes when it does not.' }, { id: 'gg_lock_hand_ring', name: 'Lock-Hand’s Ring', icon: '💍', hp: 30, magic: 7, tier: 3, desc: 'A ring cut from a lock. It always seems to fit the hand that wants it.' } ],
+      [ { id: 'gg_cantor_glass', name: 'Cantor’s Glass Note', icon: '🔮', magic: 10, hp: 24, tier: 3, desc: 'One clear note, kept in glass. It hums if you stand a little out of time.' }, { id: 'gg_salt_tuning_shell', name: 'Salt Tuning Shell', icon: '🐚', hp: 32, spd: 5, tier: 3, desc: 'A shell that rings the moment the crew steps together.' } ],
       [ { id: 'gg_regent_pearl', name: 'Regent’s Pearl', icon: '🫧', hp: 38, magic: 9, tier: 4, desc: 'A pearl from the crown of a ruler who forgot it was a ruler.' }, { id: 'gg_quiet_crown', name: 'Crown of Quiet Water', icon: '👑', hp: 34, spd: 4, magic: 6, tier: 4, desc: 'A circlet that stills the water around whoever wears it.' } ]
     ],
     raid: [
       [ { id: 'gg_tidegate_key', name: 'Tidegate Key', icon: '🔑', hp: 40, magic: 8, tier: 4, desc: 'It opens whatever the Warden decided to close.' }, { id: 'gg_gate_hinge', name: 'Gate-Hinge Charm', icon: '🚪', hp: 36, spd: 4, tier: 4, desc: 'It swings both ways, and so do you.' } ],
       [ { id: 'gg_chorister_bell', name: 'Chorister’s Bell', icon: '🔔', hp: 38, magic: 10, tier: 4, desc: 'It rings on the beat, whether or not you do.' }, { id: 'gg_pale_hymnal', name: 'Pale Hymnal', icon: '📖', hp: 42, magic: 8, tier: 4, desc: 'A hymnal with one song in it. You can hum it from memory.' } ],
+      [ { id: 'gg_archivist_quill', name: 'Archivist’s Quill', icon: '🪶', hp: 40, magic: 11, tier: 4, desc: 'It writes what you meant to say, a little more kindly.' }, { id: 'gg_struck_ledger', name: 'Struck-Out Ledger', icon: '📕', hp: 44, magic: 9, tier: 4, desc: 'Every line in it has been crossed out except your name.' } ],
       [ { id: 'gg_counsel_gavel', name: 'Frostbound Gavel', icon: '🔨', hp: 44, magic: 9, tier: 5, desc: 'It stays cold in the hand, and it makes everything you say sound final.' }, { id: 'gg_warm_cloak_pin', name: 'Warm Cloak Pin', icon: '📌', hp: 46, spd: 4, tier: 5, desc: 'A small iron pin. For some reason it is always warm.' } ],
+      [ { id: 'gg_headsman_hood', name: 'Headsman’s Hood', icon: '🪖', hp: 50, magic: 9, spd: 4, tier: 5, desc: 'It hides the face of whoever wears it, and steadies their hands.' }, { id: 'gg_last_sentence', name: 'The Last Sentence', icon: '📜', hp: 48, magic: 11, spd: 3, tier: 5, desc: 'A scroll that ends, for once, with a pardon.' } ],
       [ { id: 'gg_sovereign_seal', name: 'Sovereign’s Seal', icon: '🔱', hp: 52, magic: 12, spd: 4, tier: 5, desc: 'The Court’s seal, given freely. It is heavier than it looks.' }, { id: 'gg_empty_chair', name: 'Token of the Empty Chair', icon: '🪑', hp: 50, magic: 10, spd: 5, tier: 5, desc: 'A small carved chair. It is a promise that somebody will sit with you.' } ]
     ]
   };
@@ -53,6 +62,8 @@
   function sequel(){ return !!(game && game.arc42Complete); }
   function weekCheck(){
     const g = st(), wk = G.weekKey();
+    // the bosses were reordered when the Vault grew to five and the Court to six: drop any run and lockout saved under the old order, once
+    if (g.layout !== 2) { g.layout = 2; g.run = null; g.raidKilled = {}; g.raidCleared = false; }
     if (g.week !== wk) { g.week = wk; g.raidKilled = {}; g.raidCleared = false; }
     if (g.day !== dayKey()) { g.day = dayKey(); g.runsToday = 0; g.bonusRuns = 0; }
     return g;
@@ -309,11 +320,11 @@
         (run.stage !== 'fight' ? '<button class="btn btn-small" style="margin-top:6px;" onclick="ggAbandon()">Leave</button>' : '') + '</article>';
     }
     const left = runsLeft();
-    h += '<div class="panel-title" style="font-size:1rem;margin-top:10px;">🗝️ The Drowned Vault</div><article class="quest-item"><span style="font-size:.82rem;opacity:.85;">Three bosses, with loot to roll for after each. Runs left today: <strong>' + left + '</strong> of ' + (DAILY_RUNS + (g.bonusRuns || 0)) + '.</span><br>' +
+    h += '<div class="panel-title" style="font-size:1rem;margin-top:10px;">🗝️ The Drowned Vault</div><article class="quest-item"><span style="font-size:.82rem;opacity:.85;">Five bosses, with loot to roll for after each. Runs left today: <strong>' + left + '</strong> of ' + (DAILY_RUNS + (g.bonusRuns || 0)) + '.</span><br>' +
       BOSSES.dungeon.map(function(b){ return '<span style="font-size:.76rem;opacity:.8;">' + b.icon + ' ' + esc2(b.name) + '</span>'; }).join(' · ') +
       '<br><button class="btn btn-small btn-danger" style="margin-top:6px;" onclick="ggStartRun(\'dungeon\')"' + ((run || left <= 0) ? ' disabled' : '') + '>🚪 Enter the Vault</button></article>';
     const killed = BOSSES.raid.filter(function(b, i){ return g.raidKilled && g.raidKilled[i]; }).length;
-    h += '<div class="panel-title" style="font-size:1rem;margin-top:10px;">🔱 The Tide Court (weekly raid)</div><article class="quest-item"><span style="font-size:.82rem;opacity:.85;">Four bosses. Each one you kill stays down until Monday, so you can come back for the rest. Cleared this week: <strong>' + killed + '</strong> of 4.</span><br>' +
+    h += '<div class="panel-title" style="font-size:1rem;margin-top:10px;">🔱 The Tide Court (weekly raid)</div><article class="quest-item"><span style="font-size:.82rem;opacity:.85;">Six bosses. Each one you kill stays down until Monday, so you can come back for the rest. Cleared this week: <strong>' + killed + '</strong> of ' + BOSSES.raid.length + '.</span><br>' +
       BOSSES.raid.map(function(b, i){ return '<span style="font-size:.76rem;opacity:' + (g.raidKilled && g.raidKilled[i] ? '.4;text-decoration:line-through' : '.85') + ';">' + b.icon + ' ' + esc2(b.name) + '</span>'; }).join(' · ') +
       '<br><button class="btn btn-small btn-danger" style="margin-top:6px;" onclick="ggStartRun(\'raid\')"' + ((run || g.raidCleared) ? ' disabled' : '') + '>' + (g.raidCleared ? '✓ Closed until Monday' : killed ? '🔱 Continue the raid' : '🔱 Enter the Court') + '</button></article>';
     const s = g.stats;
