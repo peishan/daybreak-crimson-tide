@@ -12,7 +12,7 @@
     ['💠', 'Runes & Sockets', 'Equipment screen. Runes drop from victories, fuse three-to-one and set into the sockets of better gear. New gear can roll a small affix.'],
     ['🎲', 'Port events', 'Explore. One small choice-and-gamble at the quay each day, resolved by your crew’s skills.'],
     ['📈', 'Trade views', 'Market: a price trend under each good and the best deals. Sail: a chart map you can tap.'],
-    ['⚔️', 'Longer, firmer raids', 'Every raid has seven stages, the Drowned Vault five bosses and the Tide Court six. Standard difficulty now takes what Hard used to.'],
+    ['⚔️', 'Longer, firmer raids', 'Every raid has seven stages, the Drowned Vault five bosses and the Tide Court six. Standard difficulty now takes what Hard used to, and the optional bosses that were still easy are firmer.'],
     ['⛵', 'Sail actions', 'When the story asks you to sail somewhere, pirates and sea monsters leave the crossing alone. The Memory Archive now needs Kota Batu, and Senedra’s tower chapters need Hanoi.'],
     ['🎨', 'Colour themes', 'Log screen or Settings. Eleven themes, from Emerald Lagoon to High Contrast.']
   ];
