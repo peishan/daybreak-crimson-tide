@@ -46,6 +46,8 @@
   const SEQUEL_VISITS = [
     {key:'s11_hugh', ids:['hugh'], arrive:103, depart:109, away:'Lunareth', awayCompanion:'Family', inNote:'Visits Fair Tide to see Sera.'},
     // Arc XXXVII: Eve is at Fair Tide when the council's request arrives (Ch.465, id 466) and sails to Tribute with the crew (Arrive in Tribute, id 469); she and Adrian come home at Ch.480 (id 481).
+    // Arc XLI: Hugh comes for another stay at Fair Tide (Ch.529, id 530) and asks Sera to marry him; he is still with her through the Bellflower voyage and after (no end yet: the wedding is a later milestone).
+    {key:'s41_hugh', ids:['hugh'], arrive:530, depart:99999, away:'Lunareth', awayCompanion:'Family', inNote:'Comes to Fair Tide for another stay with Sera, and asks her to marry him.'},
     {key:'s37_eve', ids:['eve'], arrive:466, depart:469, away:'Tribute Palace', awayCompanion:'Her daughters', inNote:'Visits Adrian at Fair Tide.'},
     {key:'s37_eve_home', ids:['eve'], arrive:481, depart:482, away:'Tribute Palace', awayCompanion:'Her daughters', inNote:'Returns to Fair Tide with Adrian.'},
     // Arc XII: Eve visits with her daughters (Ch.120, id 121) between her usual palace and manor stays. She

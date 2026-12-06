@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V755 · Optional boss tier';
+window.__CT_BUILD__='V757 · Arc XLI The Door Left Open, Harbour Underwriters';
