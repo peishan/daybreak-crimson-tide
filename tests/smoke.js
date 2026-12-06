@@ -368,6 +368,24 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check("Soel's bonds: hidden before Arc IX, seeded when they appear, Soel & Nala from zero, time spent counts", !sb.ERROR && sb.hidden && sb.cards && sb.seed && sb.spend, JSON.stringify(sb));
 
+  // 3a16. every raid has seven stages with checkpoints after stages 3 and 5, the climb never steps down, and the boss is last
+  const rs = await page.evaluate(() => {
+    const o = { bad: [] };
+    try {
+      o.n = window.RAIDS.length;
+      window.RAIDS.forEach(r => {
+        const cps = window.raidCheckpoints(r).join(',');
+        if (r.stages.length !== 7) o.bad.push(r.id + ' has ' + r.stages.length + ' stages');
+        if (cps !== '3,5') o.bad.push(r.id + ' checkpoints ' + cps);
+        if (r.stages[6].type !== 'boss' || r.stages.slice(0, 6).some(s => s.type !== 'elite')) o.bad.push(r.id + ' stage types');
+        for (let i = 1; i < r.stages.length; i++) if (r.stages[i].hp < r.stages[i - 1].hp || r.stages[i].dmg < r.stages[i - 1].dmg) o.bad.push(r.id + ' steps down at stage ' + (i + 1));
+        if (new Set(r.stages.map(s => s.key)).size !== 7) o.bad.push(r.id + ' duplicate stage keys');
+      });
+    } catch (e) { o.ERROR = e.message; }
+    return o;
+  });
+  check('raids: seven stages each, checkpoints after 3 and 5, a steady climb to the boss', !rs.ERROR && rs.n >= 9 && rs.bad.length === 0, JSON.stringify(rs));
+
   // 3b. new comfort features: difficulty scaling, snapshots, the recap
   const feat = await page.evaluate(async () => {
     const o = {};

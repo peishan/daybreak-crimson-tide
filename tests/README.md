@@ -20,7 +20,7 @@ BASE=http://localhost:8080 node tests/smoke.js
 
 ## Balance simulator (manual, not part of CI)
 
-`tests/balance-sim.js` runs every sequel fight (story fights, optional fights and the group bosses) through the real combat engine under auto-battle, with a typical party at the level a player usually has at that point, and writes `tests/balance-report.md`: win rate, rounds and health left, for three equipment presets (`plain` = none, `typical` = calibrated to a real level-1384 party, `strong` = double). Fights are flagged `TOO HARD`, `hard` or `easy` from the `typical` preset.
+`tests/balance-sim.js` runs every sequel fight (story fights, optional fights, the group bosses and the nine raid-mode raids, each as a whole run with its checkpoints) through the real combat engine under auto-battle, with a typical party at the level a player usually has at that point, and writes `tests/balance-report.md`: win rate, rounds and health left, for three equipment presets (`plain` = none, `typical` = calibrated to a real level-1384 party, `strong` = double). Fights are flagged `TOO HARD`, `hard` or `easy` from the `typical` preset.
 
 ```
 BASE=http://localhost:8080 node tests/balance-sim.js                 # everything, 3 trials (about 20 minutes)
