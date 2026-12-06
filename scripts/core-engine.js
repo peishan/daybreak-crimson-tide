@@ -4165,7 +4165,8 @@ function sailTo(portId) {
   const currentPort = PORTS.find(p => p.id === game.location);
   const targetPort = PORTS.find(p => p.id === portId);
   const dist = currentPort.distances[portId];
-  const travelDays = Math.max(1, dist - (game.ship.sails >= 3 ? 1 : 0));
+  let travelDays = Math.max(1, dist - (game.ship.sails >= 3 ? 1 : 0));
+  if (typeof window.ctTalentDays === 'function') travelDays = window.ctTalentDays(travelDays);   // Captain's Talents (scripts/talents.js)
 
   showModal('Set Sail?', 'Sail to ' + targetPort.name + '?<br><br>Distance: ' + dist + ' units<br>Travel time: ' + travelDays + ' day' + (travelDays > 1 ? 's' : '') + '<br>Danger level: ' + '⚔️'.repeat(targetPort.danger) + (typeof window.seaHostilityLabel === 'function' ? '<br>Raider activity today: ' + window.seaHostilityLabel(portId) + '<br>Weather: ' + window.seaWeatherLine() : ''),
     [{text: '⚓ Set Sail', action: () => { closeModal(); doVoyage(portId, travelDays, targetPort.danger); }},

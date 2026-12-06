@@ -404,6 +404,27 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('port event deck: card shows, safe pays once, a gamble pays more on a success than on a miss', !pe.ERROR && pe.card && pe.safe && pe.once && pe.gamble, JSON.stringify(pe));
 
+  // 3a18. captain's talents: points come with level, picks change the numbers they promise, a respec is free once, the Crew panel shows them
+  const ta = await page.evaluate(() => {
+    const o = {};
+    try {
+      const was = typeof gameSessionActive !== 'undefined' ? gameSessionActive : false; gameSessionActive = true;
+      const keep = { xp: game.xpTotal, gold: game.gold, tal: game.talents };
+      game.talents = { picked: {}, respecs: 0 }; game.gold = 100000; game.xpTotal = xpForLevel(400);
+      const b = { hag: haggleMultiplier(), safe: voyageSafety(), atk: gearBonuses('san').atk, days: ctTalentDays(3) };
+      o.points = ctTalentPoints().free === 9 && Object.keys(window.CAPTAIN_TALENTS).length >= 15;
+      ['sharp_bargain', 'fair_winds', 'storm_reader', 'steady_aim', 'second_wind'].forEach(i => ctTakeTalent(i));
+      o.numbers = haggleMultiplier() < b.hag && voyageSafety() > b.safe && gearBonuses('san').atk > b.atk && ctTalentDays(3) < b.days;
+      const x0 = game.xpTotal; ctTakeTalent('quick_study'); gainXP(1000); o.xp = game.xpTotal - x0 > 1000;
+      const g0 = game.gold; ctRespecTalents(); o.freeRespec = game.gold === g0 && !Object.keys(game.talents.picked).length;
+      ctTakeTalent('sharp_bargain'); const g1 = game.gold; ctRespecTalents(); o.paidRespec = g1 - game.gold > 0;
+      goScreen('party'); renderPartyScreen(); o.panel = !!document.getElementById('ctTalents');
+      game.talents = keep.tal; game.xpTotal = keep.xp; game.gold = keep.gold; gameSessionActive = was;
+    } catch (e) { o.ERROR = e.message; }
+    return o;
+  });
+  check("captain's talents: points by level, picks move the numbers, respec free once, panel shows", !ta.ERROR && ta.points && ta.numbers && ta.xp && ta.freeRespec && ta.paidRespec && ta.panel, JSON.stringify(ta));
+
   // 3b. new comfort features: difficulty scaling, snapshots, the recap
   const feat = await page.evaluate(async () => {
     const o = {};
