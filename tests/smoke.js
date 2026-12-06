@@ -475,6 +475,26 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('story voyages are safe from pirates and sea monsters; ordinary voyages are not', !ss.ERROR && ss.yes && ss.other && ss.there && ss.storyFights === 0 && ss.plainFights === 1, JSON.stringify(ss));
 
+  // 3a21. Arc XXXIX: sixteen chapters (498 to 513), the local expedition opens at 505, the sail chain is in order, one fight, the shared-home milestone
+  const a39 = await page.evaluate(() => {
+    const o = {};
+    try {
+      const chs = window.CRIMSON_HORIZON_CHAPTERS.filter(c => c.arc === 39); o.n = chs.length === 16 && chs[0].id === 498 && chs[15].id === 513;
+      o.scenes = chs.every(c => window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id] && window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id].length > 800);
+      const port = id => window.crimsonHorizonChapterPort(id);
+      o.ports = [498, 502, 513].every(i => port(i) === 'fair_tide') && port(503) === 'fernwater_landing' && port(505) === null && [506, 507, 508, 509, 510, 511].every(i => port(i) === 'exposed_town') && port(512) === 'fernwater_landing';
+      o.fight = window.CRIMSON_HORIZON_FIGHT_IDS.indexOf(509) >= 0 && PORTS.some(p => p.id === 'exposed_town');
+      const keep = game.comicProgressCrimsonHorizon; game.comicProgressCrimsonHorizon = Object.assign({}, keep, { 1: true });
+      delete game.comicProgressCrimsonHorizon[505]; o.locked = isPortUnlocked('exposed_town') === false;
+      game.comicProgressCrimsonHorizon[505] = true; o.open = isPortUnlocked('exposed_town') === true;
+      game.comicProgressCrimsonHorizon[499] = true; game.comicProgressCrimsonHorizon[500] = true;
+      const h = window.sairenJovieHome(); o.home = h.planned && h.settled;
+      game.comicProgressCrimsonHorizon = keep;
+    } catch (e) { o.ERROR = e.message; }
+    return o;
+  });
+  check('Arc XXXIX: 16 chapters, the Old Reedmere expedition opens at 505, the sail chain holds, the shared home is tracked', !a39.ERROR && a39.n && a39.scenes && a39.ports && a39.fight && a39.locked && a39.open && a39.home, JSON.stringify(a39));
+
   // 3b. new comfort features: difficulty scaling, snapshots, the recap
   const feat = await page.evaluate(async () => {
     const o = {};
