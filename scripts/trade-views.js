@@ -175,13 +175,13 @@
       const name = port.name.length > 15 ? port.name.slice(0, 14) + '…' : port.name;
       s += '<g' + (isCur ? '' : ' onclick="sailTo(\'' + p.id + '\')" style="cursor:pointer;"') + '><title>' + esc(port.name) + (isCur ? ' — you are here' : '') + '</title>' +
         (isCur ? '<circle cx="' + p.x + '" cy="' + p.y + '" r="10" fill="none" stroke="#5aa9e6" stroke-width="2"><animate attributeName="r" values="10;16;10" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.1;1" dur="2.4s" repeatCount="indefinite"/></circle>' : '') +
-        '<circle cx="' + p.x + '" cy="' + p.y + '" r="9" fill="rgba(12,30,52,.92)" stroke="' + dangerRing(port.danger || 1) + '" stroke-width="2.4"/>' +
+        '<circle cx="' + p.x + '" cy="' + p.y + '" r="9" fill="' + (window.ctPortRegion && window.ctPortRegion(p.id) === 'lunareth' ? 'rgba(18,96,102,.95)' : 'rgba(12,30,52,.92)') + '" stroke="' + dangerRing(port.danger || 1) + '" stroke-width="2.4"/>' +
         '<text x="' + p.x + '" y="' + (p.y + 4) + '" font-size="11" text-anchor="middle">' + port.icon + '</text>' +
         '<text x="' + p.x + '" y="' + (p.y + 22) + '" font-size="8.8" fill="' + (isCur ? '#9fd0f5' : '#f1e6bd') + '" text-anchor="middle" stroke="rgba(10,25,45,.85)" stroke-width="2.4" paint-order="stroke">' + esc(name) + '</text></g>';
     });
     s += '</svg>';
     return '<details id="ctTrail" style="margin-top:10px;"><summary style="cursor:pointer;font-size:.85rem;color:var(--gold);">🌊 Beyond the home charts — ' + ids.length + ' port' + (ids.length === 1 ? '' : 's') + ' on your trail</summary>' +
-      '<div style="font-size:.7rem;opacity:.7;margin:4px 0;">In the order you opened them. Tap a port to sail.</div>' + s + '</details>';
+      '<div style="font-size:.7rem;opacity:.7;margin:4px 0;">In the order you opened them. Tap a port to sail. <span style="color:#6fd6d0;">● Lunareth side</span> · <span style="color:#9db8d8;">● Crimson Horizon</span></div>' + s + '</details>';
   }
   function chartPanel(){
     return '<div id="ctChart" style="margin-bottom:14px;">' + mapHtml() + trailHtml() + '</div>';
