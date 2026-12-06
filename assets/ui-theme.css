@@ -181,3 +181,61 @@ html[data-theme] * { scrollbar-color: rgba(var(--th-tint), .45) rgba(0,0,0,.25);
    list of covers does not collapse to zero height (which would make the browser
    load and decode every one of them at once). Loaded images use their own ratio. */
 img[loading="lazy"][src*="assets/comics/"]{aspect-ratio:auto 4/5;}
+
+/* ---------- More colour themes (colour only, picked in Settings or on the Log screen) ---------- */
+html[data-theme="emerald"] {
+  --sea: #0b3a36; --ink: #03100f; --sand: #b8ad78; --gold: #f0d27a; --parchment: #f2f1dc; --wood: #1f6f66; --sky: #7fe0c8;
+  --th-glow-a: rgba(20,140,120,.5); --th-glow-b: rgba(30,90,140,.4);
+  --th-base-a: #08231f; --th-base-b: #030d0c;
+  --th-panel-a: rgba(14,60,56,.78); --th-panel-b: rgba(5,24,24,.85);
+  --th-line: rgba(240,210,122,.26); --th-line-strong: rgba(240,210,122,.55);
+  --th-accent: #1fa37a; --th-accent-deep: #0d5240; --th-btn-a: #2a8a78; --th-btn-b: #124a42; --th-tint: 240,210,122;
+}
+html[data-theme="amber"] {
+  --sea: #3a2412; --ink: #0e0803; --sand: #d2a26a; --gold: #ffcf6b; --parchment: #f8ead2; --wood: #7a4b22; --sky: #f0b27a;
+  --th-glow-a: rgba(190,110,40,.5); --th-glow-b: rgba(120,40,30,.4);
+  --th-base-a: #1c1008; --th-base-b: #0a0603;
+  --th-panel-a: rgba(64,38,18,.78); --th-panel-b: rgba(26,14,6,.86);
+  --th-line: rgba(255,207,107,.26); --th-line-strong: rgba(255,207,107,.55);
+  --th-accent: #d9822b; --th-accent-deep: #6b3a0e; --th-btn-a: #9a5a24; --th-btn-b: #4c2a10; --th-tint: 255,207,107;
+}
+html[data-theme="violet"] {
+  --sea: #2a1a4a; --ink: #090513; --sand: #c9a8d6; --gold: #f2d27c; --parchment: #f1e8f6; --wood: #5a3f96; --sky: #b9a4f2;
+  --th-glow-a: rgba(110,70,200,.5); --th-glow-b: rgba(200,70,150,.38);
+  --th-base-a: #150d2c; --th-base-b: #07040f;
+  --th-panel-a: rgba(44,28,84,.78); --th-panel-b: rgba(14,8,32,.86);
+  --th-line: rgba(230,200,255,.26); --th-line-strong: rgba(230,200,255,.55);
+  --th-accent: #b24ac2; --th-accent-deep: #5a1f66; --th-btn-a: #6a4bb8; --th-btn-b: #2c1e66; --th-tint: 230,200,255;
+}
+html[data-theme="rose"] {
+  --sea: #3b1a28; --ink: #10060a; --sand: #e0a898; --gold: #ffd08a; --parchment: #fbeae4; --wood: #8a3b55; --sky: #f4a9b8;
+  --th-glow-a: rgba(200,80,110,.5); --th-glow-b: rgba(230,130,70,.35);
+  --th-base-a: #230d17; --th-base-b: #0c0408;
+  --th-panel-a: rgba(70,26,44,.78); --th-panel-b: rgba(28,10,18,.86);
+  --th-line: rgba(255,170,160,.26); --th-line-strong: rgba(255,170,160,.55);
+  --th-accent: #e0556f; --th-accent-deep: #702034; --th-btn-a: #a8405c; --th-btn-b: #531a2e; --th-tint: 255,170,160;
+}
+html[data-theme="forest"] {
+  --sea: #17301b; --ink: #040b05; --sand: #b6b07a; --gold: #e8d27a; --parchment: #eef0dc; --wood: #3f6b3a; --sky: #9bd69a;
+  --th-glow-a: rgba(60,130,60,.5); --th-glow-b: rgba(120,100,30,.38);
+  --th-base-a: #0c1d0f; --th-base-b: #040a05;
+  --th-panel-a: rgba(22,58,28,.78); --th-panel-b: rgba(8,24,11,.86);
+  --th-line: rgba(232,210,122,.26); --th-line-strong: rgba(232,210,122,.55);
+  --th-accent: #5aa05a; --th-accent-deep: #234a24; --th-btn-a: #3f7d44; --th-btn-b: #1a3d1f; --th-tint: 232,210,122;
+}
+html[data-theme="slate"] {
+  --sea: #1f2933; --ink: #07090c; --sand: #aab4be; --gold: #e6c36a; --parchment: #e8edf2; --wood: #475a6b; --sky: #9cb8d0;
+  --th-glow-a: rgba(90,110,140,.45); --th-glow-b: rgba(60,70,90,.35);
+  --th-base-a: #10161d; --th-base-b: #05080b;
+  --th-panel-a: rgba(34,44,56,.80); --th-panel-b: rgba(12,16,22,.88);
+  --th-line: rgba(200,215,230,.26); --th-line-strong: rgba(200,215,230,.55);
+  --th-accent: #6f8aa8; --th-accent-deep: #2d3b4c; --th-btn-a: #52687f; --th-btn-b: #263443; --th-tint: 200,215,230;
+}
+html[data-theme="contrast"] {
+  --sea: #000a14; --ink: #000000; --sand: #ffe9a8; --gold: #ffe14d; --parchment: #ffffff; --wood: #1a4a7a; --sky: #8fe0ff;
+  --th-glow-a: rgba(0,60,120,.3); --th-glow-b: rgba(0,0,0,0);
+  --th-base-a: #000814; --th-base-b: #000000;
+  --th-panel-a: rgba(0,20,40,.92); --th-panel-b: rgba(0,8,16,.95);
+  --th-line: rgba(255,225,77,.42); --th-line-strong: rgba(255,225,77,.9);
+  --th-accent: #ff4d6a; --th-accent-deep: #800020; --th-btn-a: #1d6fb8; --th-btn-b: #0a3a66; --th-tint: 255,225,77;
+}
