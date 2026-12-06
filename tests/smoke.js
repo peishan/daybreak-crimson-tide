@@ -572,6 +572,27 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check("What's new lists the recent additions and has a Log screen button", !wn.ERROR && wn.modal && wn.button, JSON.stringify(wn));
 
+  // 3a26. port at a glance: a delivery here, the quay event and the local goods show on a card, and the arrival popup offers them
+  const pg = await page.evaluate(async () => {
+    const o = {};
+    const keep = { loc: game.location, aq: game.activeQuests, cargo: game.cargo, pe: game.portEvents, inCombat: game.inCombat, queue: game.storyModalQueue };
+    try {
+      const wait = ms => new Promise(r => setTimeout(r, ms));
+      try { closeModal(); } catch (e) {}
+      game.inCombat = false; game.storyModalQueue = []; game.location = 'singapore'; game.portEvents = { done: {} };
+      game.activeQuests = [{ id: 'smoke_q', type: 'deliver', good: 'rice', portId: 'singapore', need: 10, c: 2, done: false, icon: '🍚', name: 'Deliver Rice to Singapore', rw: { xp: 1, gold: 1 } }];
+      game.cargo = Object.assign({}, game.cargo, { rice: 4 });
+      const it = window.ctPortGlance('singapore');
+      o.delivery = it.some(x => /Deliver Rice/.test(x.text) && /carry 4/.test(x.text)); o.event = it.some(x => x.icon === '🎲'); o.local = it.some(x => /Local goods/.test(x.text));
+      goScreen('port'); renderMarket(); o.card = !!document.getElementById('ctPortGlance') && /at a glance/.test(document.getElementById('ctPortGlance').textContent);
+      window.ctPortArrival('singapore'); await wait(1700);
+      o.popup = /at a glance/.test(document.getElementById('modalTitle').textContent) && document.getElementById('modalOverlay').classList.contains('active'); closeModal();
+    } catch (e) { o.ERROR = e.message; }
+    game.location = keep.loc; game.activeQuests = keep.aq; game.cargo = keep.cargo; game.portEvents = keep.pe; game.inCombat = keep.inCombat; game.storyModalQueue = keep.queue;
+    return o;
+  });
+  check('port at a glance: delivery, quay event and local goods listed; card on the Port screen; popup on arrival', !pg.ERROR && pg.delivery && pg.event && pg.local && pg.card && pg.popup, JSON.stringify(pg));
+
   // 3b. new comfort features: difficulty scaling, snapshots, the recap
   const feat = await page.evaluate(async () => {
     const o = {};
