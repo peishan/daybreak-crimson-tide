@@ -694,6 +694,23 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('Sail sections: Home waters, Lunareth side and Crimson Horizon groups with folding headers', !ssx.ERROR && ssx.region && ssx.heads && ssx.groups && ssx.fold, JSON.stringify(ssx));
 
+  // 3a32. Arc XLIII: sixteen chapters (562 to 577), all at Fair Tide, no fight, no new ports; Hugh and Sera are married at 573 and nothing else changes
+  const a43 = await page.evaluate(() => {
+    const o = {};
+    try {
+      const chs = window.CRIMSON_HORIZON_CHAPTERS.filter(c => c.arc === 43); o.n = chs.length === 16 && chs[0].id === 562 && chs[15].id === 577;
+      o.scenes = chs.every(c => window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id] && window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id].length > 1500);
+      o.ports = chs.every(c => window.crimsonHorizonChapterPort(c.id) === 'fair_tide');
+      o.noFight = chs.every(c => window.CRIMSON_HORIZON_FIGHT_IDS.indexOf(c.id) < 0);
+      const keep = game.comicProgressCrimsonHorizon; game.comicProgressCrimsonHorizon = Object.assign({}, keep, { 1: true, 531: true, 533: true });
+      delete game.comicProgressCrimsonHorizon[573]; let e = window.hughSeraEngagement(); o.engaged = e.engaged && !e.married;
+      game.comicProgressCrimsonHorizon[573] = true; e = window.hughSeraEngagement(); o.married = e.married === true;
+      game.comicProgressCrimsonHorizon = keep;
+    } catch (er) { o.ERROR = er.message; }
+    return o;
+  });
+  check('Arc XLIII: 16 chapters at Fair Tide, no fight, and the marriage is recorded at 573', !a43.ERROR && a43.n && a43.scenes && a43.ports && a43.noFight && a43.engaged && a43.married, JSON.stringify(a43));
+
   // 3b. new comfort features: difficulty scaling, snapshots, the recap
   const feat = await page.evaluate(async () => {
     const o = {};
