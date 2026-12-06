@@ -3235,7 +3235,7 @@
       "status": {
         "production": "ready",
         "approval": "pending",
-        "note": "All 16 files uploaded and technically verified (221.01 s, 1280x720 H.264, audio on every clip, no black frames, no clipping; every file decoded without errors). Only brief quiet gaps of under 1 s. Clips 13, 14 and 15 are about 4 to 5 dB quieter on average than the rest, and clip 13 peaks at -0.4 dB (not clipped). Clips 03 to 11 and 14 to 16 have the index at the end of the file (slower first frame). Playback in the player and visual and audio approval are still the creator’s call."
+        "note": "All 16 files uploaded and technically verified (221.01 s, 1280x720 H.264, audio on every clip, no black frames, no clipping; every file decoded without errors). Only brief quiet gaps of under 1 s. Clips 13, 14 and 15 are about 4 to 5 dB quieter on average than the rest, and clip 13 peaks at -0.4 dB (not clipped). Clips 03 to 11 and 14 to 16 have the index at the end of the file (slower first frame). Clip 07 was replaced with the corrected file (15.08 s, same checks, index at the end). Playback in the player and visual and audio approval are still the creator’s call."
       },
       "ending": {
         "art": "",
@@ -3536,10 +3536,9 @@
       ],
       "thumbnail": "assets/comics/arc6/arc6-cover-the-price-of-freedom.webp",
       "status": {
-        "production": "in_production",
-        "label": "coming soon",
+        "production": "ready",
         "approval": "pending",
-        "note": "Implemented: 12 clips (8 Wizstar, 4 Gemini, 160 s planned), five acts, chapters 9 to 16, opening theme, closing card and the EP021 preview. Clips 02 to 12 (11 of 12) are uploaded and technically verified (145.6 s, 1280x720 H.264, audio on every clip, no black frames, no clipping; each file decoded without errors; brief quiet gaps of under 1 s in clips 04 and 11). Clips 02, 06, 09 and 12 have the index at the front of the file; 03 to 05, 07, 08, 10 and 11 have it at the end (slower first frame). Clip 01 is NOT uploaded: the file sent as 001 is byte-for-byte the same as EP019 clip 07 (Freedom to Choose), so it looks like the wrong file. Send the real 001.mp4 (The Crew That Chose Us, 15 s) and the episode can be marked complete; the closing screen appears only when every clip is present."
+        "note": "All 12 files uploaded and technically verified (160.70 s, 1280x720 H.264, audio on every clip, no black frames, no clipping; every file decoded without errors). Only brief quiet gaps of under 1 s, in clips 04 and 11. Clips 02, 06, 09 and 12 have the index at the front of the file; 01, 03 to 05, 07, 08, 10 and 11 have it at the end (slower first frame). Playback in the player and visual and audio approval are still the creator’s call."
       },
       "ending": {
         "art": "",
