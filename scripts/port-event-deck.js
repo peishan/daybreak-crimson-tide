@@ -63,8 +63,9 @@
   }
   function portDanger(){ const p = (typeof PORTS !== 'undefined') ? PORTS.find(function(x){ return x.id === game.location; }) : null; return p ? (p.danger || 1) : 1; }
   function scale(){ return 1 + 0.15 * (portDanger() - 1); }
-  function baseGold(){ return Math.round((GOLD_BASE + GOLD_PER_LEVEL * lvl()) * scale()); }
-  function baseXp(){ return Math.round((XP_BASE + XP_PER_LEVEL * lvl()) * scale()); }
+  function talentPct(){ try { return 1 + (typeof window.ctTalentEventPct === 'function' ? window.ctTalentEventPct() : 0); } catch (e) { return 1; } }   // Silver Tongue (scripts/talents.js)
+  function baseGold(){ return Math.round((GOLD_BASE + GOLD_PER_LEVEL * lvl()) * scale() * talentPct()); }
+  function baseXp(){ return Math.round((XP_BASE + XP_PER_LEVEL * lvl()) * scale() * talentPct()); }
 
   function aboard(id){
     try {

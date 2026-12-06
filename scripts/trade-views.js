@@ -23,7 +23,8 @@
   function sailDays(from, toId){
     const d = from && from.distances ? from.distances[toId] : null;
     if (!d) return null;
-    return Math.max(1, d - ((game.ship && game.ship.sails >= 3) ? 1 : 0));
+    const days = Math.max(1, d - ((game.ship && game.ship.sails >= 3) ? 1 : 0));
+    return typeof window.ctTalentDays === 'function' ? window.ctTalentDays(days) : days;
   }
   function dangerRing(n){ return n <= 1 ? '#3fa66b' : n === 2 ? '#d6b04a' : '#d9663a'; }
 
