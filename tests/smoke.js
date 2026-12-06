@@ -386,6 +386,24 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('raids: seven stages each, checkpoints after 3 and 5, a steady climb to the boss', !rs.ERROR && rs.n >= 9 && rs.bad.length === 0, JSON.stringify(rs));
 
+  // 3a17. the port event deck: a card shows in the Explore panel, the safe choice pays once, a gamble pays more on a success and less on a miss, and the day's event is done once
+  const pe = await page.evaluate(() => {
+    const o = {};
+    try {
+      const was = typeof gameSessionActive !== 'undefined' ? gameSessionActive : false; gameSessionActive = true;
+      const keep = { day: game.day, loc: game.location, gold: game.gold, rnd: Math.random, done: game.portEvents };
+      game.portEvents = { done: {} }; game.day = 21; game.location = 'singapore'; game.cargoCapacity = 100; game.cargoUsed = 0;
+      renderExplore(); o.card = !!document.getElementById('ctPortEvent') && window.PORT_EVENT_DECK.length >= 20;
+      const g0 = game.gold; resolvePortEvent('safe'); o.safe = game.gold > g0; const g1 = game.gold; resolvePortEvent('risk'); o.once = game.gold === g1;
+      game.day = 22; Math.random = () => 0.99; const g2 = game.gold; resolvePortEvent('risk'); const win = game.gold - g2;
+      game.day = 23; Math.random = () => 0; const g3 = game.gold; resolvePortEvent('risk'); const miss = game.gold - g3;
+      o.gamble = win > miss && miss > 0;
+      Math.random = keep.rnd; game.day = keep.day; game.location = keep.loc; game.gold = keep.gold; game.portEvents = keep.done; try { closeModal(); } catch (e) {} gameSessionActive = was;
+    } catch (e) { o.ERROR = e.message; }
+    return o;
+  });
+  check('port event deck: card shows, safe pays once, a gamble pays more on a success than on a miss', !pe.ERROR && pe.card && pe.safe && pe.once && pe.gamble, JSON.stringify(pe));
+
   // 3b. new comfort features: difficulty scaling, snapshots, the recap
   const feat = await page.evaluate(async () => {
     const o = {};
