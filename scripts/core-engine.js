@@ -802,11 +802,11 @@ function sellAllOfGearItem(invIndex) {
   const ref = game.equipmentInventory[invIndex];
   if (!ref) return;
   const refItem = gearDisplayItem(ref);
-  const matchKey = refItem.id || refItem.name;
+  const matchKey = (refItem.id || refItem.name) + (window.ctGearSig ? window.ctGearSig(refItem) : '');
   let total = 0, count = 0;
   for (let i = game.equipmentInventory.length - 1; i >= 0; i--) {
     const item = gearDisplayItem(game.equipmentInventory[i]);
-    if ((item.id || item.name) === matchKey) {
+    if (((item.id || item.name) + (window.ctGearSig ? window.ctGearSig(item) : '')) === matchKey) {
       total += Math.round((item.price || 0) * 0.5);
       game.equipmentInventory.splice(i, 1);
       count++;
@@ -918,7 +918,7 @@ function renderEquipment() {
   const groups = [];
   items.forEach((item, i) => {
     const c = gearDisplayItem(item);
-    const key = c.id || c.name;
+    const key = (c.id || c.name) + (window.ctGearSig ? window.ctGearSig(c) : '');   // rune-sockets.js: different affix/runes are different stacks
     let g = groups.find(g => g.key === key);
     if (!g) { g = {key, display: c, indices: []}; groups.push(g); }
     g.indices.push(i);

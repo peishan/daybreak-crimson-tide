@@ -425,6 +425,29 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check("captain's talents: points by level, picks move the numbers, respec free once, panel shows", !ta.ERROR && ta.points && ta.numbers && ta.xp && ta.freeRespec && ta.paidRespec && ta.panel, JSON.stringify(ta));
 
+  // 3a19. rune sockets and affixes: crafted gear can roll an affix, shop gear never does, runes socket and add to the numbers, fuse, come back out, and the panel draws
+  const ru = await page.evaluate(() => {
+    const o = {};
+    try {
+      const was = typeof gameSessionActive !== 'undefined' ? gameSessionActive : false; gameSessionActive = true;
+      const keep = { xp: game.xpTotal, gold: game.gold, runes: game.runes, inv: game.equipmentInventory, eq: game.equippedGear.san, rnd: Math.random };
+      game.xpTotal = xpForLevel(100); game.gold = 100000; game.runes = {}; game.equipmentInventory = []; game.equippedGear.san = {};
+      Math.random = () => 0.01; addGearToInventory({ id: 'smoke_blade', name: 'Smoke Blade', slot: 'weapon', family: 'any', tier: 3, atk: 5, crafted: true });
+      Math.random = keep.rnd;
+      const raw = game.equipmentInventory[0]; o.affix = !!(raw && raw.affix) && raw.affixRolled === true;
+      addGearToInventory({ id: 'smoke_plain', name: 'Smoke Plain', slot: 'weapon', family: 'any', tier: 1, atk: 1 }); o.plainClean = !game.equipmentInventory[1].affix;
+      equipGear('san', 0); const w = game.equippedGear.san.weapon; o.sockets = ctSocketCount(w) === 2;
+      const a0 = gearBonuses('san').atk; ctGiveRune('ember2', 3);
+      o.set = ctSocketRune('san', 'weapon', 'ember2') && gearBonuses('san').atk === a0 + ctRuneValue('ember2');
+      o.fuse = ctFuseRune('ember2') === false && (ctGiveRune('tide1', 3), ctFuseRune('tide1') && game.runes.tide2 === 1);
+      o.out = ctUnsocketRune('san', 'weapon', 0) && gearBonuses('san').atk === a0;
+      goScreen('equipment'); renderEquipment(); o.panel = !!document.getElementById('ctRunePanel');
+      game.xpTotal = keep.xp; game.gold = keep.gold; game.runes = keep.runes; game.equipmentInventory = keep.inv; game.equippedGear.san = keep.eq; gameSessionActive = was;
+    } catch (e) { o.ERROR = e.message; }
+    return o;
+  });
+  check('runes and affixes: crafted gear rolls an affix, runes socket, fuse and come out, the panel draws', !ru.ERROR && ru.affix && ru.plainClean && ru.sockets && ru.set && ru.fuse && ru.out && ru.panel, JSON.stringify(ru));
+
   // 3b. new comfort features: difficulty scaling, snapshots, the recap
   const feat = await page.evaluate(async () => {
     const o = {};
