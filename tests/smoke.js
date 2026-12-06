@@ -655,6 +655,26 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('Arc XLI: 16 chapters, Bellflower opens at 536 and the Storehouse at 540, the sail chain holds, the engagement is tracked', !a41.ERROR && a41.n && a41.scenes && a41.ports && a41.fight && a41.locked && a41.open && a41.proposed && a41.engaged, JSON.stringify(a41));
 
+  // 3a30. Arc XLII: sixteen chapters (546 to 561), Windglass Island opens at 549 and the Headland Road at 553, the sail chain holds, one fight
+  const a42 = await page.evaluate(() => {
+    const o = {};
+    try {
+      const chs = window.CRIMSON_HORIZON_CHAPTERS.filter(c => c.arc === 42); o.n = chs.length === 16 && chs[0].id === 546 && chs[15].id === 561;
+      o.scenes = chs.every(c => window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id] && window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id].length > 1500);
+      const port = id => window.crimsonHorizonChapterPort(id);
+      o.ports = [546, 547, 548, 561].every(i => port(i) === 'fair_tide') && port(549) === null && [550, 551, 552, 554, 555, 558, 559, 560].every(i => port(i) === 'windglass_island') && port(553) === null && port(556) === 'windglass_headland' && port(557) === 'windglass_headland';
+      o.fight = window.CRIMSON_HORIZON_FIGHT_IDS.indexOf(556) >= 0 && PORTS.some(p => p.id === 'windglass_island') && PORTS.some(p => p.id === 'windglass_headland');
+      const keep = game.comicProgressCrimsonHorizon; game.comicProgressCrimsonHorizon = Object.assign({}, keep, { 1: true });
+      delete game.comicProgressCrimsonHorizon[549]; delete game.comicProgressCrimsonHorizon[553];
+      o.locked = isPortUnlocked('windglass_island') === false && isPortUnlocked('windglass_headland') === false;
+      game.comicProgressCrimsonHorizon[549] = true; game.comicProgressCrimsonHorizon[553] = true;
+      o.open = isPortUnlocked('windglass_island') === true && isPortUnlocked('windglass_headland') === true;
+      game.comicProgressCrimsonHorizon = keep;
+    } catch (er) { o.ERROR = er.message; }
+    return o;
+  });
+  check('Arc XLII: 16 chapters, Windglass Island opens at 549 and the Headland Road at 553, the sail chain holds', !a42.ERROR && a42.n && a42.scenes && a42.ports && a42.fight && a42.locked && a42.open, JSON.stringify(a42));
+
   // 3b. new comfort features: difficulty scaling, snapshots, the recap
   const feat = await page.evaluate(async () => {
     const o = {};
