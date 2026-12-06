@@ -27,6 +27,11 @@
   // The full number is for the ordinary story fights (a numbered chapter key), which were over in two rounds. Optional bosses, group bosses and three multi-wave story
   // fights (Ch.96, 263, 363) were each tuned on their own and take the earlier Standard and Hard instead.
   const MID_KEYS = ['97', '264', '364'];
+  // OPTIONAL BOSS TIER: the optional bosses the simulator still found easy (over in about two rounds with most of the party's health left) get a further
+  // multiplier on top of their own numbers. Tuned per boss in tests/balance-sim.js (FILTER=optional); the rest of the optional bosses were already firm.
+  const OPT_TIER = { opt_rope_cutters: 1.9, opt_quay_smugglers: 1.9, opt_beam_thieves: 1.7, opt_nerith: 1.35, opt_signal_eater: 2.2, opt_unpaid_oath: 1.6, opt_hedda: 3.2,
+    opt_low_tide_hermits: 1.9, opt_amber_drifters: 1.7, opt_ridgeback_drake: 1.15, opt_ashk: 1.15 };
+  const OPT_DMG = 1.08;
   const MID = { standard: { hp: 2.4, dmg: 1.15, rhp: 1.4, rdmg: 1.05 }, hard: { hp: 3.4, dmg: 1.3, rhp: 1.8, rdmg: 1.15 } };
   window.SEQUEL_DIFFICULTY = LEVELS;
   window.sequelDifficulty = function(){ const d = game && game.sequelDifficulty; return LEVELS[d] ? d : 'standard'; };
@@ -37,7 +42,7 @@
       const e = enc && enc.kind === 'crimson_horizon' && game.arc42Complete ? enc.enemy : null;
       if (e && !e._diffApplied && SKIP_KEYS.indexOf(String(enc.simKey || enc.key).replace(/:w\d+$/, '')) === -1) {
         const dk = window.sequelDifficulty(), kk = String(enc.simKey || enc.key).replace(/:w\d+$/, ''), story = /^\d+$/.test(kk), m = (SOFT_KEYS.indexOf(kk) >= 0 && SOFT[dk]) || ((MID_KEYS.indexOf(kk) >= 0 || !story) && MID[dk]) || LEVELS[dk], special = !!(e.rule || (e.phases && e.phases.length));
-        const fh = special ? m.rhp : m.hp, fd = special ? m.rdmg : m.dmg;
+        const fh0 = special ? m.rhp : m.hp, fd0 = special ? m.rdmg : m.dmg, tier = OPT_TIER[kk] && window.sequelDifficulty() !== 'story' ? OPT_TIER[kk] : 1, fh = fh0 * tier, fd = fd0 * (tier > 1 ? OPT_DMG : 1);
         e.hp = Math.round(e.hp * fh); if (e.maxHp) e.maxHp = Math.round(e.maxHp * fh);
         e.dmg = Math.round(e.dmg * fd); if (e.baseDmg) e.baseDmg = Math.round(e.baseDmg * fd);
         e._diffApplied = true;

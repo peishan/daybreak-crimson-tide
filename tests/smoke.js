@@ -593,6 +593,22 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('port at a glance: delivery, quay event and local goods listed; card on the Port screen; popup on arrival', !pg.ERROR && pg.delivery && pg.event && pg.local && pg.card && pg.popup, JSON.stringify(pg));
 
+  // 3a27. optional boss tier: a boss the sim found easy is firmer than an optional boss with no tier, which keeps its own numbers; Story difficulty leaves both alone
+  const ot = await page.evaluate(() => {
+    const o = {};
+    const keep = { d: game.sequelDifficulty, inCombat: game.inCombat, resolved: game.combatResolved };
+    try {
+      const hpFor = key => { game.inCombat = false; game.combatResolved = true; startCombat({ kind: 'crimson_horizon', key: key, enemy: { name: 'Dummy', icon: '🪨', hp: 1000, dmg: 10, xp: 1, gold: 1, desc: 'x' } }); const h = game.combatEnemyHp; game.inCombat = false; game.combatResolved = true; return h; };
+      game.arc42Complete = true; game.sequelDifficulty = 'standard';
+      const plain = hpFor('opt_smoke_plain'), tiered = hpFor('opt_signal_eater');
+      o.firmer = tiered > plain * 2 && plain === 2400;
+      game.sequelDifficulty = 'story'; o.story = hpFor('opt_signal_eater') === hpFor('opt_smoke_plain');
+    } catch (e) { o.ERROR = e.message; }
+    game.sequelDifficulty = keep.d; game.inCombat = false; game.combatResolved = true;
+    return o;
+  });
+  check('optional boss tier: a tiered optional boss is firmer than an untiered one at Standard, and equal at Story', !ot.ERROR && ot.firmer && ot.story, JSON.stringify(ot));
+
   // 3b. new comfort features: difficulty scaling, snapshots, the recap
   const feat = await page.evaluate(async () => {
     const o = {};
