@@ -1,0 +1,46 @@
+(function(){
+  // -------------------------------------------------------------------
+  // WHAT'S NEW -- the recent additions in one place, so they can be found. It opens once after an update (on the first visit to the Port screen) and
+  // any time from the Log screen. Add an entry to NEWS and raise NEWS_VERSION to show it again. "Seen" is a per-device note (localStorage).
+  // -------------------------------------------------------------------
+  const NEWS_VERSION = 1;
+  const NEWS = [
+    ['🌅', 'Crimson Horizon, Arcs XXXVI to XL', 'Five new arcs: the shore beneath the stars, a seat beside the throne, the sea above the forest, the house we make together, and the voyage we promised.'],
+    ['🏰', 'Guild Muster', 'Fair Tide, Group Content tab. A boss the whole guild fights, not just your crew. Gear the crew members you are not sailing with: a geared benched crew member strikes up to three times as hard there.'],
+    ['⭐', 'Captain’s Talents', 'Crew screen. Fifteen perks in three branches (Trade, Sea, Command), nine picks as you level, a free first respec.'],
+    ['💠', 'Runes & Sockets', 'Equipment screen. Runes drop from victories, fuse three-to-one and set into the sockets of better gear. New gear can roll a small affix.'],
+    ['🎲', 'Port events', 'Explore. One small choice-and-gamble at the quay each day, resolved by your crew’s skills.'],
+    ['📈', 'Trade views', 'Market: a price trend under each good and the best deals. Sail: a chart map you can tap.'],
+    ['⚔️', 'Longer, firmer raids', 'Every raid has seven stages, the Drowned Vault five bosses and the Tide Court six. Standard difficulty now takes what Hard used to.'],
+    ['⛵', 'Sail actions', 'When the story asks you to sail somewhere, pirates and sea monsters leave the crossing alone. The Memory Archive now needs Kota Batu, and Senedra’s tower chapters need Hanoi.'],
+    ['🎨', 'Colour themes', 'Log screen or Settings. Eleven themes, from Emerald Lagoon to High Contrast.']
+  ];
+  const KEY = 'ct_news_seen';
+  function seen(){ try { return Number(localStorage.getItem(KEY) || 0) >= NEWS_VERSION; } catch (e) { return true; } }
+  function mark(){ try { localStorage.setItem(KEY, String(NEWS_VERSION)); } catch (e) {} }
+  window.ctWhatsNew = function(){
+    if (typeof showModal !== 'function') return;
+    mark();
+    const html = NEWS.map(function(n){ return '<b>' + n[0] + ' ' + n[1] + '</b><br><span style="opacity:.9">' + n[2] + '</span>'; }).join('<br><br>');
+    showModal('🆕 What’s new (' + (window.__CT_BUILD__ || '').split(' ')[0] + ')', html, [{ text: 'Got it', action: function(){ if (typeof closeModal === 'function') closeModal(); } }]);
+  };
+
+  // once, on the first visit to the Port screen after an update (not on a brand-new game's first screens)
+  let shown = false;
+  const oldGo = window.goScreen;
+  if (typeof oldGo === 'function') window.goScreen = function(name){
+    const r = oldGo.apply(this, arguments);
+    try {
+      if (!shown && name === 'port' && !seen() && typeof game !== 'undefined' && game && game.arc42Complete) { shown = true; setTimeout(function(){ if (!game.inCombat) window.ctWhatsNew(); }, 900); }
+    } catch (e) {}
+    if (name === 'log') { try { mountButton(); } catch (e) {} }
+    return r;
+  };
+  function mountButton(){
+    const anchor = document.getElementById('ctThemePanel') || document.getElementById('ctDifficultyPanel');
+    if (!anchor || document.getElementById('ctNewsBtn')) return;
+    const d = document.createElement('div'); d.className = 'panel'; d.id = 'ctNewsBtn';
+    d.innerHTML = '<div class="panel-title">🆕 What’s new</div><p style="font-size:.78rem;opacity:.8;margin-bottom:8px;">The recent additions, and where to find them.</p><button class="btn btn-small btn-success" onclick="ctWhatsNew()">Show what’s new</button>';
+    anchor.insertAdjacentElement('beforebegin', d);
+  }
+})();

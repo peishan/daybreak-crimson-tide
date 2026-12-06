@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V752 · Arc XL The Voyage We Promised, colour themes';
+window.__CT_BUILD__='V753 · Firmer fights and a What is new screen';
