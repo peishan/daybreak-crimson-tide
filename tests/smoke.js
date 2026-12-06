@@ -578,7 +578,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     try {
       o.diff = window.sequelDifficulty ? window.sequelDifficulty() : null;
       game.inCombat = false; game.combatResolved = true; game.sequelDifficulty = 'standard';
-      startCombat({ kind: 'crimson_horizon', key: 'smoke-diff', enemy: { name: 'Dummy', icon: '🪨', hp: 1000, dmg: 10, xp: 1, gold: 1, desc: 'x' } });
+      startCombat({ kind: 'crimson_horizon', key: '99999', enemy: { name: 'Dummy', icon: '🪨', hp: 1000, dmg: 10, xp: 1, gold: 1, desc: 'x' } });
       o.hp = game.combatEnemyHp; game.inCombat = false; game.combatResolved = true;
       o.recap = typeof window.openPreviously === 'function';
       o.snap = typeof window.ctSnapshotNow === 'function';
