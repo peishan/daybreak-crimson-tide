@@ -23,12 +23,13 @@ const BASE_LEVEL = 600, LEVELS_PER_ARC = 6;
 
   // make the engine's turn timers near-instant, and add the gear stand-in
   await page.evaluate(() => {
+    window.__simMuster = 12;   // the Guild Muster: a fixed crowd of guild volunteers beside the benched crew
     const st = window.setTimeout.bind(window); window.__realSetTimeout = st;
     window.setTimeout = function (f, ms) { return st.apply(window, [f, ms > 20 ? 2 : ms].concat([].slice.call(arguments, 2))); };
     window.__simGear = 0; const og = window.gearBonuses;
     window.gearBonuses = function (id) { const o = og.apply(this, arguments), g = window.__simGear || 0; if (g) { const L = level(); o.atk += Math.round(L * g); o.magic += Math.round(L * g); o.hp += Math.round(L * g * 1.2); o.defense += Math.round(L * g * 0.3); } return o; };
   });
-  const fights = await page.evaluate(() => [].concat(window.chSimFights ? window.chSimFights() : [], window.ggSimBosses ? window.ggSimBosses() : [], window.raidSimFights ? window.raidSimFights() : [])
+  const fights = await page.evaluate(() => [].concat(window.chSimFights ? window.chSimFights() : [], window.ggSimBosses ? window.ggSimBosses() : [], window.raidSimFights ? window.raidSimFights() : [], window.musterSimBosses ? window.musterSimBosses() : [])
     .map(f => ({ kind: f.kind, key: f.key, label: String(f.label || '').replace(/^\S+\s/, ''), arc: f.arc, level: f.level, checkpoints: f.checkpoints, enemies: f.enemies })));
   const todo = fights.filter(f => !FILTER || ('arc' + f.arc + ' ' + f.kind + ' ' + f.key + ' ' + f.label).toLowerCase().includes(FILTER));
   console.log('fights: ' + todo.length + ' of ' + fights.length + ', presets: ' + PRESETS.join('/') + ', trials: ' + TRIALS);

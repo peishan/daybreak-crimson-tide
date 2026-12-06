@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V750 · Arc XXXIX The House We Make Together';
+window.__CT_BUILD__='V751 · Guild Muster and story places';

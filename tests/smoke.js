@@ -495,6 +495,50 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('Arc XXXIX: 16 chapters, the Old Reedmere expedition opens at 505, the sail chain holds, the shared home is tracked', !a39.ERROR && a39.n && a39.scenes && a39.ports && a39.fight && a39.locked && a39.open && a39.home, JSON.stringify(a39));
 
+  // 3a22. story places: the Memory Archive wants Kota Batu and Senedra's tower wants Hanoi; a chapter read from the wrong port is blocked, from the right port it is not
+  const sp2 = await page.evaluate(() => {
+    const o = {};
+    const keep = { loc: game.location, a9: window.arc9ObjectiveState, ma: window.memoryArchiveObjectiveState, open: window.isPortUnlocked, cp9: game.comicProgress9 };
+    try {
+      window.isPortUnlocked = id => id === 'hanoi' || id === 'kota_batu' || keep.open(id);
+      game.comicProgress9 = {}; game.location = 'singapore';
+      window.arc9ObjectiveState = () => 'complete_arc9_chapter_5';
+      let p = window.ctStoryPlacePending(); o.tower = !!p && p.rule.port === 'hanoi'; o.safe = window.ctStorySail('hanoi') === true && window.ctStorySail('malacca') === false;
+      markArc9ChapterRead(5); o.blocked = !game.comicProgress9[5];
+      game.location = 'hanoi'; o.atPort = window.ctStoryPlacePending() === null;
+      game.location = 'singapore'; window.arc9ObjectiveState = () => 'complete_arc9_chapter_6'; o.other = window.ctStoryPlacePending() === null;
+      window.memoryArchiveObjectiveState = () => 'complete_memoryarchive_chapter_3';
+      p = window.ctStoryPlacePending(); o.archive = !!p && p.rule.port === 'kota_batu';
+      window.isPortUnlocked = id => id === 'kota_batu' ? false : keep.open(id); o.closedPort = window.ctStoryPlacePending() === null;
+    } catch (e) { o.ERROR = e.message; }
+    window.isPortUnlocked = keep.open; window.arc9ObjectiveState = keep.a9; window.memoryArchiveObjectiveState = keep.ma; game.location = keep.loc; game.comicProgress9 = keep.cp9;
+    return o;
+  });
+  check('story places: tower chapters want Hanoi, Memory Archive wants Kota Batu, reading is blocked elsewhere and never stuck behind a closed port', !sp2.ERROR && sp2.tower && sp2.safe && sp2.blocked && sp2.atPort && sp2.other && sp2.archive && sp2.closedPort, JSON.stringify(sp2));
+
+  // 3a23. the Guild Muster: the guild outside the crew fights each round, a geared benched crew member adds more than a bare one, and the card draws
+  const gm = await page.evaluate(() => {
+    const o = {};
+    const keep = { arc: game.arc42Complete, xp: game.xpTotal, found: game.foundCompanions, field: game.fieldedIds, eq: game.equippedGear.jade, inCombat: game.inCombat, resolved: game.combatResolved, tab: game.fairTideActiveTab };
+    try {
+      game.arc42Complete = true; game.xpTotal = xpForLevel(700); game.foundCompanions = Object.assign({}, game.foundCompanions, { jade: true, devon: true, sky: true });
+      game.equippedGear.jade = {}; game.fieldedIds = ['san', 'joel'];
+      const bare = window.ctMusterSummary();
+      o.roster = bare.roster.length > 0 && bare.pct > 0 && bare.pct <= 0.22;
+      const j = bare.roster.find(m => m.id === 'jade');
+      if (j) { game.equippedGear.jade = { weapon: { id: 'gm_test', name: 'Test Blade', slot: 'weapon', family: 'any', tier: 3, atk: 400, magic: 300 } }; o.geared = window.ctMusterSummary().pct > bare.pct; }
+      else o.geared = true;
+      game.inCombat = false; game.combatResolved = true;
+      ctMusterStart(); o.started = !!(game.inCombat && game.combatEnemy && game.combatEnemy.muster);
+      const hp0 = game.combatEnemyHp; enemyCounterAttack(); o.struck = game.combatEnemyHp < hp0 && game.combatLog.some(l => /Guild Muster/.test(l));
+      game.inCombat = false; game.combatResolved = true; try { closeModal(); } catch (e) {}
+      game.fairTideActiveTab = 'guildgroup'; window.renderFairTideHub(); o.card = !!document.getElementById('ctMusterCard');
+    } catch (e) { o.ERROR = e.message; }
+    game.arc42Complete = keep.arc; game.xpTotal = keep.xp; game.foundCompanions = keep.found; game.fieldedIds = keep.field; game.equippedGear.jade = keep.eq; game.inCombat = false; game.combatResolved = true; game.fairTideActiveTab = keep.tab;
+    return o;
+  });
+  check('Guild Muster: the guild outside the crew strikes each round, gear on benched crew adds to it, and the card draws', !gm.ERROR && gm.roster && gm.geared && gm.started && gm.struck && gm.card, JSON.stringify(gm));
+
   // 3b. new comfort features: difficulty scaling, snapshots, the recap
   const feat = await page.evaluate(async () => {
     const o = {};
