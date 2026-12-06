@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Crimson Horizon/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Underwriters|Port at a glance/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -608,6 +608,52 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     return o;
   });
   check('optional boss tier: a tiered optional boss is firmer than an untiered one at Standard, and equal at Story', !ot.ERROR && ot.firmer && ot.story, JSON.stringify(ot));
+
+  // 3a28. Harbour Underwriters: a hull policy makes good part of storm damage, a trade policy pays back part of a sale below cost, a clean term earns a discount
+  const uw = await page.evaluate(() => {
+    const o = {};
+    const keep = { gold: game.gold, day: game.day, health: game.health, uw: game.underwriters, cargo: game.cargo, cost: game.cargoPurchaseCost, prices: game.marketPrices, loc: game.location, sails: game.ship && game.ship.sails, used: game.cargoUsed };
+    try {
+      game.underwriters = null; game.gold = 100000; game.day = 10; game.location = 'singapore'; game.health = 100; game.ship = game.ship || {}; game.ship.sails = 1;
+      const p0 = window.ctUnderwriters.premium('hull');
+      ctBuyCover('hull'); o.bought = window.ctUnderwriters.active('hull') && game.gold < 100000;
+      const rnd = Math.random; Math.random = () => 0.5; handleVoyageEvent({ type: 'storm' }); Math.random = rnd;
+      o.hull = game.health > 75 && game.health < 100 && window.ctUnderwriters.state().claims === 1;
+      ctBuyCover('trade');
+      game.cargo = { rice: 10 }; game.cargoUsed = 10; game.cargoPurchaseCost = { rice: 20 }; game.marketPrices = Object.assign({}, game.marketPrices); game.marketPrices.singapore = Object.assign({}, game.marketPrices.singapore, { rice: 10 });
+      const g0 = game.gold; sellGood('rice', 10);
+      o.trade = game.gold - g0 === 100 + 70;
+      // a clean term earns a no-claims step
+      game.underwriters.until.hull = 5; game.underwriters.termClaims.hull = 0; game.day = 20; updateUI();
+      o.ncb = game.underwriters.ncb >= 1 && window.ctUnderwriters.premium('hull') < p0 + 1000;
+      goScreen('tavern'); renderTavern(); o.panel = !!document.getElementById('ctUnderwriters') && /Hull Cover/.test(document.getElementById('ctUnderwriters').textContent);
+    } catch (e) { o.ERROR = e.message; }
+    game.gold = keep.gold; game.day = keep.day; game.health = keep.health; game.underwriters = keep.uw; game.cargo = keep.cargo; game.cargoPurchaseCost = keep.cost; game.marketPrices = keep.prices; game.location = keep.loc; if (game.ship) game.ship.sails = keep.sails; game.cargoUsed = keep.used;
+    return o;
+  });
+  check('Harbour Underwriters: hull cover makes good storm damage, trade cover pays back a loss, a clean term earns a discount, the panel draws', !uw.ERROR && uw.bought && uw.hull && uw.trade && uw.ncb && uw.panel, JSON.stringify(uw));
+
+  // 3a29. Arc XLI: sixteen chapters (530 to 545), Bellflower Bay opens at 536 and the Storehouse at 540, the sail chain holds, one fight, the engagement is tracked
+  const a41 = await page.evaluate(() => {
+    const o = {};
+    try {
+      const chs = window.CRIMSON_HORIZON_CHAPTERS.filter(c => c.arc === 41); o.n = chs.length === 16 && chs[0].id === 530 && chs[15].id === 545;
+      o.scenes = chs.every(c => window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id] && window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id].length > 1500);
+      const port = id => window.crimsonHorizonChapterPort(id);
+      o.ports = [530, 535, 545].every(i => port(i) === 'fair_tide') && port(536) === null && [537, 538, 539, 542, 543, 544].every(i => port(i) === 'bellflower_bay') && port(540) === null && port(541) === 'cliffside_storehouse';
+      o.fight = window.CRIMSON_HORIZON_FIGHT_IDS.indexOf(541) >= 0 && PORTS.some(p => p.id === 'bellflower_bay') && PORTS.some(p => p.id === 'cliffside_storehouse');
+      const keep = game.comicProgressCrimsonHorizon; game.comicProgressCrimsonHorizon = Object.assign({}, keep, { 1: true });
+      delete game.comicProgressCrimsonHorizon[536]; delete game.comicProgressCrimsonHorizon[540];
+      o.locked = isPortUnlocked('bellflower_bay') === false && isPortUnlocked('cliffside_storehouse') === false;
+      game.comicProgressCrimsonHorizon[536] = true; game.comicProgressCrimsonHorizon[540] = true;
+      o.open = isPortUnlocked('bellflower_bay') === true && isPortUnlocked('cliffside_storehouse') === true;
+      game.comicProgressCrimsonHorizon[531] = true; delete game.comicProgressCrimsonHorizon[533]; let e = window.hughSeraEngagement(); o.proposed = e.proposed && !e.engaged;
+      game.comicProgressCrimsonHorizon[533] = true; e = window.hughSeraEngagement(); o.engaged = e.engaged;
+      game.comicProgressCrimsonHorizon = keep;
+    } catch (er) { o.ERROR = er.message; }
+    return o;
+  });
+  check('Arc XLI: 16 chapters, Bellflower opens at 536 and the Storehouse at 540, the sail chain holds, the engagement is tracked', !a41.ERROR && a41.n && a41.scenes && a41.ports && a41.fight && a41.locked && a41.open && a41.proposed && a41.engaged, JSON.stringify(a41));
 
   // 3b. new comfort features: difficulty scaling, snapshots, the recap
   const feat = await page.evaluate(async () => {
