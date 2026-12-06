@@ -4,7 +4,7 @@
   //
   // Found with the balance simulator (tests/balance-sim.js): with a sensible party most sequel fights were won in two or three rounds, because enemy
   // health did not keep up with a late-game party. Every Crimson Horizon fight (story, optional and group bosses) now has its enemy's health and damage
-  // multiplied by the chosen difficulty when the fight starts. Standard is the new default; Story is a little easier than the fights used to be.
+  // multiplied by the chosen difficulty when the fight starts. Standard is the default (raised once, after talents, runes and a longer raid made the crew stronger: it now takes what Hard used to); Story is a little easier than the fights used to be.
   // The three practice bouts (Ch.348, 391 to 393) are left alone. Change it on the Log screen. State: game.sequelDifficulty.
   //
   // The fix: Soel (cannot fall below 1 HP) and the twins (protected while they are still growing) can never be knocked out. With only those three left
@@ -17,10 +17,13 @@
   // changes, so they move by smaller steps.
   const LEVELS = {
     story:    { label: 'Story',    hp: 1.0, dmg: 0.85, rhp: 0.8, rdmg: 0.8, text: 'Quick and forgiving fights, a little gentler than they used to be.' },
-    standard: { label: 'Standard', hp: 1.6, dmg: 1.0, rhp: 1.25, rdmg: 1.0, text: 'Longer fights where healing, buffs and abilities matter.' },
-    hard:     { label: 'Hard',     hp: 2.4, dmg: 1.15, rhp: 1.6, rdmg: 1.1, text: 'Tough bosses that punish a careless party.' }
+    standard: { label: 'Standard', hp: 2.4, dmg: 1.15, rhp: 1.4, rdmg: 1.05, text: 'Longer fights where healing, buffs and abilities matter.' },
+    hard:     { label: 'Hard',     hp: 3.4, dmg: 1.3, rhp: 1.8, rdmg: 1.15, text: 'Tough bosses that punish a careless party.' }
   };
   const SKIP_KEYS = ['349', '392', '393', '394'];   // friendly practice bouts
+  // Fights the simulator found already marginal for a typical party (the Wagon Line stampede, The Keeping): they keep the earlier, gentler numbers.
+  const SOFT_KEYS = ['307', 'opt_keeping'];
+  const SOFT = { standard: { hp: 1.6, dmg: 1.0, rhp: 1.25, rdmg: 1.0 }, hard: { hp: 2.4, dmg: 1.15, rhp: 1.6, rdmg: 1.1 } };
   window.SEQUEL_DIFFICULTY = LEVELS;
   window.sequelDifficulty = function(){ const d = game && game.sequelDifficulty; return LEVELS[d] ? d : 'standard'; };
 
@@ -28,8 +31,8 @@
   if (typeof oldStart === 'function') window.startCombat = function(enc){
     try {
       const e = enc && enc.kind === 'crimson_horizon' && game.arc42Complete ? enc.enemy : null;
-      if (e && !e._diffApplied && SKIP_KEYS.indexOf(String(enc.key)) === -1) {
-        const m = LEVELS[window.sequelDifficulty()], special = !!(e.rule || (e.phases && e.phases.length));
+      if (e && !e._diffApplied && SKIP_KEYS.indexOf(String(enc.simKey || enc.key)) === -1) {
+        const dk = window.sequelDifficulty(), m = (SOFT_KEYS.indexOf(String(enc.simKey || enc.key)) >= 0 && SOFT[dk]) || LEVELS[dk], special = !!(e.rule || (e.phases && e.phases.length));
         const fh = special ? m.rhp : m.hp, fd = special ? m.rdmg : m.dmg;
         e.hp = Math.round(e.hp * fh); if (e.maxHp) e.maxHp = Math.round(e.maxHp * fh);
         e.dmg = Math.round(e.dmg * fd); if (e.baseDmg) e.baseDmg = Math.round(e.baseDmg * fd);

@@ -448,6 +448,33 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('runes and affixes: crafted gear rolls an affix, runes socket, fuse and come out, the panel draws', !ru.ERROR && ru.affix && ru.plainClean && ru.sockets && ru.set && ru.fuse && ru.out && ru.panel, JSON.stringify(ru));
 
+  // 3a20. a voyage the story asks for is never interrupted by pirates or sea monsters; an ordinary voyage still can be
+  const ss = await page.evaluate(async () => {
+    const o = {};
+    const keep = { loc: game.location, day: game.day, so: window.crimsonHorizonObjectiveState, pool: window.voyageEventPool, grp: window.startSeaGroupEncounter, sc: window.startCombat, rnd: Math.random, sea: window.seaVoyageMods };
+    try {
+      const wait = ms => new Promise(r => setTimeout(r, ms));
+      const port = window.crimsonHorizonChapterPort(482);
+      game.location = 'singapore';
+      window.crimsonHorizonObjectiveState = () => 'complete_crimson_horizon_chapter_482';
+      o.yes = window.ctStorySail(port) === true; o.other = window.ctStorySail('malacca') === false;
+      game.location = port; o.there = window.ctStorySail(port) === false; game.location = 'singapore';
+      let fights = 0;
+      window.voyageEventPool = () => [{ type: 'pirates', combat: 'pirates', text: 'Pirates!' }];
+      window.startSeaGroupEncounter = () => { fights++; }; window.startCombat = () => { fights++; };
+      window.seaVoyageMods = () => ({ event: 1, hostile: 1, stormy: false });
+      Math.random = () => 0.4;
+      doVoyage(port, 1, 5); await wait(2400); o.storyFights = fights;
+      fights = 0; game.location = 'singapore'; window.crimsonHorizonObjectiveState = () => null;
+      doVoyage(port, 1, 5); await wait(2400); o.plainFights = fights;
+    } catch (e) { o.ERROR = e.message; }
+    Math.random = keep.rnd; window.crimsonHorizonObjectiveState = keep.so; window.voyageEventPool = keep.pool; window.startSeaGroupEncounter = keep.grp; window.startCombat = keep.sc; window.seaVoyageMods = keep.sea;
+    game.location = keep.loc; game.day = keep.day;
+    try { document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); document.getElementById('portScreen').classList.add('active'); } catch (e) {}
+    return o;
+  });
+  check('story voyages are safe from pirates and sea monsters; ordinary voyages are not', !ss.ERROR && ss.yes && ss.other && ss.there && ss.storyFights === 0 && ss.plainFights === 1, JSON.stringify(ss));
+
   // 3b. new comfort features: difficulty scaling, snapshots, the recap
   const feat = await page.evaluate(async () => {
     const o = {};
@@ -461,7 +488,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     } catch (e) { o.ERROR = e.message; }
     return o;
   });
-  check('difficulty scaling applies to sequel fights', !feat.ERROR && feat.hp === 1600, JSON.stringify(feat));
+  check('difficulty scaling applies to sequel fights', !feat.ERROR && feat.hp === 2400, JSON.stringify(feat));
   check('the recap and save snapshots are loaded', feat.recap && feat.snap);
 
   // 4. save and load round trip

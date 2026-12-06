@@ -4168,7 +4168,7 @@ function sailTo(portId) {
   let travelDays = Math.max(1, dist - (game.ship.sails >= 3 ? 1 : 0));
   if (typeof window.ctTalentDays === 'function') travelDays = window.ctTalentDays(travelDays);   // Captain's Talents (scripts/talents.js)
 
-  showModal('Set Sail?', 'Sail to ' + targetPort.name + '?<br><br>Distance: ' + dist + ' units<br>Travel time: ' + travelDays + ' day' + (travelDays > 1 ? 's' : '') + '<br>Danger level: ' + '⚔️'.repeat(targetPort.danger) + (typeof window.seaHostilityLabel === 'function' ? '<br>Raider activity today: ' + window.seaHostilityLabel(portId) + '<br>Weather: ' + window.seaWeatherLine() : ''),
+  showModal('Set Sail?', 'Sail to ' + targetPort.name + '?<br><br>Distance: ' + dist + ' units<br>Travel time: ' + travelDays + ' day' + (travelDays > 1 ? 's' : '') + '<br>Danger level: ' + '⚔️'.repeat(targetPort.danger) + (typeof window.seaHostilityLabel === 'function' ? '<br>Raider activity today: ' + window.seaHostilityLabel(portId) + '<br>Weather: ' + window.seaWeatherLine() : '') + ((typeof window.ctStorySail === 'function' && window.ctStorySail(portId)) ? '<br>🛡️ Story voyage: pirates and sea monsters will not trouble this crossing.' : ''),
     [{text: '⚓ Set Sail', action: () => { closeModal(); doVoyage(portId, travelDays, targetPort.danger); }},
      {text: 'Stay in Port', action: closeModal}]);
 }
@@ -4219,6 +4219,9 @@ function doVoyage(portId, days, dangerLevel) {
   game.daysSinceInterception = game.daysSinceInterception || 0;
   renderInterceptionStreak();
 
+  // A voyage the story asks for (the current Objective is to sail to this port) is never cut short by pirates or sea monsters.
+  let storySafe = false;
+  try { storySafe = typeof window.ctStorySail === 'function' && !!window.ctStorySail(portId); } catch (e) {}
   let currentDay = 0;
   const interval = setInterval(() => {
     currentDay++;
@@ -4232,9 +4235,11 @@ function doVoyage(portId, days, dangerLevel) {
       const voyagePool = (typeof window.voyageEventPool === 'function') ? window.voyageEventPool(portId) : EVENTS;
       let event = voyagePool[Math.floor(Math.random() * voyagePool.length)];
       if (sea.stormy && !event.combat && Math.random() < 0.35) event = EVENTS.find(e => e.type === 'storm') || event;
-      if (event.combat && Math.random() > sea.hostile) {
+      if (event.combat && storySafe) {
+        event = { type: 'calm', text: 'The sea is quiet. Nothing hostile comes near on this crossing.' };
+      } else if (event.combat && Math.random() > sea.hostile) {
         event = { type: 'calm', text: 'The raiders and sea beasts seem to be keeping their distance today.' };
-      } else if (!event.combat && sea.hostile > 1 && Math.random() < (sea.hostile - 1) * 0.3) {
+      } else if (!storySafe && !event.combat && sea.hostile > 1 && Math.random() < (sea.hostile - 1) * 0.3) {
         const hostileEvents = EVENTS.filter(e => e.combat);
         event = hostileEvents[Math.floor(Math.random() * hostileEvents.length)];
       }

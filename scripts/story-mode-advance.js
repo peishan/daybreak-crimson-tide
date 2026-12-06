@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V748 · Rune sockets';
+window.__CT_BUILD__='V749 · Longer dungeons, firmer difficulty';

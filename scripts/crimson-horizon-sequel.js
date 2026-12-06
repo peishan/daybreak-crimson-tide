@@ -2232,6 +2232,14 @@
     return '⚓ ' + chPortName(chapterPortId(id));
   }
   window.crimsonHorizonChapterPort = chapterPortId;
+  // True when this voyage is the one the story is asking for: the current Objective is a chapter set at `portId` and the crew is not there yet.
+  // doVoyage (core-engine.js) then keeps pirates and sea monsters away for the crossing.
+  window.ctStorySail = function(portId){
+    try {
+      const m = /^complete_crimson_horizon_chapter_(\d+)$/.exec(String(window.crimsonHorizonObjectiveState() || ''));
+      return !!(m && portId && chapterPortId(Number(m[1])) === portId && game.location !== portId);
+    } catch (e) { return false; }
+  };
 
   // Messages shown in a modal when finishing a chapter opens something new.
   const CH_UNLOCK_NOTES = {
