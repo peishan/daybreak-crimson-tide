@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V744 · Soel bonds';
+window.__CT_BUILD__='V745 · Raids go to seven stages';

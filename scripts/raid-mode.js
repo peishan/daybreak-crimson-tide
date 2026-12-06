@@ -229,10 +229,17 @@
     }
     // Mid-raid checkpoint (raids built with five stages set checkpointAfter):
     // the crew may rest properly for Fair Tide Food, or press on.
-    if (raid.checkpointAfter && r.stageIndex === raid.checkpointAfter) { showRaidCheckpoint(raid); return; }
+    if (raidCheckpoints(raid).indexOf(r.stageIndex) !== -1) { showRaidCheckpoint(raid); return; }
     applyStageRecovery();
     setTimeout(startRaidStage, 600);
   };
+
+  // A raid's checkpoints: checkpointAfter is one stage number (the five-stage raids) or a list of them (the seven-stage raids, see raid-stages.js).
+  function raidCheckpoints(raid){
+    const c = raid && raid.checkpointAfter;
+    return Array.isArray(c) ? c.slice() : (c ? [c] : []);
+  }
+  window.raidCheckpoints = raidCheckpoints;
 
   function raidCheckpointFoodCost(raid){ return 10 + Math.floor(raid.unlockLevel / 50); }
   window.raidCheckpointFoodCost = raidCheckpointFoodCost;
@@ -374,7 +381,7 @@
         '<div style="display:flex;gap:10px;align-items:center;">' +
         '<div style="font-size:1.4rem;">' + raid.icon + '</div>' +
         '<div style="flex:1;min-width:0;"><strong>' + esc(raid.name) + '</strong>' + (cleared ? ' <span class="story-chip">✓ Cleared</span>' : '') + '<br>' +
-        '<span style="font-size:.72rem;opacity:.6;">' + raid.stages.length + ' stages · Level ' + raid.unlockLevel + (raid.checkpointAfter ? ' · checkpoint after stage ' + raid.checkpointAfter : '') + '</span>' + (isRaidUnlocked(raid) ? threatHtml(raid) : '') + '</div>' +
+        '<span style="font-size:.72rem;opacity:.6;">' + raid.stages.length + ' stages · Level ' + raid.unlockLevel + (raidCheckpoints(raid).length ? ' · checkpoint after stage ' + raidCheckpoints(raid).join(' and ') : '') + '</span>' + (isRaidUnlocked(raid) ? threatHtml(raid) : '') + '</div>' +
         (unlocked ? '<button class="btn btn-small" onclick="enterRaid(\'' + raid.id + '\')">' + (cleared ? '🔁 Train' : '⚔️ Enter') + '</button>'
                   : '<div style="font-size:.72rem;opacity:.65;text-align:right;">🔒 ' + esc(lockText) + '</div>') +
         '</div>' +
@@ -385,6 +392,17 @@
     return html;
   }
   window.renderRaidSelectPanel = renderRaidSelectPanel;
+
+  // For tests/balance-sim.js: every raid as a run of scaled stage enemies, with the stages after which the crew gets a full rest (the checkpoints).
+  window.raidSimFights = function(){
+    return RAIDS.map(function(raid){
+      return { kind: 'raid', key: raid.id, label: raid.name, arc: null, level: raid.unlockLevel, checkpoints: raidCheckpoints(raid),
+        enemies: raid.stages.map(function(st){
+          const e = scaleCrimsonEnemy({ name: st.name, art: st.art, hp: st.hp, dmg: st.dmg, xp: st.xp, gold: st.gold, desc: st.desc }, 'guardian', raid.unlockLevel);
+          e.icon = st.art; return e;
+        }) };
+    });
+  };
 
   // -------------------------------------------------------------------
   // FOUNTAIN OF YOUTH — the Guardian's Trial raid's own completion

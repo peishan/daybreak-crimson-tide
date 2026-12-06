@@ -28,20 +28,20 @@ const BASE_LEVEL = 600, LEVELS_PER_ARC = 6;
     window.__simGear = 0; const og = window.gearBonuses;
     window.gearBonuses = function (id) { const o = og.apply(this, arguments), g = window.__simGear || 0; if (g) { const L = level(); o.atk += Math.round(L * g); o.magic += Math.round(L * g); o.hp += Math.round(L * g * 1.2); o.defense += Math.round(L * g * 0.3); } return o; };
   });
-  const fights = await page.evaluate(() => [].concat(window.chSimFights ? window.chSimFights() : [], window.ggSimBosses ? window.ggSimBosses() : [])
-    .map(f => ({ kind: f.kind, key: f.key, label: String(f.label || '').replace(/^\S+\s/, ''), arc: f.arc, enemies: f.enemies })));
+  const fights = await page.evaluate(() => [].concat(window.chSimFights ? window.chSimFights() : [], window.ggSimBosses ? window.ggSimBosses() : [], window.raidSimFights ? window.raidSimFights() : [])
+    .map(f => ({ kind: f.kind, key: f.key, label: String(f.label || '').replace(/^\S+\s/, ''), arc: f.arc, level: f.level, checkpoints: f.checkpoints, enemies: f.enemies })));
   const todo = fights.filter(f => !FILTER || ('arc' + f.arc + ' ' + f.kind + ' ' + f.key + ' ' + f.label).toLowerCase().includes(FILTER));
   console.log('fights: ' + todo.length + ' of ' + fights.length + ', presets: ' + PRESETS.join('/') + ', trials: ' + TRIALS);
 
   const rows = [];
   for (const f of todo) {
-    const L = process.env.LEVEL ? Number(process.env.LEVEL) : (f.arc ? BASE_LEVEL + LEVELS_PER_ARC * (f.arc - 1) + 10 : BASE_LEVEL + 100);
+    const L = process.env.LEVEL ? Number(process.env.LEVEL) : f.level ? f.level : (f.arc ? BASE_LEVEL + LEVELS_PER_ARC * (f.arc - 1) + 10 : BASE_LEVEL + 100);
     const row = { f, L, res: {} };
     for (const preset of PRESETS) {
       let wins = 0, rounds = 0, hp = 0, partySize = 0;
       for (let t = 0; t < TRIALS; t++) {
         const r = await Promise.race([page.evaluate(async (args) => {
-          const { enemies, L, arc, gear } = args, wait = ms => new Promise(r => window.__realSetTimeout(r, ms));
+          const { enemies, L, arc, gear, checkpoints } = args, wait = ms => new Promise(r => window.__realSetTimeout(r, ms));
           game.arc42Complete = true; game.xpTotal = xpForLevel(L); window.__simGear = gear;
           let tier = 0; VESSELS.forEach((v, i) => { if (v.minLevel <= L) tier = i; }); game.shipTier = tier;
           game.pearlAccord = { unlocked: !!(arc && arc >= 29) };
@@ -60,13 +60,13 @@ const BASE_LEVEL = 600, LEVELS_PER_ARC = 6;
             for (let k = 0; k < 4000 && !game.combatResolved && (game.combatRound || 1) <= 60; k++) await wait(3);
             rounds += game.combatRound || 1;
             win = !!game.combatResolved && game.combatEnemyHp <= 0;
-            if (win && i < enemies.length - 1) getCrimsonCombatParty().forEach(m => { const mx = effectiveMaxHp(m), cur = partyHpOf(m); game.partyHp[m.id] = Math.min(mx, cur + Math.round(mx * 0.25)); });
+            if (win && i < enemies.length - 1) { const rest = (checkpoints || []).indexOf(i + 1) !== -1; getCrimsonCombatParty().forEach(m => { const mx = effectiveMaxHp(m), cur = partyHpOf(m); game.partyHp[m.id] = rest ? mx : Math.min(mx, cur + Math.round(mx * 0.25)); if (rest) game.partyMp[m.id] = effectiveMaxMp(m); }); }
             try { closeModal(); } catch (e) {}
             game.inCombat = false; game.pendingPostBattle = null;
           }
           const party = getCrimsonCombatParty(), tot = party.reduce((a, m) => a + effectiveMaxHp(m), 0), left = party.reduce((a, m) => a + Math.max(0, partyHpOf(m)), 0);
           return { win, rounds, hp: tot ? left / tot : 0, size };
-        }, { enemies: f.enemies, L, arc: f.arc, gear: GEAR[preset] || 0 }), new Promise(r => setTimeout(() => r({ win: false, rounds: 99, hp: 0, size: 0, timeout: true }), 60000))]);
+        }, { enemies: f.enemies, L, arc: f.arc, gear: GEAR[preset] || 0, checkpoints: f.checkpoints || [] }), new Promise(r => setTimeout(() => r({ win: false, rounds: 99, hp: 0, size: 0, timeout: true }), 60000))]);
         wins += r.win ? 1 : 0; rounds += r.rounds; hp += r.hp; partySize = r.size;
       }
       row.res[preset] = { win: wins / TRIALS, rounds: rounds / TRIALS, hp: hp / TRIALS, size: partySize };
