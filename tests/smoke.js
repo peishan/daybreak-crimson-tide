@@ -675,6 +675,25 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('Arc XLII: 16 chapters, Windglass Island opens at 549 and the Headland Road at 553, the sail chain holds', !a42.ERROR && a42.n && a42.scenes && a42.ports && a42.fight && a42.locked && a42.open, JSON.stringify(a42));
 
+  // 3a31. Sail sections: ports fall into Home waters, Lunareth side and Crimson Horizon, each with a folding header
+  const ssx = await page.evaluate(() => {
+    const o = {};
+    const keep = { loc: game.location, arc: game.arc42Complete, prog: game.comicProgressCrimsonHorizon };
+    try {
+      o.region = window.ctPortRegion('singapore') === 'home' && window.ctPortRegion('dragonvale') === 'lunareth' && window.ctPortRegion('altan') === 'lunareth' && window.ctPortRegion('redwake_harbor') === 'horizon' && window.ctPortRegion('fair_tide') === 'home';
+      game.arc42Complete = true; game.location = 'fair_tide'; game.comicProgressCrimsonHorizon = Object.assign({}, keep.prog, { 1: true }); for (let i = 1; i <= 561; i++) game.comicProgressCrimsonHorizon[i] = true;
+      goScreen('navigate'); renderNavigation();
+      const heads = [...document.querySelectorAll('.ct-nav-sec')]; o.heads = heads.length === 3 && /Home waters/.test(heads[0].textContent) && /Lunareth side/.test(heads[1].textContent) && /Crimson Horizon/.test(heads[2].textContent);
+      const cls = r => document.querySelectorAll('#navPortGrid .ct-sec-' + r).length;
+      o.groups = cls('home') >= 3 && cls('lunareth') >= 3 && cls('horizon') >= 20;
+      heads[1].click(); const hidden = [...document.querySelectorAll('#navPortGrid .ct-sec-lunareth')].every(c => c.style.display === 'none'); heads[1].click();
+      o.fold = hidden && [...document.querySelectorAll('#navPortGrid .ct-sec-lunareth')].every(c => c.style.display === '');
+    } catch (e) { o.ERROR = e.message; }
+    game.location = keep.loc; game.arc42Complete = keep.arc; game.comicProgressCrimsonHorizon = keep.prog; try { localStorage.removeItem('ct_nav_folded'); } catch (e) {}
+    return o;
+  });
+  check('Sail sections: Home waters, Lunareth side and Crimson Horizon groups with folding headers', !ssx.ERROR && ssx.region && ssx.heads && ssx.groups && ssx.fold, JSON.stringify(ssx));
+
   // 3b. new comfort features: difficulty scaling, snapshots, the recap
   const feat = await page.evaluate(async () => {
     const o = {};

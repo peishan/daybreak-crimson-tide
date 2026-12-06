@@ -37,6 +37,7 @@ The game needs to be served over http (not opened as a file) so the service work
 | Colour themes | `ui-theme.js`, `assets/ui-theme.css` | Log screen and Settings |
 | Port at a glance (arrival popup and Port screen card) | `port-glance.js` | Port screen, on arrival |
 | Harbour Underwriters (Hull Cover, Trade Cover, no-claims discount) | `underwriters.js` (beside `voyage-insurance.js`) | Tavern screen |
+| Sail sections (Home waters, Lunareth side, Crimson Horizon) | `sail-sections.js` | Sail screen, chart trail |
 | What's new | `whats-new.js` | Opens once after an update; Log screen |
 
 Balance numbers (fight health and damage, talents, runes, the muster) were set with `tests/balance-sim.js`; its report is `tests/balance-report.md`.
