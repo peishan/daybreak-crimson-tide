@@ -10,3 +10,5 @@ Notes
 - GitHub's browser upload accepts files up to 25 MB each (100 MB through git). Compress with `tools/process-cinematic.sh in.mp4 out.mp4` first.
 - To replace a clip, upload a file with the same name and bump that clip's `version` in `series/registry.json`.
 - Make sure each file has its index at the start (faststart) so it streams without waiting: `ffmpeg -i in.mp4 -c copy -movflags +faststart out.mp4`. `tools/process-cinematic.sh` already does this.
+
+Note: clips added here are copied to the private storage by the "Sync series media to R2" workflow and then removed from the repo, so this folder normally holds only `.gitkeep` files. See `series/STORAGE.md`.
