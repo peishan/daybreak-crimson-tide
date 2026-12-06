@@ -5,6 +5,7 @@ Run on every pull request and push to main by `.github/workflows/ci.yml` (they d
 | Check | What it catches |
 | --- | --- |
 | `node --check` on every script | a syntax error anywhere |
+| `node tests/check-scripts.js` | a script that is not loaded by `index.html` or not in the service worker's cache list (easy to forget when adding one), a reference to a missing script, a duplicate, or a missing build string or cache version |
 | `node tests/check-assets.js` | a code reference to an image, sound or video file that does not exist. Missing comic art is only counted (the author adds it later). Known gaps are in `known-missing-assets.txt`. |
 | `node tests/check-series.js` | series registry problems: duplicate or out-of-order clip ids, introductions for unknown clips, media files that will not be found (for example two-digit names) |
 | `tests/smoke.js` (headless Chrome) | the game loads without errors or missing images, the whole sequel story can be read start to finish with every gate satisfied, a fight runs under auto-battle (and a blessed ability works), the save is written and reloads, and the series page loads behind its key |

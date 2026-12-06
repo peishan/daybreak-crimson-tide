@@ -21,10 +21,11 @@ jobs:
         with:
           node-version: 20
 
-      - name: Static checks (syntax, asset paths, series data)
+      - name: Static checks (syntax, script loading, asset paths, series data)
         run: |
           for f in scripts/*.js series/*.js sw.js; do node --check "$f" || exit 1; done
           node tests/check-assets.js
+          node tests/check-scripts.js
           node tests/check-series.js
 
       - name: Install Playwright
