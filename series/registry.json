@@ -5430,18 +5430,266 @@
     {
       "number": 28,
       "arc": 9,
+      "arcTitle": "The Cat Who Was Always There",
       "title": "The Cat Who Was Always There",
+      "revision": 1,
+      "aspectRatio": "16:9",
+      "description": "Arc IX, part I. Soel shows signs that something about him is different, Renn gets far too curious, a doorway and a tower cat appear, and a hidden chamber of murals goes unentered. Then the memories: San and Joel loved him long before anyone knew. In production; the synopsis will be supplied.",
+      "chapters": [
+        {
+          "arc": 9,
+          "chapter": 1,
+          "title": "The Blessing Cat"
+        },
+        {
+          "arc": 9,
+          "chapter": 2,
+          "title": "A Hunter in the Dark"
+        },
+        {
+          "arc": 9,
+          "chapter": 3,
+          "title": "The Cat That Watches"
+        },
+        {
+          "arc": 9,
+          "chapter": 4,
+          "title": "A Familiar Feeling"
+        },
+        {
+          "arc": 9,
+          "chapter": 5,
+          "title": "The Tower Cat"
+        },
+        {
+          "arc": 9,
+          "chapter": 6,
+          "title": "Two Cats, One Shadow"
+        },
+        {
+          "arc": 9,
+          "chapter": 7,
+          "title": "What the Tower Cat Knows"
+        },
+        {
+          "arc": 9,
+          "chapter": 8,
+          "title": "The Name They Never Gave Him"
+        }
+      ],
+      "acts": [
+        {
+          "act": "I",
+          "title": "A Cat With Senses",
+          "clips": "001-002",
+          "seconds": 25
+        },
+        {
+          "act": "II",
+          "title": "The Doorway and the Charm",
+          "clips": "003-005",
+          "seconds": 40
+        },
+        {
+          "act": "III",
+          "title": "The Tower Cat",
+          "clips": "006-008",
+          "seconds": 35
+        },
+        {
+          "act": "IV",
+          "title": "Before He Was Special",
+          "clips": "009-010",
+          "seconds": 25
+        }
+      ],
+      "chapterMap": {
+        "1": "001-002",
+        "2": "003",
+        "3": "004",
+        "4": "005",
+        "5": "006",
+        "6": "007",
+        "7": "008",
+        "8": "009-010",
+        "note": "Provisional: matched by title and content; the exact chapter mapping is unverified."
+      },
+      "plannedClips": 10,
+      "expectedRuntime": 125,
+      "platformCounts": {
+        "Wizstar": 5,
+        "Gemini": 5
+      },
+      "previousEpisode": 27,
+      "nextEpisode": 29,
+      "opening": {
+        "lines": [
+          "Some mysteries were beside us all along."
+        ],
+        "seconds": 6
+      },
+      "continuityNotes": [
+        "Part I of III of Arc IX (EP028 to EP030). Not an arc finale: do not trigger Arc IX completion, its gameplay unlocks or any change to the playable comic Story Mode. Reference images: 22 (artwork, not part of the manifest).",
+        "Feline designs (updated Arc IX artwork): SOEL is a grey-and-white shorthaired cat with amber eyes, distinctive grey facial markings, a blue collar decorated with gold stars and a circular blue-and-gold compass pendant. NALA is a silver longhaired cat with green eyes, a full fluffy mane and tail and distinctive facial markings. SOEL’S MOTHER is a tortoiseshell cat; preserve the updated reference artwork. The recovered keeper’s charm is a separate object from Soel’s collar pendant.",
+        "Locks: Soel’s spiritual identity stays incompletely understood. Soel and Nala are separate beings and neither is established as a god. Their companionship develops gradually. The Horizon Engine is still only a research proposal. San and Joel’s affection for Soel predates his abilities. Nala has not relocated to Fair Tide; her relocation, Nala’s Tower beside the lighthouse and her tower-to-tower travel are reserved for the final episode of Arc IX.",
+        "The modern-world flashbacks (clip 009) are memories, not physical travel to Earth, with no Veyren clothing or magical accessories. Preserve the canonical Crimson Tide flag. Nothing here implements or changes companion bonding between San and Soel, Joel and Soel or Soel and Nala (a proposed feature), and Nala’s existing tower mechanics are untouched.",
+        "Platforms and durations are planned (5 Wizstar, 5 Gemini, 125 s). Verify real durations from the files; alternative renders and edited clips are allowed without changing the story order. Media is served from the private storage through the key-checked Worker; the manifest keeps provider-independent paths (ep028/001.mp4). The chapter mapping (clips to Arc IX chapters 1 to 8) is provisional."
+      ],
+      "thumbnail": "assets/comics/arc9/ch01-the-blessing-cat.webp",
+      "status": {
+        "production": "in_production",
+        "label": "coming soon",
+        "approval": "pending",
+        "note": "Implemented: 10 clips (5 Wizstar, 5 Gemini, 125 s planned), four acts, Arc IX chapters 1 to 8, opening card, closing card and the EP029 preview. The ten MP4 files are not uploaded yet, so nothing is verified and the episode is not marked complete or released. Upload 001.mp4 to 010.mp4 (the sync workflow moves them to private storage) and run node tests/verify-series-media.js 28 before they leave the repo; the closing screen appears only when every clip is present. Playback, seeking and mobile layout with real footage are not validated yet."
+      },
+      "ending": {
+        "art": "",
+        "screen": {
+          "kind": "episode",
+          "stanzas": [
+            [
+              "He was already Soel."
+            ],
+            [
+              "Before anyone knew he was special."
+            ]
+          ],
+          "closing": [
+            "Same crew. A brighter tomorrow."
+          ],
+          "epLine": "END OF EPISODE 028",
+          "nextLabel": "COMING NEXT · EP029",
+          "next": "THE PRICE OF A BLESSING"
+        }
+      },
+      "clips": [
+        {
+          "id": "028-01",
+          "title": "The Blessing Cat",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "I",
+          "chapter": 1,
+          "version": 1,
+          "note": "Soel shows unusual sensitivity to danger, comforts an injured sailor and notices magical disturbances nobody else perceives. Keep him an ordinary-looking cat with a gentle, unexplained knack; he is not revealed as anything more."
+        },
+        {
+          "id": "028-02",
+          "title": "Unsolicited Research",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "I",
+          "chapter": 1,
+          "version": 1,
+          "note": "Renn becomes far too curious about Soel. Soel answers with a harmless warning bite, which establishes his independent personality. Played for humour and warmth; nobody is hurt."
+        },
+        {
+          "id": "028-03",
+          "title": "A Hunter in the Dark",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "II",
+          "chapter": 2,
+          "version": 1,
+          "note": "Soel returns from an unexplained night excursion carrying an ancient keeper’s charm. The charm is a separate object from his collar pendant: do not merge the two."
+        },
+        {
+          "id": "028-04",
+          "title": "The Cat That Watches",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "II",
+          "chapter": 3,
+          "version": 1,
+          "note": "Soel watches an ancient doorway through which a distant landscape briefly becomes visible. Nobody crosses the boundary."
+        },
+        {
+          "id": "028-05",
+          "title": "A Familiar Feeling",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "II",
+          "chapter": 4,
+          "version": 1,
+          "note": "Joel notices Soel’s unusual interest in boundary-related research. Renn suspects magical sensitivity, while San values Soel’s companionship above anything he can do. The Horizon Engine is still only a research proposal."
+        },
+        {
+          "id": "028-06",
+          "title": "The Tower Cat",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "III",
+          "chapter": 5,
+          "version": 1,
+          "note": "Nala is introduced inside Senedra’s tower. She and Soel recognise something familiar in one another. Two separate cats; neither is a god. Nala has not moved to Fair Tide."
+        },
+        {
+          "id": "028-07",
+          "title": "Two Cats, One Shadow",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "III",
+          "chapter": 6,
+          "version": 1,
+          "note": "Aisyah recalls finding Nala as a frightened, hungry kitten. Renn and Erynn compare the two cats and recognise that they are separate individuals."
+        },
+        {
+          "id": "028-08",
+          "title": "What the Tower Cat Knows",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "III",
+          "chapter": 7,
+          "version": 1,
+          "note": "Nala leads Renn and Erynn toward a hidden chamber with ancient murals of spiritual feline companions. Soel chooses to stay outside."
+        },
+        {
+          "id": "028-09",
+          "title": "Before He Was Special",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "IV",
+          "chapter": 8,
+          "version": 1,
+          "note": "A nostalgic memory montage: Joel feeding Soel’s tortoiseshell mother, San caring for Soel, and Aisyah helping San learn how. Modern-world memories only (not travel to Earth): no Veyren clothing or magical accessories."
+        },
+        {
+          "id": "028-10",
+          "title": "He Was Already Soel",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "IV",
+          "chapter": 8,
+          "version": 1,
+          "note": "Renn asks whether finding out about Soel’s ancient origins would change how San feels about him. San makes it clear that Soel was already special to their family. Preserve the original Crimson Tide flag."
+        }
+      ]
+    },
+    {
+      "number": 29,
+      "arc": 9,
+      "title": "The Price of a Blessing",
       "workingTitle": true,
       "revision": 1,
       "description": "Coming soon.",
       "chapters": [],
       "thumbnail": "",
-      "previousEpisode": 27,
+      "previousEpisode": 28,
       "status": {
         "production": "planned",
         "label": "coming soon",
         "approval": "pending",
-        "note": "Placeholder. First episode of Arc IX, The Cat Who Was Always There. The individual episode title and divisions are pending and provisional. Not playable: no clips, durations or media are set until its implementation and assets are ready."
+        "note": "Placeholder. Arc IX, part II. The individual episode title and divisions are pending and provisional. Not playable: no clips, durations or media are set until its implementation and assets are ready."
       },
       "ending": {
         "art": ""
