@@ -539,6 +539,27 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('Guild Muster: the guild outside the crew strikes each round, gear on benched crew adds to it, and the card draws', !gm.ERROR && gm.roster && gm.geared && gm.started && gm.struck && gm.card, JSON.stringify(gm));
 
+  // 3a24. Arc XL: sixteen chapters (514 to 529), Redwake opens at 519 and the Wreck Cove at 521, the sail chain holds, one fight; and the colour themes
+  const a40 = await page.evaluate(() => {
+    const o = {};
+    try {
+      const chs = window.CRIMSON_HORIZON_CHAPTERS.filter(c => c.arc === 40); o.n = chs.length === 16 && chs[0].id === 514 && chs[15].id === 529;
+      o.scenes = chs.every(c => window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id] && window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id].length > 1500);
+      const port = id => window.crimsonHorizonChapterPort(id);
+      o.ports = [514, 515, 518, 529].every(i => port(i) === 'fair_tide') && port(516) === 'lunareth_shore' && port(517) === 'lunareth_shore' && port(519) === null && port(520) === 'redwake_harbor' && port(521) === null && [522, 523, 526, 527, 528].every(i => port(i) === 'redwake_harbor') && port(524) === 'wreck_cove' && port(525) === 'wreck_cove';
+      o.fight = window.CRIMSON_HORIZON_FIGHT_IDS.indexOf(525) >= 0 && PORTS.some(p => p.id === 'redwake_harbor') && PORTS.some(p => p.id === 'wreck_cove');
+      const keep = game.comicProgressCrimsonHorizon; game.comicProgressCrimsonHorizon = Object.assign({}, keep, { 1: true });
+      delete game.comicProgressCrimsonHorizon[519]; delete game.comicProgressCrimsonHorizon[521];
+      o.locked = isPortUnlocked('redwake_harbor') === false && isPortUnlocked('wreck_cove') === false;
+      game.comicProgressCrimsonHorizon[519] = true; game.comicProgressCrimsonHorizon[521] = true;
+      o.open = isPortUnlocked('redwake_harbor') === true && isPortUnlocked('wreck_cove') === true;
+      game.comicProgressCrimsonHorizon = keep;
+      o.themes = window.ctThemeChoices.length >= 11 && ['emerald', 'amber', 'violet', 'rose', 'forest', 'slate', 'contrast'].every(id => window.ctThemeChoices.some(c => c[0] === id));
+    } catch (e) { o.ERROR = e.message; }
+    return o;
+  });
+  check('Arc XL: 16 chapters, Redwake opens at 519 and the Wreck Cove at 521, the sail chain holds; seven new colour themes', !a40.ERROR && a40.n && a40.scenes && a40.ports && a40.fight && a40.locked && a40.open && a40.themes, JSON.stringify(a40));
+
   // 3b. new comfort features: difficulty scaling, snapshots, the recap
   const feat = await page.evaluate(async () => {
     const o = {};

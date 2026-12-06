@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V751 · Guild Muster and story places';
+window.__CT_BUILD__='V752 · Arc XL The Voyage We Promised, colour themes';
