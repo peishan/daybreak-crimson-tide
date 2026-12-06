@@ -1,5 +1,7 @@
 # Moving the series videos out of the repository
 
+> **Current setup (live).** The videos are in a private Cloudflare R2 bucket and are served by the Worker in `worker/series-media.js`, which checks the access key. It was created in the Cloudflare dashboard (Workers & Pages): paste the file, bind the R2 bucket as `MEDIA`, add the variable `KEY_HASH` (the `access.keyHash` value in `series/config.json`), and deploy. `series/config.json` has `storage.baseUrl` pointing at that Worker. Clips added under `series/media/epNNN/` in this repo are uploaded to the bucket by `.github/workflows/r2-sync.yml` (repository secrets `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`) and then removed from the repo; the Pages deploy leaves `series/media` out of the site. The command-line route described below (wrangler and `tools/series-storage/`) is an alternative that is not in use.
+
 **Why.** The repo is public and every episode adds about 60 MB to Git history for good (the repo is already over 3 GB, and GitHub Pages recommends sites under 1 GB). A public repo also cannot keep a video private: the access key only guards the player page, not the file URLs.
 
 **How.** Keep the same file layout (`ep001/001.mp4`, `ep001/001.vtt`) in a private Cloudflare R2 bucket, served by a tiny Worker that only answers when the request carries the access key. The player already sends the key as `?key=` on every clip request, so it only needs a new base URL. R2's free tier (10 GB, no download fees) covers this.
