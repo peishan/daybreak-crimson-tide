@@ -5678,18 +5678,260 @@
     {
       "number": 29,
       "arc": 9,
+      "arcTitle": "The Cat Who Was Always There",
       "title": "The Price of a Blessing",
+      "revision": 1,
+      "aspectRatio": "16:9",
+      "description": "Arc IX, part II. Soel’s blessings grow stronger and cost him more, an old shrine stirs something in him, the people of Veyren describe spiritual companions who can only choose to stay, and the story of where he began is told as it really was. In production; the synopsis will be supplied.",
+      "chapters": [
+        {
+          "arc": 9,
+          "chapter": 9,
+          "title": "The First Blessing"
+        },
+        {
+          "arc": 9,
+          "chapter": 10,
+          "title": "A Cat’s Memory"
+        },
+        {
+          "arc": 9,
+          "chapter": 11,
+          "title": "The Ones Who Walk Beside Us"
+        },
+        {
+          "arc": 9,
+          "chapter": 12,
+          "title": "The Price of a Blessing"
+        },
+        {
+          "arc": 9,
+          "chapter": 13,
+          "title": "The Cat Who Chose"
+        },
+        {
+          "arc": 9,
+          "chapter": 14,
+          "title": "A Mother’s Shadow"
+        },
+        {
+          "arc": 9,
+          "chapter": 15,
+          "title": "The First Home"
+        },
+        {
+          "arc": 9,
+          "chapter": 16,
+          "title": "The Spirit in the Rain"
+        }
+      ],
+      "acts": [
+        {
+          "act": "I",
+          "title": "More Than Healing",
+          "clips": "001-004",
+          "seconds": 55
+        },
+        {
+          "act": "II",
+          "title": "Even Blessings Have a Price",
+          "clips": "005-007",
+          "seconds": 40
+        },
+        {
+          "act": "III",
+          "title": "Where His Story Began",
+          "clips": "008-010",
+          "seconds": 35
+        }
+      ],
+      "chapterMap": {
+        "9": "001-002",
+        "10": "003",
+        "11": "004",
+        "12": "005-006",
+        "13": "007",
+        "14": "008",
+        "15": "009",
+        "16": "010",
+        "note": "Provisional: matched by title and content; the exact chapter mapping is unverified. Clip 009 follows the corrected Soel origin canon, not the original Chapter 015 comic text."
+      },
+      "plannedClips": 10,
+      "expectedRuntime": 130,
+      "platformCounts": {
+        "Wizstar": 6,
+        "Gemini": 4
+      },
+      "previousEpisode": 28,
+      "nextEpisode": 30,
+      "opening": {
+        "lines": [
+          "Even the kindest light has a cost."
+        ],
+        "seconds": 6
+      },
+      "continuityNotes": [
+        "Part II of III of Arc IX (EP028 to EP030). It is the middle episode and not an arc finale: completing it must not mark Arc IX complete. Animated Arc IX completion is reserved for EP030 after its final clip has been validated. No change to the playable comic Story Mode, chapter XP, party, Fair Tide progression, expeditions, the Horizon Engine, companion systems or Nala’s Tower.",
+        "CORRECTED SOEL ORIGIN (supersedes the Chapter 015 comic assumption that Soel originated from Veyren). Soel’s mother is an ordinary tortoiseshell cat from Brunei. Joel fed her at his workplace and brought her to the male staff dormitory, a separate residential location and NOT a warehouse. She mated with a grey-and-white male cat resembling Soel, who originated from Veyren and inexplicably travelled to Brunei, and who mysteriously disappeared several weeks after mating. Soel was born in the male staff dormitory in Brunei in May 2025, and San then took him in. Soel inherited his Veyren spiritual connection through his father. The father’s crossing mechanism, disappearance and whereabouts stay unresolved: do not establish that he returned to Veyren.",
+        "Locks: the mother is not confirmed to have physically crossed into Veyren (her appearance in clip 008 is a spiritual or memory-like encounter). The dormitory manifestation in clip 010 is not physical travel to Brunei. The lonely kitten seen in the storm stays unidentified. Old-world flashbacks use modern clothing and residential surroundings, and no cat wears Veyren accessories in them.",
+        "Spiritual companion lore: Soel senses danger and spiritual boundaries, heals the body and steadies the spirit, calms fear and magical distress, gives protective golden blessings and guides through warmth and familiarity. Powerful blessings consume his spiritual strength. Companions cannot be compelled to stay; the companionship is freely chosen. Soel is a beloved family member, not a research instrument, a divine creature or an unlimited source of healing. No companion energy, bonding, healing or cooldown mechanics are introduced here: they remain separate future development.",
+        "Designs: SOEL is grey-and-white and shorthaired with amber eyes, distinctive grey muzzle markings, a white chest and paws, a blue collar with gold stars and a circular blue-and-gold compass pendant. NALA is silver and longhaired with green eyes, a fluffy mane and tail and no collar. SOEL’S MOTHER is a tortoiseshell cat. SOEL’S FATHER is a grey-and-white shorthaired male cat resembling Soel.",
+        "Reference for review: the comic Chapter 015 (Arc IX, ‘The First Home’) says Soel was born at ‘Joel’s old warehouse dormitory’, to a stray ‘already grown’, and Chapter 014 suggests the lineage runs through his mother; the scene for Chapter 016 places the storm ‘near the place Soel was found’. These differ from the corrected canon above. They are flagged for the creator’s review and are NOT edited, regenerated or removed. Animated dialogue and choreography may differ from the comic.",
+        "Platforms and durations are planned (6 Wizstar, 4 Gemini, 130 s). Verify real durations from the files; alternative renders and edited clips are allowed without changing the story order. Media is served from the private storage through the key-checked Worker; the manifest keeps provider-independent paths (ep029/001.mp4)."
+      ],
+      "thumbnail": "assets/comics/arc9/ch09-the-first-blessing.webp",
+      "status": {
+        "production": "in_production",
+        "label": "coming soon",
+        "approval": "pending",
+        "note": "Implemented: 10 clips (6 Wizstar, 4 Gemini, 130 s planned), three acts, Arc IX chapters 9 to 16, opening card, closing card and the EP030 preview. The ten MP4 files are not uploaded yet, so nothing is verified and the episode is not marked complete or released. Upload 001.mp4 to 010.mp4 (the sync workflow moves them to private storage) and run node tests/verify-series-media.js 29 before they leave the repo; the closing screen appears only when every clip is present. Playback, seeking and mobile layout with real footage are not validated yet."
+      },
+      "ending": {
+        "art": "",
+        "screen": {
+          "kind": "episode",
+          "stanzas": [
+            [
+              "Fate may have brought them together.",
+              "But it was their choices that made them family."
+            ]
+          ],
+          "closing": [
+            "A BRIGHTER TOMORROW."
+          ],
+          "epLine": "END OF EPISODE 029",
+          "nextLabel": "COMING NEXT · EP030",
+          "next": "BESIDE US ALL ALONG"
+        }
+      },
+      "clips": [
+        {
+          "id": "029-01",
+          "title": "The First Blessing",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "I",
+          "chapter": 9,
+          "version": 1,
+          "note": "Soel saves someone from a serious injury with a stronger version of his blessing: it steadies the spirit as well as the body. Protective golden light; keep the effect small and warm."
+        },
+        {
+          "id": "029-02",
+          "title": "More Than Healing",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "I",
+          "chapter": 9,
+          "version": 1,
+          "note": "Jovie, Senedra and Dr AA begin to study the effect. Soel is family, not a research instrument: San does not let the crew treat him like one."
+        },
+        {
+          "id": "029-03",
+          "title": "A Cat’s Memory",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "I",
+          "chapter": 10,
+          "version": 1,
+          "note": "Soel grows agitated near an old harbour shrine that neither San nor Joel has ever visited. San feels a brief, uncertain familiarity, with no clear memory and no answer."
+        },
+        {
+          "id": "029-04",
+          "title": "The Ones Who Walk Beside Us",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "I",
+          "chapter": 11,
+          "version": 1,
+          "note": "A community describes Veyren’s spiritual companions in kinds: guardians, guides, witnesses and companions who simply remain. A companion can only choose to stay and can never be commanded. Soel listens. No new mechanics."
+        },
+        {
+          "id": "029-05",
+          "title": "A Stronger Blessing",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "II",
+          "chapter": 12,
+          "version": 1,
+          "note": "Soel protects the crew during an ambush with a powerful golden blessing and spends his spiritual strength doing it."
+        },
+        {
+          "id": "029-06",
+          "title": "The Price of a Blessing",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "II",
+          "chapter": 12,
+          "version": 1,
+          "note": "Soel is left weak and withdrawn. Renn learns that the blessings are not limitless: they draw on his own strength. Story only; no cooldown, energy or healing mechanic is introduced."
+        },
+        {
+          "id": "029-07",
+          "title": "The Cat Who Chose",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "II",
+          "chapter": 13,
+          "version": 1,
+          "note": "San and Joel reaffirm that Soel is family, not a source of power. Whatever he is, he still made his own choices: to return, to trust them, to sleep beside them, to protect them."
+        },
+        {
+          "id": "029-08",
+          "title": "A Mother’s Shadow",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "III",
+          "chapter": 14,
+          "version": 1,
+          "note": "Near a spiritual boundary where strays gather, Soel meets a presence that looks like his tortoiseshell mother. It is a spiritual or memory-like encounter only: she is not confirmed to have crossed into Veyren."
+        },
+        {
+          "id": "029-09",
+          "title": "The First Home",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "III",
+          "chapter": 15,
+          "version": 1,
+          "note": "CORRECTED CANON. Modern-world memory (no Veyren clothing, no cat accessories): Joel fed Soel’s tortoiseshell mother, an ordinary cat from Brunei, at his workplace and brought her to the male staff dormitory (a residential building, not a warehouse). She mated with a grey-and-white male cat resembling Soel, who had inexplicably travelled from Veyren to Brunei and vanished weeks later. Soel was born in the dormitory in May 2025, and San took him in. Memory, not travel to Earth."
+        },
+        {
+          "id": "029-10",
+          "title": "The Spirit in the Rain",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "III",
+          "chapter": 16,
+          "version": 1,
+          "note": "A magical storm leaves navigation useless. Soel guides San and Joel by warmth and familiarity. The dormitory glimpsed in the storm is a manifestation, not physical travel to Brunei, and the lonely kitten seen in the rain stays unidentified."
+        }
+      ]
+    },
+    {
+      "number": 30,
+      "arc": 9,
+      "title": "Beside Us All Along",
       "workingTitle": true,
       "revision": 1,
       "description": "Coming soon.",
       "chapters": [],
       "thumbnail": "",
-      "previousEpisode": 28,
+      "previousEpisode": 29,
       "status": {
         "production": "planned",
         "label": "coming soon",
         "approval": "pending",
-        "note": "Placeholder. Arc IX, part II. The individual episode title and divisions are pending and provisional. Not playable: no clips, durations or media are set until its implementation and assets are ready."
+        "note": "Placeholder. Arc IX, part III (the final episode). The individual episode title and divisions are pending and provisional. Not playable: no clips, durations or media are set until its implementation and assets are ready."
       },
       "ending": {
         "art": ""
