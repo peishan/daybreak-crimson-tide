@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V760 · Arc XLIII The Day We Chose';
+window.__CT_BUILD__='V761 · Timed reminders';

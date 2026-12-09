@@ -711,6 +711,50 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('Arc XLIII: 16 chapters at Fair Tide, no fight, and the marriage is recorded at 573', !a43.ERROR && a43.n && a43.scenes && a43.ports && a43.noFight && a43.engaged && a43.married, JSON.stringify(a43));
 
+  // 3a33. Timed reminders: water every 2 hours, the daily log-in nudge and the guild and boss events; quiet hours, the guild gate and the calendar file
+  const trm = await page.evaluate(() => {
+    const o = {};
+    const keepLs = localStorage.getItem('ct_timed_reminders'), keepNotify = window.notify, keepG = { a: game.arc42Complete, gg: game.guildGroup, gm: game.guildMuster, dr: game.dailyRewardClaimed };
+    try {
+      const T = window.ctTimedReminders, got = [];
+      window.notify = n => got.push(n.tag);
+      const dk = d => d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+      const wed = (h, m) => new Date(2026, 11, 9, h, m || 0), sat = new Date(2026, 11, 5, 12, 0), sun = new Date(2026, 11, 6, 18, 30);
+      localStorage.removeItem('ct_timed_reminders');
+      T.setPrefs({ sent: {}, lastWater: wed(10).getTime() });
+      game.arc42Complete = false; game.dailyRewardClaimed = true;
+      o.early = T.tick(wed(11, 30)).length === 0;                          // 90 minutes: not yet
+      o.water = T.tick(wed(12, 1)).join() === 'water';                      // two hours on
+      o.again = T.tick(wed(12, 2)).length === 0;                            // and not again straight away
+      o.quiet = T.quiet(T.prefs(), wed(23)) && T.quiet(T.prefs(), wed(3)) && !T.quiet(T.prefs(), wed(12));
+      T.setPrefs({ lastWater: wed(10).getTime() }); o.nightSilent = T.tick(wed(23, 30)).length === 0;   // a quiet night raises nothing
+      // login nudge: only at or after the hour, only while the reward is unclaimed
+      T.setPrefs({ sent: {}, lastWater: wed(18).getTime() }); game.dailyRewardClaimed = false;
+      o.loginEarly = T.tick(wed(18, 30)).indexOf('login') < 0; o.login = T.tick(wed(19, 30)).indexOf('login') >= 0; o.loginOnce = T.tick(wed(19, 40)).indexOf('login') < 0;
+      // guild: closed until the guild groups are open
+      game.dailyRewardClaimed = true; T.setPrefs({ sent: {}, lastWater: wed(18).getTime() });
+      game.guildGroup = { day: dk(wed(0)), runsToday: 0, bonusRuns: 0, week: 'w1', raidKilled: {}, raidCleared: false }; game.guildMuster = { won: null, wins: 0 };
+      o.guildGate = T.tick(wed(18, 30)).length === 0;
+      game.arc42Complete = true;
+      o.guildDaily = T.tick(wed(18, 30)).indexOf('guild-daily') >= 0;
+      T.setPrefs({ sent: {}, lastWater: wed(18).getTime() }); game.guildGroup.runsToday = 3; game.guildMuster.won = dk(wed(0));
+      o.guildDone = T.tick(wed(18, 30)).indexOf('guild-daily') < 0;         // nothing left to do: no nag
+      T.setPrefs({ sent: {}, lastWater: sat.getTime() });
+      o.event = T.tick(sat).indexOf('guild-event') >= 0;
+      T.setPrefs({ sent: {}, lastWater: sat.getTime() }); game.guildGroup.eventClaimed = 'w1'; o.eventClaimed = T.tick(sat).indexOf('guild-event') < 0;
+      T.setPrefs({ sent: {}, lastWater: sun.getTime() }); game.guildGroup.raidKilled = { 0: 1, 1: 1 };
+      o.reset = T.tick(sun).indexOf('guild-reset') >= 0 && got.some(t => t === 'guild-reset');
+      // the calendar file: repeating events, every line within the 75-octet fold, CRLF endings
+      const ics = T.icsText(T.prefs(), new Date(2026, 11, 9, 12));
+      o.ics = ics.startsWith('BEGIN:VCALENDAR') && ics.trim().endsWith('END:VCALENDAR') && (ics.match(/BEGIN:VEVENT/g) || []).length === 5 && /RRULE:FREQ=DAILY;BYHOUR=8,10,12,14,16,18,20;BYMINUTE=0/.test(ics) && /BYDAY=SA/.test(ics) && /BYDAY=SU/.test(ics) && ics.split('\r\n').every(l => l.length <= 75);
+      T.setPrefs({ water: false, guild: false, login: false }); o.icsOff = (T.icsText(T.prefs(), new Date(2026, 11, 9, 12)).match(/BEGIN:VEVENT/g) || []).length === 0;
+    } catch (e) { o.ERROR = e.message; }
+    if (keepLs == null) localStorage.removeItem('ct_timed_reminders'); else localStorage.setItem('ct_timed_reminders', keepLs);
+    window.notify = keepNotify; game.arc42Complete = keepG.a; game.guildGroup = keepG.gg; game.guildMuster = keepG.gm; game.dailyRewardClaimed = keepG.dr;
+    return o;
+  });
+  check('timed reminders: water every 2 hours, quiet hours, the log-in nudge, guild and boss events behind the guild gate, and the calendar file', !trm.ERROR && Object.keys(trm).length >= 15 && Object.keys(trm).every(k => trm[k] === true), JSON.stringify(trm));
+
   // 3b. new comfort features: difficulty scaling, snapshots, the recap
   const feat = await page.evaluate(async () => {
     const o = {};
