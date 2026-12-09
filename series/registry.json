@@ -5920,23 +5920,358 @@
     {
       "number": 30,
       "arc": 9,
+      "arcTitle": "The Cat Who Was Always There",
       "title": "Beside Us All Along",
-      "workingTitle": true,
       "revision": 1,
-      "description": "Coming soon.",
-      "chapters": [],
-      "thumbnail": "",
+      "aspectRatio": "16:9",
+      "description": "Arc IX, part III: the finale. Soel is drawn toward an ancient boundary, Nala holds it steady, and San begs him to come back. He turns around, chooses her and Joel, and then goes to see Nala in Hanoi. The truth about what he is comes out, Nala makes a place of her own at Fair Tide, and something stirs beneath the sea. Two epilogue clips follow. In production; the synopsis will be supplied.",
+      "chapters": [
+        {
+          "arc": 9,
+          "chapter": 17,
+          "title": "The Cat and the Door"
+        },
+        {
+          "arc": 9,
+          "chapter": 18,
+          "title": "What He Cannot Tell Us"
+        },
+        {
+          "arc": 9,
+          "chapter": 19,
+          "title": "The Guardian’s Question"
+        },
+        {
+          "arc": 9,
+          "chapter": 20,
+          "title": "The Place Beyond the Tide"
+        },
+        {
+          "arc": 9,
+          "chapter": 21,
+          "title": "Stay"
+        },
+        {
+          "arc": 9,
+          "chapter": 22,
+          "title": "The Blessing We Give Back"
+        },
+        {
+          "arc": 9,
+          "chapter": 23,
+          "title": "Not a God"
+        },
+        {
+          "arc": 9,
+          "chapter": 24,
+          "title": "The Name San Gave Him"
+        },
+        {
+          "arc": 9,
+          "chapter": 25,
+          "title": "The Cat Who Travels"
+        },
+        {
+          "arc": 9,
+          "chapter": 26,
+          "title": "Beside Us All Along"
+        }
+      ],
+      "acts": [
+        {
+          "act": "I",
+          "title": "Understanding the Familiar",
+          "clips": "001-004",
+          "seconds": 50
+        },
+        {
+          "act": "II",
+          "title": "The Choice That Cannot Be Made for Him",
+          "clips": "005-007",
+          "seconds": 40
+        },
+        {
+          "act": "III",
+          "title": "Where They Belong",
+          "clips": "008-013",
+          "seconds": 65
+        },
+        {
+          "act": "Epilogue",
+          "title": "Bonus footage (optional)",
+          "clips": "bonus001-bonus002",
+          "seconds": 20
+        }
+      ],
+      "chapterMap": {
+        "17": "001-002",
+        "18": "003",
+        "19": "004",
+        "20": "005-006",
+        "21": "007-008",
+        "22": "009",
+        "23": "010",
+        "24": "010",
+        "25": "011",
+        "26": "012-013",
+        "note": "Provisional: matched by title and content; the exact chapter mapping is unverified. Chapter 24 shares clip 010 with Chapter 23. Bonus 001 and 002 are animation-exclusive epilogues and are not additional playable chapters."
+      },
+      "plannedClips": 13,
+      "bonusClips": 2,
+      "expectedRuntime": 155,
+      "bonusRuntime": 20,
+      "platformCounts": {
+        "Wizstar": 5,
+        "Gemini": 10
+      },
       "previousEpisode": 29,
+      "opening": {
+        "lines": [
+          "Some companions walk beside us because they choose to."
+        ],
+        "seconds": 6
+      },
+      "continuityNotes": [
+        "Part III of III of Arc IX and the Arc IX finale (EP028 to EP030). The animated Arc IX completion screen shows only after the 13 main clips have all been verified present and played; the two bonus clips and their messages are optional and never gate completion or any later content. No change to the playable comic Story Mode, chapter XP and rewards, saves, party, companion recruitment, Fair Tide resident mechanics, Nala’s Tower, expeditions or the Horizon Engine. Arc X is not started here.",
+        "CORRECTED CHAPTER 020 TO 021 SEQUENCE (the playable game supersedes the comic’s ambiguous Chapter 020 ending): San pleads for Soel to return; Joel comforts and holds San; Soel voluntarily returns to San and Joel for a cuddle; an unspecified time passes; Soel visits Nala at her original tower in Hanoi; the two cats touch noses; Soel returns to Crimson Tide; Nala later relocates to Fair Tide. Neither cat crosses the boundary. Do not say whether hours or days passed. Do not explain how Soel reached Hanoi: Crimson Tide may have carried him or he may have an undiscovered spiritual ability. Nala’s tower travel does not confirm that Soel has the same ability.",
+        "SOEL: born in Brunei in May 2025. His mother is an ordinary tortoiseshell cat from the old world whom Joel fed at his workplace and then brought to a separate male staff dormitory for safety. She mated with a grey-and-white male cat resembling Soel, who originated from Veyren, inexplicably travelled to Brunei and mysteriously vanished weeks later (his crossing and whereabouts are unknown). Soel inherited true Veyren blood through his father and was later brought to Veyren by the magical storm, as was his mother (this supersedes the earlier assumption that her presence was only a spiritual manifestation). Abilities: attack, heal, bless, sense danger and spiritual disturbances, detect hidden boundaries, guide others through spiritual phenomena and cannot be permanently killed, which does not make him invulnerable: powerful blessings can exhaust his spiritual strength. No new resurrection, cooldown, energy or combat mechanics. He is a spiritual familiar, not a god.",
+        "SOEL’S BOND: the gameplay recruitment line “Soel chooses San and cannot be unchosen.” is preserved exactly (it is the emphasised line of the final card). The bond does not limit his independence: he may explore, hunt and visit Nala, and remains a Crimson Tide companion. His recruitment level, party status, abilities and recruitment behaviour are unchanged.",
+        "SOEL’S BEHAVIOUR: very vocal (loud meows, expressive eye contact), bites the back of San’s foot for attention, may bite when petted the wrong way or lifted suddenly, keeps ordinary feline instincts. Old-world penthouse: a securely enclosed protective structure and a beloved resting place. Veyren penthouse (anime environmental feature only, no new housing or interaction system): an open feline residence aboard Crimson Tide with no bars or locked doors, elevated platforms and cushions, representing territory and comfort rather than protection. Veyren has no predators that threaten Soel as the old world did.",
+        "NALA: originated in the old world and was brought to Veyren by the magical storm like Soel’s mother. No confirmed Veyren ancestry. Abilities (tower resonance, boundary stabilisation, travel between towers) have an unexplained origin: do not say she inherited Veyren blood or that the storm granted her powers. Her affection for San began in the old world (her watchful green eyes soften when San pets her; she willingly lets San hold her). Silver, longhaired, green eyes, distinctive facial markings, full mane, long feathery tail, no collar or pendant. She is independent and never compelled to stay with San or Fair Tide.",
+        "NALA AT FAIR TIDE: the game already supports the relocation. Reading Arc IX Chapter 21 adds Nala to game.fairTideRoster (the Fair Tide roster, not the party), and that unlocks the existing Nala’s Tower building with its daily ore and gem finds, built beside the lighthouse. Nothing was duplicated or changed. Her tower is a separate structure beside Fair Tide’s lighthouse; both cats are reunited at Fair Tide with separate identities and residences.",
+        "The Tower Keeper (EP030) and the Community Elder (EP029) are distinct elderly male characters in the anime. Intentional design differences from the comics are allowed and not regenerated. Do not identify or show the disturbance beneath the sea in clip 013, and do not show a functioning Horizon Engine: Arc X begins later.",
+        "Bonus and closing presentation: main clips 001 to 013, then Bonus 001 ‘My Little Boy’, Soel’s message over its final frame, Bonus 002 ‘The Quiet Heart’, Nala’s message over its final frame, then the End of Arc IX card (with the recruitment line in emphasised gold). Messages and cards are generated by the player, not video files; the card timings are additional to the 175 s of planned footage. A missing or unplayable bonus clip is skipped together with its message and does not stop the finale.",
+        "Platforms and durations are planned (5 Wizstar and 10 Gemini across 15 clips; 155 s main plus 20 s bonus). Verify real durations from the files; alternative renders and edited clips are allowed without changing the story order. Media is served from the private storage through the key-checked Worker; the manifest keeps provider-independent paths (ep030/001.mp4 to ep030/013.mp4, ep030/bonus001.mp4, ep030/bonus002.mp4). The chapter mapping is provisional."
+      ],
+      "thumbnail": "assets/comics/arc9/ch26-beside-us-all-along.webp",
       "status": {
-        "production": "planned",
+        "production": "in_production",
         "label": "coming soon",
         "approval": "pending",
-        "note": "Placeholder. Arc IX, part III (the final episode). The individual episode title and divisions are pending and provisional. Not playable: no clips, durations or media are set until its implementation and assets are ready."
+        "note": "Implemented: 13 main clips (5 Wizstar, 8 Gemini, 155 s planned) and 2 optional bonus clips (Gemini, 20 s planned), three acts plus an epilogue, Arc IX chapters 17 to 26, opening card, two per-clip message cards, the End of Arc IX finale card and the Arc X preview. None of the 15 MP4 files is uploaded yet, so nothing is verified and the episode is not marked complete or released. Upload 001.mp4 to 013.mp4 (and optionally bonus001.mp4 and bonus002.mp4) to series/media/ep030 (the sync workflow moves them to private storage) and run node tests/verify-series-media.js 30 before they leave the repo; the finale screen appears only when all 13 main clips are present. Playback, seeking and mobile layout with real footage are not validated yet."
       },
       "ending": {
-        "art": ""
+        "art": "",
+        "screen": {
+          "kind": "arc",
+          "kicker": "END OF EPISODE 030",
+          "title": "END OF ARC IX",
+          "subtitle": "THE CAT WHO WAS ALWAYS THERE",
+          "stanzas": [
+            [
+              "Across worlds, through storms, beyond the boundaries of time..."
+            ],
+            [
+              "Some bonds are never broken."
+            ]
+          ],
+          "emphasis": [
+            "Soel chooses San and cannot be unchosen."
+          ],
+          "closing": [
+            "A BRIGHTER TOMORROW."
+          ],
+          "nextLabel": "COMING NEXT · ARC X",
+          "next": "THE HORIZON ENGINE"
+        }
       },
-      "clips": []
+      "clips": [
+        {
+          "id": "030-01",
+          "title": "A Presence on the Wall",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "I",
+          "chapter": 17,
+          "version": 1,
+          "note": "The crew investigates Soel’s connection to a dormant spiritual boundary. A faint presence appears on an ancient wall as Soel senses it. Soel does not cross anything, and nothing is explained."
+        },
+        {
+          "id": "030-02",
+          "title": "The Boundary Between Them",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "I",
+          "chapter": 17,
+          "version": 1,
+          "note": "The boundary reacts to Soel himself, not to machinery or research. Nala appears on the far side. Neither cat crosses and the boundary quietly closes."
+        },
+        {
+          "id": "030-03",
+          "title": "What He Cannot Tell Us",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "I",
+          "chapter": 18,
+          "version": 1,
+          "note": "Renn is frustrated that Soel cannot explain what he plainly knows. Erynn gently reminds him that not every kind of knowledge survives translation into words. San draws the line: Soel is not a research instrument."
+        },
+        {
+          "id": "030-04",
+          "title": "The Guardian’s Question",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "I",
+          "chapter": 19,
+          "version": 1,
+          "note": "The Tower Keeper, an elderly male character distinct from EP029’s Community Elder, shares an old belief that a spiritual cat may guard a place, guide a traveller or stay with a chosen family, but not all three forever. Soel may one day choose where his purpose lies. The fear settles in quietly."
+        },
+        {
+          "id": "030-05",
+          "title": "The Place Beyond the Tide",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "II",
+          "chapter": 20,
+          "version": 1,
+          "note": "Soel is drawn toward an ancient spiritual boundary and approaches it. Nala holds the passage stable and does not walk through it. No destination is shown."
+        },
+        {
+          "id": "030-06",
+          "title": "Please Come Back",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "II",
+          "chapter": 20,
+          "version": 1,
+          "note": "San fears losing Soel and pleads with him to return. Joel holds her as she breaks down crying. Nobody calls or compels him: the choice is entirely Soel’s."
+        },
+        {
+          "id": "030-07",
+          "title": "Stay",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "II",
+          "chapter": 21,
+          "version": 1,
+          "note": "Soel hears them, turns away from the boundary and walks back to San and Joel of his own choice for an emotional reunion and a cuddle. Neither cat crosses the boundary. Not prophecy, not obligation: the ship is home."
+        },
+        {
+          "id": "030-08",
+          "title": "One Final Visit",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "III",
+          "chapter": 21,
+          "version": 1,
+          "note": "Some time later (do not say how long) Soel visits Nala at her original tower in Hanoi and the two cats touch noses. How he travelled there is deliberately unexplained: the crew may have carried him or he may have an undiscovered ability. Nala’s tower travel does not confirm that Soel shares it."
+        },
+        {
+          "id": "030-09",
+          "title": "The Blessing We Give Back",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "III",
+          "chapter": 22,
+          "version": 1,
+          "note": "Weakened after the boundary, Soel is cared for the same ordinary way San once cared for him when he was small. Quiet, unhurried domestic care, with no mechanic, cooldown or energy cost."
+        },
+        {
+          "id": "030-10",
+          "title": "Not a God, Just Soel",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "III",
+          "chapter": "23-24",
+          "version": 1,
+          "note": "The crew reaches the broad truth: Soel is a spiritual familiar, not a god, a reincarnated person or an all-powerful spirit. San remembers naming him before she understood anything about him, and he climbs into her arms and bites her. “That’s him, all right.”"
+        },
+        {
+          "id": "030-11",
+          "title": "A Different Kind of Bond",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "III",
+          "chapter": 25,
+          "version": 1,
+          "note": "Soel is a cat first: he hunts, vanishes for hours, sleeps in the most inconvenient spot and enjoys his open Veyren penthouse aboard the Crimson Tide, which has no bars or locked doors. His old-world penthouse protected him from predators, while this one is only his own territory and comfort."
+        },
+        {
+          "id": "030-12",
+          "title": "A Place of Her Own",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "III",
+          "chapter": 26,
+          "version": 1,
+          "note": "Nala has relocated to Fair Tide of her own accord. Her tower is a separate structure beside the lighthouse and she joins Fair Tide’s roster, not the Crimson Tide party. No collar, and nobody compels her."
+        },
+        {
+          "id": "030-13",
+          "title": "Beside Us All Along",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "III",
+          "chapter": 26,
+          "version": 1,
+          "note": "Both cats are together at Fair Tide, each with their own residence and identity. As the lamps come on, Soel senses an unidentified disturbance beneath the sea. Do not identify it and do not show a functioning Horizon Engine."
+        },
+        {
+          "id": "030-B1",
+          "title": "My Little Boy",
+          "src": "ep030/bonus001.mp4",
+          "bonus": true,
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "Epilogue",
+          "chapter": 26,
+          "version": 1,
+          "card": {
+            "stanzas": [
+              [
+                "Before I knew what you were,",
+                "I already knew who you were."
+              ],
+              [
+                "My little boy.",
+                "In this world and every other."
+              ]
+            ],
+            "seconds": 7
+          },
+          "note": "Animation-exclusive epilogue. Soel’s life in Brunei, his inherited Veyren powers and his continuing relationship with San. Modern-world memory: no Veyren clothing and no accessories on any cat. Soel’s personal message fades in over this clip’s held final frame."
+        },
+        {
+          "id": "030-B2",
+          "title": "The Quiet Heart",
+          "src": "ep030/bonus002.mp4",
+          "bonus": true,
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "Epilogue",
+          "chapter": 26,
+          "version": 1,
+          "card": {
+            "stanzas": [
+              [
+                "Some bonds need no explanation."
+              ],
+              [
+                "They survive the storms,",
+                "the distance,",
+                "and the worlds between us."
+              ]
+            ],
+            "seconds": 7
+          },
+          "note": "Animation-exclusive epilogue. Nala’s old-world affection for San (her watchful green eyes soften when San pets her and she willingly lets San hold her), her mysterious spiritual powers and her enduring trust. Her origin and powers stay unexplained. Nala’s personal message fades in over this clip’s held final frame."
+        }
+      ]
     }
   ],
   "reserved": {

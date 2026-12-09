@@ -10,8 +10,14 @@ for (const e of reg.episodes) {
   if (nums.has(e.number)) problems.push('duplicate episode number ' + e.number); nums.add(e.number);
   if (!e.title) problems.push('episode ' + e.number + ' has no title');
   if (!Array.isArray(e.clips) || !e.clips.length) { if (!e.file && !(e.status && ['in_production', 'planned'].includes(e.status.production))) problems.push('episode ' + e.number + ' has no clips'); continue; }   // an in-production placeholder may have none yet
+  let bonusN = 0;
   e.clips.forEach((c, i) => {
-    const want = String(e.number).padStart(3, '0') + '-' + String(i + 1).padStart(2, '0');
+    // bonus clips (optional epilogue footage) are named NNN-B1, NNN-B2 ... and must come after every main clip; a clip card is a list of stanzas
+    if (c.bonus) bonusN++;
+    else if (bonusN) problems.push(c.id + ' is a main clip after a bonus clip');
+    if (c.card && !(Array.isArray(c.card.stanzas) && c.card.stanzas.length && c.card.stanzas.every(st => Array.isArray(st) && st.length && st.every(x => typeof x === 'string' && x)))) problems.push(c.id + ' has a malformed card');
+    if (c.bonus && !c.src) problems.push(c.id + ' is a bonus clip with no src');
+    const want = c.bonus ? String(e.number).padStart(3, '0') + '-B' + bonusN : String(e.number).padStart(3, '0') + '-' + String(i + 1 - (bonusN)).padStart(2, '0');
     if (!c.id) problems.push('episode ' + e.number + ' clip ' + (i + 1) + ' has no id');
     else if (ids.has(c.id)) problems.push('duplicate clip id ' + c.id); else ids.add(c.id);
     if (c.id && c.id !== want) problems.push('clip id ' + c.id + ' is not in order (expected ' + want + ')');
@@ -22,6 +28,12 @@ for (const e of reg.episodes) {
       if (fs.existsSync(f) && fs.statSync(f).size < 10000) problems.push(f + ' is suspiciously small');
     }
   });
+  const mainN = e.clips.filter(c => !c.bonus).length;
+  if (e.plannedClips && e.plannedClips !== mainN) problems.push('episode ' + e.number + ' plannedClips ' + e.plannedClips + ' but ' + mainN + ' main clips');
+  if (e.bonusClips != null && e.bonusClips !== bonusN) problems.push('episode ' + e.number + ' bonusClips ' + e.bonusClips + ' but ' + bonusN + ' bonus clips');
+  const sum = e.clips.filter(c => !c.bonus).reduce((a, c) => a + (c.estimate || 0), 0);
+  if (e.bonusClips != null && e.expectedRuntime && sum && Math.abs(sum - e.expectedRuntime) > 0.5) problems.push('episode ' + e.number + ' clip estimates add to ' + sum + ' s but expectedRuntime is ' + e.expectedRuntime);
+  const sc = e.ending && e.ending.screen; if (sc && sc.emphasis && !(Array.isArray(sc.emphasis) && sc.emphasis.every(x => typeof x === 'string'))) problems.push('episode ' + e.number + ' ending.emphasis must be a list of lines');
 }
 for (const [clipId, list] of Object.entries(intros.clips || {})) {
   if (!ids.has(clipId)) problems.push('intros.json refers to unknown clip ' + clipId);
@@ -32,7 +44,7 @@ const mediaDir = path.join(root, 'series/media');
 if (fs.existsSync(mediaDir)) for (const d of fs.readdirSync(mediaDir)) {
   const p = path.join(mediaDir, d); if (!fs.statSync(p).isDirectory()) continue;
   if (!/^ep\d{3}$/.test(d)) { problems.push('media folder ' + d + ' should be named epNNN'); continue; }
-  for (const f of fs.readdirSync(p)) if (!/^\d{2,3}\.(mp4|vtt)$/.test(f) && f !== '.gitkeep') problems.push(d + '/' + f + ' will not be found (use 001.mp4 style names; 01.mp4 is also accepted for older uploads)');
+  for (const f of fs.readdirSync(p)) if (!/^(\d{2,3}|bonus\d{3})\.(mp4|vtt)$/.test(f) && f !== '.gitkeep') problems.push(d + '/' + f + ' will not be found (use 001.mp4 style names; 01.mp4 is also accepted for older uploads)');
 }
 console.log('series: ' + reg.episodes.length + ' episodes, ' + ids.size + ' clips');
 if (problems.length) { console.log('PROBLEMS:\n  ' + problems.join('\n  ')); process.exit(1); }

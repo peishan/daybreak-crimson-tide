@@ -162,3 +162,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 .sr-card.locked{opacity:.55;cursor:default;filter:grayscale(.6);}
 .sr-card.locked .sr-thumb{background:rgba(255,255,255,.04);}
+
+/* clip messages (clip.card) over the held final frame, and the emphasised closing line on an arc finale (ending.screen.emphasis) */
+.sr-card{z-index:3;background:linear-gradient(to top,rgba(3,8,14,.88),rgba(3,8,14,.62) 55%,rgba(3,8,14,.34));justify-content:center;padding:clamp(18px,5vmin,40px) 22px 64px}
+.sr-card .msg{max-width:34em;display:flex;flex-direction:column;gap:clamp(12px,3vmin,24px)}
+.sr-card .msg p{margin:0;font-style:italic;font-size:clamp(.95rem,3.4vmin,1.6rem);line-height:1.6;letter-spacing:.02em;color:#f1e9d4;text-shadow:0 2px 14px #000}
+.sr-card .msg p:last-child{color:var(--gold2)}
+.sr-arc .em{margin:clamp(2px,1vmin,8px) 0 clamp(6px,1.6vmin,14px);padding:clamp(10px,2.4vmin,18px) 6px;max-width:100%;font-size:clamp(1.05rem,3.6vmin,1.6rem);font-weight:600;line-height:1.5;letter-spacing:.05em;color:var(--gold2);text-shadow:0 0 18px rgba(217,184,105,.55),0 2px 8px #000;border-top:1px solid rgba(217,184,105,.5);border-bottom:1px solid rgba(217,184,105,.5)}
+.sr-cliplist li.bonus span:first-of-type{color:var(--gold2)}
