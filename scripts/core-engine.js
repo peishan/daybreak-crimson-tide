@@ -1737,7 +1737,7 @@ function questFoundAtLine(q){
 function questBoardHTML() {
   refreshQuests();
   if (!game.activeQuests.length) return '<p style="font-size:0.85rem;opacity:0.7;">No contracts posted right now — check back after your next voyage.</p>';
-  return `<div class="chapter-grid">${game.activeQuests.map(q => `<article class="quest-item"><div style="display:flex;gap:10px;align-items:center;"><div style="font-size:1.4rem;">${q.icon}</div><div><strong>${q.name}</strong><br><span style="font-size:0.8rem;opacity:0.8;">${q.desc}</span>${questFoundAtLine(q)}<br><b style="font-size:0.8rem;">${q.c}/${q.need} · ${q.rw.xp} XP + ${q.rw.gold}g${q.rw.rep ? ' + ' + q.rw.rep + ' rep' : ''}</b></div></div></article>`).join('')}</div>`;
+  return `<div class="chapter-grid">${game.activeQuests.map(q => `<article class="quest-item"><div style="display:flex;gap:10px;align-items:center;"><div style="font-size:1.4rem;">${q.icon}</div><div><strong>${q.name}</strong><br><span style="font-size:0.8rem;opacity:0.8;">${q.desc}</span>${questFoundAtLine(q)}<br><b style="font-size:0.8rem;">${q.rewardText ? q.rewardText : q.c + '/' + q.need + ' · ' + q.rw.xp + ' XP + ' + q.rw.gold + 'g' + (q.rw.rep ? ' + ' + q.rw.rep + ' rep' : '')}</b>${typeof window.questItemExtra === 'function' ? window.questItemExtra(q) : ''}</div></div></article>`).join('')}</div>`;
 }
 function potionShopHTML(filterFn) {
   const items = POTION_CATALOG.filter(filterFn);
