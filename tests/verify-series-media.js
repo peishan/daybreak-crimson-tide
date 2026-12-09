@@ -10,22 +10,25 @@ for (const ep of reg.episodes) {
   if (want && ep.number !== want) continue;
   const dir = 'ep' + String(ep.number).padStart(3, '0');
   let found = 0, total = 0, est = 0; const lines = [];
+  let mainOk = 0, mainN = 0;
   ep.clips.forEach((c, i) => {
     let f = path.join(root, 'series/media', dir, String(i + 1).padStart(3, '0') + '.mp4');
+    if (c.bonus && c.src) f = path.join(root, 'series/media', c.src);   // bonus clips have their own file names (ep030/bonus001.mp4)
+    if (!c.bonus) mainN++;
     if (!fs.existsSync(f)) { const f2 = path.join(root, 'series/media', dir, String(i + 1).padStart(2, '0') + '.mp4'); if (fs.existsSync(f2)) f = f2; }   // older two-digit name
-    est += c.estimate || 0;
-    if (!fs.existsSync(f)) { lines.push('  ' + c.id + '  MISSING  ' + c.title); return; }
+    if (!c.bonus) est += c.estimate || 0;
+    if (!fs.existsSync(f)) { lines.push('  ' + c.id + '  MISSING' + (c.bonus ? ' (optional bonus)' : '') + '  ' + c.title); return; }
     if (!hasProbe) { found++; lines.push('  ' + c.id + '  present (ffprobe not installed: not checked)  ' + c.title); return; }
     try {
       const j = JSON.parse(cp.execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration:stream=codec_type', '-of', 'json', f], { encoding: 'utf8' }));
       const dur = Number(j.format.duration), audio = (j.streams || []).some(s => s.codec_type === 'audio'), video = (j.streams || []).some(s => s.codec_type === 'video');
       if (!(dur > 0) || !video) { bad++; lines.push('  ' + c.id + '  NOT PLAYABLE  ' + c.title); return; }
-      found++; total += dur;
+      found++; if (!c.bonus) { total += dur; mainOk++; }
       const off = c.estimate && Math.abs(dur - c.estimate) > 0.75 ? '  <-- expected about ' + c.estimate + ' s' : '';
       lines.push('  ' + c.id + '  ' + dur.toFixed(2) + ' s' + (audio ? '' : '  (no audio track)') + off + '  ' + c.title);
     } catch (e) { bad++; lines.push('  ' + c.id + '  NOT PLAYABLE  ' + c.title); }
   });
-  console.log('Episode ' + String(ep.number).padStart(3, '0') + ' · ' + ep.title + ': ' + found + ' of ' + ep.clips.length + ' files found' + (found ? ', runtime ' + total.toFixed(2) + ' s' : '') + ((ep.expectedRuntime || est) ? ' (expected about ' + Number(ep.expectedRuntime || est).toFixed(2) + ' s)' : ''));
+  console.log('Episode ' + String(ep.number).padStart(3, '0') + ' · ' + ep.title + ': ' + found + ' of ' + ep.clips.length + ' files found' + (ep.clips.some(c => c.bonus) ? ' (main ' + mainOk + ' of ' + mainN + ')' : '') + (found ? ', main runtime ' + total.toFixed(2) + ' s' : '') + ((ep.expectedRuntime || est) ? ' (expected about ' + Number(ep.expectedRuntime || est).toFixed(2) + ' s)' : ''));
   lines.forEach(l => console.log(l));
 }
 process.exit(bad ? 1 : 0);

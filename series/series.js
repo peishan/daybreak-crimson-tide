@@ -259,6 +259,7 @@
       '<div class="sr-over sr-play" id="srPlayOver"><button type="button" aria-label="Play">▶</button></div>' +
       '<div class="sr-over sr-open' + (ep.opening && ep.opening.lines && ep.opening.lines.length ? ' has-theme' : '') + '" id="srOpen"><div class="kick">' + esc(config.seriesTitle) + '</div>' + (arcLine(ep) ? '<div class="arcl">' + esc(arcLine(ep)) + '</div>' : '') + '<div class="num">EPISODE ' + pad3(ep.number) + '</div><div class="ttl">' + esc(ep.title) + '</div>' + (ep.opening && ep.opening.lines && ep.opening.lines.length ? '<div class="theme">' + ep.opening.lines.map(function(l){ return '<span>' + esc(l) + '</span>'; }).join('') + '</div>' : '') + '<div class="skip">tap to skip</div></div>' +
       '<div class="sr-over sr-end" id="srEnd">' + (ep.ending && ep.ending.heading ? '<div class="hd">' + esc(ep.ending.heading) + '</div>' : '') + '<div class="tag">' + esc((ep.ending && ep.ending.tagline) || config.tagline) + '</div></div>' +
+      '<div class="sr-over sr-card" id="srCard"></div>' +
       '<div class="sr-fade"></div>' +
       '<div class="sr-over sr-endpanel" id="srEndPanel"></div>' +
       '<div class="sr-over sr-resume" id="srResume"></div>' +
@@ -269,7 +270,7 @@
       '<button id="srFs" type="button" aria-label="Fullscreen">⛶</button></div></div>';
     const $ = function(id){ return stage.querySelector('#' + id); };
     const vids = stage.querySelectorAll('video');
-    const el = { miss: $('srMiss'), playOver: $('srPlayOver'), open: $('srOpen'), end: $('srEnd'), endPanel: $('srEndPanel'), resume: $('srResume'), seek: $('srSeek'), time: $('srTime'), name: $('srName'), pp: $('srPP'), vol: $('srVol'), mute: $('srMute'), introL: $('srIntroL'), introR: $('srIntroR'), fs: $('srFs'), ticks: $('srTicks') };
+    const el = { miss: $('srMiss'), playOver: $('srPlayOver'), open: $('srOpen'), end: $('srEnd'), card: $('srCard'), endPanel: $('srEndPanel'), resume: $('srResume'), seek: $('srSeek'), time: $('srTime'), name: $('srName'), pp: $('srPP'), vol: $('srVol'), mute: $('srMute'), introL: $('srIntroL'), introR: $('srIntroR'), fs: $('srFs'), ticks: $('srTicks') };
     slots = [{ v: vids[0], idx: -1, ready: false, err: false, missing: false }, { v: vids[1], idx: -1, ready: false, err: false, missing: false }];
 
     // durations
@@ -285,11 +286,14 @@
     function globalTime(){ return (offsets[cur] || 0) + curTime(); }
     function locate(t){ t = Math.max(0, Math.min(total - 0.05, t)); let i = 0; while (i < n - 1 && t >= offsets[i + 1]) i++; return { idx: i, off: t - offsets[i] }; }
 
+    // Bonus clips (clip.bonus) are optional epilogue footage after the main clips: they are never needed for the episode to count as complete.
+    function mainCount(){ let m = 0; clips.forEach(function(c){ if (!c.bonus) m++; }); return m; }
+    function clipLabel(i){ const c = clips[i]; if (c && c.bonus) { let b = 0; for (let j = 0; j <= i; j++) if (clips[j].bonus) b++; return 'Bonus ' + b; } return String(i + 1).padStart(2, '0'); }
     // clip list
     function drawList(){
       listEl.innerHTML = clips.map(function(c, i){
         const done = state === 'ended' || i < cur;
-        return '<li data-i="' + i + '" class="' + (i === cur ? 'cur ' : '') + (done ? 'done ' : '') + (isMissing(c) ? 'miss' : '') + '"><span class="dot"></span><span>' + String(i + 1).padStart(2, '0') + ' · ' + esc(c.title || 'Clip ' + (i + 1)) + '</span><small>' + (isMissing(c) ? 'not uploaded' : (knownDuration(c) || probed[clipDurKey(c)] ? fmt(dur(i)) : '')) + '</small></li>';
+        return '<li data-i="' + i + '" class="' + (i === cur ? 'cur ' : '') + (done ? 'done ' : '') + (c.bonus ? 'bonus ' : '') + (isMissing(c) ? 'miss' : '') + '"><span class="dot"></span><span>' + clipLabel(i) + ' · ' + esc(c.title || 'Clip ' + (i + 1)) + '</span><small>' + (isMissing(c) ? 'not uploaded' : (knownDuration(c) || probed[clipDurKey(c)] ? fmt(dur(i)) : '')) + '</small></li>';
       }).join('');
     }
     listEl.onclick = function(e){ const li = e.target.closest('li'); if (!li) return; jumpTo(Number(li.dataset.i), 0); };
@@ -327,7 +331,7 @@
       });
       v.addEventListener('waiting', function(){ if (k === active && playing) stage.classList.add('buffering'); });
       v.addEventListener('playing', function(){ if (k === active) { reveal(k); stage.classList.remove('buffering'); } });
-      v.addEventListener('ended', function(){ if (k === active) next(); });
+      v.addEventListener('ended', function(){ if (k === active) clipEnded(); });
       v.addEventListener('timeupdate', function(){ if (k === active) tick(); });
     }
     slots.forEach(wire);
@@ -361,7 +365,7 @@
 
     // playback
     function startClip(idx, off, autoplay){
-      hideOver(el.miss); virtual = null;
+      hideOver(el.miss); virtual = null; endCard();
       if (allMissing()) { cur = idx; showNoFiles(); playing = false; setPlayUi(); return; }
       if (skipClip(idx)) { const j = nextAvail(idx); if (j < 0) { cur = n - 1; finish(); return; } idx = j; off = 0; }
       cur = idx;
@@ -390,7 +394,7 @@
       preloadNext();
       tick();
     }
-    function showMissing(idx){ const c = clips[idx]; el.miss.innerHTML = '<b>Clip ' + String(idx + 1).padStart(2, '0') + ' · ' + esc(c.title || '') + '</b><span>' + (c && c.src ? 'This clip is not available yet.' : 'No file is set for this clip.') + '</span>'; showOver(el.miss); }
+    function showMissing(idx){ const c = clips[idx]; el.miss.innerHTML = '<b>' + (c.bonus ? clipLabel(idx) : 'Clip ' + String(idx + 1).padStart(2, '0')) + ' · ' + esc(c.title || '') + '</b><span>' + (c && c.src ? 'This clip is not available yet.' : 'No file is set for this clip.') + '</span>'; showOver(el.miss); }
     function showNoFiles(){ el.miss.innerHTML = (arcLine(ep) ? '<small class="arcl">' + esc(arcLine(ep)) + '</small>' : '') + '<b>Episode ' + pad3(ep.number) + ' · ' + esc(ep.title) + '</b><span>' + (n ? 'This episode is not available yet.' : ((ep.status && ep.status.production) === 'planned' ? 'Coming soon.' : 'In production. Coming soon.')) + '</span>'; slots.forEach(function(x){ x.v.classList.remove('on'); }); showOver(el.miss); stage.classList.remove('buffering'); }
     function onClipFailed(){
       clips[cur]._failed = true; recompute(); drawList(); stage.classList.remove('buffering');
@@ -398,26 +402,45 @@
       if (allMissing()) { showNoFiles(); playing = false; setPlayUi(); return; }
       slots[active].v.classList.remove('on'); next();
     }
-    function next(){ if (cur + 1 >= n) finish(); else startClip(cur + 1, 0, true); }
+    // A clip may carry a message (clip.card: stanzas and seconds) that fades in over its held final frame and then fades out before the next clip. It runs on the
+    // heartbeat, so pausing holds it; Next skips it. Only a clip that really played gets its message: a missing or failed clip shows nothing.
+    let card = null, lastCardTick = 0;
+    function cardHtml(cd){ return (cd.stanzas || []).map(function(st){ return '<p>' + st.map(esc).join('<br>') + '</p>'; }).join(''); }
+    function clipEnded(){
+      const c = clips[cur], s = slots[active];
+      if (c && c.card && c.card.stanzas && c.card.stanzas.length && !isMissing(c) && !s.missing && !s.err && state === 'playing') {
+        el.card.innerHTML = '<div class="msg">' + cardHtml(c.card) + '</div>';
+        showOver(el.card); card = { left: (Number(c.card.seconds) || 7) * 1000, fading: false }; lastCardTick = performance.now();
+      } else next();
+    }
+    function endCard(){ if (!card) return; card = null; hideOver(el.card); }
+    function cardTick(now){
+      const dt = now - lastCardTick; lastCardTick = now;
+      if (!card || !playing || card.fading) return;
+      card.left -= dt;
+      if (card.left <= 0) { card.fading = true; hideOver(el.card); setTimeout(function(){ if (destroyed || !card) return; card = null; next(); }, 1000); }
+    }
+    function next(){ endCard(); if (cur + 1 >= n) finish(); else startClip(cur + 1, 0, true); }
     function prev(){ const j = prevAvail(cur - 1); if (curTime() > 3 || j < 0) startClip(cur, 0, playing); else startClip(j, 0, playing); }
     function jumpTo(i, off){ if (state !== 'playing' && state !== 'paused') { beginPlayback({ idx: i, off: off, skipOpening: true }); return; } state = 'playing'; startClip(i, off, true); }
-    function seekTo(t){ const l = locate(t); if (l.idx === cur && !slots[active].missing && slots[active].idx === cur) { try { slots[active].v.currentTime = l.off; } catch (e) {} if (virtual) virtual.off = l.off; tick(); } else startClip(l.idx, l.off, playing); }
+    function seekTo(t){ const l = locate(t); const hadCard = !!card; endCard(); if (l.idx === cur && !slots[active].missing && slots[active].idx === cur) { try { slots[active].v.currentTime = l.off; if (hadCard && playing) { const pr = slots[active].v.play(); if (pr && pr.catch) pr.catch(function(){}); } } catch (e) {} if (virtual) virtual.off = l.off; tick(); } else startClip(l.idx, l.off, playing); }
     function togglePlay(){
       if (state === 'idle') { beginPlayback({}); return; }
       if (state === 'ended') return;
       if (state === 'opening') { if (skipOpening) skipOpening(); return; }
       const s = slots[active];
       if (playing) { playing = false; if (!s.missing) s.v.pause(); state = 'paused'; save(true); }
-      else { playing = true; state = 'playing'; if (virtual) virtual.last = performance.now(); else { const p = s.v.play(); if (p && p.catch) p.catch(function(){}); } }
+      else { playing = true; state = 'playing'; if (virtual) virtual.last = performance.now(); else if (card) lastCardTick = performance.now(); else { const p = s.v.play(); if (p && p.catch) p.catch(function(){}); } }
       setPlayUi(); wake();
     }
     function setPlayUi(){ el.pp.textContent = playing ? '⏸' : '▶'; if (playing || state !== 'paused') hideOver(el.playOver); if (audioOn !== !!playing) { audioOn = !!playing; audioSignal(audioOn); } }
-    function updateName(){ el.name.textContent = String(cur + 1) + '/' + n + ' · ' + (clips[cur] && clips[cur].title || ''); }
+    function updateName(){ el.name.textContent = (clips[cur] && clips[cur].bonus ? clipLabel(cur) : String(cur + 1) + '/' + mainCount()) + ' · ' + (clips[cur] && clips[cur].title || ''); }
 
     // the single heartbeat: UI, missing-clip timing, preloading, progress saving
     function tick(){
       if (destroyed) return;
       const now = performance.now();
+      cardTick(now);
       if (virtual) {
         if (playing) virtual.off += (now - virtual.last) / 1000;
         virtual.last = now;
@@ -476,7 +499,7 @@
         (sc.next ? '<div class="nx">' + (sc.nextLabel ? '<small>' + esc(sc.nextLabel) + '</small>' : '') + esc(sc.next) + (sc.nextSub ? sc.nextSub.map(function(l){ return '<span class="ns">' + esc(l) + '</span>'; }).join('') : '') + (sc.nextQuote ? '<em class="nq">' + esc(sc.nextQuote) + '</em>' : '') + '</div>' : '');
       const closing = (sc.closing || []).length ? '<p class="cl">' + sc.closing.map(esc).join('<br>') + '</p>' : '';
       return '<div class="sr-arc">' + compass + (sc.kicker ? '<div class="kk">' + esc(sc.kicker) + '</div>' : '') + (sc.title ? '<h2 class="tt">' + esc(sc.title) + '</h2>' : '') +
-        (sc.subtitle ? '<div class="sb">' + esc(sc.subtitle) + '</div>' : '') + (sc.title || sc.subtitle || sc.kicker ? div : '') + stanzas + div + closing + tail + '<div class="row" id="srArcRow"></div></div>';
+        (sc.subtitle ? '<div class="sb">' + esc(sc.subtitle) + '</div>' : '') + (sc.title || sc.subtitle || sc.kicker ? div : '') + stanzas + (sc.emphasis ? '<p class="em">' + sc.emphasis.map(esc).join('<br>') + '</p>' : '') + div + closing + tail + '<div class="row" id="srArcRow"></div></div>';
     }
     function finish(){
       state = 'ended'; playing = false; virtual = null; setPlayUi(); stage.classList.remove('buffering');
@@ -495,6 +518,7 @@
     function allClipsReal(cb){
       let pending = 0, ok = true;
       clips.forEach(function(c){
+        if (c.bonus) return;                                           // optional epilogue footage never decides whether the episode is complete
         if (isMissing(c)) { ok = false; return; }
         if (probed[clipDurKey(c)]) return;
         pending++;
@@ -608,7 +632,7 @@
       void p;
     };
     this.destroy = function(){
-      destroyed = true; audioSignal(false); clearInterval(heartbeat); window.removeEventListener('pagehide', onHide); document.removeEventListener('visibilitychange', onVis); clearTimeout(idleTimer); clearTimeout(openingTimer); save(true);
+      destroyed = true; audioSignal(false); clearInterval(heartbeat); window.removeEventListener('pagehide', onHide); document.removeEventListener('visibilitychange', onVis); clearTimeout(idleTimer); clearTimeout(openingTimer); card = null; save(true);
       slots.forEach(function(s){ try { s.v.pause(); s.v.removeAttribute('src'); s.v.load(); } catch (e) {} });
       if (document.fullscreenElement) { try { document.exitFullscreen(); } catch (e) {} }
       try { if (lock) lock.release(); } catch (e) {}
