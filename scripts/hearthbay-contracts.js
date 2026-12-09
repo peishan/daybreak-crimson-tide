@@ -25,7 +25,7 @@
     path:    { standing: 15, items: { ship_repair: 1, health_potion: 1 } }
   };
   const STORM = { limit: 6, boat: 100, strike: 0.7, safe: 50, mend: 40, mendMax: 5, hp: 14000, dmg: 34 };   // the boat loses `strike` a hit (more with crew down, less under a ward); healing the crew mends her
-  const PATH = { hp: 1400, dmg: 52 };
+  const PATH = { hp: 1800, dmg: 52 };
   const DEFS = {
     lantern: { icon: '🏮', name: 'Keep the Lantern Lit', desc: 'Marit’s rota has a gap this week. Aisyah will lead a check of the beacon on the cliff and a restock of the refuge store. A short walk, no fighting, and nobody is rushed.' },
     storm:   { icon: '⛈️', name: 'Storm Watch', desc: 'A fishing boat is still out in a rising blow. See her in past the rocks. Wards and healing keep her safe, and nobody has to cast anything in particular.' },
@@ -268,6 +268,9 @@
     } catch (er) { console.error('hearthbay render', er); }
     return r;
   };
+
+  // for tests/balance-sim.js: the stormback fight as the simulator runs the others (the storm watch is a round-limited boat objective and is checked in tests/check-hearthbay.js)
+  window.hearthbaySimFights = function(){ return [{ kind: 'group', key: 'hb_path', label: '🔥 Hearthbay · Clear the Refuge Path', arc: 33, enemies: [{ name: 'A Young Stormback', icon: '⚡', hp: PATH.hp, dmg: PATH.dmg, xp: 0, gold: 0, desc: 'sim' }] }]; };
 
   window.HEARTHBAY_CONTRACTS = { CREW: CREW, REWARD: REWARD, STORM: STORM, PATH: PATH, isHb: isHb, make: make };
 })();

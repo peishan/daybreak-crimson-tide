@@ -29,7 +29,7 @@ const BASE_LEVEL = 600, LEVELS_PER_ARC = 6;
     window.__simGear = 0; const og = window.gearBonuses;
     window.gearBonuses = function (id) { const o = og.apply(this, arguments), g = window.__simGear || 0; if (g) { const L = level(); o.atk += Math.round(L * g); o.magic += Math.round(L * g); o.hp += Math.round(L * g * 1.2); o.defense += Math.round(L * g * 0.3); } return o; };
   });
-  const fights = await page.evaluate(() => [].concat(window.chSimFights ? window.chSimFights() : [], window.ggSimBosses ? window.ggSimBosses() : [], window.raidSimFights ? window.raidSimFights() : [], window.musterSimBosses ? window.musterSimBosses() : [])
+  const fights = await page.evaluate(() => [].concat(window.chSimFights ? window.chSimFights() : [], window.ggSimBosses ? window.ggSimBosses() : [], window.raidSimFights ? window.raidSimFights() : [], window.musterSimBosses ? window.musterSimBosses() : [], window.hearthbaySimFights ? window.hearthbaySimFights() : [])
     .map(f => ({ kind: f.kind, key: f.key, label: String(f.label || '').replace(/^\S+\s/, ''), arc: f.arc, level: f.level, checkpoints: f.checkpoints, enemies: f.enemies })));
   const todo = fights.filter(f => !FILTER || ('arc' + f.arc + ' ' + f.kind + ' ' + f.key + ' ' + f.label).toLowerCase().includes(FILTER));
   console.log('fights: ' + todo.length + ' of ' + fights.length + ', presets: ' + PRESETS.join('/') + ', trials: ' + TRIALS);
@@ -85,7 +85,7 @@ const BASE_LEVEL = 600, LEVELS_PER_ARC = 6;
   rows.forEach(r => { md += '| ' + r.f.label.replace(/\|/g, '/') + ' (' + r.f.kind + ' ' + r.f.key + ') | ' + (r.f.arc || '?') + ' | ' + r.L + ' | ' + PRESETS.map(p => pct(r.res[p].win) + ' / ' + r.res[p].rounds.toFixed(1) + ' / ' + pct(r.res[p].hp)).join(' | ') + ' | ' + flag(r) + ' |\n'; });
   const sum = { hard: rows.filter(r => /hard/i.test(flag(r))).length, trivial: rows.filter(r => flag(r) === 'easy').length };
   md += '\n' + rows.length + ' fights: ' + sum.hard + ' flagged hard, ' + sum.trivial + ' flagged easy (won in about 3 rounds or fewer with plenty of health left).\n';
-  fs.writeFileSync(path.join(__dirname, 'balance-report.md'), md);
+  if (FILTER && !process.env.WRITE) console.log('(filtered run: tests/balance-report.md left as it is; set WRITE=1 to overwrite)'); else fs.writeFileSync(path.join(__dirname, 'balance-report.md'), md);
   console.log(md.split('\n').slice(4).join('\n'));
   if (errs.length) console.log('page errors: ' + errs.slice(0, 3).join(' | '));
   await browser.close();
