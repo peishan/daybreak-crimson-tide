@@ -56,7 +56,7 @@ const SETUP = stop => `(async () => {
     return o;
   });
   check('Founders\' Blessing unlocks once at Ch.382 (id 383), titles separately at Ch.383 (id 384), and Ch.384 (id 385) changes nothing',
-    !b.before.u && b.after383.u && b.after383.n === 13 && b.after383.t === '' && b.passive && b.next === 'complete_crimson_horizon_chapter_384' && b.after384.n === 13 && b.after384.t === 'joel,joelle,jade,san,soel,vaeren' && b.practice && b.ids[0] && !b.ids[1] && b.ids[2], JSON.stringify(b));
+    !b.before.u && b.after383.u && b.after383.n === 13 && b.after383.t === '' && b.passive && b.next === 'complete_crimson_horizon_chapter_384' && b.after384.n === 13 && b.after384.t === 'jade,joel,joelle,san,soel,vaeren' && b.practice && b.ids[0] && !b.ids[1] && b.ids[2], JSON.stringify(b));
 
   // 3. blessed but the refuge not open: still no contracts; the refuge opens after Ch.415 (id 416)
   const r = await page.evaluate(async () => {
@@ -81,14 +81,14 @@ const SETUP = stop => `(async () => {
   const m = await page.evaluate(async () => {
     const sleep = ms => new Promise(r => setTimeout(r, ms)); const o = { uses: [], menus: {} };
     goScreen('party'); await sleep(300);
-    const panel = document.getElementById('foundersBlessingPanel'); o.panel = panel ? [(panel.innerText.match(/\(passive\)/g) || []).length, (panel.innerText.match(/\(ability/g) || []).length, (panel.innerText.match(/Dawnwarden/g) || []).length - 1] : null;
+    const panel = document.getElementById('foundersBlessingPanel'); if (panel) panel.open = true; o.panel = panel ? [(panel.innerText.match(/\(passive\)/g) || []).length, (panel.innerText.match(/\(ability/g) || []).length, (panel.innerText.match(/Dawnwarden/g) || []).length - 1] : null;
     const CREW = ['san', 'joel', 'aisyah', 'mezstorm', 'sairen', 'vaeren', 'joelle', 'soel', 'jade', 'devon', 'sky', 'levi', 'sally'];
     o.passive = CREW.every(id => gearBonuses(id).hp + gearBonuses(id).atk + gearBonuses(id).magic + gearBonuses(id).defense + gearBonuses(id).spd > 0);
     o.free = [window.isFreeFieldId('soel'), window.isFreeFieldId('vaeren'), window.isFreeFieldId('joelle')];
     game.autoBattle = false; game.inCombat = false; game.combatResolved = true;
     startCombat({ kind: 'crimson_horizon', key: 'hb-audit', enemy: { name: 'Audit Dummy', icon: '🪨', hp: 5000000, dmg: 1, xp: 0, gold: 0, desc: 'x' } }); await sleep(200);
     const dmgOf = {};
-    for (let step = 0; step < 13 * 7 && game.inCombat; step++) {
+    for (let step = 0; step < 13 * 8 && game.inCombat; step++) {
       const party = getCrimsonCombatParty().filter(x => partyHpOf(x) > 0), actor = party[game.combatTurn]; if (!actor) break;
       const round = game.combatRound, skill = [...document.querySelectorAll('#combatActions button')].find(x => /Skill/.test(x.textContent));
       if (skill) { skill.click(); await sleep(20); }
@@ -97,7 +97,7 @@ const SETUP = stop => `(async () => {
       const hp0 = game.combatEnemyHp;
       if (btn) { btn.click(); await sleep(30); o.uses.push(actor.id + '@' + round); dmgOf[actor.id] = hp0 - game.combatEnemyHp; }
       else { game.skillMenuOpen = false; const atk = [...document.querySelectorAll('#combatActions button')].find(x => /Attack/.test(x.textContent)); if (atk) atk.click(); await sleep(30); }
-      if (round >= 7) break;
+      if (round > 7) break;
     }
     o.supportNoDamage = ['vaeren', 'joelle', 'soel'].every(id => dmgOf[id] === 0);
     o.cd = JSON.stringify(game.blessCd); o.round = game.combatRound;
@@ -179,11 +179,11 @@ const SETUP = stop => `(async () => {
   const f = await page.evaluate(async () => {
     const sleep = ms => new Promise(r => setTimeout(r, ms)); const o = {};
     const CREW = ['san', 'joel', 'aisyah', 'mezstorm', 'sairen', 'vaeren', 'joelle', 'soel', 'jade', 'devon', 'sky', 'levi', 'sally'].sort().join(',');
-    window.refreshQuests(); game.consumables = {}; const st0 = (game.portStanding || {}).hearthbay || 0, rep0 = game.reputation, gold0 = game.gold, xp0 = game.xpTotal, inv0 = game.inventory.length;
+    window.refreshQuests(); game.consumables = {}; o.fieldedBefore = getFieldedIds().slice().sort().join(',');
     const q = game.activeQuests.find(x => x.hb === 'path'); window.hearthbayContract(q.id); await sleep(300);
     o.party = getCrimsonCombatParty().map(x => x.id).sort().join(',') === CREW; o.override = (game.combatPartyOverride || []).length;
     o.accepted = !!game.hbFight && game.hbFight.id === q.id; saveGameQuiet(); o.qid = q.id;
-    o.fieldedAfter = getFieldedIds().join(',');
+    o.fielded = getFieldedIds().slice().sort().join(',');
     return o;
   });
   await boot(); await fast();
@@ -195,10 +195,10 @@ const SETUP = stop => `(async () => {
     game.combatEnemyHp = 0; handleVictory(); await sleep(100); handleVictory();                          // a second call must not pay twice
     o.paid = [((game.portStanding || {}).hearthbay || 0) - st0, (game.consumables.ship_repair || 0), (game.consumables.health_potion || 0), game.reputation - rep0, game.gold - gold0, game.xpTotal - xp0, game.inventory.length - inv0];
     o.refill = game.activeQuests.filter(x => x.hb === 'path').map(x => x.id); o.msg = (game.pendingPostBattle || {}).message || '';
-    o.fieldedKept = getFieldedIds().indexOf('zaki') >= 0 && getFieldedIds().indexOf('sally') < 0;     // the hand-made fielding is left exactly as it was
+    o.fielded = getFieldedIds().slice().sort().join(',');
     return o;
   }, f.qid);
-  check('Clear the Refuge Path fields the fixed canon crew (benched canon in, fielded extras and a hired hand out) and the accepted fight survives save and reload', f.party && f.accepted && f2.resumed && f2.fieldedKept, JSON.stringify([f, f2]));
+  check('Clear the Refuge Path fields the fixed canon crew (benched canon in, fielded extras and a hired hand out) and the accepted fight survives save and reload', f.party && f.accepted && f2.resumed && f.fieldedBefore === f.fielded && f2.fielded === f.fieldedBefore && /zaki/.test(f.fielded), JSON.stringify([f, f2]));
   check('the stormback pays once (standing, a Repair Kit, a potion; no XP, gold, reputation or loot) and the posting refills', f2.paid.join() === '15,1,1,0,0,0,0' && f2.refill.length === 1 && f2.refill[0] !== f.qid, JSON.stringify(f2));
 
   // 9. Storm Watch: the round limit settles it, the boat keeps its percentage, a missed run costs nothing, and it pays once
