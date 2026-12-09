@@ -27,6 +27,7 @@ jobs:
           node tests/check-assets.js
           node tests/check-scripts.js
           node tests/check-series.js
+          node tests/check-storyboards.js
 
       - name: Install Playwright
         run: |

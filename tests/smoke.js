@@ -755,6 +755,43 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('timed reminders: water every 2 hours, quiet hours, the log-in nudge, guild and boss events behind the guild gate, and the calendar file', !trm.ERROR && Object.keys(trm).length >= 15 && Object.keys(trm).every(k => trm[k] === true), JSON.stringify(trm));
 
+  // 3a34. Storyboards: Chapters 1 to 198 keep their comics, Chapter 199 onward shows an optional Storyboard only when one is published, unlocked and its file loads
+  const sbx = await page.evaluate(async () => {
+    const o = {}; const sleep = ms => new Promise(r => setTimeout(r, ms));
+    const keep = { prog: game.comicProgressCrimsonHorizon, loc: game.location, arc: game.arc42Complete, sb: JSON.stringify(window.STORYBOARDS), c: game.crimsonHorizonChecked };
+    try {
+      game.arc42Complete = true;
+      const prog = {}; window.CRIMSON_HORIZON_CHAPTERS.forEach(c => { if (c.id <= 210) prog[c.id] = true; }); game.comicProgressCrimsonHorizon = prog;
+      const cv = document.createElement('canvas'); cv.width = 400; cv.height = 600; cv.getContext('2d').fillRect(0, 0, 400, 600); const url = cv.toDataURL('image/png');
+      const arcSec = n => { const d = [...document.querySelectorAll('#storyContent details.sc-sub')].find(x => x.querySelector('summary').textContent.includes(n)); if (d) d.open = true; return d; };
+      const view = async () => { goScreen('story'); await sleep(900); const a18 = arcSec('Arc XVIII'), a19 = arcSec('Arc XIX'); return { a18, a19 }; };
+      const sbBtns = a => [...a.querySelectorAll('button')].filter(x => /Storyboard|Snowbound|House Above/.test(x.textContent) && !x.hidden && x.offsetParent !== null);
+      // planned: no button, no comic button for 199 onward; the comics up to 198 are untouched
+      let v = await view();
+      o.comicEra = !!v.a18.querySelector('.sc-readarc') && v.a18.querySelectorAll('.sc-readbtn').length === 14;
+      o.plannedQuiet = v.a19.querySelectorAll('.sc-storyboards').length === 0 && sbBtns(v.a19).length === 0 && ![...v.a19.querySelectorAll('button')].some(b => /Read comic/.test(b.textContent));
+      // published with a real picture: chapters 205 and 206 get the button, 204 and 207 do not; the second one is published with no file, so it stays hidden
+      STORYBOARDS[0].status = 'published'; STORYBOARDS[0].image = url; STORYBOARDS[1].status = 'published'; STORYBOARDS[1].image = 'assets/storyboards/arc19/not-there.webp';
+      v = await view(); await sleep(500);
+      const arts = [...v.a19.querySelectorAll('article.quest-item')], withBtn = arts.filter(a => [...a.querySelectorAll('button')].some(b => /^🖼️ Storyboard$/.test(b.textContent) && !b.hidden)).map(a => /^(\d+) ·/.exec(a.querySelector('strong').textContent)[1]);
+      o.chapters = withBtn.join(',') === '205,206';
+      o.noBroken = sbBtns(v.a19).every(b => !/House Above/.test(b.textContent)) && !document.querySelector('#storyContent img[src*="storyboards"]');
+      // locked until every covered chapter is read
+      delete prog[207]; v = await view(); await sleep(500); o.locked = sbBtns(v.a19).length === 0; prog[207] = true;
+      v = await view(); await sleep(500);
+      const before = JSON.stringify([game.comicProgressCrimsonHorizon, window.crimsonHorizonObjectiveState(), game.xpTotal]);
+      sbBtns(v.a19)[0].click(); await sleep(600);
+      const ov = document.getElementById('comicImageOverlay'), img = document.getElementById('comicImageOverlayImg'), r = img.getBoundingClientRect();
+      o.viewer = ov.style.display !== 'none' && /Storyboard — The Snowbound Rescue/.test(ov.innerText) && Math.abs(r.width / r.height - 400 / 600) < 0.02 && r.bottom <= innerHeight;
+      [...ov.querySelectorAll('button')].find(b => /Close/.test(b.textContent)).click(); await sleep(200);
+      o.closed = ov.style.display === 'none' && before === JSON.stringify([game.comicProgressCrimsonHorizon, window.crimsonHorizonObjectiveState(), game.xpTotal]);
+    } catch (e) { o.ERROR = e.message; }
+    try { const o2 = JSON.parse(keep.sb); window.STORYBOARDS.forEach((x, i) => Object.assign(x, o2[i])); } catch (e) {}
+    game.comicProgressCrimsonHorizon = keep.prog; game.location = keep.loc; game.arc42Complete = keep.arc;
+    return o;
+  });
+  check('storyboards: comics up to 198 unchanged, a planned or missing one never shows, a published one opens in the viewer and closes without touching progress', !sbx.ERROR && sbx.comicEra && sbx.plannedQuiet && sbx.chapters && sbx.noBroken && sbx.locked && sbx.viewer && sbx.closed, JSON.stringify(sbx));
+
   // 3b. new comfort features: difficulty scaling, snapshots, the recap
   const feat = await page.evaluate(async () => {
     const o = {};

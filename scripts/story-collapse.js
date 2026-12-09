@@ -201,7 +201,11 @@
       sum.textContent = (meta[n] ? meta[n].kicker.replace('Crimson Horizon · ', '') + ' — ' + meta[n].title : 'Arc ' + n) + '  ·  ' + done + '/' + arr.length;
       det.appendChild(sum); parent.insertBefore(det, first); arr.forEach(function(a){ det.appendChild(a); });
       const data = arcData('ch' + n);
-      if (data && data.chapters.some(function(c){ return c.read; })) {
+      // Chapters 1 to 198 have full comics. From Chapter 199 (scripts/storyboards.js) a chapter shows an optional "Storyboard" instead, and only when one is published.
+      const chs = list.filter(function(c){ return String(c.arc) === String(n); });
+      const comicEra = typeof window.ctComicEra === 'function' ? chs.some(window.ctComicEra) : true;
+      if (!comicEra && typeof window.ctStoryboardUi === 'function') window.ctStoryboardUi(arr, chs, det, sum.nextSibling);
+      if (comicEra && data && data.chapters.some(function(c){ return c.read; })) {
         const rb = document.createElement('button'); rb.className = 'btn btn-small sc-readarc'; rb.textContent = '📖 Read comic'; rb.onclick = function(){ window.openComicReader('ch' + n); };
         det.insertBefore(rb, sum.nextSibling);
         const ch = data.chapters;

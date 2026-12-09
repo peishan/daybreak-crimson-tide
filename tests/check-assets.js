@@ -22,7 +22,7 @@ for (const f of files) {
 }
 console.log('checked ' + checked + ' asset references in ' + files.length + ' files');
 // Comic art for new chapters is supplied later by the author, so missing comic images are only counted, never a failure.
-const pendingArt = [...missing.keys()].filter(a => a.startsWith('assets/comics/'));
+const pendingArt = [...missing.keys()].filter(a => a.startsWith('assets/comics/') || a.startsWith('assets/storyboards/'));   // storyboards: tests/check-storyboards.js insists published ones exist
 pendingArt.forEach(a => missing.delete(a));
 console.log('comic art still to come: ' + pendingArt.length);
 if (missing.size) { console.log('MISSING (' + missing.size + '):'); missing.forEach((f, a) => console.log('  ' + a + '   <- ' + f)); }
