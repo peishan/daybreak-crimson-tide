@@ -21,11 +21,11 @@
   const KINDS = ['lantern', 'storm', 'path'];
   const REWARD = {
     lantern: { standing: 12, items: { ship_repair: 2 } },
-    storm:   { standing: 12, items: { health_potion: 2 }, bonus: { ship_repair: 1 } },    // the bonus is for a safe passage (the boat finishes with at least 60%)
+    storm:   { standing: 12, items: { health_potion: 2 }, bonus: { ship_repair: 1 } },    // the bonus is for a safe passage (the boat finishes with at least 50%)
     path:    { standing: 15, items: { ship_repair: 1, health_potion: 1 } }
   };
-  const STORM = { limit: 6, boat: 100, strike: 0.85, safe: 60, hp: 14000, dmg: 34 };       // the boat loses `strike` a hit, more with crew down, less under a ward
-  const PATH = { hp: 2200, dmg: 58 };
+  const STORM = { limit: 6, boat: 100, strike: 0.7, safe: 50, mend: 40, mendMax: 5, hp: 14000, dmg: 34 };   // the boat loses `strike` a hit (more with crew down, less under a ward); healing the crew mends her
+  const PATH = { hp: 1400, dmg: 52 };
   const DEFS = {
     lantern: { icon: '🏮', name: 'Keep the Lantern Lit', desc: 'Marit’s rota has a gap this week. Aisyah will lead a check of the beacon on the cliff and a restock of the refuge store. A short walk, no fighting, and nobody is rushed.' },
     storm:   { icon: '⛈️', name: 'Storm Watch', desc: 'A fishing boat is still out in a rising blow. See her in past the rocks. Wards and healing keep her safe, and nobody has to cast anything in particular.' },
@@ -238,6 +238,21 @@
     } catch (er) { console.error('hearthbay boat', er); }
     return r;
   };
+  // healing the crew mends the boat: any heal (a spell or a blessing) adds a little, in proportion to how much of the crew's health it restored
+  function crewHp(){ try { return getCrimsonCombatParty().reduce(function(a, m){ return a + Math.max(0, partyHpOf(m)); }, 0); } catch (e) { return 0; } }
+  function crewMax(){ try { return getCrimsonCombatParty().reduce(function(a, m){ return a + effectiveMaxHp(m); }, 0) || 1; } catch (e) { return 1; } }
+  function mendAround(name){
+    const old = window[name];
+    if (typeof old !== 'function') return;
+    window[name] = function(){
+      const f = game.hbFight, on = f && f.kind === 'storm' && game.inCombat && !game.combatResolved, h0 = on ? crewHp() : 0;
+      const r = old.apply(this, arguments);
+      try { if (on && game.hbFight === f && f.boat != null) { const up = crewHp() - h0; if (up > 0) f.boat = Math.min(STORM.boat, Math.round((f.boat + Math.min(STORM.mendMax, up / crewMax() * STORM.mend)) * 100) / 100); } } catch (e) {}
+      return r;
+    };
+  }
+  mendAround('castSpell'); mendAround('useBlessedAbility');
+
   const oldRender = window.renderCombat;
   if (typeof oldRender === 'function') window.renderCombat = function(){
     const r = oldRender.apply(this, arguments);
