@@ -6072,7 +6072,7 @@
             "A BRIGHTER TOMORROW."
           ],
           "nextLabel": "COMING NEXT · ARC X",
-          "next": "THE HORIZON ENGINE"
+          "next": "THE FIRST HORIZON"
         }
       },
       "clips": [
@@ -6271,7 +6271,370 @@
           },
           "note": "Animation-exclusive epilogue. Nala’s old-world affection for San (her watchful green eyes soften when San pets her and she willingly lets San hold her), her mysterious spiritual powers and her enduring trust. Her origin and powers stay unexplained. Nala’s personal message fades in over this clip’s held final frame."
         }
+      ],
+      "nextEpisode": 31
+    },
+    {
+      "number": 31,
+      "arc": 10,
+      "arcTitle": "The First Horizon",
+      "title": "The First Horizon",
+      "revision": 1,
+      "aspectRatio": "16:9",
+      "description": "Arc X, the whole arc in one condensed episode. A vision of fire sends the Arcane Trio after a mountain sanctuary and a little preserved Dragon Blood. At Fair Tide they build a Horizon Engine, watch it fail, find the missing piece in an old observatory and, at last, hold one stable look at somewhere far away. In production; the synopsis will be supplied.",
+      "chapters": [
+        {
+          "arc": 10,
+          "chapter": 1,
+          "title": "The Voyage Beyond the Charts"
+        },
+        {
+          "arc": 10,
+          "chapter": 2,
+          "title": "What the Expeditions Have Found"
+        },
+        {
+          "arc": 10,
+          "chapter": 3,
+          "title": "The Research Expedition"
+        },
+        {
+          "arc": 10,
+          "chapter": 4,
+          "title": "The Place That Should Not Be There"
+        },
+        {
+          "arc": 10,
+          "chapter": 5,
+          "title": "The Vision of Fire"
+        },
+        {
+          "arc": 10,
+          "chapter": 6,
+          "title": "The Dragon in the Vision"
+        },
+        {
+          "arc": 10,
+          "chapter": 7,
+          "title": "Following the Vision"
+        },
+        {
+          "arc": 10,
+          "chapter": 8,
+          "title": "Dragon Blood"
+        },
+        {
+          "arc": 10,
+          "chapter": 9,
+          "title": "What the Dragon Guards"
+        },
+        {
+          "arc": 10,
+          "chapter": 10,
+          "title": "The Price of the Material"
+        },
+        {
+          "arc": 10,
+          "chapter": 11,
+          "title": "The Material That Answers"
+        },
+        {
+          "arc": 10,
+          "chapter": 12,
+          "title": "Not Enough"
+        },
+        {
+          "arc": 10,
+          "chapter": 13,
+          "title": "The First Construction Plan"
+        },
+        {
+          "arc": 10,
+          "chapter": 14,
+          "title": "Fair Tide’s Workshop"
+        },
+        {
+          "arc": 10,
+          "chapter": 15,
+          "title": "The First Frame"
+        },
+        {
+          "arc": 10,
+          "chapter": 16,
+          "title": "The Parts That Disagree"
+        },
+        {
+          "arc": 10,
+          "chapter": 17,
+          "title": "The Missing Component"
+        },
+        {
+          "arc": 10,
+          "chapter": 18,
+          "title": "A Choice of Routes"
+        },
+        {
+          "arc": 10,
+          "chapter": 19,
+          "title": "The Ruin Under the Mountain"
+        },
+        {
+          "arc": 10,
+          "chapter": 20,
+          "title": "The Missing Piece"
+        },
+        {
+          "arc": 10,
+          "chapter": 21,
+          "title": "The Engine’s Heart"
+        },
+        {
+          "arc": 10,
+          "chapter": 22,
+          "title": "The Horizon Moves"
+        },
+        {
+          "arc": 10,
+          "chapter": 23,
+          "title": "What We Must Not Force"
+        },
+        {
+          "arc": 10,
+          "chapter": 24,
+          "title": "The First Stable Horizon"
+        }
+      ],
+      "acts": [
+        {
+          "act": "I",
+          "title": "Following the Vision",
+          "clips": "001-004",
+          "seconds": 40
+        },
+        {
+          "act": "II",
+          "title": "Building the Impossible",
+          "clips": "005-007",
+          "seconds": 35
+        },
+        {
+          "act": "III",
+          "title": "The First Stable Horizon",
+          "clips": "008-010",
+          "seconds": 35
+        }
+      ],
+      "chapterMap": {
+        "1": "001",
+        "2": "001",
+        "3": "001",
+        "4": "001",
+        "5": "001",
+        "6": "001",
+        "7": "002-003",
+        "8": "003-004",
+        "9": "003-004",
+        "10": "004",
+        "11": "005",
+        "12": "005",
+        "13": "006",
+        "14": "006",
+        "15": "006",
+        "16": "007",
+        "17": "008",
+        "18": "008",
+        "19": "008",
+        "20": "008",
+        "21": "009",
+        "22": "009",
+        "23": "009",
+        "24": "010",
+        "note": "Provisional and condensed: this episode adapts all 24 chapters of Arc X in 10 clips, so most clips cover several chapters. Matched by title and content; the exact mapping is unverified."
+      },
+      "plannedClips": 10,
+      "expectedRuntime": 110,
+      "platformCounts": {
+        "Wizstar": 2,
+        "Gemini": 8
+      },
+      "previousEpisode": 30,
+      "nextEpisode": 32,
+      "opening": {
+        "lines": [
+          "Beyond every familiar horizon,",
+          "another waits to be discovered."
+        ],
+        "seconds": 6
+      },
+      "continuityNotes": [
+        "Arc X in one episode, and the animated conclusion of Arc X: a condensed cinematic adaptation of all 24 playable chapters (10 clips, 110 s, 8 Gemini and 2 Wizstar). It replaces nothing: the comic chapters, Story Mode, objectives, XP, research tasks, material collection, Horizon Engine development steps, saves and unlock requirements are untouched. The End of Arc X card appears only after every clip is present; animated progress stays separate from playable chapter completion. EP032 belongs to Arc XI and stays a pending placeholder.",
+        "Horizon Engine locks: it reaches STABLE OBSERVATION only (clip 010). It does not support physical inter-world travel: nobody passes through the observation window, and San’s “Not today.” is the point. No dragon combat or hunting (the dragon is a vision and its traces: footprints, scorched stone, markings, preserved blood). The presence beyond the boundary in clip 009 is not identified and not shown. No new powers, rewards, party members or travel unlocks.",
+        "Cast: the Arcane Trio is Renn, Erynn and Mimi. Mimi keeps her early diviner look (curly auburn hair, purple-and-gold clothing; the portrait is the original Legends of Daybreak Mimi). Erynn keeps the approved EP022 look. Soel and Nala keep their Arc IX status: Soel is a Crimson Tide companion with his established abilities, and Nala lives in her own tower at Fair Tide; neither is changed here. Fair Tide residents appear only in the workshop montage (clip 006).",
+        "Production approach for research-heavy arcs: Gemini carries voyages, environments, exploration, magical effects and the research and construction montages; Wizstar is kept for the two dialogue scenes (clips 005 and 010). Platforms and durations are planned: verify real durations from the files; alternative renders and edited clips are allowed without changing the story order. Media is served from the private storage through the key-checked Worker; the manifest keeps provider-independent paths (ep031/001.mp4 to ep031/010.mp4). No identical footage from earlier episodes was identified for reuse, so no file is shared."
+      ],
+      "thumbnail": "assets/comics/arc10/arc10-cover-the-first-horizon.webp",
+      "status": {
+        "production": "in_production",
+        "label": "coming soon",
+        "approval": "pending",
+        "note": "Implemented: 10 clips (8 Gemini, 2 Wizstar, 110 s planned), three acts, all 24 Arc X chapters (condensed, provisional mapping), opening card, the End of Arc X card and the EP032 placeholder. The ten MP4 files are not uploaded yet, so nothing is verified and the episode is not marked complete or released. Upload 001.mp4 to 010.mp4 to series/media/ep031 (the sync workflow moves them to private storage) and run node tests/verify-series-media.js 31 before they leave the repo; the finale screen appears only when every clip is present. Playback, seeking and mobile layout with real footage are not validated yet."
+      },
+      "ending": {
+        "art": "",
+        "screen": {
+          "kind": "arc",
+          "kicker": "END OF EPISODE 031",
+          "title": "END OF ARC X",
+          "subtitle": "THE FIRST HORIZON",
+          "stanzas": [
+            [
+              "They had not reached another world."
+            ],
+            [
+              "But for the first time,",
+              "they knew how to begin looking for one."
+            ]
+          ],
+          "closing": [
+            "A BRIGHTER TOMORROW."
+          ],
+          "nextLabel": "COMING NEXT · ARC XI",
+          "next": "THE WORLD BEYOND THE WINDOW"
+        }
+      },
+      "clips": [
+        {
+          "id": "031-01",
+          "title": "The Vision of Fire",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "I",
+          "chapter": 1,
+          "version": 1,
+          "note": "Mimi has a spiritual vision that ties together the recovered expedition materials, a dragon, preserved Dragon Blood and an ancient observation structure. Mimi keeps her earlier purple-and-gold diviner look. The vision is a vision only: no dragon appears in the world and nothing is fought."
+        },
+        {
+          "id": "031-02",
+          "title": "Following the Vision",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "I",
+          "chapter": 7,
+          "version": 1,
+          "note": "The Crimson Tide sails toward the mountainous region Mimi saw. A maritime voyage: weather, coast, the ship under way."
+        },
+        {
+          "id": "031-03",
+          "title": "Dragon Territory",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "I",
+          "chapter": 7,
+          "version": 1,
+          "note": "The expedition finds enormous dragon footprints, scorched stone, ancient markings and a hidden mountain sanctuary. Evidence only: no dragon is shown, hunted or fought."
+        },
+        {
+          "id": "031-04",
+          "title": "The Ancient Blood",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "I",
+          "chapter": 8,
+          "version": 1,
+          "note": "The expedition finds preserved Dragon Blood, sees it react to boundary residue and carefully secures a small quantity for research."
+        },
+        {
+          "id": "031-05",
+          "title": "The Material That Answers",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "II",
+          "chapter": 11,
+          "version": 1,
+          "note": "The Arcane Trio produces its first unstable image of a distant location. Renn: “Look! It’s showing us somewhere else!” Erynn: “An image, Renn. Not yet a passage.” Mimi: “But now we know it’s possible.”"
+        },
+        {
+          "id": "031-06",
+          "title": "Building the Impossible",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "II",
+          "chapter": 13,
+          "version": 1,
+          "note": "A construction montage: the Horizon Engine blueprint, Fair Tide community contributions, the dedicated workshop going up and the unfinished engine framework."
+        },
+        {
+          "id": "031-07",
+          "title": "When Things Go Wrong",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "II",
+          "chapter": 16,
+          "version": 1,
+          "note": "Incompatible components cause a dangerous magical malfunction. The researchers retreat safely and nobody is hurt. The framework remains intact."
+        },
+        {
+          "id": "031-08",
+          "title": "The Missing Piece",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "III",
+          "chapter": 17,
+          "version": 1,
+          "note": "The expedition finds an ancient ruined observatory, recovers a damaged alignment component and restores it at Fair Tide."
+        },
+        {
+          "id": "031-09",
+          "title": "One More Attempt",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "act": "III",
+          "chapter": 21,
+          "version": 1,
+          "note": "The completed prototype shows an unfamiliar coastline. Unexpected boundary contact prompts an emergency shutdown. The presence beyond the boundary is not identified or shown."
+        },
+        {
+          "id": "031-10",
+          "title": "The First Stable Horizon",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "act": "III",
+          "chapter": 24,
+          "version": 1,
+          "note": "The improved Horizon Engine holds a stable observation. San and Joel share a quiet conversation before the engine is safely powered down. Joel: “So... we’re not going through?” San: “Not today.”"
+        }
       ]
+    },
+    {
+      "number": 32,
+      "arc": 11,
+      "title": "The World Beyond the Window",
+      "workingTitle": true,
+      "revision": 1,
+      "description": "Coming soon.",
+      "chapters": [],
+      "thumbnail": "",
+      "previousEpisode": 31,
+      "status": {
+        "production": "planned",
+        "label": "coming soon",
+        "approval": "pending",
+        "note": "Placeholder. Arc XI. The episode title and divisions are pending and provisional (the working title is the arc’s own name). Not playable: no clips, durations or media are set until its implementation and assets are ready."
+      },
+      "ending": {
+        "art": ""
+      },
+      "clips": []
     }
   ],
   "reserved": {
