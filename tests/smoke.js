@@ -792,6 +792,41 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('storyboards: comics up to 198 unchanged, a planned or missing one never shows, a published one opens in the viewer and closes without touching progress', !sbx.ERROR && sbx.comicEra && sbx.plannedQuiet && sbx.chapters && sbx.noBroken && sbx.locked && sbx.viewer && sbx.closed, JSON.stringify(sbx));
 
+  // 3a35. Calm Corner: a private, optional reset. Check in, a matched routine, rate again; nothing touches the game and what is typed is never stored
+  const calm = await page.evaluate(async () => {
+    const o = {}; const sleep = ms => new Promise(r => setTimeout(r, ms)); const click = fn => { const b = [...document.querySelectorAll('#ctCalm button')].find(fn); if (b) b.click(); return !!b; };
+    const keepLs = localStorage.getItem('ct_calm_log'); localStorage.removeItem('ct_calm_log');
+    const snap = JSON.stringify([game.gold, game.xpTotal, game.reputation, game.day, game.location]);
+    try {
+      o.button = !!document.getElementById('ctCalmBtn') || (window.ctCalmOpen && true);
+      window.ctCalmOpen(); await sleep(100);
+      o.checkin = /How is it right now/.test(document.getElementById('ctCalm').innerText) && STATES_OK();
+      function STATES_OK(){ return window.ctCalm.STATES.length === 5 && Object.keys(window.ctCalm.ROUTINES).length === 5; }
+      click(b => /^5$/.test(b.textContent.trim()) === false && false); ctCalmBefore(2); await sleep(50);
+      ctCalmPick('looping'); await sleep(100); o.step1 = /Step 1 of 6/.test(document.getElementById('ctCalm').innerText);
+      ctCalmNext(); await sleep(50); const ta = document.getElementById('ccDump'); ta.value = 'MY PRIVATE WORRY 12345'; ta.dispatchEvent(new Event('input'));
+      ctCalmNext(); await sleep(50); const inp = document.getElementById('ccTiny'); inp.value = 'open the form'; inp.dispatchEvent(new Event('input'));
+      ctCalmNext(); await sleep(50); ctCalmLid(); ctCalmNext(); await sleep(50); ctCalmNext(); await sleep(50);
+      o.timerStep = /Two-minute start/.test(document.getElementById('ctCalm').innerText) && /open the form/.test(document.getElementById('ctCalm').innerText);
+      ctCalmNext(); await sleep(50); o.rate = /How calm are you now/.test(document.getElementById('ctCalm').innerText);
+      ctCalmAfter(4); ctCalmSave(); await sleep(100);
+      const log = window.ctCalm.loadLog(); o.log = log.length === 1 && log[0].s === 'looping' && log[0].b === 2 && log[0].a === 4;
+      o.private = (localStorage.getItem('ct_calm_log') || '').indexOf('PRIVATE') < 0 && (localStorage.getItem('ct_calm_log') || '').indexOf('open the form') < 0;
+      o.week = window.ctCalm.weekSummary().n === 1 && Math.abs(window.ctCalm.weekSummary().change - 2) < 0.01 && /1 reset this week/.test(document.getElementById('ctCalm').innerText);
+      // breathing: the circle counts in and out, and Next is always there (nothing forces a wait)
+      ctCalmOpen(); ctCalmPick('racing'); await sleep(50); ctCalmNext(); await sleep(900);
+      o.breath = /Breathe in/.test(document.getElementById('ccCircle').innerText) && !!document.querySelector('#ctCalm .cc-btn.go');
+      ctCalmClose(); o.closed = !document.getElementById('ctCalm') && document.body.style.overflow === '';
+      o.clear = (ctCalmOpen(), ctCalmClear(), window.ctCalm.loadLog().length === 0);
+      ctCalmClose();
+      o.untouched = snap === JSON.stringify([game.gold, game.xpTotal, game.reputation, game.day, game.location]);
+    } catch (e) { o.ERROR = e.message; }
+    if (keepLs == null) localStorage.removeItem('ct_calm_log'); else localStorage.setItem('ct_calm_log', keepLs);
+    return o;
+  });
+  check('Calm Corner: check in, a matched routine, the brain dump is cleared and never stored, the private log and week view work, breathing and Close work, and the game is untouched',
+    !calm.ERROR && calm.checkin && calm.step1 && calm.timerStep && calm.rate && calm.log && calm.private && calm.week && calm.breath && calm.closed && calm.clear && calm.untouched, JSON.stringify(calm));
+
   // 3b. new comfort features: difficulty scaling, snapshots, the recap
   const feat = await page.evaluate(async () => {
     const o = {};
