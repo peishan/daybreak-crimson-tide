@@ -93,6 +93,7 @@
       '#ctCalm .cc-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;}' +
       '#ctCalm .cc-row .cc-btn{flex:1;min-width:30%;text-align:center;margin:0;padding:12px 6px;}' +
       '#ctCalm .cc-row .cc-btn.on{background:#e8c547;color:#14100a;}' +
+      '#ctCalm .cc-scale{flex-wrap:nowrap;} #ctCalm .cc-scale .cc-btn{min-width:0;}' +
       '#ctCalm textarea,#ctCalm input[type=text]{width:100%;box-sizing:border-box;min-height:5em;border-radius:10px;border:1px solid rgba(232,197,71,.4);background:rgba(5,11,18,.8);color:inherit;padding:10px;font:inherit;font-size:1rem;}' +
       '#ctCalm input[type=text]{min-height:0;}' +
       '#ctCalm .cc-circle{width:min(62vw,240px);height:min(62vw,240px);border-radius:50%;margin:18px auto;display:flex;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 40% 35%,#f1d98a,#b8862b 60%,#5c3d12);color:#1a1208;font-size:1.05rem;transition:transform 1s ease-in-out;box-shadow:0 0 40px rgba(232,197,71,.3);}' +
@@ -118,7 +119,7 @@
   };
 
   function scale(name, cur, fn){
-    return '<div class="cc-row" role="group" aria-label="' + esc(name) + '">' + [1, 2, 3, 4, 5].map(function(n){ return '<button type="button" class="cc-btn' + (n === cur ? ' on' : '') + '" onclick="' + fn + '(' + n + ')">' + n + '</button>'; }).join('') + '</div><div class="cc-row cc-sub" style="justify-content:space-between;margin:-4px 2px 8px;"><span>1 · tense</span><span>5 · calm</span></div>';
+    return '<div class="cc-row cc-scale" role="group" aria-label="' + esc(name) + '">' + [1, 2, 3, 4, 5].map(function(n){ return '<button type="button" class="cc-btn' + (n === cur ? ' on' : '') + '" onclick="' + fn + '(' + n + ')">' + n + '</button>'; }).join('') + '</div><div class="cc-row cc-sub" style="justify-content:space-between;margin:-4px 2px 8px;"><span>1 · tense</span><span>5 · calm</span></div>';
   }
   function checkIn(){
     body('<h2>How is it right now?</h2><p class="cc-sub">A few minutes, at your own pace. Pick what is closest. Not therapy or medical advice: just a short reset.</p>' +
