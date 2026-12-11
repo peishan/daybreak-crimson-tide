@@ -760,12 +760,12 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {}; const sleep = ms => new Promise(r => setTimeout(r, ms));
     const keep = { prog: game.comicProgressCrimsonHorizon, loc: game.location, arc: game.arc42Complete, sb: JSON.stringify(window.STORYBOARDS), c: game.crimsonHorizonChecked };
     try {
-      game.arc42Complete = true;
-      const prog = {}; window.CRIMSON_HORIZON_CHAPTERS.forEach(c => { if (c.id <= 210) prog[c.id] = true; }); game.comicProgressCrimsonHorizon = prog;
+      game.arc42Complete = true; STORYBOARDS.forEach(x => { x.status = 'planned'; });      // the registry now ships published: this test walks planned, then published
+      const prog = {}; window.CRIMSON_HORIZON_CHAPTERS.forEach(c => { if (c.id <= 211) prog[c.id] = true; }); game.comicProgressCrimsonHorizon = prog;
       const cv = document.createElement('canvas'); cv.width = 400; cv.height = 600; cv.getContext('2d').fillRect(0, 0, 400, 600); const url = cv.toDataURL('image/png');
       const arcSec = n => { const d = [...document.querySelectorAll('#storyContent details.sc-sub')].find(x => x.querySelector('summary').textContent.includes(n)); if (d) d.open = true; return d; };
       const view = async () => { goScreen('story'); await sleep(900); const a18 = arcSec('Arc XVIII'), a19 = arcSec('Arc XIX'); return { a18, a19 }; };
-      const sbBtns = a => [...a.querySelectorAll('button')].filter(x => /Storyboard|Snowbound|House Above/.test(x.textContent) && !x.hidden && x.offsetParent !== null);
+      const sbBtns = a => [...a.querySelectorAll('button')].filter(x => /Storyboard|Snowbound|Reconciliation/.test(x.textContent) && !x.hidden && x.offsetParent !== null);
       // planned: no button, no comic button for 199 onward; the comics up to 198 are untouched
       let v = await view();
       o.comicEra = !!v.a18.querySelector('.sc-readarc') && v.a18.querySelectorAll('.sc-readbtn').length === 14;
@@ -775,7 +775,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       v = await view(); await sleep(500);
       const arts = [...v.a19.querySelectorAll('article.quest-item')], withBtn = arts.filter(a => [...a.querySelectorAll('button')].some(b => /^🖼️ Storyboard$/.test(b.textContent) && !b.hidden)).map(a => /^(\d+) ·/.exec(a.querySelector('strong').textContent)[1]);
       o.chapters = withBtn.join(',') === '205,206';
-      o.noBroken = sbBtns(v.a19).every(b => !/House Above/.test(b.textContent)) && !document.querySelector('#storyContent img[src*="storyboards"]');
+      o.noBroken = sbBtns(v.a19).every(b => !/Reconciliation/.test(b.textContent)) && !document.querySelector('#storyContent img[src*="storyboards"]');
       // locked until every covered chapter is read
       delete prog[207]; v = await view(); await sleep(500); o.locked = sbBtns(v.a19).length === 0; prog[207] = true;
       v = await view(); await sleep(500);

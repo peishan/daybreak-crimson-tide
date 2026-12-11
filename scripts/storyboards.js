@@ -15,8 +15,8 @@
   // -------------------------------------------------------------------
   const FIRST_STORYBOARD_CHAPTER = 199;
   const STORYBOARDS = [
-    { id: 'sb19_snowbound_rescue', arcId: 19, chapters: [205, 206], type: 'storyboard', title: 'The Snowbound Rescue', image: 'assets/storyboards/arc19/snowbound-rescue.webp', status: 'planned' },
-    { id: 'sb19_house_above_the_snow', arcId: 19, chapters: [207, 208], type: 'storyboard', title: 'The House Above the Snow', image: 'assets/storyboards/arc19/house-above-the-snow.webp', status: 'planned' }
+    { id: 'sb19_snowbound_rescue', arcId: 19, chapters: [205, 206], type: 'storyboard', title: 'The Snowbound Rescue', image: 'assets/storyboards/arc19/snowbound-rescue.webp', status: 'published' },
+    { id: 'sb19_mother_daughter_reconciliation', arcId: 19, chapters: [207, 208], type: 'storyboard', title: 'The Mother–Daughter Reconciliation', image: 'assets/storyboards/arc19/mother-daughter-reconciliation.webp', status: 'published' }
   ];
   window.STORYBOARDS = STORYBOARDS;
 
