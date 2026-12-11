@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V763 · Hearthbay contracts';
+window.__CT_BUILD__='V764 · Calm Corner';
