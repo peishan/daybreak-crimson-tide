@@ -17,7 +17,7 @@
   // Tune: DEFAULTS and the messages below.
   // -------------------------------------------------------------------
   const KEY = 'ct_timed_reminders';
-  const DEFAULTS = { water: true, guild: true, login: true, waterHours: 2, quietFrom: 22, quietTo: 8, loginHour: 19, guildHour: 18, lastWater: 0, sent: {} };
+  const DEFAULTS = { water: true, guild: true, login: true, calm: false, waterHours: 2, quietFrom: 22, quietTo: 8, loginHour: 19, guildHour: 18, calmHour: 20, lastWater: 0, sent: {} };
   const DAILY_RUNS = 3, RAID_BOSSES = 6;
 
   function load(){
@@ -28,7 +28,7 @@
   }
   function save(o){ try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
   function num(v, lo, hi, d){ v = Number(v); return isFinite(v) ? Math.max(lo, Math.min(hi, Math.round(v))) : d; }
-  function clean(o){ o.waterHours = num(o.waterHours, 1, 6, 2); ['quietFrom', 'quietTo', 'loginHour', 'guildHour'].forEach(function(k){ o[k] = num(o[k], 0, 23, DEFAULTS[k]); }); return o; }
+  function clean(o){ o.waterHours = num(o.waterHours, 1, 6, 2); ['quietFrom', 'quietTo', 'loginHour', 'guildHour', 'calmHour'].forEach(function(k){ o[k] = num(o[k], 0, 23, DEFAULTS[k]); }); return o; }
   function dayKey(d){ return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
   // quiet hours wrap past midnight (22 to 8): quiet when the hour is 22 or later, or before 8
   function quiet(o, d){ const h = d.getHours(), a = o.quietFrom, b = o.quietTo; if (a === b) return false; return a < b ? (h >= a && h < b) : (h >= a || h < b); }
@@ -67,6 +67,11 @@
       o.lastWater = t; out.push('water');
       say('💧', 'Time for a glass of water', o.waterHours === 1 ? 'It has been an hour. A few sips now.' : 'It has been ' + o.waterHours + ' hours. Take a break, drink a glass of water, stretch a little.', 'water');
     }
+    // the Calm Corner check-in: off unless turned on; goes out once an evening, and not at all on a day you already did a reset (scripts/calm-corner.js)
+    if (o.calm) once('calm', function(){
+      if (hour < o.calmHour || (typeof window.ctCalmDoneToday === 'function' && window.ctCalmDoneToday())) return false;
+      say('🕯️', 'A calm moment?', 'A few minutes in the Calm Corner when you are ready. No pressure, and nothing to lose by skipping.', 'calm'); return true;
+    });
     if (o.login) once('login', function(){
       if (hour < o.loginHour || game.dailyRewardClaimed !== false) return false;
       say('🌅', 'Your daily reward is waiting', 'Open the game and claim it' + (game.loginStreak ? ' to keep your ' + game.loginStreak + '-day streak going.' : '.'), 'login'); return true;
@@ -111,6 +116,7 @@
       const hrs = []; for (let h = o.quietTo, n = 0; n < 24; h = (h + o.waterHours) % 24, n++) { if (quiet(o, new Date(2000, 0, 1, h))) break; if (hrs.indexOf(h) < 0) hrs.push(h); }
       if (hrs.length) { hrs.sort(function(a, b){ return a - b; }); ev('water', '💧 Drink a glass of water', 'A short break: a glass of water and a stretch.', hrs[0], 'FREQ=DAILY;BYHOUR=' + hrs.join(',') + ';BYMINUTE=0'); }
     }
+    if (o.calm) ev('calm', '🕯️ Crimson Tide: Calm Corner', 'A few minutes in the Calm Corner when you are ready.', o.calmHour, 'FREQ=DAILY');
     if (o.login) ev('login', '🌅 Crimson Tide: daily reward', 'Log in to claim your daily reward and keep your streak.', o.loginHour, 'FREQ=DAILY');
     if (o.guild) {
       ev('guild-daily', '🏰 Crimson Tide: guild runs and Muster', 'Vault and Court runs reset every day, and the Guild Muster is ready.', o.guildHour, 'FREQ=DAILY');
@@ -147,12 +153,13 @@
             chk('ctTrWater', o.water, '💧 Drink water every <select id="ctTrWaterH" style="' + sel + '">' + [1, 2, 3, 4].map(function(h){ return '<option value="' + h + '"' + (h === o.waterHours ? ' selected' : '') + '>' + h + (h === 1 ? ' hour' : ' hours') + '</option>'; }).join('') + '</select>') +
             chk('ctTrGuild', o.guild, '🏰 Guild and boss events (daily runs, Muster, Event Night, Court reset) at ' + hours('ctTrGuildAt', o.guildHour).replace('<select', '<select aria-label="Guild reminder time"')) +
             chk('ctTrLogin', o.login, '🌅 Daily log-in reward at ' + hours('ctTrLoginAt', o.loginHour).replace('<select', '<select aria-label="Log-in reminder time"')) +
+            chk('ctTrCalm', o.calm, '🕯️ Calm Corner check-in at ' + hours('ctTrCalmAt', o.calmHour).replace('<select', '<select aria-label="Calm check-in time"')) +
             '<div style="font-size:.82rem;">🌙 Quiet hours: ' + hours('ctTrQFrom', o.quietFrom) + ' to ' + hours('ctTrQTo', o.quietTo) + '</div>' +
             '<div style="font-size:.74rem;opacity:.8;line-height:1.4;">These appear as a banner while the game is open and, with Phone reminders on, as a phone notification while it is in the background. A closed app cannot be woken: add the calendar file below to your phone calendar for that.</div>' +
             '<div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="btn btn-small" id="ctTrTest">Send a test</button><button type="button" class="btn btn-small" id="ctTrIcs">Download calendar reminders (.ics)</button></div>';
           const read = function(){
             const n = clean(Object.assign(load(), {
-              water: wrap.querySelector('#ctTrWater').checked, guild: wrap.querySelector('#ctTrGuild').checked, login: wrap.querySelector('#ctTrLogin').checked,
+              water: wrap.querySelector('#ctTrWater').checked, guild: wrap.querySelector('#ctTrGuild').checked, login: wrap.querySelector('#ctTrLogin').checked, calm: wrap.querySelector('#ctTrCalm').checked, calmHour: wrap.querySelector('#ctTrCalmAt').value,
               waterHours: wrap.querySelector('#ctTrWaterH').value, guildHour: wrap.querySelector('#ctTrGuildAt').value, loginHour: wrap.querySelector('#ctTrLoginAt').value,
               quietFrom: wrap.querySelector('#ctTrQFrom').value, quietTo: wrap.querySelector('#ctTrQTo').value }));
             n.lastWater = Date.now(); save(n);

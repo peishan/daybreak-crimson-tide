@@ -731,6 +731,11 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       // login nudge: only at or after the hour, only while the reward is unclaimed
       T.setPrefs({ sent: {}, lastWater: wed(18).getTime() }); game.dailyRewardClaimed = false;
       o.loginEarly = T.tick(wed(18, 30)).indexOf('login') < 0; o.login = T.tick(wed(19, 30)).indexOf('login') >= 0; o.loginOnce = T.tick(wed(19, 40)).indexOf('login') < 0;
+      // the Calm Corner check-in: off by default; on, it goes out once in the evening, and not on a day a reset was already done
+      localStorage.removeItem('ct_calm_log'); T.setPrefs({ sent: {}, lastWater: wed(20).getTime(), calm: true });
+      o.calmEarly = T.tick(wed(19, 30)).indexOf('calm') < 0; o.calm = T.tick(wed(20, 30)).indexOf('calm') >= 0; o.calmOnce = T.tick(wed(20, 40)).indexOf('calm') < 0;
+      localStorage.setItem('ct_calm_log', JSON.stringify([{ t: Date.now(), s: 'racing', b: 2, a: 4 }])); T.setPrefs({ sent: {}, lastWater: wed(20).getTime() }); o.calmDone = T.tick(wed(20, 30)).indexOf('calm') < 0;
+      localStorage.removeItem('ct_calm_log'); T.setPrefs({ calm: false, sent: {}, lastWater: wed(18).getTime() });
       // guild: closed until the guild groups are open
       game.dailyRewardClaimed = true; T.setPrefs({ sent: {}, lastWater: wed(18).getTime() });
       game.guildGroup = { day: dk(wed(0)), runsToday: 0, bonusRuns: 0, week: 'w1', raidKilled: {}, raidCleared: false }; game.guildMuster = { won: null, wins: 0 };
@@ -753,7 +758,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     window.notify = keepNotify; game.arc42Complete = keepG.a; game.guildGroup = keepG.gg; game.guildMuster = keepG.gm; game.dailyRewardClaimed = keepG.dr;
     return o;
   });
-  check('timed reminders: water every 2 hours, quiet hours, the log-in nudge, guild and boss events behind the guild gate, and the calendar file', !trm.ERROR && Object.keys(trm).length >= 15 && Object.keys(trm).every(k => trm[k] === true), JSON.stringify(trm));
+  check('timed reminders: water every 2 hours, quiet hours, the log-in nudge, guild and boss events behind the guild gate, and the calendar file', !trm.ERROR && Object.keys(trm).length >= 19 && Object.keys(trm).every(k => trm[k] === true), JSON.stringify(trm));
 
   // 3a34. Storyboards: Chapters 1 to 198 keep their comics, Chapter 199 onward shows an optional Storyboard only when one is published, unlocked and its file loads
   const sbx = await page.evaluate(async () => {
@@ -792,40 +797,51 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('storyboards: comics up to 198 unchanged, a planned or missing one never shows, a published one opens in the viewer and closes without touching progress', !sbx.ERROR && sbx.comicEra && sbx.plannedQuiet && sbx.chapters && sbx.noBroken && sbx.locked && sbx.viewer && sbx.closed, JSON.stringify(sbx));
 
-  // 3a35. Calm Corner: a private, optional reset. Check in, a matched routine, rate again; nothing touches the game and what is typed is never stored
+  // 3a35. Calm Corner: Today, Check in, Practice, Talk to Soel, Start something, Window and the weekly self check; private, optional, and nothing touches the game
   const calm = await page.evaluate(async () => {
-    const o = {}; const sleep = ms => new Promise(r => setTimeout(r, ms)); const click = fn => { const b = [...document.querySelectorAll('#ctCalm button')].find(fn); if (b) b.click(); return !!b; };
-    const keepLs = localStorage.getItem('ct_calm_log'); localStorage.removeItem('ct_calm_log');
+    const o = {}; const sleep = ms => new Promise(r => setTimeout(r, ms)); const txt = () => (document.getElementById('ctCalm') || { innerText: '' }).innerText;
+    const keep = { log: localStorage.getItem('ct_calm_log'), checks: localStorage.getItem('ct_calm_checks') }; localStorage.removeItem('ct_calm_log'); localStorage.removeItem('ct_calm_checks');
     const snap = JSON.stringify([game.gold, game.xpTotal, game.reputation, game.day, game.location]);
     try {
-      o.button = !!document.getElementById('ctCalmBtn') || (window.ctCalmOpen && true);
+      o.button = !!document.getElementById('ctCalmBtn');
       window.ctCalmOpen(); await sleep(100);
-      o.checkin = /How is it right now/.test(document.getElementById('ctCalm').innerText) && STATES_OK();
-      function STATES_OK(){ return window.ctCalm.STATES.length === 5 && Object.keys(window.ctCalm.ROUTINES).length === 5; }
-      click(b => /^5$/.test(b.textContent.trim()) === false && false); ctCalmBefore(2); await sleep(50);
-      ctCalmPick('looping'); await sleep(100); o.step1 = /Step 1 of 6/.test(document.getElementById('ctCalm').innerText);
+      o.today = /Check in/.test(txt()) && /Talk to Soel/.test(txt()) && /Start something with Soel/.test(txt()) && document.querySelectorAll('#ctCalm .cc-dots b').length === 7 && !/streak/i.test(txt());
+      o.data = window.ctCalm.STATES.length === 5 && Object.keys(window.ctCalm.ROUTINES).length === 5 && window.ctCalm.PRACTICES.length === 7;
+      ctCalmCheckIn(); await sleep(50); ctCalmBefore(2); await sleep(50);
+      ctCalmPick('looping'); await sleep(100); o.step1 = /Step 1 of 6/.test(txt());
       ctCalmNext(); await sleep(50); const ta = document.getElementById('ccDump'); ta.value = 'MY PRIVATE WORRY 12345'; ta.dispatchEvent(new Event('input'));
       ctCalmNext(); await sleep(50); const inp = document.getElementById('ccTiny'); inp.value = 'open the form'; inp.dispatchEvent(new Event('input'));
       ctCalmNext(); await sleep(50); ctCalmLid(); ctCalmNext(); await sleep(50); ctCalmNext(); await sleep(50);
-      o.timerStep = /Two-minute start/.test(document.getElementById('ctCalm').innerText) && /open the form/.test(document.getElementById('ctCalm').innerText);
-      ctCalmNext(); await sleep(50); o.rate = /How calm are you now/.test(document.getElementById('ctCalm').innerText);
+      o.timerStep = /Two-minute start/.test(txt()) && /open the form/.test(txt());
+      ctCalmNext(); await sleep(50); o.rate = /How calm are you now/.test(txt());
       ctCalmAfter(4); ctCalmSave(); await sleep(100);
-      const log = window.ctCalm.loadLog(); o.log = log.length === 1 && log[0].s === 'looping' && log[0].b === 2 && log[0].a === 4;
-      o.private = (localStorage.getItem('ct_calm_log') || '').indexOf('PRIVATE') < 0 && (localStorage.getItem('ct_calm_log') || '').indexOf('open the form') < 0;
-      o.week = window.ctCalm.weekSummary().n === 1 && Math.abs(window.ctCalm.weekSummary().change - 2) < 0.01 && /1 reset this week/.test(document.getElementById('ctCalm').innerText);
-      // breathing: the circle counts in and out, and Next is always there (nothing forces a wait)
-      ctCalmOpen(); ctCalmPick('racing'); await sleep(50); ctCalmNext(); await sleep(900);
-      o.breath = /Breathe in/.test(document.getElementById('ccCircle').innerText) && !!document.querySelector('#ctCalm .cc-btn.go');
+      o.complete = /Practice complete/.test(txt()) && /You came in at/.test(txt()) && /1 reset this week/.test(txt());
+      const log = window.ctCalm.loadLog(); o.log = log.length === 1 && log[0].s === 'looping' && log[0].b === 2 && log[0].a === 4 && log[0].k === 'checkin';
+      o.week = window.ctCalm.weekSummary().n === 1 && window.ctCalm.weekSummary().score === 80 && Math.abs(window.ctCalm.weekSummary().change - 2) < 0.01 && window.ctCalmDoneToday() === true;
+      // Practice: the library, and the Reset breath (two short breaths in, then a long breath out)
+      ctCalmOpen(); ctCalmGo('practice'); await sleep(50); o.library = (txt().match(/min/g) || []).length >= 7 && /Reset breath/.test(txt());
+      ctCalmPractice('sigh'); await sleep(50); ctCalmBefore(3); ctCalmStart(); await sleep(900); const c1 = document.getElementById('ccCircle').innerText; await sleep(2400); const c2 = document.getElementById('ccCircle').innerText;
+      o.sigh = /Breathe in/.test(c1) && /and a little more/.test(c2) && !!document.querySelector('#ctCalm .cc-btn.go');
+      // Talk to Soel: a written reply and a practice to try
+      ctCalmGo('today'); ctCalmSoel(); await sleep(30); ctCalmSoelSay(0); await sleep(30); o.soel = /Soel/.test(txt()) && /Try: Brain dump/.test(txt());
+      // Start something with Soel: a timer, and what you type is not stored
+      ctCalmBuddy(); await sleep(30); const bi = document.getElementById('ccBuddy'); bi.value = 'SECRET TASK 987'; bi.dispatchEvent(new Event('input')); ctCalmBuddyGo(2); await sleep(100);
+      o.buddy = /2:00|1:59/.test(document.getElementById('ccClock').innerText) && /SECRET TASK 987/.test(txt()); ctCalmBuddyEnd(); await sleep(30); o.buddyEnd = /How calm are you now/.test(txt()); ctCalmSave(); await sleep(50);
+      // Window: the score, minutes, the weekly self check
+      ctCalmGo('window'); await sleep(50); o.window = /Window score/.test(txt()) && /Weekly self check/.test(txt());
+      ctCalmCheckPick('sleep', 4); ctCalmCheckSave(); await sleep(50); const ch = window.ctCalm.loadChecks(); o.check = ch.length === 1 && ch[0].sleep === 4 && ch[0].focus === 3 && /Done for this week/.test(txt());
+      const raw = (localStorage.getItem('ct_calm_log') || '') + (localStorage.getItem('ct_calm_checks') || '');
+      o.private = !/PRIVATE|open the form|SECRET/.test(raw);
       ctCalmClose(); o.closed = !document.getElementById('ctCalm') && document.body.style.overflow === '';
-      o.clear = (ctCalmOpen(), ctCalmClear(), window.ctCalm.loadLog().length === 0);
-      ctCalmClose();
+      ctCalmOpen(); ctCalmClear(); o.clear = window.ctCalm.loadLog().length === 0 && window.ctCalm.loadChecks().length === 0; ctCalmClose();
       o.untouched = snap === JSON.stringify([game.gold, game.xpTotal, game.reputation, game.day, game.location]);
     } catch (e) { o.ERROR = e.message; }
-    if (keepLs == null) localStorage.removeItem('ct_calm_log'); else localStorage.setItem('ct_calm_log', keepLs);
+    if (keep.log == null) localStorage.removeItem('ct_calm_log'); else localStorage.setItem('ct_calm_log', keep.log);
+    if (keep.checks == null) localStorage.removeItem('ct_calm_checks'); else localStorage.setItem('ct_calm_checks', keep.checks);
     return o;
   });
-  check('Calm Corner: check in, a matched routine, the brain dump is cleared and never stored, the private log and week view work, breathing and Close work, and the game is untouched',
-    !calm.ERROR && calm.checkin && calm.step1 && calm.timerStep && calm.rate && calm.log && calm.private && calm.week && calm.breath && calm.closed && calm.clear && calm.untouched, JSON.stringify(calm));
+  check('Calm Corner: Today with a week of dots and no streak, Check in with a matched routine, Practice with the Reset breath, Talk to Soel, Start something, the Window score and weekly self check; private, closable, and the game is untouched',
+    !calm.ERROR && Object.keys(calm).length >= 17 && Object.keys(calm).every(k => calm[k] === true), JSON.stringify(calm));
 
   // 3b. new comfort features: difficulty scaling, snapshots, the recap
   const feat = await page.evaluate(async () => {
