@@ -3791,10 +3791,9 @@
       ],
       "thumbnail": "assets/comics/arc6/arc6-cover-the-price-of-freedom.webp",
       "status": {
-        "production": "in_production",
-        "label": "coming soon",
+        "production": "ready",
         "approval": "pending",
-        "note": "Implemented: 10 clips (6 Wizstar, 4 Gemini, 130 s planned), four acts, chapters 17 to 24, opening theme, the Arc VI finale screen and the EP022 preview. The ten MP4 files are not in the repo yet, so nothing is verified and the episode is not marked complete or released. Upload 001.mp4 to 010.mp4 and run node tests/verify-series-media.js 21; the arc screen appears only when every clip is present."
+        "note": "All 10 files uploaded and technically verified (130.56 s, 1280x720 H.264, audio on every clip, no black frames, no clipping with peaks at or below -4 dB; every file decoded without errors; no clip duplicates another upload). Frames checked against the story: harbour market, chart room, helm, doorway, shared meal, ship heading out. Clips 01, 03, 07 and 08 have the index at the front of the file; 02, 04, 05, 06, 09 and 10 have it at the end (slower first frame). The Arc VI finale screen plays after clip 010. Playback in the player and visual and audio approval are still the creator’s call."
       },
       "ending": {
         "art": "",
