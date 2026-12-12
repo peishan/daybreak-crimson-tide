@@ -118,7 +118,8 @@
       '#ctCalm .cc-top{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid rgba(232,197,71,.25);}' +
       '#ctCalm .cc-title{flex:1;font-family:Cinzel,Georgia,serif;color:var(--gold,#e8c547);font-size:1rem;}' +
       '#ctCalm .cc-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px 16px 24px;max-width:560px;width:100%;margin:0 auto;box-sizing:border-box;}' +
-      '#ctCalm .cc-tabs{display:flex;border-top:1px solid rgba(232,197,71,.25);background:rgba(5,11,18,.9);padding-bottom:env(safe-area-inset-bottom);}' +
+      '#ctCalm .cc-tabs{display:flex;border-top:1px solid rgba(232,197,71,.25);background:rgba(5,11,18,.9);padding:0 0 env(safe-area-inset-bottom) 60px;}' +   // clear of the floating home button
+      
       '#ctCalm .cc-tabs button{flex:1;padding:12px 4px;background:none;border:0;color:inherit;font:inherit;font-size:.85rem;opacity:.7;cursor:pointer;} #ctCalm .cc-tabs button.on{opacity:1;color:var(--gold,#e8c547);border-top:2px solid var(--gold,#e8c547);margin-top:-1px;}' +
       '#ctCalm h2{font-family:Cinzel,Georgia,serif;font-weight:400;color:#f6efdc;font-size:1.35rem;margin:0 0 8px;line-height:1.25;}' +
       '#ctCalm p{line-height:1.55;margin:0 0 12px;white-space:pre-line;} #ctCalm .cc-sub{font-size:.8rem;opacity:.75;} #ctCalm .cc-voice{font-style:italic;font-size:.85rem;opacity:.7;}' +
