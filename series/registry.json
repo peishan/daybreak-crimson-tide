@@ -4782,10 +4782,9 @@
       ],
       "thumbnail": "assets/comics/arc8/arc8-cover-beyond-the-known-sea.webp",
       "status": {
-        "production": "in_production",
-        "label": "coming soon",
+        "production": "ready",
         "approval": "pending",
-        "note": "Implemented: 10 clips (6 Wizstar, 4 Gemini, 130 s planned), four acts, chapters 1 to 8, opening card, closing card and the EP026 preview. The ten MP4 files are not in the repo yet, so nothing is verified and the episode is not marked complete or released. Upload 001.mp4 to 010.mp4 and run node tests/verify-series-media.js 25; the closing card appears only when every clip is present."
+        "note": "All 10 files uploaded and technically verified (130.56 s, 1280x720 H.264, audio on every clip, no black frames, no clipping with peaks at or below -3.7 dB; every file decoded without errors; no clip duplicates another upload; each clip’s length matches its planned 10 or 15 s). Frames checked against the story: the archive, the second doorway on the wall, the moving map, the harbour captain, the ship nearing the island, the ruins. The Gemini clips 01, 06, 07 and 08 are much quieter than the Wizstar clips (peaks about -17, -11, -14 and -12 dB against -4 to -7 dB), left as generated. Clips 01, 06, 07 and 08 have the index at the front of the file; the rest have it at the end (slower first frame). Playback in the player and visual and audio approval are still the creator’s call."
       },
       "ending": {
         "art": "",
