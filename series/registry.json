@@ -4279,7 +4279,7 @@
         "production": "in_production",
         "label": "coming soon",
         "approval": "pending",
-        "note": "Implemented: 10 clips (7 Wizstar, 3 Gemini, 135 s planned), four acts, chapters 9 to 16, opening card, closing card and the EP024 preview. The ten MP4 files are not in the repo yet, so nothing is verified and the episode is not marked complete or released. Upload 001.mp4 to 010.mp4 and run node tests/verify-series-media.js 23; the closing card appears only when every clip is present."
+        "note": "Clips 001 to 009 uploaded and technically verified (125.58 s, 1280x720 H.264, audio on every clip, no black frames, no clipping with peaks at or below -4.5 dB; every file decoded without errors; no clip duplicates another upload; each clip’s length matches its planned 10 or 15 s). Frames checked against the story: the Arcane Trio in the archive, the Diviner’s portrait, the ship crossing the sea. Clip 010 (The Two Researchers, Gemini, 10 s) is not uploaded yet, so the episode is not marked ready or complete and the End of Arc card does not appear; the player skips the missing clip. Clips 005 and 006 have the index at the front of the file; the rest have it at the end (slower first frame). Clip 005 is much quieter than the rest (peak about -14 dB). Upload 010.mp4 and run node tests/verify-series-media.js 23 to finish."
       },
       "ending": {
         "art": "",
