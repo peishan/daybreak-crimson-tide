@@ -5281,10 +5281,9 @@
       ],
       "thumbnail": "assets/comics/arc8/ch23-the-name-of-the-horizon.webp",
       "status": {
-        "production": "in_production",
-        "label": "coming soon",
+        "production": "ready",
         "approval": "pending",
-        "note": "Implemented: 10 clips (7 Wizstar, 3 Gemini, 135 s planned), four acts, chapters 17 to 24, opening card, the Arc VIII finale screen and the Arc IX preview. The ten MP4 files are not uploaded yet, so nothing is verified and the episode is not marked complete or released. Upload 001.mp4 to 010.mp4 (the sync workflow moves them to private storage) and run node tests/verify-series-media.js 27 before they leave the repo; the finale screen appears only when every clip is present."
+        "note": "All 10 files uploaded and technically verified (135.61 s, 1280x720 H.264, audio on every clip, no black frames, no clipping with peaks at or below -3.6 dB; every file decoded without errors; no clip duplicates another upload; each clip’s length matches its planned 10 or 15 s). Frames checked against the story: the ring-shaped ruins, the crew leaving the island, the archive with the bronze fragment, the blueprint, the dragon seen only in a vision, the ship heading home. The three Gemini clips 02, 03 and 09 have the index at the front of the file; the other seven have it at the end (slower first frame). The Arc VIII finale screen plays after clip 010. Playback in the player and visual and audio approval are still the creator’s call."
       },
       "ending": {
         "art": "",
