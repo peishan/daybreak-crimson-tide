@@ -6464,10 +6464,9 @@
       ],
       "thumbnail": "assets/comics/arc10/arc10-cover-the-first-horizon.webp",
       "status": {
-        "production": "in_production",
-        "label": "coming soon",
+        "production": "ready",
         "approval": "pending",
-        "note": "Implemented: 10 clips (8 Gemini, 2 Wizstar, 110 s planned), three acts, all 24 Arc X chapters (condensed, provisional mapping), opening card, the End of Arc X card and the EP032 placeholder. The ten MP4 files are not uploaded yet, so nothing is verified and the episode is not marked complete or released. Upload 001.mp4 to 010.mp4 to series/media/ep031 (the sync workflow moves them to private storage) and run node tests/verify-series-media.js 31 before they leave the repo; the finale screen appears only when every clip is present. Playback, seeking and mobile layout with real footage are not validated yet."
+        "note": "All 10 files uploaded and technically verified: 110.36 s in all against 110 s planned; 1280x720 H.264, audio on every clip, no black frames, every file decoded without errors, no clip duplicates another upload, each length matches its planned 10 or 15 s (clips 05 and 10, the two Wizstar dialogue scenes, are 15.07 s). Peaks are all below 0 dB so nothing clips (clip 06 is the loudest at about -0.6 dB and clip 08 the quietest at about -11 dB). Frames sampled at the start, middle and end of every clip and checked against the story order and the locks: 01 Mimi’s vision with a golden dragon shown only as a vision, in her purple-and-gold diviner look; 02 the Crimson Tide under way, then the coast of mountains; 03 the party at the footprints, scorched stone and the hidden sanctuary; 04 the Trio at the workshop table with the preserved blood in its jar; 05 the first unstable image of somewhere else; 06 the blueprint and the Fair Tide workshop going up; 07 the malfunction, with everyone clear and the framework intact; 08 the ruined observatory and the restored alignment component; 09 the prototype showing an unfamiliar coastline; 10 the stable window and San and Joel’s quiet closing moment. No dragon is shown in the world or fought, and nobody passes through the window. This is a frame check, not a full review of the dialogue and every shot. Clips 05 and 10 have the index at the end of the file (slower first frame); the rest have it at the front. Playback in the player and visual and audio approval are still the creator’s call. EP032 is not delivered yet."
       },
       "ending": {
         "art": "",
