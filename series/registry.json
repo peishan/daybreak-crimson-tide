@@ -6036,10 +6036,9 @@
       ],
       "thumbnail": "assets/comics/arc9/ch26-beside-us-all-along.webp",
       "status": {
-        "production": "in_production",
-        "label": "coming soon",
+        "production": "ready",
         "approval": "pending",
-        "note": "Implemented: 13 main clips (5 Wizstar, 8 Gemini, 155 s planned) and 2 optional bonus clips (Gemini, 20 s planned), three acts plus an epilogue, Arc IX chapters 17 to 26, opening card, two per-clip message cards, the End of Arc IX finale card and the Arc X preview. None of the 15 MP4 files is uploaded yet, so nothing is verified and the episode is not marked complete or released. Upload 001.mp4 to 013.mp4 (and optionally bonus001.mp4 and bonus002.mp4) to series/media/ep030 (the sync workflow moves them to private storage) and run node tests/verify-series-media.js 30 before they leave the repo; the finale screen appears only when all 13 main clips are present. Playback, seeking and mobile layout with real footage are not validated yet."
+        "note": "All 15 files uploaded and technically verified: the 13 main clips (155.58 s) and both bonus clips (10.03 s each), 175.64 s in all against 175 s planned; 1280x720 H.264, audio on every clip, no black frames, every file decoded without errors, no clip duplicates another upload, each length matches its planned 10 or 15 s. Peaks are at or below -1.7 dB, so nothing clips (clip 10 peaks at about -1.7 dB and clip 03 at -3.2 dB, the loudest). Bonus clips checked frame by frame at several points: Bonus 001 shows San and Soel in the old world (Soel in his securely enclosed penthouse, no collar), his protective golden ward, and the open Veyren penthouse with the flag in the window; Bonus 002 shows San stroking Nala in the old world, Nala glowing with spiritual resonance in the tower and San holding her in the tower at sunset, Nala with no collar. Both end on a bright, calm final frame that the message cards sit over. Sampled frames of the main clips checked against the locks: Soel with his blue collar, Nala with no collar, the elderly Tower Keeper, the boundary with neither cat crossing, Soel and Nala touching noses, Nala’s tower beside the lighthouse, both cats at Fair Tide. ORDER CORRECTED: the file sent as clip 011 was the Bonus 002 footage and the file sent as Bonus_002 was the clip 011 footage, so they are installed the other way round (011 = A Different Kind of Bond: San with Nala in the old world and in Veyren; Bonus 002 = The Quiet Heart: Nala’s affection for San with her glowing spiritual resonance in the tower). The white floral blouse in clip 10 is Mimi’s casual alternate outfit from the comic art, which is allowed. This is a frame check, not a full review of the dialogue and every shot. Clip 05 is quiet (peak about -13.5 dB). Clips 03, 04, 06, 07 and 10 have the index at the end of the file (slower first frame); the rest have it at the front. Playback in the player and visual and audio approval are still the creator’s call."
       },
       "ending": {
         "art": "",
@@ -6164,7 +6163,7 @@
           "act": "III",
           "chapter": 22,
           "version": 1,
-          "note": "Weakened after the boundary, Soel is cared for the same ordinary way San once cared for him when he was small. Quiet, unhurried domestic care, with no mechanic, cooldown or energy cost."
+          "note": "Soel is back to being an ordinary cat around the crew: quiet, unhurried, domestic care in the way San once looked after him when he was small, and at home in his open Veyren penthouse. No mechanic, cooldown or energy cost."
         },
         {
           "id": "030-10",
@@ -6186,7 +6185,7 @@
           "act": "III",
           "chapter": 25,
           "version": 1,
-          "note": "Soel is a cat first: he hunts, vanishes for hours, sleeps in the most inconvenient spot and enjoys his open Veyren penthouse aboard the Crimson Tide, which has no bars or locked doors. His old-world penthouse protected him from predators, while this one is only his own territory and comfort."
+          "note": "San’s established affection for Nala, explored through old-world memories (a modern home, no Veyren clothing, no accessories on the cat), and what it is like now. Nala’s watchful green eyes soften when San pets her; she lets San hold her. Her origin and powers stay unexplained."
         },
         {
           "id": "030-12",
