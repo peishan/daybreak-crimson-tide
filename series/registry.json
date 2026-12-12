@@ -5773,10 +5773,9 @@
       ],
       "thumbnail": "assets/comics/arc9/ch09-the-first-blessing.webp",
       "status": {
-        "production": "in_production",
-        "label": "coming soon",
+        "production": "ready",
         "approval": "pending",
-        "note": "Implemented: 10 clips (6 Wizstar, 4 Gemini, 130 s planned), three acts, Arc IX chapters 9 to 16, opening card, closing card and the EP030 preview. The ten MP4 files are not uploaded yet, so nothing is verified and the episode is not marked complete or released. Upload 001.mp4 to 010.mp4 (the sync workflow moves them to private storage) and run node tests/verify-series-media.js 29 before they leave the repo; the closing screen appears only when every clip is present. Playback, seeking and mobile layout with real footage are not validated yet."
+        "note": "All 10 files uploaded and technically verified (130.56 s, 1280x720 H.264, audio on every clip, no black frames, no clipping with peaks at or below -6.3 dB apart from the quiet clip 01; every file decoded without errors; no clip duplicates another upload; each clip’s length matches its planned 10 or 15 s). ORDER CORRECTED: the two files sent as 008 and 010 were the other way round (the file named 008 showed the rain, the corridor and the lonely kitten, which is ‘The Spirit in the Rain’; the file named 010 showed Soel and the tortoiseshell mother on the ruins at sunset, which is ‘A Mother’s Shadow’). They are installed in the manifest and chapter order (008 = Mother’s Shadow, 010 = Spirit in the Rain, which also closes on San holding Soel at sunset). Swap them back if that is wrong. Sampled frames checked against the corrected-origin locks: Soel with his blue collar, the memory scenes in a modern residential building with modern clothing and no accessories on the cats, the tortoiseshell mother and the unidentified kitten. This is a frame check, not a full review of the dialogue and every shot. Clip 01 is much quieter than the rest (peak about -22 dB, average about -35 dB) and clip 10 is quieter than most (peak about -13 dB), left as generated. Clips 01, 05, 08 and 10 have the index at the front of the file; the rest have it at the end (slower first frame). Playback in the player and visual and audio approval are still the creator’s call."
       },
       "ending": {
         "art": "",
