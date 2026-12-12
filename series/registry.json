@@ -5530,10 +5530,9 @@
       ],
       "thumbnail": "assets/comics/arc9/ch01-the-blessing-cat.webp",
       "status": {
-        "production": "in_production",
-        "label": "coming soon",
+        "production": "ready",
         "approval": "pending",
-        "note": "Implemented: 10 clips (5 Wizstar, 5 Gemini, 125 s planned), four acts, Arc IX chapters 1 to 8, opening card, closing card and the EP029 preview. The ten MP4 files are not uploaded yet, so nothing is verified and the episode is not marked complete or released. Upload 001.mp4 to 010.mp4 (the sync workflow moves them to private storage) and run node tests/verify-series-media.js 28 before they leave the repo; the closing screen appears only when every clip is present. Playback, seeking and mobile layout with real footage are not validated yet."
+        "note": "All 10 files uploaded and technically verified (125.51 s, 1280x720 H.264, audio on every clip, no black frames, no clipping with peaks at or below -5.9 dB; every file decoded without errors; no clip duplicates another upload; each clip’s length matches its planned 10 or 15 s). Sampled frames checked against the story and the continuity locks: Soel with his blue collar, Nala silver and longhaired with no collar, the ancient doorway, the hidden mural chamber with only Nala, and the memory scenes in a modern home with modern clothing and no accessories on the cats. This is a frame check, not a full review of the dialogue and every shot. The Gemini clips 01, 06 and 08 are quieter than the rest (peaks about -12, -13 and -14 dB). Clips 01, 04, 06, 08 and 09 have the index at the front of the file; the rest have it at the end (slower first frame). Playback in the player and visual and audio approval are still the creator’s call."
       },
       "ending": {
         "art": "",
