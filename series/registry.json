@@ -4531,10 +4531,9 @@
       ],
       "thumbnail": "assets/comics/arc7/arc7-cover-the-farseer.webp",
       "status": {
-        "production": "in_production",
-        "label": "coming soon",
+        "production": "ready",
         "approval": "pending",
-        "note": "Implemented: 10 clips (6 Wizstar, 4 Gemini, 130 s planned), four acts, chapters 17 to 24, opening card, the Arc VII finale screen and the Arc VIII preview. The ten MP4 files are not in the repo yet, so nothing is verified and the episode is not marked complete or released. Upload 001.mp4 to 010.mp4 and run node tests/verify-series-media.js 24; the finale screen appears only when every clip is present."
+        "note": "All 10 files uploaded and technically verified (130.56 s, 1280x720 H.264, audio on every clip, no black frames, no clipping with peaks at or below -4.6 dB; every file decoded without errors; no clip duplicates another upload; each clip’s length matches its planned 10 or 15 s). Frames checked against the story: Fair Tide harbour, the archive, the old marker stone, the doorway over the sea, Varel’s warning. Clips 04, 06 and 10 (Gemini) are much quieter than the rest (peaks about -16, -11 and -10.5 dB), left as generated. Clips 01, 04, 06 and 10 have the index at the front of the file; the rest have it at the end (slower first frame). The Arc VII finale screen plays after clip 010. Playback in the player and visual and audio approval are still the creator’s call."
       },
       "ending": {
         "art": "",
