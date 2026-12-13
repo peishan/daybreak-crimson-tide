@@ -1,9 +1,9 @@
 (function(){
   // -------------------------------------------------------------------
-  // SEQUEL PORTRAITS. San and Joel have new portraits for the sequel (assets/portraits/sequel/). Once Arc XLII is complete (the sequel is open)
+  // SEQUEL PORTRAITS. San, Joel, Aisyah and Mezstorm have new portraits for the sequel (assets/portraits/sequel/). Once Arc XLII is complete (the sequel is open)
   // every place that shows them uses the new ones: the party list, combat, the crew screen and the title card. Before that they keep the originals.
   // -------------------------------------------------------------------
-  const SEQ = { san: 'assets/portraits/sequel/san.webp', joel: 'assets/portraits/sequel/joel.webp' };
+  const SEQ = { san: 'assets/portraits/sequel/san.webp', joel: 'assets/portraits/sequel/joel.webp', aisyah: 'assets/portraits/sequel/aisyah.webp', mezstorm: 'assets/portraits/sequel/mezstorm.webp' };
   function sequel(){ try { return !!(game && game.arc42Complete); } catch (e) { return false; } }
   function swap(obj, id, key){
     if (!obj) return;
@@ -12,7 +12,7 @@
     Object.defineProperty(obj, key, { configurable: true, enumerable: true, get: function(){ return sequel() ? SEQ[id] : base; }, set: function(v){ /* ignore */ } });
   }
   try {
-    ['san', 'joel'].forEach(function(id){
+    ['san', 'joel', 'aisyah', 'mezstorm'].forEach(function(id){
       swap(ALL_PARTY.find(function(m){ return m.id === id; }), id, 'portraitAsset');
       swap(typeof CREW_PORTRAITS !== 'undefined' ? CREW_PORTRAITS : null, id, id);
     });
