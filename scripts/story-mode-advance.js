@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V782 · Daybreak crossover';
+window.__CT_BUILD__='V783 · Arc LVI The Days We Kept Free';

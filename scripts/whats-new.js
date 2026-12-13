@@ -3,7 +3,7 @@
   // WHAT'S NEW -- the recent additions in one place, so they can be found. It opens once after an update (on the first visit to the Port screen) and
   // any time from the Log screen. Add an entry to NEWS and raise NEWS_VERSION to show it again. "Seen" is a per-device note (localStorage).
   // -------------------------------------------------------------------
-  const NEWS_VERSION = 21;
+  const NEWS_VERSION = 22;
   const NEWS = [
     ['🌄', 'Daybreak crossover', 'A 🌄 Daybreak tab, once you own the Lodestar and reach Level 700. Sail San and Joel to 63 places of Legends of Daybreak across five maps: a what-if, not a story chapter, and no Crimson Horizon chapters needed. Each place is a port with its own goods.'],
     ['🧺', 'Trade categories', 'Market: a row of chips (Food & Drink, Cloth, Ship & Hardware, and more) filters the goods list. Cargo hold: goods are grouped by type.'],
@@ -11,7 +11,7 @@
     ['🧭', 'Sail sections', 'The Sail screen now groups destinations: Home waters, the Lunareth side, and Crimson Horizon. Tap a heading to fold a group. The chart trail colours Lunareth-side ports teal.'],
     ['🏛️', 'Harbour Underwriters', 'Tavern screen. Thirty-day Hull Cover and Trade Cover policies (storm damage and sales below cost are partly paid back), a no-claims discount and optional auto-renew, beside the one-off Voyage Insurance.'],
     ['📍', 'Port at a glance', 'When you arrive somewhere, a short popup lists what you can do there: the story chapter, deliveries and hunts for that port, the quay event, and anything in your hold that sells high. The same list stays on the Port screen.'],
-    ['🌅', 'Crimson Horizon, Arcs XXXVI to LV', 'Twenty Arcs, the newest being The Islands the Wind Moves: drifting reed islands, a floating market and a navigator who writes the date on her charts.'],
+    ['🌅', 'Crimson Horizon, Arcs XXXVI to LVI', 'Twenty-one Arcs, the newest being The Days We Kept Free: family visits, a riverside mill and a market where the children have a stall of their own.'],
     ['🏰', 'Guild Muster', 'Fair Tide, Group Content tab. A boss the whole guild fights, not just your crew. Gear the crew members you are not sailing with: a geared benched crew member strikes up to three times as hard there.'],
     ['⭐', 'Captain’s Talents', 'Crew screen. Fifteen perks in three branches (Trade, Sea, Command), nine picks as you level, a free first respec.'],
     ['💠', 'Runes & Sockets', 'Equipment screen. Runes drop from victories, fuse three-to-one and set into the sockets of better gear. New gear can roll a small affix.'],
