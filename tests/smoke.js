@@ -977,6 +977,29 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('Arc LIII: before the refinement the Accord costs the actor’s turn, after it the actor keeps the turn, and the ward and recovery are unchanged', !acc.ERROR && acc.party && acc.costsTurn && acc.ward && acc.free && acc.sameWard && acc.flag, JSON.stringify(acc));
 
+  // 3a49. Arc LIV: sixteen-plus chapters (744 to 759); Tidegarden opens at 745 and the lower town excursion at 756, the sail chain holds, one fight (754)
+  const a54 = await page.evaluate(() => {
+    const o = {};
+    try {
+      const chs = window.CRIMSON_HORIZON_CHAPTERS.filter(c => c.arc === 54); o.n = chs.length === 16 && chs[0].id === 744 && chs[chs.length - 1].id === 759;
+      o.scenes = chs.every(c => window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id] && window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id].length > 1100);
+      const port = id => window.crimsonHorizonChapterPort(id);
+      o.ports = [744, 759].every(i => port(i) === 'fair_tide') && port(745) === null && [746, 750, 754, 755, 757, 758].every(i => port(i) === 'tidegarden') && port(756) === null;
+      const fi = window.CRIMSON_HORIZON_FIGHT_IDS.filter(i => i >= 744 && i <= 759);
+      o.fight = fi.join(',') === '754' && PORTS.some(p => p.id === 'tidegarden') && PORTS.some(p => p.id === 'tidegarden_lower_town');
+      const keep = game.comicProgressCrimsonHorizon; game.comicProgressCrimsonHorizon = Object.assign({}, keep, { 1: true });
+      const U = [["tidegarden", 745], ["tidegarden_lower_town", 756]];
+      U.forEach(u => { delete game.comicProgressCrimsonHorizon[u[1]]; });
+      o.locked = U.every(u => isPortUnlocked(u[0]) === false);
+      U.forEach(u => { game.comicProgressCrimsonHorizon[u[1]] = true; });
+      o.open = U.every(u => isPortUnlocked(u[0]) === true);
+      game.comicProgressCrimsonHorizon = keep;
+      o.meta = !!window.CRIMSON_HORIZON_ARC_META[54] && window.CRIMSON_HORIZON_ARC_META[54].title === "The City of Two Shores";
+    } catch (er) { o.ERROR = er.message; }
+    return o;
+  });
+  check('Arc LIV: chapters 744 to 759, Tidegarden opens at 745 and the lower town excursion at 756, the sail chain holds, one fight (754)', !a54.ERROR && a54.n && a54.scenes && a54.ports && a54.fight && a54.locked && a54.open && a54.meta, JSON.stringify(a54));
+
   // 3a33. Timed reminders: water every 2 hours, the daily log-in nudge and the guild and boss events; quiet hours, the guild gate and the calendar file
   const trm = await page.evaluate(() => {
     const o = {};
