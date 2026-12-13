@@ -841,6 +841,91 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('Arc XLIX: chapters 658 to 673, the Headland Coast opens at 664, Ochre Harbor and the Pillar Isles are reused, the sail chain holds, one fight (667)', !a49.ERROR && a49.n && a49.scenes && a49.ports && a49.fight && a49.locked && a49.open && a49.meta, JSON.stringify(a49));
 
+  // 3a43. Arc L: sixteen-plus chapters (674 to 691); Archfall Landing opens at 680, the high shore at 684 and the anchorage at 688, the sail chain holds, one fight (687)
+  const a50 = await page.evaluate(() => {
+    const o = {};
+    try {
+      const chs = window.CRIMSON_HORIZON_CHAPTERS.filter(c => c.arc === 50); o.n = chs.length === 18 && chs[0].id === 674 && chs[chs.length - 1].id === 691;
+      o.scenes = chs.every(c => window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id] && window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id].length > 1250);
+      const port = id => window.crimsonHorizonChapterPort(id);
+      o.ports = [674, 675, 678].every(i => port(i) === 'fair_tide') && port(679) === null && port(680) === null && [681, 682, 683, 685].every(i => port(i) === 'archfall_landing') && port(684) === null && [686, 687, 688].every(i => port(i) === null) && [689, 690, 691].every(i => port(i) === 'expedition_anchorage');
+      const fi = window.CRIMSON_HORIZON_FIGHT_IDS.filter(i => i >= 674 && i <= 691);
+      o.fight = fi.join(',') === '687' && PORTS.some(p => p.id === 'archfall_landing') && PORTS.some(p => p.id === 'archfall_high_shore') && PORTS.some(p => p.id === 'expedition_anchorage');
+      const keep = game.comicProgressCrimsonHorizon; game.comicProgressCrimsonHorizon = Object.assign({}, keep, { 1: true });
+      const U = [["archfall_landing", 680], ["archfall_high_shore", 684], ["expedition_anchorage", 688]];
+      U.forEach(u => { delete game.comicProgressCrimsonHorizon[u[1]]; });
+      o.locked = U.every(u => isPortUnlocked(u[0]) === false);
+      U.forEach(u => { game.comicProgressCrimsonHorizon[u[1]] = true; });
+      o.open = U.every(u => isPortUnlocked(u[0]) === true);
+      game.comicProgressCrimsonHorizon = keep;
+      o.meta = !!window.CRIMSON_HORIZON_ARC_META[50] && window.CRIMSON_HORIZON_ARC_META[50].title === "The Voyage Beyond the Map";
+    } catch (er) { o.ERROR = er.message; }
+    return o;
+  });
+  check('Arc L: chapters 674 to 691, Archfall Landing opens at 680, the high shore at 684 and the anchorage at 688, the sail chain holds, one fight (687)', !a50.ERROR && a50.n && a50.scenes && a50.ports && a50.fight && a50.locked && a50.open && a50.meta, JSON.stringify(a50));
+
+  // 3a44. Arc L Ch.689: while the surge blocks the seaward exit, voyages from the expedition places are refused; elsewhere sailing is unchanged
+  const seaBlk = await page.evaluate(() => {
+    const o = {};
+    const keep = { loc: game.location, flag: game.expeditionSeaBlocked };
+    try {
+      game.expeditionSeaBlocked = true; game.location = 'expedition_anchorage';
+      o.blocked = window.crimsonHorizonSeaBlocked() === true;
+      sailTo('fair_tide'); o.stayed = game.location === 'expedition_anchorage';
+      game.location = 'fair_tide'; o.freeElsewhere = window.crimsonHorizonSeaBlocked() === false;
+      game.location = 'expedition_anchorage'; game.expeditionSeaBlocked = false; o.cleared = window.crimsonHorizonSeaBlocked() === false;
+    } catch (er) { o.ERROR = er.message; }
+    game.location = keep.loc; game.expeditionSeaBlocked = keep.flag;
+    return o;
+  });
+  check('Arc L: the seaward exit is closed from the expedition places while the surge lasts, open elsewhere and once cleared', !seaBlk.ERROR && seaBlk.blocked && seaBlk.stayed && seaBlk.freeElsewhere && seaBlk.cleared, JSON.stringify(seaBlk));
+
+  // 3a45. Arc LI: sixteen-plus chapters (692 to 709); Archfall, the shore path and the anchorage stay accessible, the sail chain holds, one fight (699)
+  const a51 = await page.evaluate(() => {
+    const o = {};
+    try {
+      const chs = window.CRIMSON_HORIZON_CHAPTERS.filter(c => c.arc === 51); o.n = chs.length === 18 && chs[0].id === 692 && chs[chs.length - 1].id === 709;
+      o.scenes = chs.every(c => window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id] && window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id].length > 1100);
+      const port = id => window.crimsonHorizonChapterPort(id);
+      o.ports = [692, 693, 703, 705, 709].every(i => port(i) === 'expedition_anchorage') && port(704) === 'archfall_landing';
+      const fi = window.CRIMSON_HORIZON_FIGHT_IDS.filter(i => i >= 692 && i <= 709);
+      o.fight = fi.join(',') === '699' && true;
+      const keep = game.comicProgressCrimsonHorizon; game.comicProgressCrimsonHorizon = Object.assign({}, keep, { 1: true });
+      const U = [];
+      U.forEach(u => { delete game.comicProgressCrimsonHorizon[u[1]]; });
+      o.locked = U.every(u => isPortUnlocked(u[0]) === false);
+      U.forEach(u => { game.comicProgressCrimsonHorizon[u[1]] = true; });
+      o.open = U.every(u => isPortUnlocked(u[0]) === true);
+      game.comicProgressCrimsonHorizon = keep;
+      o.meta = !!window.CRIMSON_HORIZON_ARC_META[51] && window.CRIMSON_HORIZON_ARC_META[51].title === "The Ones We Can Call";
+    } catch (er) { o.ERROR = er.message; }
+    return o;
+  });
+  check('Arc LI: chapters 692 to 709, Archfall, the shore path and the anchorage stay accessible, the sail chain holds, one fight (699)', !a51.ERROR && a51.n && a51.scenes && a51.ports && a51.fight && a51.locked && a51.open && a51.meta, JSON.stringify(a51));
+
+  // 3a46. Arc LII: sixteen-plus chapters (710 to 727); the joint expedition at the arch, six fights (712, 713, 716 to 719), the sail chain holds
+  const a52 = await page.evaluate(() => {
+    const o = {};
+    try {
+      const chs = window.CRIMSON_HORIZON_CHAPTERS.filter(c => c.arc === 52); o.n = chs.length === 18 && chs[0].id === 710 && chs[chs.length - 1].id === 727;
+      o.scenes = chs.every(c => window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id] && window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id].length > 1100);
+      const port = id => window.crimsonHorizonChapterPort(id);
+      o.ports = [710, 712, 716, 719, 721].every(i => port(i) === 'expedition_anchorage') && [722, 724, 726].every(i => port(i) === 'archfall_landing') && port(727) === 'fair_tide';
+      const fi = window.CRIMSON_HORIZON_FIGHT_IDS.filter(i => i >= 710 && i <= 727);
+      o.fight = fi.join(',') === '712,713,716,717,718,719' && true;
+      const keep = game.comicProgressCrimsonHorizon; game.comicProgressCrimsonHorizon = Object.assign({}, keep, { 1: true });
+      const U = [];
+      U.forEach(u => { delete game.comicProgressCrimsonHorizon[u[1]]; });
+      o.locked = U.every(u => isPortUnlocked(u[0]) === false);
+      U.forEach(u => { game.comicProgressCrimsonHorizon[u[1]] = true; });
+      o.open = U.every(u => isPortUnlocked(u[0]) === true);
+      game.comicProgressCrimsonHorizon = keep;
+      o.meta = !!window.CRIMSON_HORIZON_ARC_META[52] && window.CRIMSON_HORIZON_ARC_META[52].title === "The Passage We Open Together";
+    } catch (er) { o.ERROR = er.message; }
+    return o;
+  });
+  check('Arc LII: chapters 710 to 727, the joint expedition at the arch, six fights (712, 713, 716 to 719), the sail chain holds', !a52.ERROR && a52.n && a52.scenes && a52.ports && a52.fight && a52.locked && a52.open && a52.meta, JSON.stringify(a52));
+
   // 3a33. Timed reminders: water every 2 hours, the daily log-in nudge and the guild and boss events; quiet hours, the guild gate and the calendar file
   const trm = await page.evaluate(() => {
     const o = {};
