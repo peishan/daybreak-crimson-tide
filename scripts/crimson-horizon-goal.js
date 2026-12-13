@@ -35,7 +35,8 @@
       const realCap = typeof window.pacingRealHold === 'function' && window.pacingRealHold();
       title = realCap ? 'Crimson Horizon — Enough Story for Today' : 'Crimson Horizon — A New Day';
       text = (typeof window.pacingLine === 'function' ? window.pacingLine() : 'That is enough story for today.') + (realCap ? ' The next chapter opens tomorrow.' : ' A new game day begins when you set sail.');
-      button = realCap ? '' : '<button class="btn btn-small btn-magic" onclick="goScreen(\'navigate\')">⛵ Set Sail</button>';
+      const moreDay = (typeof window.readingTiersOpen === 'function' && window.readingTiersOpen() && window.readingTier().tier < 3) ? '<button class="btn btn-small" onclick="ctReadingDayOpen()">📖 Open a longer reading day</button>' : '';
+      button = (realCap ? '' : '<button class="btn btn-small btn-magic" onclick="goScreen(\'navigate\')">⛵ Set Sail</button> ') + moreDay;
     } else if (so === 'crimson_horizon_part1_complete_for_now') {
       title = 'Crimson Horizon — All Caught Up';
       text = 'Every available chapter is read. More is on the way.';

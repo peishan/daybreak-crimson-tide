@@ -3,8 +3,9 @@
   // WHAT'S NEW -- the recent additions in one place, so they can be found. It opens once after an update (on the first visit to the Port screen) and
   // any time from the Log screen. Add an entry to NEWS and raise NEWS_VERSION to show it again. "Seen" is a per-device note (localStorage).
   // -------------------------------------------------------------------
-  const NEWS_VERSION = 18;
+  const NEWS_VERSION = 19;
   const NEWS = [
+    ['📖', 'Reading days', 'Log screen, from Chapter 200. On a free day, open a longer reading day: up to 20 or 30 chapters instead of 10, with a small reward of potions and Repair Kits for each tier you reach. Level, Renown and trade gates still apply.'],
     ['🧭', 'Sail sections', 'The Sail screen now groups destinations: Home waters, the Lunareth side, and Crimson Horizon. Tap a heading to fold a group. The chart trail colours Lunareth-side ports teal.'],
     ['🏛️', 'Harbour Underwriters', 'Tavern screen. Thirty-day Hull Cover and Trade Cover policies (storm damage and sales below cost are partly paid back), a no-claims discount and optional auto-renew, beside the one-off Voyage Insurance.'],
     ['📍', 'Port at a glance', 'When you arrive somewhere, a short popup lists what you can do there: the story chapter, deliveries and hunts for that port, the quay event, and anything in your hold that sells high. The same list stays on the Port screen.'],
