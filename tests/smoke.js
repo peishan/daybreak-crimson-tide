@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Underwriters|Port at a glance/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -1022,6 +1022,38 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     return o;
   });
   check('Arc LV: chapters 760 to 775, the Reed Isles open at 763, the Floating Market at 764 and the Seasonal Exchange at 771, the sail chain holds, no fights', !a55.ERROR && a55.n && a55.scenes && a55.ports && a55.fight && a55.locked && a55.open && a55.meta, JSON.stringify(a55));
+
+  // 3a51. Reading days: from Chapter 200 the daily chapter cap can be raised to 20 or 30 for the day, each tier pays a small reward once, and before Chapter 200 nothing changes
+  const rd = await page.evaluate(() => {
+    const o = {};
+    const keep = { arc: game.arc42Complete, prog: game.comicProgressCrimsonHorizon, pace: game.chPace, cons: game.consumables, ar: window.crimsonHorizonArcLevel, rs: window.renownShortForChapter };
+    try {
+      game.arc42Complete = true;
+      const prog = { 1: true }; for (let i = 1; i <= 199; i++) prog[i] = true; game.comicProgressCrimsonHorizon = prog; // Chapter 199 (id 200) not read yet: tiers closed
+      const d = new Date(), key = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+      game.chPace = { day: game.day, n: 0, real: { key: key, n: 10, tier: 1, claimed: {} } };
+      o.closedBefore = window.readingTiersOpen() === false && window.pacingHold() === true && window.setReadingTier(2) === false;
+      game.comicProgressCrimsonHorizon[200] = true;
+      o.open = window.readingTiersOpen() === true && window.pacingHold() === true;
+      o.raise = window.setReadingTier(2) === true && window.pacingHold() === false && window.readingTier().perDay === 20 && window.readingTier().perSail === 5;
+      o.noLower = window.setReadingTier(1) === false && window.readingTier().tier === 2;
+      game.chPace.real.n = 20; o.holdAt20 = window.pacingRealHold() === true;
+      o.raise3 = window.setReadingTier(3) === true && window.pacingRealHold() === false && window.readingTier().perDay === 30;
+      // rewards: read a real chapter on a Free day at 19 chapters read; stubbed gates so only the pacing is under test
+      window.crimsonHorizonArcLevel = () => 0; window.renownShortForChapter = () => false;
+      const p2 = { 1: true }; for (let i = 1; i <= 580; i++) p2[i] = true; game.comicProgressCrimsonHorizon = p2;
+      game.chPace = { day: game.day, n: 0, real: { key: key, n: 19, tier: 2, claimed: { 1: true } } };
+      game.consumables = {}; window.markCrimsonHorizonChapterRead(581);
+      o.read = !!game.comicProgressCrimsonHorizon[581] && game.chPace.real.n === 20;
+      o.reward = game.consumables.ship_repair === 2 && game.consumables.health_potion === 2 && game.consumables.mana_potion === 2 && game.chPace.real.claimed[2] === true;
+      window.markCrimsonHorizonChapterRead(582);
+      o.once = game.consumables.ship_repair === 2;
+      game.chPace.real.key = 'yesterday'; o.nextDay = window.readingTier().tier === 1 && game.chPace.real.tier === 1;
+    } catch (er) { o.ERROR = er.message; }
+    game.arc42Complete = keep.arc; game.comicProgressCrimsonHorizon = keep.prog; game.chPace = keep.pace; game.consumables = keep.cons; window.crimsonHorizonArcLevel = keep.ar; window.renownShortForChapter = keep.rs;
+    return o;
+  });
+  check('Reading days: closed before Chapter 200; then a Free or Long day raises the daily cap to 20 or 30 (never lowered), each tier pays its reward once, and the next real day starts again', !rd.ERROR && rd.closedBefore && rd.open && rd.raise && rd.noLower && rd.holdAt20 && rd.raise3 && rd.read && rd.reward && rd.once && rd.nextDay, JSON.stringify(rd));
 
   // 3a33. Timed reminders: water every 2 hours, the daily log-in nudge and the guild and boss events; quiet hours, the guild gate and the calendar file
   const trm = await page.evaluate(() => {
