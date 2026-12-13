@@ -97,7 +97,7 @@
     const el = document.getElementById('daybreakContent'); if (!el) return;
     const splash = '<div style="border-radius:14px;overflow:hidden;border:2px solid rgba(232,197,71,.45);margin-bottom:10px;"><img src="assets/daybreak/splash.webp" alt="When Daybreak meets Crimson Tide: the crew resting on stone steps above a sunrise over Aethon" style="width:100%;display:block;" loading="lazy"></div>';
     const intro = splash + '<details class="panel" style="margin-bottom:10px;"><summary style="cursor:pointer;"><strong>🧭 What is this crossing?</strong></summary>' +
-      '<p style="font-size:.86rem;line-height:1.55;margin-top:8px;">The Lodestar’s compass does not only point at worlds. It points at years. This crossing carries San and Joel back to Aethon, the world of <em>Legends of Daybreak</em>, in a version where the travellers who reached it were never Daybreak’s San at all, but the San and Joel of the Crimson Tide, who crossed into the past. Like the Aethon Codex, it is a what-if. It is not part of Crimson Horizon, it is not a story chapter, and it never meets or replaces the original San.</p></details>';
+      '<p style="font-size:.86rem;line-height:1.55;margin-top:8px;">The Lodestar’s compass does not only point at worlds. It points at years. This crossing carries San and Joel back to Aethon, the world of <em>Legends of Daybreak</em>, in a version where the travellers who reached it were never Daybreak’s San at all, but the San and Joel of the Crimson Tide, who crossed into the past. Like the Aethon Codex, it is a what-if. It is not part of Crimson Horizon, and it never meets or replaces the original San. The crossing begins with a chapter at Fair Tide (see the journal below), and from there the crew’s own version of Aethon unfolds, one chapter and one place at a time.</p></details>';
     if (!window.daybreakOpen()) {
       let why = '';
       if (!lodestarOwned()) why = 'Commission the Lodestar at the Shipyard.';
@@ -114,7 +114,7 @@
     const lv = R.locs.map(function(l){ return l.lv; });
     const dots = R.locs.map(function(l){
       const v = !!visited()[l.id], here = game.location === l.id;
-      return '<button type="button" aria-label="' + esc(l.n) + '" onclick="ctDaybreakPick(\'' + l.id + '\')" style="position:absolute;left:' + l.x + '%;top:' + l.y + '%;transform:translate(-50%,-50%);width:22px;height:22px;min-width:0;min-height:0;box-sizing:border-box;font-size:0;line-height:0;border-radius:50%;border:2px solid #fff;background:' + (here ? '#e8c547' : v ? '#3aa86b' : 'rgba(20,20,40,.85)') + ';padding:0;' + (picked === l.id ? 'box-shadow:0 0 0 3px #e8c547;' : '') + '"></button>';
+      return '<button type="button" aria-label="' + esc(l.n) + '" onclick="ctDaybreakPick(\'' + l.id + '\')" style="position:absolute;left:' + l.x + '%;top:' + l.y + '%;transform:translate(-50%,-50%);width:22px;height:22px;min-width:0;min-height:0;box-sizing:border-box;font-size:0;line-height:0;border-radius:50%;border:2px solid #fff;background:' + (here ? '#e8c547' : v ? '#3aa86b' : 'rgba(20,20,40,.85)') + ';padding:0;' + (window.daybreakPlaceOpen && !window.daybreakPlaceOpen(l.id) ? 'opacity:.4;border-style:dashed;' : '') + (picked === l.id ? 'box-shadow:0 0 0 3px #e8c547;' : '') + '"></button>';
     }).join('');
     let detail = '<div class="panel" style="text-align:center;font-size:.86rem;opacity:.85;">Tap a marker on the map to read about a place.</div>';
     const L = picked && ID_SET[picked] && ID_SET[picked].region === R.id ? ID_SET[picked] : null;
@@ -122,15 +122,15 @@
       const here = game.location === L.id, v = !!visited()[L.id];
       const goods = L.goods.map(function(g){ return GOODS_DEF[g].icon + ' ' + GOODS_DEF[g].name; }).join(' · ');
       detail = '<div class="panel"><div class="panel-title">' + (REGION_ICON[L.region] || '🌄') + ' ' + esc(L.n) + '</div>' +
-        '<div style="font-size:.78rem;opacity:.8;margin-bottom:6px;">Daybreak level ' + L.lv + ' · Danger ' + danger(L.dg) + ' · ' + (v ? 'visited ✓' : 'not visited yet') + '</div>' +
+        '<div style="font-size:.78rem;opacity:.8;margin-bottom:6px;">Level ~' + (window.daybreakLevelOf ? window.daybreakLevelOf(L.lv) : L.lv) + ' · Danger ' + danger(L.dg) + ' · ' + (v ? 'visited ✓' : 'not visited yet') + '</div>' +
         '<p style="font-size:.88rem;line-height:1.5;">' + esc(L.blurb) + '</p>' +
         (v ? '<p style="font-size:.88rem;line-height:1.55;border-left:3px solid #e8c547;padding-left:10px;">' + esc(L.scene) + '</p>' : '<p style="font-size:.8rem;opacity:.75;">Visit this place to read what San and Joel find there.</p>') +
         '<div style="font-size:.8rem;margin:6px 0;">Local goods: ' + goods + '</div>' +
-        (here ? '<button class="btn btn-small btn-magic" onclick="goScreen(\'port\')">🏛️ Go to the port</button> <span style="font-size:.8rem;opacity:.8;">You are here.</span>' : '<button class="btn btn-small btn-magic" onclick="sailTo(\'' + L.id + '\')">⛵ Sail to ' + esc(L.n) + '</button>') + '</div>';
+        (here ? '<button class="btn btn-small btn-magic" onclick="goScreen(\'port\')">🏛️ Go to the port</button> <span style="font-size:.8rem;opacity:.8;">You are here.</span>' : (window.daybreakPlaceOpen && !window.daybreakPlaceOpen(L.id) ? '<div style="font-size:.8rem;opacity:.85;">🔒 ' + esc(window.daybreakPlaceHint ? window.daybreakPlaceHint(L.id) : 'Not yet charted.') + '</div>' : '<button class="btn btn-small btn-magic" onclick="sailTo(\'' + L.id + '\')">⛵ Sail to ' + esc(L.n) + '</button>')) + '</div>';
     }
     el.innerHTML = intro + '<div class="panel" style="padding:8px;"><div style="font-size:.82rem;opacity:.85;">Places visited: <strong>' + seen + '</strong> of ' + total + '. Each place is a port you can trade at; its local goods are in the Daybreak Finds category.</div></div>' +
       '<div style="display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;">' + tabs + '</div>' +
-      '<div style="font-size:.8rem;opacity:.8;margin-bottom:4px;text-align:center;">' + esc(R.blurb) + ' · Daybreak levels ' + Math.min.apply(null, lv) + '–' + Math.max.apply(null, lv) + '</div>' +
+      '<div style="font-size:.8rem;opacity:.8;margin-bottom:4px;text-align:center;">' + esc(R.blurb) + ' · Levels around ' + (window.daybreakLevelOf ? window.daybreakLevelOf(Math.min.apply(null, lv)) + '–' + window.daybreakLevelOf(Math.max.apply(null, lv)) : Math.min.apply(null, lv) + '–' + Math.max.apply(null, lv)) + '</div>' +
       '<div style="position:relative;width:100%;border-radius:12px;overflow:hidden;border:2px solid rgba(255,255,255,.25);margin-bottom:10px;"><img src="' + R.map + '" alt="' + esc(R.name) + ' map" style="width:100%;display:block;" loading="lazy">' + dots + '</div>' + detail;
   }
   window.renderDaybreak = render;

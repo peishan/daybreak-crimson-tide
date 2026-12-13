@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V786 · Aethon lock';
+window.__CT_BUILD__='V787 · When Daybreak meets Crimson Tide';

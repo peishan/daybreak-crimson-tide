@@ -101,6 +101,20 @@ window.DAYBREAK_REGIONS = [
   "blurb": "Where Aethon begins: green country, old tombs and small dangers.",
   "locs": [
    {
+    "id": "db_silver_inlet",
+    "n": "The Silver Inlet",
+    "x": 8,
+    "y": 52,
+    "lv": 1,
+    "dg": 1,
+    "goods": [
+     "db_herbs",
+     "db_pearls"
+    ],
+    "blurb": "A quiet inlet between wooded headlands, where the Lodestar first drops anchor.",
+    "scene": "The Lodestar rides at anchor in water as still as a held breath. Pale grass runs down one bank almost to the tide line, and in the last light it takes on a silver cast that the hills have already lost. Joel rests a hand on the old shield and finds it cold. San looks back at the strip of water they came in by and does not say that it looks like any other water. The inlet is quiet in the way a doorway is quiet, and everything past it, she suspects, is not."
+   },
+   {
     "id": "db_whispering_woods",
     "n": "Whispering Woods",
     "x": 18,
@@ -112,7 +126,7 @@ window.DAYBREAK_REGIONS = [
      "db_relics"
     ],
     "blurb": "Mossy paths where goblins lurk.",
-    "scene": "The compass settles, and the world that answers is green and very young. Moss swallows the sound of San’s boots. A goblin sentry in the ferns sees two travellers in sea-coats, a mate with a coil of line at his belt and a captain with a very level gaze, and decides, sensibly, to be elsewhere. Joel counts the rings on a fallen trunk and says it is older than any ship they have owned. San says the air smells like the first morning of something."
+    "scene": "The inland road runs into woods that are green and very young. Moss swallows the sound of San’s boots. A goblin sentry in the ferns sees two travellers in sea-coats, a mate with a coil of line at his belt and a captain with a very level gaze, and decides, sensibly, to be elsewhere. Joel counts the rings on a fallen trunk and says it is older than any ship they have owned. San says the air smells like the first morning of something."
    },
    {
     "id": "db_cursed_catacombs",
