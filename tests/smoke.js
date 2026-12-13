@@ -1000,6 +1000,29 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('Arc LIV: chapters 744 to 759, Tidegarden opens at 745 and the lower town excursion at 756, the sail chain holds, one fight (754)', !a54.ERROR && a54.n && a54.scenes && a54.ports && a54.fight && a54.locked && a54.open && a54.meta, JSON.stringify(a54));
 
+  // 3a50. Arc LV: sixteen-plus chapters (760 to 775); the Reed Isles open at 763, the Floating Market at 764 and the Seasonal Exchange at 771, the sail chain holds, no fights
+  const a55 = await page.evaluate(() => {
+    const o = {};
+    try {
+      const chs = window.CRIMSON_HORIZON_CHAPTERS.filter(c => c.arc === 55); o.n = chs.length === 16 && chs[0].id === 760 && chs[chs.length - 1].id === 775;
+      o.scenes = chs.every(c => window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id] && window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id].length > 1100);
+      const port = id => window.crimsonHorizonChapterPort(id);
+      o.ports = [760, 761, 775].every(i => port(i) === 'fair_tide') && port(762) === 'tidegarden' && port(763) === null && port(764) === null && port(765) === 'floating_market' && port(766) === 'reed_isles' && [767, 768].every(i => port(i) === 'floating_market') && port(769) === 'reed_isles' && port(770) === null && port(771) === null && [772, 773, 774].every(i => port(i) === 'seasonal_exchange');
+      const fi = window.CRIMSON_HORIZON_FIGHT_IDS.filter(i => i >= 760 && i <= 775);
+      o.fight = fi.join(',') === '' && PORTS.some(p => p.id === 'reed_isles') && PORTS.some(p => p.id === 'floating_market') && PORTS.some(p => p.id === 'seasonal_exchange');
+      const keep = game.comicProgressCrimsonHorizon; game.comicProgressCrimsonHorizon = Object.assign({}, keep, { 1: true });
+      const U = [["reed_isles", 763], ["floating_market", 764], ["seasonal_exchange", 771]];
+      U.forEach(u => { delete game.comicProgressCrimsonHorizon[u[1]]; });
+      o.locked = U.every(u => isPortUnlocked(u[0]) === false);
+      U.forEach(u => { game.comicProgressCrimsonHorizon[u[1]] = true; });
+      o.open = U.every(u => isPortUnlocked(u[0]) === true);
+      game.comicProgressCrimsonHorizon = keep;
+      o.meta = !!window.CRIMSON_HORIZON_ARC_META[55] && window.CRIMSON_HORIZON_ARC_META[55].title === "The Islands the Wind Moves";
+    } catch (er) { o.ERROR = er.message; }
+    return o;
+  });
+  check('Arc LV: chapters 760 to 775, the Reed Isles open at 763, the Floating Market at 764 and the Seasonal Exchange at 771, the sail chain holds, no fights', !a55.ERROR && a55.n && a55.scenes && a55.ports && a55.fight && a55.locked && a55.open && a55.meta, JSON.stringify(a55));
+
   // 3a33. Timed reminders: water every 2 hours, the daily log-in nudge and the guild and boss events; quiet hours, the guild gate and the calendar file
   const trm = await page.evaluate(() => {
     const o = {};
