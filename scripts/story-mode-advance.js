@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V767 · Arc XLIV The Island That Walks';
+window.__CT_BUILD__='V768 · Arc XLV The Roads Between Us';

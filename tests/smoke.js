@@ -732,6 +732,27 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('Arc XLIV: 16 chapters, Palmwake Harbor opens at 581 and the Walking Island at 584, the sail chain holds, one fight at 588', !a44.ERROR && a44.n && a44.scenes && a44.ports && a44.fight && a44.locked && a44.open && a44.meta, JSON.stringify(a44));
 
+  // 3a38. Arc XLV: sixteen chapters (594 to 609), Cloudrest opens at 598 and the Older Path at 602, Dragonvale is reused at 608, the sail chain holds, one fight (605)
+  const a45 = await page.evaluate(() => {
+    const o = {};
+    try {
+      const chs = window.CRIMSON_HORIZON_CHAPTERS.filter(c => c.arc === 45); o.n = chs.length === 16 && chs[0].id === 594 && chs[15].id === 609;
+      o.scenes = chs.every(c => window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id] && window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id].length > 1500);
+      const port = id => window.crimsonHorizonChapterPort(id);
+      o.ports = [594, 595, 596, 597, 609].every(i => port(i) === 'fair_tide') && port(598) === null && [599, 600, 601, 603, 606, 607].every(i => port(i) === 'cloudrest_village') && port(602) === null && port(604) === 'older_path' && port(605) === 'older_path' && port(608) === 'dragonvale';
+      o.fight = window.CRIMSON_HORIZON_FIGHT_IDS.indexOf(605) >= 0 && window.CRIMSON_HORIZON_FIGHT_IDS.filter(i => i >= 594 && i <= 609).length === 1 && PORTS.some(p => p.id === 'cloudrest_village') && PORTS.some(p => p.id === 'older_path');
+      const keep = game.comicProgressCrimsonHorizon; game.comicProgressCrimsonHorizon = Object.assign({}, keep, { 1: true });
+      delete game.comicProgressCrimsonHorizon[598]; delete game.comicProgressCrimsonHorizon[602];
+      o.locked = isPortUnlocked('cloudrest_village') === false && isPortUnlocked('older_path') === false;
+      game.comicProgressCrimsonHorizon[598] = true; game.comicProgressCrimsonHorizon[602] = true;
+      o.open = isPortUnlocked('cloudrest_village') === true && isPortUnlocked('older_path') === true;
+      game.comicProgressCrimsonHorizon = keep;
+      o.meta = !!window.CRIMSON_HORIZON_ARC_META[45] && window.CRIMSON_HORIZON_ARC_META[45].title === 'The Roads Between Us';
+    } catch (er) { o.ERROR = er.message; }
+    return o;
+  });
+  check('Arc XLV: 16 chapters, Cloudrest opens at 598 and the Older Path at 602, the sail chain holds, one fight at 605', !a45.ERROR && a45.n && a45.scenes && a45.ports && a45.fight && a45.locked && a45.open && a45.meta, JSON.stringify(a45));
+
   // 3a33. Timed reminders: water every 2 hours, the daily log-in nudge and the guild and boss events; quiet hours, the guild gate and the calendar file
   const trm = await page.evaluate(() => {
     const o = {};
