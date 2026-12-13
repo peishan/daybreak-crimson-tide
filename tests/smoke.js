@@ -903,6 +903,29 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('Arc LI: chapters 692 to 709, Archfall, the shore path and the anchorage stay accessible, the sail chain holds, one fight (699)', !a51.ERROR && a51.n && a51.scenes && a51.ports && a51.fight && a51.locked && a51.open && a51.meta, JSON.stringify(a51));
 
+  // 3a46. Arc LII: sixteen-plus chapters (710 to 727); the joint expedition at the arch, six fights (712, 713, 716 to 719), the sail chain holds
+  const a52 = await page.evaluate(() => {
+    const o = {};
+    try {
+      const chs = window.CRIMSON_HORIZON_CHAPTERS.filter(c => c.arc === 52); o.n = chs.length === 18 && chs[0].id === 710 && chs[chs.length - 1].id === 727;
+      o.scenes = chs.every(c => window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id] && window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id].length > 1100);
+      const port = id => window.crimsonHorizonChapterPort(id);
+      o.ports = [710, 712, 716, 719, 721].every(i => port(i) === 'expedition_anchorage') && [722, 724, 726].every(i => port(i) === 'archfall_landing') && port(727) === 'fair_tide';
+      const fi = window.CRIMSON_HORIZON_FIGHT_IDS.filter(i => i >= 710 && i <= 727);
+      o.fight = fi.join(',') === '712,713,716,717,718,719' && true;
+      const keep = game.comicProgressCrimsonHorizon; game.comicProgressCrimsonHorizon = Object.assign({}, keep, { 1: true });
+      const U = [];
+      U.forEach(u => { delete game.comicProgressCrimsonHorizon[u[1]]; });
+      o.locked = U.every(u => isPortUnlocked(u[0]) === false);
+      U.forEach(u => { game.comicProgressCrimsonHorizon[u[1]] = true; });
+      o.open = U.every(u => isPortUnlocked(u[0]) === true);
+      game.comicProgressCrimsonHorizon = keep;
+      o.meta = !!window.CRIMSON_HORIZON_ARC_META[52] && window.CRIMSON_HORIZON_ARC_META[52].title === "The Passage We Open Together";
+    } catch (er) { o.ERROR = er.message; }
+    return o;
+  });
+  check('Arc LII: chapters 710 to 727, the joint expedition at the arch, six fights (712, 713, 716 to 719), the sail chain holds', !a52.ERROR && a52.n && a52.scenes && a52.ports && a52.fight && a52.locked && a52.open && a52.meta, JSON.stringify(a52));
+
   // 3a33. Timed reminders: water every 2 hours, the daily log-in nudge and the guild and boss events; quiet hours, the guild gate and the calendar file
   const trm = await page.evaluate(() => {
     const o = {};
