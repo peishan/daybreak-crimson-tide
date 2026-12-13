@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V770 · Arc XLVII The Letters We Carry';
+window.__CT_BUILD__='V772 · Arc XLIX The Shores We Remember';
