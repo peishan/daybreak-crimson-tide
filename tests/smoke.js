@@ -753,6 +753,27 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('Arc XLV: 16 chapters, Cloudrest opens at 598 and the Older Path at 602, the sail chain holds, one fight at 605', !a45.ERROR && a45.n && a45.scenes && a45.ports && a45.fight && a45.locked && a45.open && a45.meta, JSON.stringify(a45));
 
+  // 3a39. Arc XLVI: sixteen chapters (610 to 625), Moonwake Harbor opens at 612, the sail chain holds, one fight (620)
+  const a46 = await page.evaluate(() => {
+    const o = {};
+    try {
+      const chs = window.CRIMSON_HORIZON_CHAPTERS.filter(c => c.arc === 46); o.n = chs.length === 16 && chs[0].id === 610 && chs[15].id === 625;
+      o.scenes = chs.every(c => window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id] && window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id].length > 1500);
+      const port = id => window.crimsonHorizonChapterPort(id);
+      o.ports = [610, 625].every(i => port(i) === 'fair_tide') && port(611) === null && port(612) === null && [613, 614, 618, 620, 624].every(i => port(i) === 'moonwake_harbor');
+      o.fight = window.CRIMSON_HORIZON_FIGHT_IDS.indexOf(620) >= 0 && window.CRIMSON_HORIZON_FIGHT_IDS.filter(i => i >= 610 && i <= 625).length === 1 && PORTS.some(p => p.id === 'moonwake_harbor');
+      const keep = game.comicProgressCrimsonHorizon; game.comicProgressCrimsonHorizon = Object.assign({}, keep, { 1: true });
+      delete game.comicProgressCrimsonHorizon[612];
+      o.locked = isPortUnlocked('moonwake_harbor') === false;
+      game.comicProgressCrimsonHorizon[612] = true;
+      o.open = isPortUnlocked('moonwake_harbor') === true;
+      game.comicProgressCrimsonHorizon = keep;
+      o.meta = !!window.CRIMSON_HORIZON_ARC_META[46] && window.CRIMSON_HORIZON_ARC_META[46].title === 'The Market at Moonrise';
+    } catch (er) { o.ERROR = er.message; }
+    return o;
+  });
+  check('Arc XLVI: 16 chapters, Moonwake Harbor opens at 612, the sail chain holds, one fight at 620', !a46.ERROR && a46.n && a46.scenes && a46.ports && a46.fight && a46.locked && a46.open && a46.meta, JSON.stringify(a46));
+
   // 3a33. Timed reminders: water every 2 hours, the daily log-in nudge and the guild and boss events; quiet hours, the guild gate and the calendar file
   const trm = await page.evaluate(() => {
     const o = {};
