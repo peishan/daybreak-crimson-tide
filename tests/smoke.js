@@ -711,6 +711,90 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('Arc XLIII: 16 chapters at Fair Tide, no fight, and the marriage is recorded at 573', !a43.ERROR && a43.n && a43.scenes && a43.ports && a43.noFight && a43.engaged && a43.married, JSON.stringify(a43));
 
+  // 3a37. Arc XLIV: sixteen chapters (578 to 593), Palmwake Harbor opens at 581 and the Walking Island at 584, the sail chain holds, one fight (588); Hugh and Sera stay at Fair Tide
+  const a44 = await page.evaluate(() => {
+    const o = {};
+    try {
+      const chs = window.CRIMSON_HORIZON_CHAPTERS.filter(c => c.arc === 44); o.n = chs.length === 16 && chs[0].id === 578 && chs[15].id === 593;
+      o.scenes = chs.every(c => window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id] && window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id].length > 1500);
+      const port = id => window.crimsonHorizonChapterPort(id);
+      o.ports = [578, 579, 580, 593].every(i => port(i) === 'fair_tide') && port(581) === null && [582, 583, 591, 592].every(i => port(i) === 'palmwake_harbor') && port(584) === null && [585, 586, 587, 588, 589].every(i => port(i) === 'walking_island') && port(590) === null;
+      o.fight = window.CRIMSON_HORIZON_FIGHT_IDS.indexOf(588) >= 0 && window.CRIMSON_HORIZON_FIGHT_IDS.filter(i => i >= 578 && i <= 593).length === 1 && PORTS.some(p => p.id === 'palmwake_harbor') && PORTS.some(p => p.id === 'walking_island');
+      const keep = game.comicProgressCrimsonHorizon; game.comicProgressCrimsonHorizon = Object.assign({}, keep, { 1: true });
+      delete game.comicProgressCrimsonHorizon[581]; delete game.comicProgressCrimsonHorizon[584];
+      o.locked = isPortUnlocked('palmwake_harbor') === false && isPortUnlocked('walking_island') === false;
+      game.comicProgressCrimsonHorizon[581] = true; game.comicProgressCrimsonHorizon[584] = true;
+      o.open = isPortUnlocked('palmwake_harbor') === true && isPortUnlocked('walking_island') === true;
+      game.comicProgressCrimsonHorizon = keep;
+      o.meta = !!window.CRIMSON_HORIZON_ARC_META[44] && window.CRIMSON_HORIZON_ARC_META[44].title === 'The Island That Walks';
+    } catch (er) { o.ERROR = er.message; }
+    return o;
+  });
+  check('Arc XLIV: 16 chapters, Palmwake Harbor opens at 581 and the Walking Island at 584, the sail chain holds, one fight at 588', !a44.ERROR && a44.n && a44.scenes && a44.ports && a44.fight && a44.locked && a44.open && a44.meta, JSON.stringify(a44));
+
+  // 3a38. Arc XLV: sixteen chapters (594 to 609), Cloudrest opens at 598 and the Older Path at 602, Dragonvale is reused at 608, the sail chain holds, one fight (605)
+  const a45 = await page.evaluate(() => {
+    const o = {};
+    try {
+      const chs = window.CRIMSON_HORIZON_CHAPTERS.filter(c => c.arc === 45); o.n = chs.length === 16 && chs[0].id === 594 && chs[15].id === 609;
+      o.scenes = chs.every(c => window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id] && window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id].length > 1500);
+      const port = id => window.crimsonHorizonChapterPort(id);
+      o.ports = [594, 595, 596, 597, 609].every(i => port(i) === 'fair_tide') && port(598) === null && [599, 600, 601, 603, 606, 607].every(i => port(i) === 'cloudrest_village') && port(602) === null && port(604) === 'older_path' && port(605) === 'older_path' && port(608) === 'dragonvale';
+      o.fight = window.CRIMSON_HORIZON_FIGHT_IDS.indexOf(605) >= 0 && window.CRIMSON_HORIZON_FIGHT_IDS.filter(i => i >= 594 && i <= 609).length === 1 && PORTS.some(p => p.id === 'cloudrest_village') && PORTS.some(p => p.id === 'older_path');
+      const keep = game.comicProgressCrimsonHorizon; game.comicProgressCrimsonHorizon = Object.assign({}, keep, { 1: true });
+      delete game.comicProgressCrimsonHorizon[598]; delete game.comicProgressCrimsonHorizon[602];
+      o.locked = isPortUnlocked('cloudrest_village') === false && isPortUnlocked('older_path') === false;
+      game.comicProgressCrimsonHorizon[598] = true; game.comicProgressCrimsonHorizon[602] = true;
+      o.open = isPortUnlocked('cloudrest_village') === true && isPortUnlocked('older_path') === true;
+      game.comicProgressCrimsonHorizon = keep;
+      o.meta = !!window.CRIMSON_HORIZON_ARC_META[45] && window.CRIMSON_HORIZON_ARC_META[45].title === 'The Roads Between Us';
+    } catch (er) { o.ERROR = er.message; }
+    return o;
+  });
+  check('Arc XLV: 16 chapters, Cloudrest opens at 598 and the Older Path at 602, the sail chain holds, one fight at 605', !a45.ERROR && a45.n && a45.scenes && a45.ports && a45.fight && a45.locked && a45.open && a45.meta, JSON.stringify(a45));
+
+  // 3a39. Arc XLVI: sixteen chapters (610 to 625), Moonwake Harbor opens at 612, the sail chain holds, one fight (620)
+  const a46 = await page.evaluate(() => {
+    const o = {};
+    try {
+      const chs = window.CRIMSON_HORIZON_CHAPTERS.filter(c => c.arc === 46); o.n = chs.length === 16 && chs[0].id === 610 && chs[15].id === 625;
+      o.scenes = chs.every(c => window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id] && window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id].length > 1500);
+      const port = id => window.crimsonHorizonChapterPort(id);
+      o.ports = [610, 625].every(i => port(i) === 'fair_tide') && port(611) === null && port(612) === null && [613, 614, 618, 620, 624].every(i => port(i) === 'moonwake_harbor');
+      o.fight = window.CRIMSON_HORIZON_FIGHT_IDS.indexOf(620) >= 0 && window.CRIMSON_HORIZON_FIGHT_IDS.filter(i => i >= 610 && i <= 625).length === 1 && PORTS.some(p => p.id === 'moonwake_harbor');
+      const keep = game.comicProgressCrimsonHorizon; game.comicProgressCrimsonHorizon = Object.assign({}, keep, { 1: true });
+      delete game.comicProgressCrimsonHorizon[612];
+      o.locked = isPortUnlocked('moonwake_harbor') === false;
+      game.comicProgressCrimsonHorizon[612] = true;
+      o.open = isPortUnlocked('moonwake_harbor') === true;
+      game.comicProgressCrimsonHorizon = keep;
+      o.meta = !!window.CRIMSON_HORIZON_ARC_META[46] && window.CRIMSON_HORIZON_ARC_META[46].title === 'The Market at Moonrise';
+    } catch (er) { o.ERROR = er.message; }
+    return o;
+  });
+  check('Arc XLVI: 16 chapters, Moonwake Harbor opens at 612, the sail chain holds, one fight at 620', !a46.ERROR && a46.n && a46.scenes && a46.ports && a46.fight && a46.locked && a46.open && a46.meta, JSON.stringify(a46));
+
+  // 3a40. Arc XLVII: sixteen chapters (626 to 641), Gullhaven opens at 628 and the island post route at 631, the sail chain holds, one fight (636)
+  const a47 = await page.evaluate(() => {
+    const o = {};
+    try {
+      const chs = window.CRIMSON_HORIZON_CHAPTERS.filter(c => c.arc === 47); o.n = chs.length === 16 && chs[0].id === 626 && chs[15].id === 641;
+      o.scenes = chs.every(c => window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id] && window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id].length > 1400);
+      const port = id => window.crimsonHorizonChapterPort(id);
+      o.ports = [626, 627, 641].every(i => port(i) === 'fair_tide') && port(628) === null && [629, 630, 640].every(i => port(i) === 'gullhaven') && port(631) === null && [632, 636, 639].every(i => port(i) === 'island_post_route');
+      o.fight = window.CRIMSON_HORIZON_FIGHT_IDS.indexOf(636) >= 0 && window.CRIMSON_HORIZON_FIGHT_IDS.filter(i => i >= 626 && i <= 641).length === 1 && PORTS.some(p => p.id === 'gullhaven') && PORTS.some(p => p.id === 'island_post_route');
+      const keep = game.comicProgressCrimsonHorizon; game.comicProgressCrimsonHorizon = Object.assign({}, keep, { 1: true });
+      delete game.comicProgressCrimsonHorizon[628]; delete game.comicProgressCrimsonHorizon[631];
+      o.locked = isPortUnlocked('gullhaven') === false && isPortUnlocked('island_post_route') === false;
+      game.comicProgressCrimsonHorizon[628] = true; game.comicProgressCrimsonHorizon[631] = true;
+      o.open = isPortUnlocked('gullhaven') === true && isPortUnlocked('island_post_route') === true;
+      game.comicProgressCrimsonHorizon = keep;
+      o.meta = !!window.CRIMSON_HORIZON_ARC_META[47] && window.CRIMSON_HORIZON_ARC_META[47].title === 'The Letters We Carry';
+    } catch (er) { o.ERROR = er.message; }
+    return o;
+  });
+  check('Arc XLVII: 16 chapters, Gullhaven opens at 628 and the island post route at 631, the sail chain holds, one fight at 636', !a47.ERROR && a47.n && a47.scenes && a47.ports && a47.fight && a47.locked && a47.open && a47.meta, JSON.stringify(a47));
+
   // 3a33. Timed reminders: water every 2 hours, the daily log-in nudge and the guild and boss events; quiet hours, the guild gate and the calendar file
   const trm = await page.evaluate(() => {
     const o = {};
