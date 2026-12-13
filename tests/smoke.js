@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -1054,6 +1054,37 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     return o;
   });
   check('Reading days: closed before Chapter 200; then a Free or Long day raises the daily cap to 20 or 30 (never lowered), each tier pays its reward once, and the next real day starts again', !rd.ERROR && rd.closedBefore && rd.open && rd.raise && rd.noLower && rd.holdAt20 && rd.raise3 && rd.read && rd.reward && rd.once && rd.nextDay, JSON.stringify(rd));
+
+  // 3a52. Trade categories: the market has a chip per type that filters the goods strip, and the cargo hold groups what you carry under type headings
+  const tc = await page.evaluate(() => {
+    const o = {};
+    const keep = { cargo: game.cargo, loc: game.location, cat: localStorage.getItem('ct_market_cat') };
+    try {
+      o.api = typeof window.ctGoodCategory === 'function' && window.CT_TRADE_CATEGORIES.length === 9;
+      o.allMapped = Object.keys(GOODS).every(g => window.CT_TRADE_CATEGORIES.some(c => c.id === window.ctGoodCategory(g)));
+      o.samples = ctGoodCategory('rice') === 'food' && ctGoodCategory('rope') === 'ship' && ctGoodCategory('pearls') === 'lux' && ctGoodCategory('wool') === 'cloth' && ctGoodCategory('antiquities') === 'sacred';
+      game.location = 'singapore'; localStorage.removeItem('ct_market_cat'); generateMarketPrices(); goScreen('port');
+      renderMarket();
+      const chips = [...document.querySelectorAll('#marketCats button[data-mcat]')];
+      o.chips = chips.length >= 3 && chips[0].getAttribute('data-mcat') === 'all';
+      const all = document.querySelectorAll('#marketStrip .market-strip-item').length;
+      const food = chips.find(b => b.getAttribute('data-mcat') === 'food');
+      o.hasFood = !!food;
+      if (food) {
+        food.click();
+        const names = [...document.querySelectorAll('#marketStrip .market-strip-name')].map(e => e.textContent);
+        const ids = names.map(n => Object.keys(GOODS).find(g => GOODS[g].name === n));
+        o.filtered = names.length > 0 && names.length < all && ids.every(g => ctGoodCategory(g) === 'food');
+      }
+      document.querySelector('#marketCats button[data-mcat="all"]').click(); o.restored = document.querySelectorAll('#marketStrip .market-strip-item').length === all;
+      game.cargo = { rice: 3, rope: 2, pearls: 1 }; renderCargo();
+      const heads = [...document.querySelectorAll('#cargoGrid .ct-cargo-cat')].map(e => e.textContent);
+      o.cargo = heads.length === 3 && /Food/.test(heads[0]) && /Ship/.test(heads[1]) && /Luxuries/.test(heads[2]) && document.querySelectorAll('#cargoGrid .cargo-item').length === 3;
+    } catch (er) { o.ERROR = er.message; }
+    game.cargo = keep.cargo; game.location = keep.loc; if (keep.cat == null) localStorage.removeItem('ct_market_cat'); else localStorage.setItem('ct_market_cat', keep.cat); try { goScreen('port'); } catch (e) {}
+    return o;
+  });
+  check('Trade categories: every good has a type, the market chips filter the goods strip, and the cargo hold groups goods under type headings', !tc.ERROR && tc.api && tc.allMapped && tc.samples && tc.chips && tc.hasFood && tc.filtered && tc.restored && tc.cargo, JSON.stringify(tc));
 
   // 3a33. Timed reminders: water every 2 hours, the daily log-in nudge and the guild and boss events; quiet hours, the guild gate and the calendar file
   const trm = await page.evaluate(() => {
