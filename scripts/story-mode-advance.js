@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V775 · Arc LII The Passage We Open Together';
+window.__CT_BUILD__='V778 · Arc LV The Islands the Wind Moves';

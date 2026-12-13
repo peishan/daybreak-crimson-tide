@@ -10,9 +10,11 @@
   // It protects the party only: no damage to the enemy, no healing, no cure of anything already on them. Numbers are a first pass for balancing.
   // State: game.pearlAccord = { unlocked } (kept); per-fight: game.accordTurns, game.accordRound. The Pearl's ownership is unchanged.
   // -------------------------------------------------------------------
-  const WARD_PCT = 0.35, WARD_TURNS = 3, COOLDOWN_ROUNDS = 5;
+  const WARD_PCT = 0.35, WARD_TURNS = 3, COOLDOWN_ROUNDS = 5, REFINED_FREE_ACTION = true;
   function st(){ return (game.pearlAccord = game.pearlAccord || { unlocked: false }); }
   window.custodiansAccordUnlocked = function(){ return !!(typeof game !== 'undefined' && game && game.pearlAccord && game.pearlAccord.unlocked); };
+  // Arc LIII (Ch.731 to 739): the research refinement. game.pearlAccord.refineOpen after Ch.732 (id 733), game.pearlAccord.refined after the trial (Ch.739, id 740).
+  window.custodiansAccordRefined = function(){ return !!(typeof game !== 'undefined' && game && game.pearlAccord && game.pearlAccord.refined); };
   window.unlockCustodiansAccord = function(){
     const s = st();
     if (s.unlocked) return false;
@@ -53,6 +55,9 @@
     game.shieldPct = Math.max(game.shieldPct || 0, WARD_PCT);
     logCombat('🤝 <b>Custodians’ Accord!</b> San and Joel raise one shared ward. The whole party takes ' + Math.round(WARD_PCT * 100) + '% less damage for ' + WARD_TURNS + ' turns, and shrugs off harmful effects while it holds.');
     game.skillMenuOpen = false; game.spellMenuOpen = false; game.itemMenuOpen = false;
+    // Arc LIII refinement (Ch.739, id 740): once the Accord has been refined, it seats after the first casting and raising it no longer costs the actor's turn.
+    // The ward, its 3 turns and its 5-round recovery are unchanged. Set REFINED_FREE_ACTION to false to go back to costing the turn.
+    if (window.custodiansAccordRefined() && REFINED_FREE_ACTION) { logCombat('🤝 The refined Accord seats at once, and the actor keeps the turn.'); if (typeof renderCombat === 'function') renderCombat(); return; }
     if (typeof endTurn === 'function') endTurn();
   };
 

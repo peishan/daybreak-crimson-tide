@@ -926,6 +926,103 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('Arc LII: chapters 710 to 727, the joint expedition at the arch, six fights (712, 713, 716 to 719), the sail chain holds', !a52.ERROR && a52.n && a52.scenes && a52.ports && a52.fight && a52.locked && a52.open && a52.meta, JSON.stringify(a52));
 
+  // 3a47. Arc LIII: sixteen-plus chapters (728 to 743); sixteen homecoming chapters at Fair Tide and the Dragonvale frontier, no fights
+  const a53 = await page.evaluate(() => {
+    const o = {};
+    try {
+      const chs = window.CRIMSON_HORIZON_CHAPTERS.filter(c => c.arc === 53); o.n = chs.length === 16 && chs[0].id === 728 && chs[chs.length - 1].id === 743;
+      o.scenes = chs.every(c => window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id] && window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id].length > 1100);
+      const port = id => window.crimsonHorizonChapterPort(id);
+      o.ports = [728, 729, 735, 739, 743].every(i => port(i) === 'fair_tide') && [736, 737, 738].every(i => port(i) === 'dragonvale');
+      const fi = window.CRIMSON_HORIZON_FIGHT_IDS.filter(i => i >= 728 && i <= 743);
+      o.fight = fi.join(',') === '' && true;
+      const keep = game.comicProgressCrimsonHorizon; game.comicProgressCrimsonHorizon = Object.assign({}, keep, { 1: true });
+      const U = [];
+      U.forEach(u => { delete game.comicProgressCrimsonHorizon[u[1]]; });
+      o.locked = U.every(u => isPortUnlocked(u[0]) === false);
+      U.forEach(u => { game.comicProgressCrimsonHorizon[u[1]] = true; });
+      o.open = U.every(u => isPortUnlocked(u[0]) === true);
+      game.comicProgressCrimsonHorizon = keep;
+      o.meta = !!window.CRIMSON_HORIZON_ARC_META[53] && window.CRIMSON_HORIZON_ARC_META[53].title === "The Days Between Voyages";
+    } catch (er) { o.ERROR = er.message; }
+    return o;
+  });
+  check('Arc LIII: chapters 728 to 743, sixteen homecoming chapters at Fair Tide and the Dragonvale frontier, no fights', !a53.ERROR && a53.n && a53.scenes && a53.ports && a53.fight && a53.locked && a53.open && a53.meta, JSON.stringify(a53));
+
+  // 3a48. Arc LIII: the Accord refinement. Before it, raising Custodians' Accord costs the actor's turn; after it (Ch.739), the actor keeps the turn; ward, duration and recovery are unchanged
+  const acc = await page.evaluate(() => {
+    const o = {};
+    const keep = { pa: game.pearlAccord, inC: game.inCombat };
+    try {
+      game.pearlAccord = { unlocked: true };
+      game.inCombat = false; game.combatResolved = true;
+      startCombat({ kind: 'crimson_horizon', key: '99998', enemy: { name: 'Dummy', icon: '🪨', hp: 50000, dmg: 1, xp: 1, gold: 1, desc: 'x' } });
+      const alive = () => getCrimsonCombatParty().filter(m => partyHpOf(m) > 0);
+      const idx = alive().findIndex(m => m.id === 'san');
+      o.party = idx >= 0 && alive().some(m => m.id === 'joel');
+      if (o.party) {
+        game.combatTurn = idx; game.accordRound = null;
+        const t0 = game.combatTurn, r0 = game.combatRound; window.useCustodiansAccord();
+        o.costsTurn = game.combatTurn !== t0 || game.combatRound !== r0;
+        o.ward = game.accordTurns >= 2 && game.shieldPct >= 0.35;
+        game.pearlAccord.refined = true; game.combatTurn = idx; game.accordRound = null; game.accordTurns = 0; game.shieldTurns = 0; game.shieldPct = 0;
+        const t1 = game.combatTurn, r1 = game.combatRound; window.useCustodiansAccord();
+        o.free = game.combatTurn === t1 && game.combatRound === r1;
+        o.sameWard = game.accordTurns === 3 && game.shieldPct >= 0.35 && window.accordRoundsLeft() === 5;
+        o.flag = window.custodiansAccordRefined() === true;
+      }
+    } catch (er) { o.ERROR = er.message; }
+    game.inCombat = false; game.combatResolved = true; game.pearlAccord = keep.pa; game.inCombat = keep.inC;
+    return o;
+  });
+  check('Arc LIII: before the refinement the Accord costs the actor’s turn, after it the actor keeps the turn, and the ward and recovery are unchanged', !acc.ERROR && acc.party && acc.costsTurn && acc.ward && acc.free && acc.sameWard && acc.flag, JSON.stringify(acc));
+
+  // 3a49. Arc LIV: sixteen-plus chapters (744 to 759); Tidegarden opens at 745 and the lower town excursion at 756, the sail chain holds, one fight (754)
+  const a54 = await page.evaluate(() => {
+    const o = {};
+    try {
+      const chs = window.CRIMSON_HORIZON_CHAPTERS.filter(c => c.arc === 54); o.n = chs.length === 16 && chs[0].id === 744 && chs[chs.length - 1].id === 759;
+      o.scenes = chs.every(c => window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id] && window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id].length > 1100);
+      const port = id => window.crimsonHorizonChapterPort(id);
+      o.ports = [744, 759].every(i => port(i) === 'fair_tide') && port(745) === null && [746, 750, 754, 755, 757, 758].every(i => port(i) === 'tidegarden') && port(756) === null;
+      const fi = window.CRIMSON_HORIZON_FIGHT_IDS.filter(i => i >= 744 && i <= 759);
+      o.fight = fi.join(',') === '754' && PORTS.some(p => p.id === 'tidegarden') && PORTS.some(p => p.id === 'tidegarden_lower_town');
+      const keep = game.comicProgressCrimsonHorizon; game.comicProgressCrimsonHorizon = Object.assign({}, keep, { 1: true });
+      const U = [["tidegarden", 745], ["tidegarden_lower_town", 756]];
+      U.forEach(u => { delete game.comicProgressCrimsonHorizon[u[1]]; });
+      o.locked = U.every(u => isPortUnlocked(u[0]) === false);
+      U.forEach(u => { game.comicProgressCrimsonHorizon[u[1]] = true; });
+      o.open = U.every(u => isPortUnlocked(u[0]) === true);
+      game.comicProgressCrimsonHorizon = keep;
+      o.meta = !!window.CRIMSON_HORIZON_ARC_META[54] && window.CRIMSON_HORIZON_ARC_META[54].title === "The City of Two Shores";
+    } catch (er) { o.ERROR = er.message; }
+    return o;
+  });
+  check('Arc LIV: chapters 744 to 759, Tidegarden opens at 745 and the lower town excursion at 756, the sail chain holds, one fight (754)', !a54.ERROR && a54.n && a54.scenes && a54.ports && a54.fight && a54.locked && a54.open && a54.meta, JSON.stringify(a54));
+
+  // 3a50. Arc LV: sixteen-plus chapters (760 to 775); the Reed Isles open at 763, the Floating Market at 764 and the Seasonal Exchange at 771, the sail chain holds, no fights
+  const a55 = await page.evaluate(() => {
+    const o = {};
+    try {
+      const chs = window.CRIMSON_HORIZON_CHAPTERS.filter(c => c.arc === 55); o.n = chs.length === 16 && chs[0].id === 760 && chs[chs.length - 1].id === 775;
+      o.scenes = chs.every(c => window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id] && window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id].length > 1100);
+      const port = id => window.crimsonHorizonChapterPort(id);
+      o.ports = [760, 761, 775].every(i => port(i) === 'fair_tide') && port(762) === 'tidegarden' && port(763) === null && port(764) === null && port(765) === 'floating_market' && port(766) === 'reed_isles' && [767, 768].every(i => port(i) === 'floating_market') && port(769) === 'reed_isles' && port(770) === null && port(771) === null && [772, 773, 774].every(i => port(i) === 'seasonal_exchange');
+      const fi = window.CRIMSON_HORIZON_FIGHT_IDS.filter(i => i >= 760 && i <= 775);
+      o.fight = fi.join(',') === '' && PORTS.some(p => p.id === 'reed_isles') && PORTS.some(p => p.id === 'floating_market') && PORTS.some(p => p.id === 'seasonal_exchange');
+      const keep = game.comicProgressCrimsonHorizon; game.comicProgressCrimsonHorizon = Object.assign({}, keep, { 1: true });
+      const U = [["reed_isles", 763], ["floating_market", 764], ["seasonal_exchange", 771]];
+      U.forEach(u => { delete game.comicProgressCrimsonHorizon[u[1]]; });
+      o.locked = U.every(u => isPortUnlocked(u[0]) === false);
+      U.forEach(u => { game.comicProgressCrimsonHorizon[u[1]] = true; });
+      o.open = U.every(u => isPortUnlocked(u[0]) === true);
+      game.comicProgressCrimsonHorizon = keep;
+      o.meta = !!window.CRIMSON_HORIZON_ARC_META[55] && window.CRIMSON_HORIZON_ARC_META[55].title === "The Islands the Wind Moves";
+    } catch (er) { o.ERROR = er.message; }
+    return o;
+  });
+  check('Arc LV: chapters 760 to 775, the Reed Isles open at 763, the Floating Market at 764 and the Seasonal Exchange at 771, the sail chain holds, no fights', !a55.ERROR && a55.n && a55.scenes && a55.ports && a55.fight && a55.locked && a55.open && a55.meta, JSON.stringify(a55));
+
   // 3a33. Timed reminders: water every 2 hours, the daily log-in nudge and the guild and boss events; quiet hours, the guild gate and the calendar file
   const trm = await page.evaluate(() => {
     const o = {};
