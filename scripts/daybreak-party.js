@@ -5,7 +5,8 @@
   //   * The party size is the SHIP's: getShipFieldCap(), the same number that limits who is fielded on the Crew screen.
   //   * San, Joel, Aisyah and Soel are always aboard (they cannot be sent to Fair Tide), and so is the Helmsman if you sail as one. San, Joel, Soel and
   //     the Helmsman do not use a slot (as on the Crew screen); Aisyah does.
-  //   * Jade's group (Jade, Devon, Sky, Levi, Sally) is not part of this crossing, and neither are the twins: this is San and Joel's what-if.
+  //   * Jade's group (Jade, Devon, Sky, Levi, Sally) is not part of this crossing: this is San and Joel's what-if. The twins and Sairen can come once unlocked, and
+  //     take no slot; nor do Renn, Erynn and Mimi, the Arcane Trio.
   //   * Everyone else who has joined the crew can be picked, up to the ship's limit.
   //
   // How it works: a trip is {party, backup}. Setting sail for a Daybreak port from anywhere else starts it: the ordinary fielded crew (game.fieldedIds) is
@@ -14,9 +15,11 @@
   // State: game.daybreakTrip = {party:[ids], backup:[ids]}, game.daybreakSailing, game.daybreakPartyPref = [ids].
   // -------------------------------------------------------------------
   const ALWAYS = ['san', 'joel', 'aisyah', 'soel'];
-  const NOT_THIS_CROSSING = ['jade', 'devon', 'sky', 'levi', 'sally', 'vaeren', 'joelle'];
+  const NOT_THIS_CROSSING = ['jade', 'devon', 'sky', 'levi', 'sally'];
+  // The twins and Sairen (free fielders on the Crew screen) can come once they are unlocked; so can the Arcane Trio, who also take no slot here.
+  const ARCANE_TRIO = ['renn', 'erynn', 'mimi'];
   const isDb = function(id){ return typeof window.isDaybreakPort === 'function' && window.isDaybreakPort(id); };
-  const free = function(id){ return typeof window.isFreeFieldId === 'function' && window.isFreeFieldId(id); };
+  const free = function(id){ return ARCANE_TRIO.indexOf(id) !== -1 || (typeof window.isFreeFieldId === 'function' && window.isFreeFieldId(id)); };
   const unlocked = function(){ try { return getActiveParty(); } catch (e) { return []; } };
   const helmsman = function(){ try { return typeof window.helmsmanActive === 'function' && window.helmsmanActive(); } catch (e) { return false; } };
   const cap = function(){ try { return window.getShipFieldCap(); } catch (e) { return 4; } };
@@ -164,7 +167,7 @@
       const pick = pool().map(function(m){ return row(m, false, sel.indexOf(m.id) !== -1); }).join('') || '<div style="font-size:.84rem;opacity:.75;">Nobody else has joined the crew yet.</div>';
       o.innerHTML = '<div style="max-width:440px;width:100%;max-height:92vh;overflow:auto;background:#101826;border:1px solid #c9a24a;border-radius:12px;padding:16px;color:#f2ead7;">' +
         '<div style="font-size:1.1rem;font-weight:700;margin-bottom:4px;">' + (opts.title || '🌄 Daybreak party') + '</div>' +
-        '<p style="font-size:.82rem;opacity:.85;margin:0 0 10px;line-height:1.45;">Your ship takes <strong>' + max + '</strong> in the fielded party (' + ((typeof currentVessel === 'function' && currentVessel()) ? currentVessel().name : 'your ship') + '). San, Joel, Aisyah and Soel always go, and so does the Helmsman if you sail as one. Jade’s group is not part of this crossing. The Crew screen returns when you sail home.</p>' +
+        '<p style="font-size:.82rem;opacity:.85;margin:0 0 10px;line-height:1.45;">Your ship takes <strong>' + max + '</strong> in the fielded party (' + ((typeof currentVessel === 'function' && currentVessel()) ? currentVessel().name : 'your ship') + '). San, Joel, Aisyah and Soel always go, and so does the Helmsman if you sail as one. Jade’s group is not part of this crossing. The twins, Sairen and the Arcane Trio (Renn, Erynn and Mimi) take no slot, if they have joined. The Crew screen returns when you sail home.</p>' +
         '<div style="font-size:.8rem;margin-bottom:6px;"><strong>Party slots: ' + used + ' / ' + max + '</strong></div>' +
         '<div style="font-size:.76rem;opacity:.75;margin:6px 0 4px;">Always aboard</div>' + lockRows +
         '<div style="font-size:.76rem;opacity:.75;margin:10px 0 4px;">Choose who else goes</div>' + pick +
