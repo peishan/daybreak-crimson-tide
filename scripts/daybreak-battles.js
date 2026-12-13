@@ -1,0 +1,277 @@
+(function(){
+  // -------------------------------------------------------------------
+  // DAYBREAK RAIDS AND AREA BOSSES. The fights of the Daybreak crossover (scripts/daybreak-crossover.js), fought by the travelling party chosen in
+  // scripts/daybreak-party.js (the ship's size, with San, Joel, Aisyah, Soel and any Helmsman always aboard).
+  //
+  // Both are ordinary Raid Mode entries (scripts/raid-mode.js), so combat, stage recovery, checkpoints, first-clear and repeat rewards, the threat
+  // readout and the balance simulator all work unchanged:
+  //   * RAIDS: six gauntlets of elite packs and bosses, one or two per region, from the raids of Legends of Daybreak. A region raid needs you to be in
+  //     Daybreak with three of that region's places visited, and a minimum Level (700 and up, 20 a step).
+  //   * AREA BOSSES: a single boss that lives in one place. Sail there (and visit it) and the challenge appears in the Daybreak tab; it can be fought
+  //     again for a quarter of the reward. Level needed: 700 + 1.1 x the place's Daybreak level.
+  // They are listed in the Daybreak tab, not on the Archive's raid list. A first clear also brings home Daybreak goods (a repeat, a few).
+  // Tune: RAID_DEFS (the stages and the boss stats), AREA_BOSSES, and the three formulas under "stats".
+  // -------------------------------------------------------------------
+  const RAIDS = window.RAIDS;
+  if (!Array.isArray(RAIDS) || typeof window.isDaybreakPort !== 'function') return;
+  const LOCS = window.daybreakLocs ? window.daybreakLocs() : [];
+  const LOC = {}; LOCS.forEach(function(l){ LOC[l.id] = l; });
+  const GOODS = window.DAYBREAK_GOODS || {};
+  const isOpen = function(){ try { return !!window.daybreakOpen(); } catch (e) { return false; } };
+  const here = function(){ return !!game && window.isDaybreakPort(game.location); };
+  function visitedIn(region){ const v = game.daybreakVisited || {}; return LOCS.filter(function(l){ return l.region === region && v[l.id]; }).length; }
+
+  // ---- stats ----
+  // A raid is defined by its last boss; earlier stages climb towards it (every stage a little above the one before), the boss stages a touch harder
+  // than the elite packs around them.
+  const DMG = 0.8;   // damage tuning for every Daybreak fight
+  function ramp(n, boss, types){
+    return types.map(function(type, i){
+      const t = (i + 1) / n, r = (0.5 + 0.5 * t) * (type === 'boss' && i < n - 1 ? 1.1 : 1);
+      return { hp: Math.round(boss.hp * Math.min(1, r)), dmg: Math.round(boss.dmg * DMG * Math.min(1, 0.7 + 0.3 * t) * (type === 'boss' && i < n - 1 ? 1.04 : 1)),
+        xp: Math.round(boss.xp * (0.35 + 0.65 * t)), gold: Math.round(boss.xp * 0.55 * (0.35 + 0.65 * t)) };
+    });
+  }
+  const bossHp = function(lv){ return 4200 + 18 * lv; };
+  const bossDmg = function(lv){ return Math.round((60 + 0.45 * lv) * DMG); };
+  const bossXp = function(lv){ return 4000 + 160 * lv; };
+
+  // ---- the raids ----
+  // [id, name, icon, region, unlock level, desc, boss stats, reward good, stages: [type, key, name, art, desc]]
+  const RAID_DEFS = [
+    ['db_trial_of_fangs', 'Trial of Fangs', '🐺', 'starting-lands', 700,
+      'Three early tyrants of the Starting Lands, with an elite pack between each fight. In Daybreak it was a first test. For a crew that has crossed a world it is still a real gauntlet.',
+      { hp: 1900, dmg: 82, xp: 26000 }, 'db_crystal', 3, [
+        ['elite', 'Void Beast and Shadow Demon', '🌑', 'Two things that were never meant to share a hallway, sharing one.'],
+        ['boss', 'Goblin King', '👑', 'He has a crown, a court and an opinion about trespassers. All three are heavy.'],
+        ['elite', 'Star Sentinel and Celestial Knight', '⭐', 'The old guard of a sky that no longer needs one.'],
+        ['boss', 'Bone Tyrant', '💀', 'Whatever it rules, it is a very patient ruler.'],
+        ['elite', 'Planar Wisp and Rift Stalker', '🌀', 'They come out of the walls, and then out of the places the walls were.'],
+        ['boss', 'Crystal Leviathan', '💎', 'It has been growing in the dark for longer than anyone has been looking for it.']]],
+    ['db_elemental_gauntlet', 'The Elemental Gauntlet', '🌪️', 'arcane-ascent', 720,
+      'Fire, storm, frost and depth: four elements, four trials, and an elite pack on every threshold between them.',
+      { hp: 2000, dmg: 88, xp: 28500 }, 'db_essence', [3, 6], [
+        ['elite', 'Aether Bloom and Mana Leviathan', '🌸', 'The stair is alive, and it has noticed the crew’s magic.'],
+        ['boss', 'Ember Dragon', '🐲', 'The first element, and the hottest argument.'],
+        ['elite', 'Convergence Avatar and Planar Chimera', '🌈', 'Several things trying to be one thing, none of them agreeing how.'],
+        ['boss', 'Storm Tyrant', '⛈️', 'Joel plants his feet. The wind finds them anyway.'],
+        ['elite', 'Nexus Guardian and Planar Titan', '🗿', 'Doorkeepers, and very large ones.'],
+        ['boss', 'Frost Queen', '❄️', 'Cold, courteous, and entirely unwilling to let anyone leave warm.'],
+        ['elite', 'Veil Wraith and Shardling', '👻', 'What is left of a crossing that broke twice.'],
+        ['boss', 'Abyssal Leviathan', '🌊', 'The deep end of the gauntlet, and it is not shallow.']]],
+    ['db_dragons_reckoning', 'Dragon’s Reckoning', '🐲', 'elemental-wars', 740,
+      'An Elder Dragon, an astral lord and a Planarch: three of the hardest lessons the old world taught, with elite guardians between each.',
+      { hp: 2150, dmg: 94, xp: 31000 }, 'db_scale', 3, [
+        ['elite', 'Ember Wraith and Ash Phantom', '🔥', 'Soot with a grudge.'],
+        ['boss', 'Elder Dragon', '🐉', 'It is older than the maps, and unimpressed by them.'],
+        ['elite', 'Frozen Kraken and Pressure Golem', '🐙', 'A war of the elements, left to run for a thousand years.'],
+        ['boss', 'Starlord', '✨', 'It judges the crew by the light they carry. Soel hisses.'],
+        ['elite', 'Throne Keeper and Hollow Knight', '🛡️', 'They keep a throne no one has sat on since the Wars.'],
+        ['boss', 'The Planarch', '🌌', 'A truth the old world could not carry, now standing in front of the crew.']]],
+    ['db_fractured_passage', 'The Fractured Passage', '🌀', 'aftermath-roads', 760,
+      'The last guardian of the old world, the wound that broke it, and the first thing you meet on the other side: the crossing, as a gauntlet.',
+      { hp: 2300, dmg: 100, xp: 33500 }, 'db_ledgers', 3, [
+        ['elite', 'Market Looter and Burnt Enforcer', '🪙', 'The Aftermath’s first customers. Neither has paid in years.'],
+        ['boss', 'The Apex Arbiter', '⚖️', 'It weighs the crew. The crew does not come out evenly.'],
+        ['elite', 'Ledger Wraith and Debt Collector', '📒', 'Every debt ever written down, collected at once.'],
+        ['boss', 'The Fracture', '💔', 'Not a creature. A wound that learned to hit back.'],
+        ['elite', 'Rust Automaton and Dockhand Wraith', '⚙️', 'The harbour’s own machinery, still working a shift that ended.'],
+        ['boss', 'The Last Guard', '🚪', 'The final thing between the old world and the new, and it has not been relieved.']]],
+    ['db_the_shattered_now', 'The Shattered Now', '🕯️', 'aftermath-roads', 780,
+      'The Aftermath Roads at their loneliest: a scavenger king, a debt that walks and a foreman who never clocked off.',
+      { hp: 2400, dmg: 106, xp: 36000 }, 'db_relics', 3, [
+        ['elite', 'Watching Echo and Silent Mourner', '🕯️', 'They do not attack. They stand where the crew must pass, and it is worse.'],
+        ['boss', 'Scavenger King', '🪙', 'He has taken everything that was left, and he has a use for the crew.'],
+        ['elite', 'Road Wraith and Pack Beast Husk', '🛤️', 'The roads remember the last caravan. They want a reply.'],
+        ['boss', 'Debt Wraith', '📜', 'It does not want gold. It wants a promise someone made.'],
+        ['elite', 'Nursery Wraith and Uncaught Echo', '🧸', 'Joel stops in the doorway for a long moment. Then he goes in.'],
+        ['boss', 'The Foreman', '🏗️', 'The shift never ended. It would like the crew to join it.']]],
+    ['db_the_verdant_heart', 'The Verdant Reach’s Heart', '🌳', 'verdant-reach', 800,
+      'A vale, a field and a heart: the Verdant Reach asks the crew what it came to protect, and then asks them to prove it.',
+      { hp: 2500, dmg: 112, xp: 39000 }, 'db_seeds', 3, [
+        ['elite', 'Vale Thorns and Hollow Retainers', '🌿', 'Green, and not at all gentle about it.'],
+        ['boss', 'The Vale Warden', '🛡️', 'He has held the vale since before it needed holding.'],
+        ['elite', 'Sunreach Reapers', '🌾', 'The harvest wants a harvest.'],
+        ['boss', 'The Sunreach Elder', '☀️', 'Fields as far as a person can see, and every one of them on her side.'],
+        ['elite', 'Rootbound Wardens', '🪵', 'They do not move fast. They do not need to.'],
+        ['boss', 'The Verdant Heart', '💚', 'The centre of the Reach, and it has been waiting for company for a very long time.']]]
+  ];
+
+  // ---- the area bosses ----
+  // [lair place id, name, icon, desc]
+  const AREA_BOSSES = [
+    ['db_whispering_woods', 'Goblin King', '👑', 'A king of the Whispering Woods. The trees whisper his name, and then thoughtfully stop.'],
+    ['db_cursed_catacombs', 'Bone Tyrant', '💀', 'The catacombs belong to it. It has been waiting for someone to say otherwise.'],
+    ['db_ember_peak', 'Ember Dragon', '🐲', 'The peak is warm, and then it is not a peak.'],
+    ['db_dragon_s_maw', 'Elder Dragon', '🐉', 'The Maw is a mouth. The thing inside is older than the idea.'],
+    ['db_starlight_spire', 'Starlord', '✨', 'The Spire’s light all comes from one place, and it has noticed the crew.'],
+    ['db_the_shattered_veil', 'The Veilshaper', '🎭', 'It rewrites the Veil as it walks, and asks the crew to hold still.'],
+    ['db_the_nexus', 'The Nexus Planarch', '🌀', 'Every road in the Ascent meets here, and so does everything that uses them.'],
+    ['db_the_astral_maelstrom', 'The Astral Devourer', '🌌', 'The Maelstrom is not weather. It is an appetite.'],
+    ['db_infernal_crucible', 'The Infernal Tyrant', '🔥', 'The Crucible has one master, and he has just been interrupted.'],
+    ['db_the_apex', 'The Apex Arbiter', '⚖️', 'At the top of the Wars, a judge. The verdict is already in.'],
+    ['db_ashfall_market', 'Scavenger King', '🪙', 'He runs the market, and everything on the stalls was someone else’s.'],
+    ['db_the_breaking', 'The Fracture', '💔', 'Where the world broke, the break is still there, and it is not quiet.'],
+    ['db_rustbound_docks', 'The Foreman', '🏗️', 'The shift never ended at the docks. He is still counting heads.'],
+    ['db_the_architect_s_chamber', 'The Draft That Kept Drawing', '📐', 'A plan that outlived its architect, and has not stopped revising.'],
+    ['db_the_unbroken_vale', 'The Vale Warden', '🌿', 'He keeps the vale unbroken. He does not distinguish between visitors and damage.'],
+    ['db_sunreach_fields', 'The Sunreach Elder', '☀️', 'The fields are hers, and she has opinions about everything that crosses them.'],
+    ['db_the_rootbound_sanctuary', 'The Verdant Heart', '💚', 'The deepest place in the Reach, and it is awake.']
+  ];
+
+  // ---- register ----
+  const SPECS = {};   // raid id -> {region, reward good, qty (first clear), kind}
+  RAID_DEFS.forEach(function(d){
+    if (RAIDS.some(function(r){ return r.id === d[0]; })) return;
+    const types = d[9].map(function(s){ return s[0]; }), n = types.length, st = ramp(n, d[6], types);
+    const region = d[3];
+    SPECS[d[0]] = { region: region, good: d[7], kind: 'raid' };
+    RAIDS.push({
+      id: d[0], name: d[1], icon: d[2], unlockLevel: d[4], daybreak: true, region: region,
+      requires: function(){ return isOpen() && here() && visitedIn(region) >= 3; },
+      requiresText: 'Be in Daybreak and visit three places in this region',
+      desc: d[5], checkpointAfter: d[8],
+      stages: d[9].map(function(s, i){ return { id: i + 1, type: s[0], key: d[0] + '_' + (i + 1), name: s[1], art: s[2], desc: s[3], hp: st[i].hp, dmg: st[i].dmg, xp: st[i].xp, gold: st[i].gold }; })
+    });
+  });
+  AREA_BOSSES.forEach(function(b, i){
+    const L = LOC[b[0]]; if (!L) return;
+    const id = 'db_boss_' + b[0].replace(/^db_/, '');
+    if (RAIDS.some(function(r){ return r.id === id; })) return;
+    SPECS[id] = { region: L.region, good: L.goods[0], kind: 'boss', loc: L.id };
+    RAIDS.push({
+      id: id, name: b[1], icon: b[2], unlockLevel: 700 + Math.round(L.lv * 1.1), daybreak: true, areaBoss: true, region: L.region, lair: L.id,
+      requires: function(){ return isOpen() && game.location === L.id; },
+      requiresText: 'Be at ' + L.n,
+      desc: b[3] + ' (Area boss of ' + L.n + '.)',
+      stages: [{ id: 1, type: 'boss', key: id, name: b[1], art: b[2], desc: b[3], hp: bossHp(L.lv), dmg: bossDmg(L.lv), xp: bossXp(L.lv), gold: Math.round(bossXp(L.lv) * 0.55) }]
+    });
+  });
+  const isDbRaid = function(r){ return !!(r && r.daybreak); };
+  window.daybreakRaids = function(){ return RAIDS.filter(function(r){ return isDbRaid(r) && !r.areaBoss; }); };
+  window.daybreakAreaBosses = function(){ return RAIDS.filter(function(r){ return isDbRaid(r) && r.areaBoss; }); };
+
+  // ---- entering: the party stands in, and the fight returns to the Daybreak tab ----
+  const oldEnter = window.enterRaid;
+  window.enterRaid = function(id){
+    const r = window.getRaidById ? window.getRaidById(id) : null;
+    if (isDbRaid(r)) {
+      try { if (typeof window.syncDaybreakTrip === 'function') window.syncDaybreakTrip(); if (typeof window.getFieldedIds === 'function') window.getFieldedIds(); } catch (e) {}
+      window.__dbReturn = true;
+    }
+    return oldEnter.apply(this, arguments);
+  };
+  const oldExit = window.exitRaidBattleToArchive;
+  window.exitRaidBattleToArchive = function(){
+    const back = !!window.__dbReturn;
+    window.__dbReturn = false;
+    const r = oldExit ? oldExit.apply(this, arguments) : undefined;
+    if (back) { try { goScreen('daybreak'); } catch (e) {} }
+    return r;
+  };
+  if (typeof exitRaidBattleToArchive !== 'undefined') { try { exitRaidBattleToArchive = window.exitRaidBattleToArchive; } catch (e) {} }
+  // A lost raid ends the Daybreak run too.
+  const oldDefeat = window.handleDefeat;
+  window.handleDefeat = function(){ window.__dbReturn = false; return oldDefeat.apply(this, arguments); };
+
+  // ---- rewards: Daybreak goods on a clear ----
+  function giveGoods(id, qty){
+    try {
+      if (!GOODS[id] || !qty) return 0;
+      const space = Math.floor(((Number(game.cargoCapacity) || 0) - (Number(game.cargoUsed) || 0)) / (GOODS[id].weight || 1));
+      const q = Math.max(0, Math.min(qty, space));
+      if (!q) return 0;
+      game.cargo = game.cargo || {};
+      game.cargo[id] = (game.cargo[id] || 0) + q; game.cargoUsed = (Number(game.cargoUsed) || 0) + (GOODS[id].weight || 1) * q;
+      return q;
+    } catch (e) { return 0; }
+  }
+  const oldVictory = window.handleVictory;
+  window.handleVictory = function(){
+    const run = game.raid, e = game.combatEnemy;
+    const raid = (run && run.active && e && e.kind === 'raid' && window.getRaidById) ? window.getRaidById(run.raidId) : null;
+    const final = !!(isDbRaid(raid) && run.stageIndex === raid.stages.length - 1);
+    const first = !!(final && !(game.raidsCleared && game.raidsCleared[raid.id]));
+    const r = oldVictory.apply(this, arguments);
+    if (final) {
+      try {
+        const spec = SPECS[raid.id] || {};
+        const qty = giveGoods(spec.good, first ? (spec.kind === 'boss' ? 4 : 8) : (spec.kind === 'boss' ? 1 : 3));
+        game.daybreakClears = game.daybreakClears || {}; game.daybreakClears[raid.id] = (game.daybreakClears[raid.id] || 0) + 1;
+        if (typeof window.notify === 'function') window.notify({ icon: raid.icon, title: (first ? 'Cleared: ' : 'Cleared again: ') + raid.name,
+          text: (first ? 'A first clear for the Daybreak crossing.' : 'Training complete.') + (qty ? ' ' + qty + ' × ' + GOODS[spec.good].name + ' come home with the crew.' : ' (The hold was full, so no goods came home.)'), kind: 'info', duration: 6000 });
+        if (typeof saveGameQuiet === 'function') saveGameQuiet();
+      } catch (er) {}
+    }
+    return r;
+  };
+
+  // ---- keep them off the Archive's raid list and the "coming up" list ----
+  const names = {}; RAIDS.forEach(function(r){ if (isDbRaid(r)) names[r.name] = true; });
+  const oldArchive = window.renderArchiveScreen;
+  window.renderArchiveScreen = function(){
+    const r = oldArchive ? oldArchive.apply(this, arguments) : undefined;
+    try { document.querySelectorAll('#raidModePanelWrap article.quest-item').forEach(function(a){ const s = a.querySelector('strong'); if (s && names[s.textContent]) a.remove(); }); } catch (e) {}
+    return r;
+  };
+  const oldComing = window.getComingUp;
+  if (typeof oldComing === 'function') window.getComingUp = function(){
+    let rows = oldComing.apply(this, arguments);
+    try { if (!isOpen()) rows = rows.filter(function(x){ return !(x && /^Raid: /.test(x.text) && names[String(x.text).slice(6)]); }); } catch (e) {}
+    return rows;
+  };
+
+  // ---- the Daybreak tab: party, raids and the area boss of the place picked ----
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function status(r){
+    const L = level();
+    if (L < r.unlockLevel) return { ok: false, text: '🔒 Level ' + r.unlockLevel };
+    if (r.areaBoss) { const v = (game.daybreakVisited || {})[r.lair]; if (!v) return { ok: false, text: '🔒 Visit ' + LOC[r.lair].n }; if (game.location !== r.lair) return { ok: false, text: '📍 Sail to ' + LOC[r.lair].n }; return { ok: true, text: '' }; }
+    if (!here()) return { ok: false, text: '📍 Be in Daybreak' };
+    if (visitedIn(r.region) < 3) return { ok: false, text: '🔒 Visit ' + (3 - visitedIn(r.region)) + ' more place' + (3 - visitedIn(r.region) === 1 ? '' : 's') + ' in this region' };
+    return { ok: true, text: '' };
+  }
+  function threat(r){
+    try {
+      const t = window.raidThreat ? window.raidThreat(r) : null; if (!t) return '';
+      const lb = { manageable: '🟢 Manageable', risky: '🟡 Risky', deadly: '🔴 Deadly' }[t.tag];
+      return '<div style="font-size:.74rem;margin-top:3px;"><strong>' + lb + '</strong> for your party<span style="opacity:.7;"> · hardest: ' + esc(t.stageName) + '</span></div>';
+    } catch (e) { return ''; }
+  }
+  function card(r){
+    const s = status(r), cleared = !!(game.raidsCleared && game.raidsCleared[r.id]);
+    return '<article class="quest-item" style="' + (s.ok ? '' : 'opacity:.62;') + '"><div style="display:flex;gap:10px;align-items:center;"><div style="font-size:1.4rem;">' + r.icon + '</div>' +
+      '<div style="flex:1;min-width:0;"><strong>' + esc(r.name) + '</strong>' + (cleared ? ' <span class="story-chip">✓ Cleared</span>' : '') + '<br>' +
+      '<span style="font-size:.72rem;opacity:.65;">' + (r.areaBoss ? 'Area boss · ' + esc(LOC[r.lair].n) : r.stages.length + ' stages' + (window.raidCheckpoints && window.raidCheckpoints(r).length ? ' · checkpoint after stage ' + window.raidCheckpoints(r).join(' and ') : '')) + ' · Level ' + r.unlockLevel + '</span>' +
+      (s.ok ? threat(r) : '') + '</div>' +
+      (s.ok ? '<button class="btn btn-small" onclick="enterRaid(\'' + r.id + '\')">' + (cleared ? '🔁 Again' : '⚔️ Enter') + '</button>' : '<div style="font-size:.72rem;opacity:.75;text-align:right;max-width:34%;">' + esc(s.text) + '</div>') + '</div>' +
+      '<details style="margin-top:4px;"><summary style="font-size:.72rem;opacity:.7;cursor:pointer;">About</summary><div style="font-size:.78rem;opacity:.85;margin-top:4px;line-height:1.4;">' + esc(r.desc) + '</div></details></article>';
+  }
+  function panels(){
+    const regs = window.daybreakRegions ? window.daybreakRegions() : [];
+    const rid = window.daybreakRegionId ? window.daybreakRegionId() : null;
+    const R = regs.find(function(x){ return x.id === rid; }) || regs[0];
+    const raids = window.daybreakRaids(), bosses = window.daybreakAreaBosses();
+    const clearedR = raids.filter(function(r){ return game.raidsCleared && game.raidsCleared[r.id]; }).length;
+    const clearedB = bosses.filter(function(r){ return game.raidsCleared && game.raidsCleared[r.id]; }).length;
+    const trip = !!game.daybreakTrip, names = window.daybreakPartyNames ? window.daybreakPartyNames() : [];
+    let h = '<div class="panel" style="margin-top:10px;"><div class="panel-title">🧳 Travelling party</div>' +
+      '<div style="font-size:.84rem;line-height:1.5;">' + esc(names.join(', ')) + '</div>' +
+      '<div style="font-size:.76rem;opacity:.75;margin:4px 0 8px;">Your ship carries ' + (window.getShipFieldCap ? window.getShipFieldCap() : 4) + ' in the fielded party. San, Joel, Aisyah and Soel always go' + (window.helmsmanActive && window.helmsmanActive() ? ', and so does your helmsman' : '') + '. ' + (trip ? 'This party fights every battle in Daybreak.' : 'You choose the party when you set sail for Daybreak.') + '</div>' +
+      '<button class="btn btn-small btn-magic" onclick="ctDaybreakParty()">' + (trip ? '🔁 Change party' : '🧳 Choose party') + '</button></div>';
+    h += '<div class="panel" style="margin-top:10px;"><div class="panel-title">⚔️ Raids <span style="font-size:.74rem;opacity:.7;font-weight:400;">· ' + clearedR + ' of ' + raids.length + ' cleared</span></div>' +
+      '<div style="font-size:.76rem;opacity:.75;margin-bottom:6px;">Gauntlets of elite packs and bosses, one region at a time. Enter from any place in Daybreak once you have visited three places in the region.</div>' +
+      raids.filter(function(r){ return !R || r.region === R.id; }).map(card).join('') +
+      '</div>';
+    const rb = bosses.filter(function(r){ return !R || r.region === R.id; });
+    h += '<div class="panel" style="margin-top:10px;"><div class="panel-title">👑 Area bosses <span style="font-size:.74rem;opacity:.7;font-weight:400;">· ' + clearedB + ' of ' + bosses.length + ' defeated</span></div>' +
+      '<div style="font-size:.76rem;opacity:.75;margin-bottom:6px;">One boss in each of these places of ' + esc(R ? R.name : 'Daybreak') + '. Sail to its lair, then challenge it from here. A repeat fight pays a quarter.</div>' + rb.map(card).join('') + '</div>';
+    return h;
+  }
+  const oldRender = window.renderDaybreak;
+  window.renderDaybreak = function(){
+    const r = oldRender ? oldRender.apply(this, arguments) : undefined;
+    try { const el = document.getElementById('daybreakContent'); if (el && isOpen()) el.insertAdjacentHTML('beforeend', panels()); } catch (e) { console.error('daybreak panels', e); }
+    return r;
+  };
+})();

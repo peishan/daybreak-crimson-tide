@@ -372,8 +372,8 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   const rs = await page.evaluate(() => {
     const o = { bad: [] };
     try {
-      o.n = window.RAIDS.length;
-      window.RAIDS.forEach(r => {
+      o.n = window.RAIDS.filter(r => !r.daybreak).length;
+      window.RAIDS.filter(r => !r.daybreak).forEach(r => {
         const cps = window.raidCheckpoints(r).join(',');
         if (r.stages.length !== 7) o.bad.push(r.id + ' has ' + r.stages.length + ' stages');
         if (cps !== '3,5') o.bad.push(r.id + ' checkpoints ' + cps);
@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -1122,7 +1122,8 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       o.navBtn = !!document.querySelector('#portScreen .daybreak-nav-btn');
       ctDaybreakPick('db_whispering_woods'); o.sailBtn = /Sail to Whispering Woods/.test(document.getElementById('daybreakContent').innerText) && !/Visit this place to read/.test('') ;
       o.hidden = /Visit this place to read/.test(document.getElementById('daybreakContent').innerText);
-      game.location = 'fair_tide'; sailTo('db_whispering_woods'); await new Promise(r => setTimeout(r, 100));
+      game.location = 'fair_tide'; delete game.daybreakTrip; sailTo('db_whispering_woods'); await new Promise(r => setTimeout(r, 100));
+      o.chooser = !!document.getElementById('dbPartyChoose'); document.getElementById('dbpOk').click(); await new Promise(r => setTimeout(r, 100));
       o.modal = /Whispering Woods/.test(document.getElementById('modalText').textContent) && !/undefined|NaN/.test(document.getElementById('modalText').textContent); closeModal();
       game.location = 'db_whispering_woods'; goScreen('port'); await new Promise(r => setTimeout(r, 100));
       o.visited = !!game.daybreakVisited.db_whispering_woods;
@@ -1135,6 +1136,58 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     return o;
   });
   check('Daybreak crossover: needs the Lodestar and Level 700 only, 63 places are ports kept off the Sail screen, the tab shows five maps, travel and visits work, and the local goods trade in Daybreak Finds', !dbx.ERROR && dbx.data && dbx.scenes && dbx.noShip && dbx.lowLevel && dbx.open && dbx.offSail && dbx.tabs && dbx.navBtn && dbx.hidden && dbx.modal && dbx.visited && dbx.scene && dbx.market, JSON.stringify(dbx));
+
+  // 3a56. Daybreak raids and area bosses, and the travelling party: the ship's size picks the party, San, Joel, Aisyah, Soel (and a Helmsman) always go, Jade's group does not, the crew comes back when you sail home; six raids and 17 area bosses, fought from the Daybreak tab
+  const dbb = await page.evaluate(async () => {
+    const o = {};
+    const keep = { xp: game.xpTotal, ship: game.horizonShipAcquired, tier: game.shipTier, loc: game.location, vis: game.daybreakVisited, arc: game.arc42Complete, fielded: (game.fieldedIds || []).slice(), found: Object.assign({}, game.foundCompanions), avatar: game.avatar, trip: game.daybreakTrip, cargo: JSON.stringify(game.cargo), used: game.cargoUsed, cleared: JSON.stringify(game.raidsCleared || {}), rand: Math.random, food: game.food };
+    try {
+      game.horizonShipAcquired = true; game.arc42Complete = true; game.xpTotal = xpForLevel(790); game.shipTier = VESSELS.findIndex(v => v.id === 'horizon_junk');
+      ['jade', 'devon', 'sky', 'levi', 'sally', 'aisyah', 'mezstorm', 'senedra', 'zaki', 'eliz', 'joel', 'soel'].forEach(i => game.foundCompanions[i] = true);
+      game.avatar = { gender: 'male', name: 'Kael' }; if (window.syncHelmsman) window.syncHelmsman();
+      delete game.daybreakTrip; game.daybreakSailing = false; game.location = 'fair_tide';
+      game.fieldedIds = ['san', 'joel', 'aisyah', 'soel', 'zaki', 'eliz', 'jade', 'devon']; game.fieldingDecided = Object.keys(game.foundCompanions).concat(game.fieldedIds);
+      o.data = daybreakRaids().length === 6 && daybreakAreaBosses().length === 17 && daybreakRaids().concat(daybreakAreaBosses()).every(r => r.stages.every(s => s.hp > 0 && s.dmg > 0 && s.xp > 0));
+      o.cap = getShipFieldCap() >= 12;
+      sailTo('db_whispering_woods'); await new Promise(r => setTimeout(r, 100));
+      const box = document.getElementById('dbPartyChoose');
+      o.chooser = !!box && /Helmsman|Kael/i.test(box.innerText) && box.querySelectorAll('.dbp-row[disabled]').length === 5 && !/Jade|Devon|Levi|Sally/.test(box.innerText.replace(/Jade’s group/g, ''));
+      const pick = box.querySelector('.dbp-row[data-id="mezstorm"]'); if (pick && pick.getAttribute('aria-pressed') !== 'true') pick.click();
+      document.querySelectorAll('#dbPartyChoose .dbp-row:not([disabled])').forEach(b => { if (b.getAttribute('data-id') !== 'mezstorm' && b.getAttribute('aria-pressed') === 'true') b.click(); });
+      document.getElementById('dbpOk').click(); await new Promise(r => setTimeout(r, 100));
+      o.setSail = /Set Sail/.test(document.getElementById('modalButtons').textContent); closeModal();
+      Math.random = () => 0.99; game.food = 999;
+      doVoyage('db_whispering_woods', 1, 1); await new Promise(r => setTimeout(r, 2200));
+      o.arrived = game.location === 'db_whispering_woods';
+      const ids = getFieldedIds();
+      o.party = ['san', 'joel', 'aisyah', 'soel', 'helmsman', 'mezstorm'].every(i => ids.indexOf(i) !== -1) && ids.length === 6 && ['jade', 'devon', 'sky', 'levi', 'sally', 'zaki', 'eliz'].every(i => ids.indexOf(i) === -1);
+      let said = ''; const ot = window.toast; window.toast = function (m) { said = String(m); }; toggleFielded('zaki'); window.toast = ot;
+      o.locked = /Daybreak party/.test(said) && getFieldedIds().indexOf('zaki') === -1;
+      game.daybreakVisited = { db_whispering_woods: true, db_cursed_catacombs: true, db_crystal_caverns: true, db_ember_peak: true };
+      goScreen('daybreak'); await new Promise(r => setTimeout(r, 150));
+      const txt = document.getElementById('daybreakContent').innerText;
+      o.panels = /Travelling party/.test(txt) && /Raids/.test(txt) && /Area bosses/.test(txt) && /Trial of Fangs/.test(txt) && /Goblin King/.test(txt) && /Kael/.test(txt);
+      const R = id => window.getRaidById(id);
+      o.gates = isRaidUnlocked(R('db_trial_of_fangs')) === true && isRaidUnlocked(R('db_elemental_gauntlet')) === false && isRaidUnlocked(R('db_boss_whispering_woods')) === true && isRaidUnlocked(R('db_boss_cursed_catacombs')) === false;
+      goScreen('archive'); await new Promise(r => setTimeout(r, 150));
+      o.archive = !/Trial of Fangs|Goblin King/.test((document.getElementById('raidModePanelWrap') || document.body).innerText) && /Guardian/.test((document.getElementById('raidModePanelWrap') || { innerText: '' }).innerText);
+      goScreen('daybreak');
+      enterRaid('db_boss_whispering_woods'); await new Promise(r => setTimeout(r, 200));
+      o.fight = game.raid && game.raid.active && game.combatEnemy && game.combatEnemy.kind === 'raid' && game.combatEnemy.name === 'Goblin King' && game.combatEnemy.hp > 3000;
+      const before = (game.cargo.db_herbs || 0) + (game.cargo.db_seeds || 0);
+      game.combatEnemyHp = 0; handleVictory(); await new Promise(r => setTimeout(r, 300));
+      o.cleared = !!(game.raidsCleared && game.raidsCleared.db_boss_whispering_woods) && !(game.raid && game.raid.active) && ((game.cargo.db_herbs || 0) + (game.cargo.db_seeds || 0)) > before;
+      game.inCombat = false; game.combatResolved = true;
+      game.location = 'fair_tide'; goScreen('port'); await new Promise(r => setTimeout(r, 100));
+      o.home = !game.daybreakTrip && ['san', 'joel', 'aisyah', 'soel', 'zaki', 'eliz', 'jade', 'devon'].every(i => getFieldedIds().indexOf(i) !== -1);
+    } catch (er) { o.ERROR = er.message; }
+    Math.random = keep.rand; game.food = keep.food;
+    game.xpTotal = keep.xp; game.horizonShipAcquired = keep.ship; game.shipTier = keep.tier; game.location = keep.loc; game.daybreakVisited = keep.vis; game.arc42Complete = keep.arc; game.avatar = keep.avatar; game.foundCompanions = keep.found;
+    game.daybreakTrip = keep.trip; game.fieldedIds = keep.fielded; game.cargo = JSON.parse(keep.cargo); game.cargoUsed = keep.used; game.raidsCleared = JSON.parse(keep.cleared);
+    try { exitRaid(); closeModal(); goScreen('port'); } catch (e) {}
+    return o;
+  });
+  check('Daybreak raids and area bosses: the ship sets the party size, San, Joel, Aisyah, Soel and a Helmsman always go, Jade’s group does not, six raids and 17 area bosses are fought from the Daybreak tab and the crew returns on the way home', !dbb.ERROR && dbb.data && dbb.cap && dbb.chooser && dbb.setSail && dbb.arrived && dbb.party && dbb.locked && dbb.panels && dbb.gates && dbb.archive && dbb.fight && dbb.cleared && dbb.home, JSON.stringify(dbb));
 
   // 3a55. Arc LVI: sixteen-plus chapters (776 to 791); the riverside mill and market open at 784, the sail chain holds, no fights
   const a56 = await page.evaluate(() => {

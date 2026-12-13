@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V783 · Arc LVI The Days We Kept Free';
+window.__CT_BUILD__='V784 · Daybreak raids and area bosses';
