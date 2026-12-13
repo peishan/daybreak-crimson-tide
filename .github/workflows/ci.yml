@@ -46,3 +46,14 @@ jobs:
           python3 -m http.server 8081 >/dev/null 2>&1 &
           sleep 2
           BASE=http://localhost:8081 node tests/check-hearthbay.js
+
+      # The deploy minifies the scripts before publishing them. Prove the minified copy still passes the same
+      # game checks (this runs on the throwaway CI checkout, never on the repository).
+      - name: Smoke test on minified scripts (what the deploy publishes)
+        run: |
+          npm i --no-save terser@5.31.6
+          node tools/minify-site.js .
+          for f in scripts/*.js series/*.js; do node --check "$f" || exit 1; done
+          python3 -m http.server 8082 >/dev/null 2>&1 &
+          sleep 2
+          BASE=http://localhost:8082 node tests/smoke.js

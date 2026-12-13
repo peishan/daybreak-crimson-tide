@@ -18,6 +18,10 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          # Blobless: every commit and tree is still here (the art-conversion step below diffs this push), but the
+          # file contents of old history are not downloaded. The repository history carries several GB of old clips,
+          # and cloning all of it on every deploy was slow and a likely cause of timed-out deploys.
+          filter: blob:none
 
       # San generates comic chapter art as PNG/JPG and uploads it straight
       # into assets/comics/<arc>/ -- no format conversion on her end, and
@@ -236,6 +240,20 @@ jobs:
               exit 1
             fi
           fi
+
+      # Minify the game scripts for the deployed copy only (the repository keeps readable source). Each file is
+      # minified on its own, never bundled, so load order and globals are unchanged; any file that cannot be
+      # minified is shipped as is. CI runs the same step and the full smoke test on the result.
+      - name: Set up Node for the minifier
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Minify scripts for the deployed site
+        run: |
+          mkdir -p /tmp/minify && cd /tmp/minify && npm init -y >/dev/null && npm i --silent terser@5.31.6
+          cd "$GITHUB_WORKSPACE" && NODE_PATH=/tmp/minify/node_modules node tools/minify-site.js . || echo "::warning::minifier failed, deploying unminified scripts"
+          for f in scripts/*.js series/*.js; do node --check "$f" || { echo "::error::$f is not valid after minifying"; exit 1; }; done
 
       - name: Setup Pages
         uses: actions/configure-pages@v4

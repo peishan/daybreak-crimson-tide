@@ -843,6 +843,30 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   check('Calm Corner: Today with a week of dots and no streak, Check in with a matched routine, Practice with the Reset breath, Talk to Soel, Start something, the Window score and weekly self check; private, closable, and the game is untouched',
     !calm.ERROR && Object.keys(calm).length >= 17 && Object.keys(calm).every(k => calm[k] === true), JSON.stringify(calm));
 
+  // 3a36. Comfort settings: text size, motion, icon-button names; display only, nothing touches the game
+  const a11y = await page.evaluate(async () => {
+    const o = {}; const sleep = ms => new Promise(r => setTimeout(r, ms)); const el = document.documentElement;
+    const keep = { m: localStorage.getItem('ct_motion'), t: localStorage.getItem('ct_text_size') };
+    const snap = JSON.stringify([game.gold, game.xpTotal, game.reputation, game.day, game.location]);
+    try {
+      o.api = typeof window.ctSetTextSize === 'function' && typeof window.ctSetMotion === 'function';
+      ctSetTextSize('large'); o.large = el.style.fontSize === '112.5%' && parseFloat(getComputedStyle(el).fontSize) === 18;
+      ctSetTextSize('normal'); o.normal = el.style.fontSize === '';
+      ctSetMotion('reduce'); o.reduce = el.getAttribute('data-motion') === 'reduce';
+      const d = document.createElement('div'); d.style.cssText = 'transition:opacity 5s;opacity:1'; document.body.appendChild(d); d.style.opacity = '0.5';
+      o.noTransition = parseFloat(getComputedStyle(d).transitionDuration) < 0.01; d.remove();
+      ctSetMotion('full'); o.full = el.getAttribute('data-motion') === 'full';
+      const b = document.createElement('button'); b.textContent = '\u2715'; document.body.appendChild(b); ctA11yLabel(document); o.label = b.getAttribute('aria-label') === 'Close'; b.remove();
+      showSettings(); await sleep(100); o.settings = !!document.getElementById('ctTextSizeSelect') && !!document.getElementById('ctMotionSelect');
+      o.untouched = snap === JSON.stringify([game.gold, game.xpTotal, game.reputation, game.day, game.location]);
+    } catch (e) { o.ERROR = e.message; }
+    if (keep.m == null) localStorage.removeItem('ct_motion'); else localStorage.setItem('ct_motion', keep.m);
+    if (keep.t == null) localStorage.removeItem('ct_text_size'); else localStorage.setItem('ct_text_size', keep.t);
+    window.ctSetTextSize('normal'); window.ctSetMotion('auto');
+    return o;
+  });
+  check('comfort settings: text size scales the page, Reduce motion stops transitions, icon-only buttons get a name, both pickers are in Settings, nothing in the game changes', !a11y.ERROR && Object.keys(a11y).length >= 9 && Object.keys(a11y).every(k => a11y[k] === true), JSON.stringify(a11y));
+
   // 3b. new comfort features: difficulty scaling, snapshots, the recap
   const feat = await page.evaluate(async () => {
     const o = {};
