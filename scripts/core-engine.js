@@ -6505,7 +6505,7 @@ function autoBattleAction(actor) {
   // Custodians' Accord: auto-battle raises it as soon as it is ready and no stronger ward is up
   if (typeof window.accordAvailable === 'function' && window.accordAvailable(actor) && (game.shieldTurns || 0) <= 1) {
     window.useCustodiansAccord();
-    return;
+    if (!(typeof window.custodiansAccordRefined === 'function' && window.custodiansAccordRefined())) return;   // a refined Accord is a free action, so this actor still acts
   }
   // Founders' Blessing: auto-battle uses a blessed ability when it is ready and would help
   if (typeof window.blessAutoUse === 'function' && window.blessAutoUse(actor)) return;

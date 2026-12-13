@@ -76,7 +76,8 @@
     { id: 't49', arc: 49, title: 'Trade at Fair Tide',           tasks: [{ k: 'sell', port: 'fair_tide', n: 20 }] },
     { id: 't50', arc: 50, title: 'Trade at Fair Tide',           tasks: [{ k: 'sell', port: 'fair_tide', n: 20 }] },
     { id: 't51', arc: 51, title: 'Trade at Fair Tide',           tasks: [{ k: 'sell', port: 'fair_tide', n: 20 }] },
-    { id: 't52', arc: 52, title: 'Trade at Fair Tide',           tasks: [{ k: 'sell', port: 'fair_tide', n: 20 }] }
+    { id: 't52', arc: 52, title: 'Trade at Fair Tide',           tasks: [{ k: 'sell', port: 'fair_tide', n: 20 }] },
+    { id: 't53', arc: 53, title: 'Trade at Fair Tide',           tasks: [{ k: 'sell', port: 'fair_tide', n: 20 }] }
   ];
 
   // More than one trade task per gate: every gate now asks for delivery contracts as well as selling, and the asks grow with the arcs.
