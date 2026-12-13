@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V772 · Arc XLIX The Shores We Remember';
+window.__CT_BUILD__='V773 · Arc L The Voyage Beyond the Map';
