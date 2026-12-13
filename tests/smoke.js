@@ -1086,6 +1086,22 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('Trade categories: every good has a type, the market chips filter the goods strip, and the cargo hold groups goods under type headings', !tc.ERROR && tc.api && tc.allMapped && tc.samples && tc.chips && tc.hasFood && tc.filtered && tc.restored && tc.cargo, JSON.stringify(tc));
 
+  // 3a53. Sequel portraits: San, Joel, Aisyah and Mezstorm use the new art once the sequel is open, and the originals before
+  const portr = await page.evaluate(() => {
+    const o = {}; const keep = game.arc42Complete;
+    try {
+      const A = id => ALL_PARTY.find(m => m.id === id);
+      game.arc42Complete = false;
+      o.before = ['aisyah', 'mezstorm'].every(id => A(id).portraitAsset === 'assets/portraits/' + id + '.webp' && CREW_PORTRAITS[id] === 'assets/portraits/' + id + '.webp');
+      game.arc42Complete = true;
+      o.after = ['san', 'joel', 'aisyah', 'mezstorm'].every(id => A(id).portraitAsset === 'assets/portraits/sequel/' + id + '.webp' && CREW_PORTRAITS[id] === 'assets/portraits/sequel/' + id + '.webp');
+      o.panel = window.CRIMSON_HORIZON_CREW[0].members.filter(m => m.id === 'aisyah' || m.id === 'mezstorm').every(m => m.img === 'assets/portraits/sequel/' + m.id + '.webp');
+    } catch (er) { o.ERROR = er.message; }
+    game.arc42Complete = keep;
+    return o;
+  });
+  check('Sequel portraits: Aisyah and Mezstorm (like San and Joel) switch to the new art once the sequel is open, and the Crimson Horizon crew panel uses it', !portr.ERROR && portr.before && portr.after && portr.panel, JSON.stringify(portr));
+
   // 3a33. Timed reminders: water every 2 hours, the daily log-in nudge and the guild and boss events; quiet hours, the guild gate and the calendar file
   const trm = await page.evaluate(() => {
     const o = {};

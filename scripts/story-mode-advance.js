@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V780 · Trade categories';
+window.__CT_BUILD__='V781 · New Aisyah and Mezstorm portraits';
