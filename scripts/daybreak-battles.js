@@ -104,6 +104,7 @@
     ['db_cursed_catacombs', 'Bone Tyrant', '💀', 'The catacombs belong to it. It has been waiting for someone to say otherwise.'],
     ['db_ember_peak', 'Ember Dragon', '🐲', 'The peak is warm, and then it is not a peak.'],
     ['db_dragon_s_maw', 'Elder Dragon', '🐉', 'The Maw is a mouth. The thing inside is older than the idea.'],
+    ['db_abyssal_depths', 'Abyssal Leviathan', '🐋', 'The Depths are drawn down by something vast, and the water follows it.'],
     ['db_starlight_spire', 'Starlord', '✨', 'The Spire’s light all comes from one place, and it has noticed the crew.'],
     ['db_the_shattered_veil', 'The Veilshaper', '🎭', 'It rewrites the Veil as it walks, and asks the crew to hold still.'],
     ['db_the_nexus', 'The Nexus Planarch', '🌀', 'Every road in the Ascent meets here, and so does everything that uses them.'],
@@ -120,6 +121,7 @@
   ];
 
   // ---- register ----
+  const DLV = { db_trial_of_fangs: 9, db_elemental_gauntlet: 22, db_dragons_reckoning: 29, db_fractured_passage: 36, db_the_shattered_now: 44, db_the_verdant_heart: 95 };
   const SPECS = {};   // raid id -> {region, reward good, qty (first clear), kind}
   RAID_DEFS.forEach(function(d){
     if (RAIDS.some(function(r){ return r.id === d[0]; })) return;
@@ -127,8 +129,8 @@
     const region = d[3];
     SPECS[d[0]] = { region: region, good: d[7], kind: 'raid' };
     RAIDS.push({
-      id: d[0], name: d[1], icon: d[2], unlockLevel: d[4], daybreak: true, region: region,
-      requires: function(){ return isOpen() && here() && visitedIn(region) >= 3; },
+      id: d[0], name: d[1], icon: d[2], unlockLevel: d[4], dlv: DLV[d[0]], daybreak: true, region: region,
+      requires: function(){ return isOpen() && here() && visitedIn(region) >= 3 && raidCharted(this); },
       requiresText: 'Be in Daybreak and visit three places in this region',
       desc: d[5], checkpointAfter: d[8],
       stages: d[9].map(function(s, i){ return { id: i + 1, type: s[0], key: d[0] + '_' + (i + 1), name: s[1], art: s[2], desc: s[3], hp: st[i].hp, dmg: st[i].dmg, xp: st[i].xp, gold: st[i].gold }; })
@@ -140,13 +142,27 @@
     if (RAIDS.some(function(r){ return r.id === id; })) return;
     SPECS[id] = { region: L.region, good: L.goods[0], kind: 'boss', loc: L.id };
     RAIDS.push({
-      id: id, name: b[1], icon: b[2], unlockLevel: 700 + Math.round(L.lv * 1.1), daybreak: true, areaBoss: true, region: L.region, lair: L.id,
-      requires: function(){ return isOpen() && game.location === L.id; },
+      id: id, name: b[1], icon: b[2], unlockLevel: 700 + Math.round(L.lv * 1.1), dlv: L.lv, daybreak: true, areaBoss: true, region: L.region, lair: L.id,
+      requires: function(){ return isOpen() && game.location === L.id && !!(window.daybreakBossOpen ? window.daybreakBossOpen(L.id) : true); },
       requiresText: 'Be at ' + L.n,
       desc: b[3] + ' (Area boss of ' + L.n + '.)',
       stages: [{ id: 1, type: 'boss', key: id, name: b[1], art: b[2], desc: b[3], hp: bossHp(L.lv), dmg: bossDmg(L.lv), xp: bossXp(L.lv), gold: Math.round(bossXp(L.lv) * 0.55) }]
     });
   });
+  // Levels follow the group: a raid or boss is scaled to your level plus an offset that climbs through the story (see daybreak-story.js), never below
+  // 700, and never above your own level for the purpose of the scale (so it is always open to you at the gate).
+  function liveLevel(dlv){ let l = 700; try { const L = level(); l = Math.max(700, Math.min(L, L + (window.daybreakLevelOffset ? window.daybreakLevelOffset(dlv) : 0))); } catch (e) {} return l; }
+  RAIDS.forEach(function(r){
+    if (!r.daybreak || r.__lvl) return;
+    const dlv = r.dlv; r.__lvl = true;
+    Object.defineProperty(r, 'unlockLevel', { get: function(){ return liveLevel(dlv); }, enumerable: true, configurable: true });
+  });
+  // Raids open when the journal charts them (none yet); a save made before the journal, or a test, can open them all.
+  const RAID_CH = {};
+  function raidCharted(r){
+    try { const st = window.daybreakStoryState ? window.daybreakStoryState() : null; if (st && st.legacy === 'all') return true; } catch (e) {}
+    return !!(RAID_CH[r.id] && window.daybreakChapterRead && window.daybreakChapterRead(RAID_CH[r.id]));
+  }
   const isDbRaid = function(r){ return !!(r && r.daybreak); };
   window.daybreakRaids = function(){ return RAIDS.filter(function(r){ return isDbRaid(r) && !r.areaBoss; }); };
   window.daybreakAreaBosses = function(){ return RAIDS.filter(function(r){ return isDbRaid(r) && r.areaBoss; }); };
@@ -163,16 +179,16 @@
   };
   const oldExit = window.exitRaidBattleToArchive;
   window.exitRaidBattleToArchive = function(){
-    const back = !!window.__dbReturn;
-    window.__dbReturn = false;
+    const back = !!window.__dbReturn, chapter = window.__dbStoryChapter;
+    window.__dbReturn = false; window.__dbStoryChapter = null;
     const r = oldExit ? oldExit.apply(this, arguments) : undefined;
-    if (back) { try { goScreen('daybreak'); } catch (e) {} }
+    if (back) { try { goScreen(chapter ? 'port' : 'daybreak'); if (chapter && window.daybreakResumeChapter) setTimeout(function(){ window.daybreakResumeChapter(chapter); }, 400); } catch (e) {} }
     return r;
   };
   if (typeof exitRaidBattleToArchive !== 'undefined') { try { exitRaidBattleToArchive = window.exitRaidBattleToArchive; } catch (e) {} }
   // A lost raid ends the Daybreak run too.
   const oldDefeat = window.handleDefeat;
-  window.handleDefeat = function(){ window.__dbReturn = false; return oldDefeat.apply(this, arguments); };
+  window.handleDefeat = function(){ window.__dbReturn = false; window.__dbStoryChapter = null; try { const st = window.daybreakStoryState && window.daybreakStoryState(); if (st) st.fightOpen = null; } catch (e) {} return oldDefeat.apply(this, arguments); };
 
   // ---- rewards: Daybreak goods on a clear ----
   function giveGoods(id, qty){
@@ -193,6 +209,7 @@
     const final = !!(isDbRaid(raid) && run.stageIndex === raid.stages.length - 1);
     const first = !!(final && !(game.raidsCleared && game.raidsCleared[raid.id]));
     const r = oldVictory.apply(this, arguments);
+    if (final) { try { if (window.daybreakStoryFightWon) window.daybreakStoryFightWon(raid.id); } catch (e) {} }
     if (final) {
       try {
         const spec = SPECS[raid.id] || {};
@@ -226,6 +243,8 @@
   function status(r){
     const L = level();
     if (L < r.unlockLevel) return { ok: false, text: '🔒 Level ' + r.unlockLevel };
+    if (r.areaBoss && window.daybreakBossOpen && !window.daybreakBossOpen(r.lair)) return { ok: false, text: '🔒 The journal has not reached it' };
+    if (!r.areaBoss && !raidCharted(r)) return { ok: false, text: '🔒 Not yet charted' };
     if (r.areaBoss) { const v = (game.daybreakVisited || {})[r.lair]; if (!v) return { ok: false, text: '🔒 Visit ' + LOC[r.lair].n }; if (game.location !== r.lair) return { ok: false, text: '📍 Sail to ' + LOC[r.lair].n }; return { ok: true, text: '' }; }
     if (!here()) return { ok: false, text: '📍 Be in Daybreak' };
     if (visitedIn(r.region) < 3) return { ok: false, text: '🔒 Visit ' + (3 - visitedIn(r.region)) + ' more place' + (3 - visitedIn(r.region) === 1 ? '' : 's') + ' in this region' };
@@ -242,7 +261,7 @@
     const s = status(r), cleared = !!(game.raidsCleared && game.raidsCleared[r.id]);
     return '<article class="quest-item" style="' + (s.ok ? '' : 'opacity:.62;') + '"><div style="display:flex;gap:10px;align-items:center;"><div style="font-size:1.4rem;">' + r.icon + '</div>' +
       '<div style="flex:1;min-width:0;"><strong>' + esc(r.name) + '</strong>' + (cleared ? ' <span class="story-chip">✓ Cleared</span>' : '') + '<br>' +
-      '<span style="font-size:.72rem;opacity:.65;">' + (r.areaBoss ? 'Area boss · ' + esc(LOC[r.lair].n) : r.stages.length + ' stages' + (window.raidCheckpoints && window.raidCheckpoints(r).length ? ' · checkpoint after stage ' + window.raidCheckpoints(r).join(' and ') : '')) + ' · Level ' + r.unlockLevel + '</span>' +
+      '<span style="font-size:.72rem;opacity:.65;">' + (r.areaBoss ? 'Area boss · ' + esc(LOC[r.lair].n) : r.stages.length + ' stages' + (window.raidCheckpoints && window.raidCheckpoints(r).length ? ' · checkpoint after stage ' + window.raidCheckpoints(r).join(' and ') : '')) + ' · Lv. ' + window.daybreakLevelOf(r.dlv) + '</span>' +
       (s.ok ? threat(r) : '') + '</div>' +
       (s.ok ? '<button class="btn btn-small" onclick="enterRaid(\'' + r.id + '\')">' + (cleared ? '🔁 Again' : '⚔️ Enter') + '</button>' : '<div style="font-size:.72rem;opacity:.75;text-align:right;max-width:34%;">' + esc(s.text) + '</div>') + '</div>' +
       '<details style="margin-top:4px;"><summary style="font-size:.72rem;opacity:.7;cursor:pointer;">About</summary><div style="font-size:.78rem;opacity:.85;margin-top:4px;line-height:1.4;">' + esc(r.desc) + '</div></details></article>';

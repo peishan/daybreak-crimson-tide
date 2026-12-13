@@ -190,6 +190,8 @@
     }
     draw();
   }
+  window.daybreakChoose = choose;
+  window.daybreakStartTrip = startTrip;
   // Change the party while in Daybreak.
   window.ctDaybreakParty = function(){
     sync();
