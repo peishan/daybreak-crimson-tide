@@ -112,7 +112,7 @@
     if (isDb(id) && window.daybreakOpen && window.daybreakOpen()) {
       sync();
       if (!game.daybreakTrip) {
-        choose({ title: '⛵ Who sails to Daybreak?', ok: '⛵ Continue to the voyage' }, function(extras){ game.daybreakPartyPref = extras.slice(); oldSail.call(window, id); });
+        choose({ title: '⛵ Who sails to Daybreak?', ok: '⛵ Continue to the voyage', crossing: true }, function(extras){ game.daybreakPartyPref = extras.slice(); oldSail.call(window, id); });
         return;
       }
     }
@@ -168,6 +168,7 @@
       o.innerHTML = '<div style="max-width:440px;width:100%;max-height:92vh;overflow:auto;background:#101826;border:1px solid #c9a24a;border-radius:12px;padding:16px;color:#f2ead7;">' +
         '<div style="font-size:1.1rem;font-weight:700;margin-bottom:4px;">' + (opts.title || '🌄 Daybreak party') + '</div>' +
         '<p style="font-size:.82rem;opacity:.85;margin:0 0 10px;line-height:1.45;">Your ship takes <strong>' + max + '</strong> in the fielded party (' + ((typeof currentVessel === 'function' && currentVessel()) ? currentVessel().name : 'your ship') + '). San, Joel, Aisyah and Soel always go, and so does the Helmsman if you sail as one. Jade’s group is not part of this crossing. The twins, Sairen and the Arcane Trio (Renn, Erynn and Mimi) take no slot, if they have joined. The Crew screen returns when you sail home.</p>' +
+        (opts.crossing ? '<p style="font-size:.8rem;line-height:1.45;margin:0 0 10px;padding:8px;border-radius:8px;border:1px solid rgba(232,197,71,.5);">⚠️ <strong>Crossing into Aethon.</strong> While the crew are there, Fair Tide, every place of Veyren' + (game.daybreakDeparture ? '' : ', the main campaign and Crimson Horizon') + ' are out of reach' + (game.daybreakDeparture ? '' : ' until the crew find the way back (a chapter in the Daybreak tab)') + '. You return by sailing home to Fair Tide. Saving and loading in Aethon keeps you there.</p>' : '') +
         '<div style="font-size:.8rem;margin-bottom:6px;"><strong>Party slots: ' + used + ' / ' + max + '</strong></div>' +
         '<div style="font-size:.76rem;opacity:.75;margin:6px 0 4px;">Always aboard</div>' + lockRows +
         '<div style="font-size:.76rem;opacity:.75;margin:10px 0 4px;">Choose who else goes</div>' + pick +

@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -1170,7 +1170,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       o.panels = /Travelling party/.test(txt) && /Raids/.test(txt) && /Area bosses/.test(txt) && /Trial of Fangs/.test(txt) && /Goblin King/.test(txt) && /Kael/.test(txt);
       const R = id => window.getRaidById(id);
       o.gates = isRaidUnlocked(R('db_trial_of_fangs')) === true && isRaidUnlocked(R('db_elemental_gauntlet')) === false && isRaidUnlocked(R('db_boss_whispering_woods')) === true && isRaidUnlocked(R('db_boss_cursed_catacombs')) === false;
-      goScreen('archive'); await new Promise(r => setTimeout(r, 150));
+      renderArchiveScreen(); await new Promise(r => setTimeout(r, 150));
       o.archive = !/Trial of Fangs|Goblin King/.test((document.getElementById('raidModePanelWrap') || document.body).innerText) && /Guardian/.test((document.getElementById('raidModePanelWrap') || { innerText: '' }).innerText);
       goScreen('daybreak');
       enterRaid('db_boss_whispering_woods'); await new Promise(r => setTimeout(r, 200));
@@ -1189,6 +1189,52 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     return o;
   });
   check('Daybreak raids and area bosses: the ship sets the party size, San, Joel, Aisyah, Soel and a Helmsman always go, Jade’s group does not, six raids and 17 area bosses are fought from the Daybreak tab and the crew returns on the way home', !dbb.ERROR && dbb.data && dbb.cap && dbb.chooser && dbb.trio && dbb.setSail && dbb.arrived && dbb.party && dbb.locked && dbb.panels && dbb.gates && dbb.archive && dbb.fight && dbb.cleared && dbb.home, JSON.stringify(dbb));
+
+  // 3a57. Aethon locks the crew in: while in Aethon the places of Veyren are out of reach and the campaigns are locked until the departure chapter, which opens once the Unbroken Vale is reached and 20 places are explored; it restores the campaigns and opens the voyage home; the lock is just where the ship is, so it survives a save and load
+  const aet = await page.evaluate(async () => {
+    const o = {};
+    const keep = { xp: game.xpTotal, ship: game.horizonShipAcquired, tier: game.shipTier, loc: game.location, vis: game.daybreakVisited, dep: game.daybreakDeparture, trip: game.daybreakTrip, fielded: (game.fieldedIds || []).slice() };
+    const active = id => document.getElementById(id).classList.contains('active');
+    const ids = window.daybreakLocs().map(l => l.id);
+    try {
+      game.horizonShipAcquired = true; game.xpTotal = xpForLevel(750); game.shipTier = VESSELS.findIndex(v => v.id === 'horizon_junk');
+      delete game.daybreakTrip; game.daybreakDeparture = false; game.daybreakVisited = {};
+      game.location = 'fair_tide'; goScreen('story'); await new Promise(r => setTimeout(r, 100));
+      o.homeOpen = active('storyScreen') && !daybreakCampaignLocked() && !daybreakInAethon();
+      game.location = 'db_whispering_woods'; game.daybreakVisited = { db_whispering_woods: true };
+      goScreen('port'); goScreen('story'); o.storyLocked = !active('storyScreen') && daybreakCampaignLocked() === true;
+      goScreen('fairtide'); o.placeLocked = !active('fairTideScreen');
+      goScreen('archive'); o.archiveLocked = !active('archiveScreen');
+      closeModal(); sailTo('fair_tide'); await new Promise(r => setTimeout(r, 100));
+      o.noLeave = !(document.getElementById('modalText') && /Fair Tide/.test(document.getElementById('modalText').textContent) && document.getElementById('modal') && document.getElementById('modal').classList.contains('active')) && daybreakDepartureReady() === false;
+      goScreen('daybreak'); await new Promise(r => setTimeout(r, 100));
+      o.panelLocked = /The Way Back to Veyren/.test(document.getElementById('daybreakContent').innerText) && /Unbroken Vale/.test(document.getElementById('daybreakContent').innerText) && !/Read Chapter/.test(document.getElementById('daybreakContent').innerText);
+      goScreen('navigate'); await new Promise(r => setTimeout(r, 150));
+      o.navNote = !!document.getElementById('aethonNote') && document.querySelectorAll('#navPortGrid .port-card[data-port="fair_tide"]').length === 0;
+      game.daybreakVisited = {}; ids.slice(0, 19).forEach(i => game.daybreakVisited[i] = true); game.daybreakVisited.db_the_unbroken_vale = true;
+      o.need20 = daybreakDepartureReady() === true;
+      delete game.daybreakVisited.db_the_unbroken_vale; o.needVale = daybreakDepartureReady() === false;
+      game.daybreakVisited.db_the_unbroken_vale = true;
+      goScreen('daybreak'); await new Promise(r => setTimeout(r, 100));
+      o.readBtn = /Read Chapter/.test(document.getElementById('daybreakContent').innerText);
+      ctDaybreakDeparture(); await new Promise(r => setTimeout(r, 100));
+      o.chapter = /merfolk/.test(document.getElementById('modalText').textContent) && !/undefined|NaN/.test(document.getElementById('modalText').textContent);
+      [...document.querySelectorAll('#modalButtons button')].find(b => /Continue/.test(b.textContent)).click(); await new Promise(r => setTimeout(r, 100));
+      o.departed = game.daybreakDeparture === true && daybreakCampaignLocked() === false && daybreakInAethon() === true;
+      goScreen('story'); await new Promise(r => setTimeout(r, 100)); o.storyBack = active('storyScreen');
+      goScreen('fairtide'); o.placeStillLocked = !active('fairTideScreen');
+      let said = ''; const ot = window.toast; window.toast = function (m) { said = String(m); }; sailTo('dragonvale'); window.toast = ot; o.onlyHome = /Fair Tide/.test(said);
+      const oldUnl = window.isPortUnlocked; window.isPortUnlocked = () => true; sailTo('fair_tide'); await new Promise(r => setTimeout(r, 100)); window.isPortUnlocked = oldUnl;
+      o.homeVoyage = /Set Sail/.test(document.getElementById('modalButtons').textContent) && /Fair Tide/.test(document.getElementById('modalText').textContent); closeModal();
+      const saved = JSON.parse(JSON.stringify({ loc: game.location, dep: game.daybreakDeparture })); game.daybreakDeparture = false;
+      o.survives = saved.loc === 'db_whispering_woods' && daybreakCampaignLocked() === true;
+      game.location = 'fair_tide'; o.freed = daybreakCampaignLocked() === false && daybreakInAethon() === false; goScreen('fairtide'); o.placeOpen = active('fairTideScreen');
+    } catch (er) { o.ERROR = er.message; }
+    game.xpTotal = keep.xp; game.horizonShipAcquired = keep.ship; game.shipTier = keep.tier; game.location = keep.loc; game.daybreakVisited = keep.vis; game.daybreakDeparture = keep.dep; game.daybreakTrip = keep.trip; game.fieldedIds = keep.fielded;
+    try { closeModal(); goScreen('port'); } catch (e) {}
+    return o;
+  });
+  check('Aethon lock: Veyren’s places and the campaigns are out of reach in Aethon, the departure chapter opens at the Unbroken Vale with 20 places explored, restores the campaigns and opens the voyage home, and the lock is just where the ship is', !aet.ERROR && aet.homeOpen && aet.storyLocked && aet.placeLocked && aet.archiveLocked && aet.noLeave && aet.panelLocked && aet.navNote && aet.need20 && aet.needVale && aet.readBtn && aet.chapter && aet.departed && aet.storyBack && aet.placeStillLocked && aet.onlyHome && aet.homeVoyage && aet.survives && aet.freed && aet.placeOpen, JSON.stringify(aet));
 
   // 3a55. Arc LVI: sixteen-plus chapters (776 to 791); the riverside mill and market open at 784, the sail chain holds, no fights
   const a56 = await page.evaluate(() => {
