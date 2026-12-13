@@ -12,8 +12,8 @@
     { title: "San's side", members: [
       { id: 'san',      name: 'San',      role: 'Captain',          img: 'assets/portraits/sequel/san.webp' },
       { id: 'joel',     name: 'Joel',     role: 'First Mate',       img: 'assets/portraits/sequel/joel.webp' },
-      { id: 'aisyah',   name: 'Aisyah',   role: 'Quartermaster',    img: 'assets/portraits/aisyah.webp' },
-      { id: 'mezstorm', name: 'Mezstorm', role: 'Storm Caller',     img: 'assets/portraits/mezstorm.webp' },
+      { id: 'aisyah',   name: 'Aisyah',   role: 'Quartermaster',    img: 'assets/portraits/sequel/aisyah.webp' },
+      { id: 'mezstorm', name: 'Mezstorm', role: 'Storm Caller',     img: 'assets/portraits/sequel/mezstorm.webp' },
       { id: 'sairen',   name: 'Sairen',   role: 'Dive Team',        img: 'assets/portraits/sairen.webp' },
       { id: 'soel',     name: 'Soel',     role: 'Familiar · booster', img: 'assets/portraits/soel.webp', booster: true },
       { id: 'vaeren',   name: 'Vaeren',   role: 'Twin · booster',   img: 'assets/portraits/vaeren.webp', booster: true },
