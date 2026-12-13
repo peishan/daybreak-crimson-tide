@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V766 · Faster loading and comfort settings';
+window.__CT_BUILD__='V767 · Arc XLIV The Island That Walks';

@@ -711,6 +711,27 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('Arc XLIII: 16 chapters at Fair Tide, no fight, and the marriage is recorded at 573', !a43.ERROR && a43.n && a43.scenes && a43.ports && a43.noFight && a43.engaged && a43.married, JSON.stringify(a43));
 
+  // 3a37. Arc XLIV: sixteen chapters (578 to 593), Palmwake Harbor opens at 581 and the Walking Island at 584, the sail chain holds, one fight (588); Hugh and Sera stay at Fair Tide
+  const a44 = await page.evaluate(() => {
+    const o = {};
+    try {
+      const chs = window.CRIMSON_HORIZON_CHAPTERS.filter(c => c.arc === 44); o.n = chs.length === 16 && chs[0].id === 578 && chs[15].id === 593;
+      o.scenes = chs.every(c => window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id] && window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id].length > 1500);
+      const port = id => window.crimsonHorizonChapterPort(id);
+      o.ports = [578, 579, 580, 593].every(i => port(i) === 'fair_tide') && port(581) === null && [582, 583, 591, 592].every(i => port(i) === 'palmwake_harbor') && port(584) === null && [585, 586, 587, 588, 589].every(i => port(i) === 'walking_island') && port(590) === null;
+      o.fight = window.CRIMSON_HORIZON_FIGHT_IDS.indexOf(588) >= 0 && window.CRIMSON_HORIZON_FIGHT_IDS.filter(i => i >= 578 && i <= 593).length === 1 && PORTS.some(p => p.id === 'palmwake_harbor') && PORTS.some(p => p.id === 'walking_island');
+      const keep = game.comicProgressCrimsonHorizon; game.comicProgressCrimsonHorizon = Object.assign({}, keep, { 1: true });
+      delete game.comicProgressCrimsonHorizon[581]; delete game.comicProgressCrimsonHorizon[584];
+      o.locked = isPortUnlocked('palmwake_harbor') === false && isPortUnlocked('walking_island') === false;
+      game.comicProgressCrimsonHorizon[581] = true; game.comicProgressCrimsonHorizon[584] = true;
+      o.open = isPortUnlocked('palmwake_harbor') === true && isPortUnlocked('walking_island') === true;
+      game.comicProgressCrimsonHorizon = keep;
+      o.meta = !!window.CRIMSON_HORIZON_ARC_META[44] && window.CRIMSON_HORIZON_ARC_META[44].title === 'The Island That Walks';
+    } catch (er) { o.ERROR = er.message; }
+    return o;
+  });
+  check('Arc XLIV: 16 chapters, Palmwake Harbor opens at 581 and the Walking Island at 584, the sail chain holds, one fight at 588', !a44.ERROR && a44.n && a44.scenes && a44.ports && a44.fight && a44.locked && a44.open && a44.meta, JSON.stringify(a44));
+
   // 3a33. Timed reminders: water every 2 hours, the daily log-in nudge and the guild and boss events; quiet hours, the guild gate and the calendar file
   const trm = await page.evaluate(() => {
     const o = {};
