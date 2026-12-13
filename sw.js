@@ -236,6 +236,8 @@ const PRECACHE_URLS = [
   './scripts/calm-corner.js',
   './scripts/a11y-polish.js',
   './scripts/trade-categories.js',
+  './scripts/daybreak-data.js',
+  './scripts/daybreak-crossover.js',
   './scripts/resident-task-gates.js',
   './scripts/sairen-bond.js',
   './scripts/fair-tide-alerts.js',
