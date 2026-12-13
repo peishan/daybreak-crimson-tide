@@ -1136,6 +1136,29 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('Daybreak crossover: needs the Lodestar and Level 700 only, 63 places are ports kept off the Sail screen, the tab shows five maps, travel and visits work, and the local goods trade in Daybreak Finds', !dbx.ERROR && dbx.data && dbx.scenes && dbx.noShip && dbx.lowLevel && dbx.open && dbx.offSail && dbx.tabs && dbx.navBtn && dbx.hidden && dbx.modal && dbx.visited && dbx.scene && dbx.market, JSON.stringify(dbx));
 
+  // 3a55. Arc LVI: sixteen-plus chapters (776 to 791); the riverside mill and market open at 784, the sail chain holds, no fights
+  const a56 = await page.evaluate(() => {
+    const o = {};
+    try {
+      const chs = window.CRIMSON_HORIZON_CHAPTERS.filter(c => c.arc === 56); o.n = chs.length === 16 && chs[0].id === 776 && chs[chs.length - 1].id === 791;
+      o.scenes = chs.every(c => window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id] && window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id].length > 1100);
+      const port = id => window.crimsonHorizonChapterPort(id);
+      o.ports = [776].every(i => port(i) === 'fair_tide')  && port(777) === 'dragonvale' && port(778) === 'tribute' && port(779) === 'dragonvale' && port(780) === 'tribute' && port(781) === 'dragonvale' && port(782) === 'tribute' && port(783) === 'dragonvale' && port(784) === null && [785, 786, 787].every(i => port(i) === 'riverside_market') && port(788) === 'dragonvale' && port(789) === 'tribute' && port(790) === 'dragonvale' && port(791) === 'fair_tide';
+      const fi = window.CRIMSON_HORIZON_FIGHT_IDS.filter(i => i >= 776 && i <= 791);
+      o.fight = fi.join(',') === '' && PORTS.some(p => p.id === 'riverside_market');
+      const keep = game.comicProgressCrimsonHorizon; game.comicProgressCrimsonHorizon = Object.assign({}, keep, { 1: true });
+      const U = [["riverside_market", 784]];
+      U.forEach(u => { delete game.comicProgressCrimsonHorizon[u[1]]; });
+      o.locked = U.every(u => isPortUnlocked(u[0]) === false);
+      U.forEach(u => { game.comicProgressCrimsonHorizon[u[1]] = true; });
+      o.open = U.every(u => isPortUnlocked(u[0]) === true);
+      game.comicProgressCrimsonHorizon = keep;
+      o.meta = !!window.CRIMSON_HORIZON_ARC_META[56] && window.CRIMSON_HORIZON_ARC_META[56].title === "The Days We Kept Free";
+    } catch (er) { o.ERROR = er.message; }
+    return o;
+  });
+  check('Arc LVI: chapters 776 to 791, the riverside mill and market open at 784, the sail chain holds, no fights', !a56.ERROR && a56.n && a56.scenes && a56.ports && a56.fight && a56.locked && a56.open && a56.meta, JSON.stringify(a56));
+
   // 3a33. Timed reminders: water every 2 hours, the daily log-in nudge and the guild and boss events; quiet hours, the guild gate and the calendar file
   const trm = await page.evaluate(() => {
     const o = {};
