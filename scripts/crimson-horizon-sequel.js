@@ -7009,9 +7009,9 @@
     if (id === 725 && typeof window.recordChronicleEntry === 'function') window.recordChronicleEntry("Xiyu and Cangyuan leave Archfall quietly, and the crew hopes their journeys will cross again.", "👋");
     if (id === 726 && typeof window.recordChronicleEntry === 'function') window.recordChronicleEntry("Aisyah closes the trade, Joel copies the pilots’ chart, and San tells Fair Tide the crew is coming home.", "🗺️");
     if (id === 727 && typeof window.recordChronicleEntry === 'function') window.recordChronicleEntry("The Crimson Tide comes home to a crowded quay, and the longer expedition ends at a familiar door.", "🏡");
-    if (id === 416) game.crimsonHorizonRefugeOpen = true;
+    if (id === 416) game.crimsonHorizonRefugeOpen = true;   // the outer refuge becomes a rest stop at Hearthbay
     if (id === 690) game.expeditionSeaBlocked = true;     // Arc L Ch.689: the apparition's surge blocks the seaward exit (cleared at Arc LII Ch.720, id 721)
-    if (id === 721) game.expeditionSeaBlocked = false;   // the outer refuge becomes a rest stop at Hearthbay
+    if (id === 721) game.expeditionSeaBlocked = false;      // Arc LII Ch.720: the passage is open again
     if (id === 426) game.rennMaeraCourting = true;          // Renn and Maera are courting (they stay temporary voyage guests; their Fair Tide roles continue)
     if (id === 383 && typeof window.unlockBlessedProgression === 'function') window.unlockBlessedProgression();
     if (id === 384 && typeof window.grantDawnwardenTitles === 'function') window.grantDawnwardenTitles();
