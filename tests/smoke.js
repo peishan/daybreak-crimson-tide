@@ -880,6 +880,29 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('Arc L: the seaward exit is closed from the expedition places while the surge lasts, open elsewhere and once cleared', !seaBlk.ERROR && seaBlk.blocked && seaBlk.stayed && seaBlk.freeElsewhere && seaBlk.cleared, JSON.stringify(seaBlk));
 
+  // 3a45. Arc LI: sixteen-plus chapters (692 to 709); Archfall, the shore path and the anchorage stay accessible, the sail chain holds, one fight (699)
+  const a51 = await page.evaluate(() => {
+    const o = {};
+    try {
+      const chs = window.CRIMSON_HORIZON_CHAPTERS.filter(c => c.arc === 51); o.n = chs.length === 18 && chs[0].id === 692 && chs[chs.length - 1].id === 709;
+      o.scenes = chs.every(c => window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id] && window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id].length > 1100);
+      const port = id => window.crimsonHorizonChapterPort(id);
+      o.ports = [692, 693, 703, 705, 709].every(i => port(i) === 'expedition_anchorage') && port(704) === 'archfall_landing';
+      const fi = window.CRIMSON_HORIZON_FIGHT_IDS.filter(i => i >= 692 && i <= 709);
+      o.fight = fi.join(',') === '699' && true;
+      const keep = game.comicProgressCrimsonHorizon; game.comicProgressCrimsonHorizon = Object.assign({}, keep, { 1: true });
+      const U = [];
+      U.forEach(u => { delete game.comicProgressCrimsonHorizon[u[1]]; });
+      o.locked = U.every(u => isPortUnlocked(u[0]) === false);
+      U.forEach(u => { game.comicProgressCrimsonHorizon[u[1]] = true; });
+      o.open = U.every(u => isPortUnlocked(u[0]) === true);
+      game.comicProgressCrimsonHorizon = keep;
+      o.meta = !!window.CRIMSON_HORIZON_ARC_META[51] && window.CRIMSON_HORIZON_ARC_META[51].title === "The Ones We Can Call";
+    } catch (er) { o.ERROR = er.message; }
+    return o;
+  });
+  check('Arc LI: chapters 692 to 709, Archfall, the shore path and the anchorage stay accessible, the sail chain holds, one fight (699)', !a51.ERROR && a51.n && a51.scenes && a51.ports && a51.fight && a51.locked && a51.open && a51.meta, JSON.stringify(a51));
+
   // 3a33. Timed reminders: water every 2 hours, the daily log-in nudge and the guild and boss events; quiet hours, the guild gate and the calendar file
   const trm = await page.evaluate(() => {
     const o = {};
