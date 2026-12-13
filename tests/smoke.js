@@ -774,6 +774,27 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('Arc XLVI: 16 chapters, Moonwake Harbor opens at 612, the sail chain holds, one fight at 620', !a46.ERROR && a46.n && a46.scenes && a46.ports && a46.fight && a46.locked && a46.open && a46.meta, JSON.stringify(a46));
 
+  // 3a40. Arc XLVII: sixteen chapters (626 to 641), Gullhaven opens at 628 and the island post route at 631, the sail chain holds, one fight (636)
+  const a47 = await page.evaluate(() => {
+    const o = {};
+    try {
+      const chs = window.CRIMSON_HORIZON_CHAPTERS.filter(c => c.arc === 47); o.n = chs.length === 16 && chs[0].id === 626 && chs[15].id === 641;
+      o.scenes = chs.every(c => window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id] && window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id].length > 1400);
+      const port = id => window.crimsonHorizonChapterPort(id);
+      o.ports = [626, 627, 641].every(i => port(i) === 'fair_tide') && port(628) === null && [629, 630, 640].every(i => port(i) === 'gullhaven') && port(631) === null && [632, 636, 639].every(i => port(i) === 'island_post_route');
+      o.fight = window.CRIMSON_HORIZON_FIGHT_IDS.indexOf(636) >= 0 && window.CRIMSON_HORIZON_FIGHT_IDS.filter(i => i >= 626 && i <= 641).length === 1 && PORTS.some(p => p.id === 'gullhaven') && PORTS.some(p => p.id === 'island_post_route');
+      const keep = game.comicProgressCrimsonHorizon; game.comicProgressCrimsonHorizon = Object.assign({}, keep, { 1: true });
+      delete game.comicProgressCrimsonHorizon[628]; delete game.comicProgressCrimsonHorizon[631];
+      o.locked = isPortUnlocked('gullhaven') === false && isPortUnlocked('island_post_route') === false;
+      game.comicProgressCrimsonHorizon[628] = true; game.comicProgressCrimsonHorizon[631] = true;
+      o.open = isPortUnlocked('gullhaven') === true && isPortUnlocked('island_post_route') === true;
+      game.comicProgressCrimsonHorizon = keep;
+      o.meta = !!window.CRIMSON_HORIZON_ARC_META[47] && window.CRIMSON_HORIZON_ARC_META[47].title === 'The Letters We Carry';
+    } catch (er) { o.ERROR = er.message; }
+    return o;
+  });
+  check('Arc XLVII: 16 chapters, Gullhaven opens at 628 and the island post route at 631, the sail chain holds, one fight at 636', !a47.ERROR && a47.n && a47.scenes && a47.ports && a47.fight && a47.locked && a47.open && a47.meta, JSON.stringify(a47));
+
   // 3a33. Timed reminders: water every 2 hours, the daily log-in nudge and the guild and boss events; quiet hours, the guild gate and the calendar file
   const trm = await page.evaluate(() => {
     const o = {};

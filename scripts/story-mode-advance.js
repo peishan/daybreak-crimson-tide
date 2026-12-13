@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V769 · Arc XLVI The Market at Moonrise';
+window.__CT_BUILD__='V770 · Arc XLVII The Letters We Carry';
