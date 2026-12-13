@@ -1119,7 +1119,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       o.offSail = document.querySelectorAll('#navPortGrid .port-card[data-port^="db_"]').length === 0;
       goScreen('daybreak'); await new Promise(r => setTimeout(r, 100));
       o.tabs = document.querySelectorAll('#daybreakContent button[onclick^="ctDaybreakRegion"]').length === 5 && !!document.querySelector('#daybreakContent img[src*="starting-lands"]');
-      o.navBtn = !!document.querySelector('#portScreen .daybreak-nav-btn');
+      o.navBtn = !!document.querySelector('#portScreen .daybreak-nav-btn') && !!document.querySelector('#daybreakContent img[src*="daybreak/splash"]');
       ctDaybreakPick('db_whispering_woods'); o.sailBtn = /Sail to Whispering Woods/.test(document.getElementById('daybreakContent').innerText) && !/Visit this place to read/.test('') ;
       o.hidden = /Visit this place to read/.test(document.getElementById('daybreakContent').innerText);
       game.location = 'fair_tide'; delete game.daybreakTrip; sailTo('db_whispering_woods'); await new Promise(r => setTimeout(r, 100));
@@ -1143,7 +1143,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const keep = { xp: game.xpTotal, ship: game.horizonShipAcquired, tier: game.shipTier, loc: game.location, vis: game.daybreakVisited, arc: game.arc42Complete, fielded: (game.fieldedIds || []).slice(), found: Object.assign({}, game.foundCompanions), avatar: game.avatar, trip: game.daybreakTrip, cargo: JSON.stringify(game.cargo), used: game.cargoUsed, cleared: JSON.stringify(game.raidsCleared || {}), rand: Math.random, food: game.food };
     try {
       game.horizonShipAcquired = true; game.arc42Complete = true; game.xpTotal = xpForLevel(790); game.shipTier = VESSELS.findIndex(v => v.id === 'horizon_junk');
-      ['jade', 'devon', 'sky', 'levi', 'sally', 'aisyah', 'mezstorm', 'senedra', 'zaki', 'eliz', 'joel', 'soel'].forEach(i => game.foundCompanions[i] = true);
+      ['jade', 'devon', 'sky', 'levi', 'sally', 'aisyah', 'mezstorm', 'senedra', 'zaki', 'eliz', 'joel', 'soel', 'renn', 'erynn', 'mimi'].forEach(i => game.foundCompanions[i] = true);
       game.avatar = { gender: 'male', name: 'Kael' }; if (window.syncHelmsman) window.syncHelmsman();
       delete game.daybreakTrip; game.daybreakSailing = false; game.location = 'fair_tide';
       game.fieldedIds = ['san', 'joel', 'aisyah', 'soel', 'zaki', 'eliz', 'jade', 'devon']; game.fieldingDecided = Object.keys(game.foundCompanions).concat(game.fieldedIds);
@@ -1152,6 +1152,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       sailTo('db_whispering_woods'); await new Promise(r => setTimeout(r, 100));
       const box = document.getElementById('dbPartyChoose');
       o.chooser = !!box && /Helmsman|Kael/i.test(box.innerText) && box.querySelectorAll('.dbp-row[disabled]').length === 5 && !/Jade|Devon|Levi|Sally/.test(box.innerText.replace(/Jade’s group/g, ''));
+      o.trio = ['renn', 'erynn', 'mimi'].every(i => { const b = box.querySelector('.dbp-row[data-id="' + i + '"]'); return !b || /no slot/.test(b.innerText); }) && !!box.querySelector('.dbp-row[data-id="renn"]');
       const pick = box.querySelector('.dbp-row[data-id="mezstorm"]'); if (pick && pick.getAttribute('aria-pressed') !== 'true') pick.click();
       document.querySelectorAll('#dbPartyChoose .dbp-row:not([disabled])').forEach(b => { if (b.getAttribute('data-id') !== 'mezstorm' && b.getAttribute('aria-pressed') === 'true') b.click(); });
       document.getElementById('dbpOk').click(); await new Promise(r => setTimeout(r, 100));
@@ -1187,7 +1188,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     try { exitRaid(); closeModal(); goScreen('port'); } catch (e) {}
     return o;
   });
-  check('Daybreak raids and area bosses: the ship sets the party size, San, Joel, Aisyah, Soel and a Helmsman always go, Jade’s group does not, six raids and 17 area bosses are fought from the Daybreak tab and the crew returns on the way home', !dbb.ERROR && dbb.data && dbb.cap && dbb.chooser && dbb.setSail && dbb.arrived && dbb.party && dbb.locked && dbb.panels && dbb.gates && dbb.archive && dbb.fight && dbb.cleared && dbb.home, JSON.stringify(dbb));
+  check('Daybreak raids and area bosses: the ship sets the party size, San, Joel, Aisyah, Soel and a Helmsman always go, Jade’s group does not, six raids and 17 area bosses are fought from the Daybreak tab and the crew returns on the way home', !dbb.ERROR && dbb.data && dbb.cap && dbb.chooser && dbb.trio && dbb.setSail && dbb.arrived && dbb.party && dbb.locked && dbb.panels && dbb.gates && dbb.archive && dbb.fight && dbb.cleared && dbb.home, JSON.stringify(dbb));
 
   // 3a55. Arc LVI: sixteen-plus chapters (776 to 791); the riverside mill and market open at 784, the sail chain holds, no fights
   const a56 = await page.evaluate(() => {

@@ -95,7 +95,8 @@
   function render(){
     ensureScreen(); ensurePorts();
     const el = document.getElementById('daybreakContent'); if (!el) return;
-    const intro = '<details class="panel" style="margin-bottom:10px;"><summary style="cursor:pointer;"><strong>🧭 What is this crossing?</strong></summary>' +
+    const splash = '<div style="border-radius:14px;overflow:hidden;border:2px solid rgba(232,197,71,.45);margin-bottom:10px;"><img src="assets/daybreak/splash.webp" alt="When Daybreak meets Crimson Tide: the crew resting on stone steps above a sunrise over Aethon" style="width:100%;display:block;" loading="lazy"></div>';
+    const intro = splash + '<details class="panel" style="margin-bottom:10px;"><summary style="cursor:pointer;"><strong>🧭 What is this crossing?</strong></summary>' +
       '<p style="font-size:.86rem;line-height:1.55;margin-top:8px;">The Lodestar’s compass does not only point at worlds. It points at years. This crossing carries San and Joel back to Aethon, the world of <em>Legends of Daybreak</em>, in a version where the travellers who reached it were never Daybreak’s San at all, but the San and Joel of the Crimson Tide, who crossed into the past. Like the Aethon Codex, it is a what-if. It is not part of Crimson Horizon, it is not a story chapter, and it never meets or replaces the original San.</p></details>';
     if (!window.daybreakOpen()) {
       let why = '';
