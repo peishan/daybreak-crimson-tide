@@ -133,8 +133,12 @@
       '<div style="position:relative;width:100%;border-radius:12px;overflow:hidden;border:2px solid rgba(255,255,255,.25);margin-bottom:10px;"><img src="' + R.map + '" alt="' + esc(R.name) + ' map" style="width:100%;display:block;" loading="lazy">' + dots + '</div>' + detail;
   }
   window.renderDaybreak = render;
-  window.ctDaybreakRegion = function(id){ region = id; picked = null; render(); };
-  window.ctDaybreakPick = function(id){ picked = id; render(); };
+  window.ctDaybreakRegion = function(id){ region = id; picked = null; window.renderDaybreak(); };
+  window.ctDaybreakPick = function(id){ picked = id; window.renderDaybreak(); };
+  window.daybreakRegionId = function(){ return region; };
+  window.daybreakPickedId = function(){ return picked; };
+  window.daybreakLocs = function(){ return LOCS; };
+  window.daybreakRegions = function(){ return REGIONS; };
 
   // ---- nav button on every nav bar, once the Lodestar is owned ----
   function findButton(bar, name){
@@ -157,7 +161,7 @@
   if (typeof oldGo === 'function') window.goScreen = function(name){
     if (name === 'daybreak') ensureScreen();
     const r = oldGo.apply(this, arguments);
-    try { markHere(); if (name === 'daybreak') render(); sync(); } catch (e) {}
+    try { markHere(); if (name === 'daybreak') window.renderDaybreak(); sync(); } catch (e) {}
     return r;
   };
   window.addEventListener('load', function(){ setTimeout(function(){ try { ensureScreen(); sync(); } catch (e) {} }, 500); });
