@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -1101,6 +1101,40 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     return o;
   });
   check('Sequel portraits: Aisyah and Mezstorm (like San and Joel) switch to the new art once the sequel is open, and the Crimson Horizon crew panel uses it', !portr.ERROR && portr.before && portr.after && portr.panel, JSON.stringify(portr));
+
+  // 3a54. Daybreak crossover: opens with the Lodestar and Level 700 (no Crimson Horizon chapters needed), 63 places across five maps become ports that stay off the Sail screen, travel works, a visit unlocks the scene, and the local goods trade
+  const dbx = await page.evaluate(async () => {
+    const o = {};
+    const keep = { xp: game.xpTotal, ship: game.horizonShipAcquired, tier: game.shipTier, loc: game.location, vis: game.daybreakVisited, arc: game.arc42Complete, cargo: game.cargo };
+    try {
+      o.data = DAYBREAK_REGIONS.length === 5 && PORTS.filter(p => p.daybreak).length === 63 && DAYBREAK_REGIONS.reduce((a, r) => a + r.locs.length, 0) === 63 && Object.keys(DAYBREAK_GOODS).every(k => GOODS[k] && GOODS[k].category === 'daybreak');
+      o.scenes = DAYBREAK_REGIONS.every(r => r.locs.every(l => l.scene.length > 200 && l.goods.length === 2 && l.goods.every(g => DAYBREAK_GOODS[g])));
+      game.arc42Complete = false; game.shipTier = 0; game.horizonShipAcquired = false; game.xpTotal = xpForLevel(750);
+      o.noShip = daybreakOpen() === false && isPortUnlocked('db_whispering_woods') === false;
+      game.horizonShipAcquired = true; game.xpTotal = xpForLevel(699);
+      o.lowLevel = daybreakOpen() === false && deliveryGoodAvailable('db_herbs') === false;
+      game.xpTotal = xpForLevel(700);
+      o.open = daybreakOpen() === true && isPortUnlocked('db_whispering_woods') === true && deliveryGoodAvailable('db_herbs') === true && game.arc42Complete === false;
+      goScreen('navigate'); await new Promise(r => setTimeout(r, 200));
+      o.offSail = document.querySelectorAll('#navPortGrid .port-card[data-port^="db_"]').length === 0;
+      goScreen('daybreak'); await new Promise(r => setTimeout(r, 100));
+      o.tabs = document.querySelectorAll('#daybreakContent button[onclick^="ctDaybreakRegion"]').length === 5 && !!document.querySelector('#daybreakContent img[src*="starting-lands"]');
+      o.navBtn = !!document.querySelector('#portScreen .daybreak-nav-btn');
+      ctDaybreakPick('db_whispering_woods'); o.sailBtn = /Sail to Whispering Woods/.test(document.getElementById('daybreakContent').innerText) && !/Visit this place to read/.test('') ;
+      o.hidden = /Visit this place to read/.test(document.getElementById('daybreakContent').innerText);
+      game.location = 'fair_tide'; sailTo('db_whispering_woods'); await new Promise(r => setTimeout(r, 100));
+      o.modal = /Whispering Woods/.test(document.getElementById('modalText').textContent) && !/undefined|NaN/.test(document.getElementById('modalText').textContent); closeModal();
+      game.location = 'db_whispering_woods'; goScreen('port'); await new Promise(r => setTimeout(r, 100));
+      o.visited = !!game.daybreakVisited.db_whispering_woods;
+      goScreen('daybreak'); await new Promise(r => setTimeout(r, 100)); ctDaybreakPick('db_whispering_woods');
+      o.scene = /The compass settles/.test(document.getElementById('daybreakContent').innerText) && /You are here/.test(document.getElementById('daybreakContent').innerText);
+      goScreen('port'); generateMarketPrices(); renderMarket();
+      o.market = !!document.querySelector('#marketCats button[data-mcat="daybreak"]');
+    } catch (er) { o.ERROR = er.message; }
+    game.xpTotal = keep.xp; game.horizonShipAcquired = keep.ship; game.shipTier = keep.tier; game.location = keep.loc; game.daybreakVisited = keep.vis; game.arc42Complete = keep.arc; try { closeModal(); goScreen('port'); } catch (e) {}
+    return o;
+  });
+  check('Daybreak crossover: needs the Lodestar and Level 700 only, 63 places are ports kept off the Sail screen, the tab shows five maps, travel and visits work, and the local goods trade in Daybreak Finds', !dbx.ERROR && dbx.data && dbx.scenes && dbx.noShip && dbx.lowLevel && dbx.open && dbx.offSail && dbx.tabs && dbx.navBtn && dbx.hidden && dbx.modal && dbx.visited && dbx.scene && dbx.market, JSON.stringify(dbx));
 
   // 3a33. Timed reminders: water every 2 hours, the daily log-in nudge and the guild and boss events; quiet hours, the guild gate and the calendar file
   const trm = await page.evaluate(() => {

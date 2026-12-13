@@ -113,7 +113,7 @@
     const lv = R.locs.map(function(l){ return l.lv; });
     const dots = R.locs.map(function(l){
       const v = !!visited()[l.id], here = game.location === l.id;
-      return '<button type="button" aria-label="' + esc(l.n) + '" onclick="ctDaybreakPick(\'' + l.id + '\')" style="position:absolute;left:' + l.x + '%;top:' + l.y + '%;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;border:2px solid #fff;background:' + (here ? '#e8c547' : v ? '#3aa86b' : 'rgba(20,20,40,.85)') + ';padding:0;' + (picked === l.id ? 'box-shadow:0 0 0 3px #e8c547;' : '') + '"></button>';
+      return '<button type="button" aria-label="' + esc(l.n) + '" onclick="ctDaybreakPick(\'' + l.id + '\')" style="position:absolute;left:' + l.x + '%;top:' + l.y + '%;transform:translate(-50%,-50%);width:22px;height:22px;min-width:0;min-height:0;box-sizing:border-box;font-size:0;line-height:0;border-radius:50%;border:2px solid #fff;background:' + (here ? '#e8c547' : v ? '#3aa86b' : 'rgba(20,20,40,.85)') + ';padding:0;' + (picked === l.id ? 'box-shadow:0 0 0 3px #e8c547;' : '') + '"></button>';
     }).join('');
     let detail = '<div class="panel" style="text-align:center;font-size:.86rem;opacity:.85;">Tap a marker on the map to read about a place.</div>';
     const L = picked && ID_SET[picked] && ID_SET[picked].region === R.id ? ID_SET[picked] : null;

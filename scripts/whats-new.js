@@ -3,8 +3,9 @@
   // WHAT'S NEW -- the recent additions in one place, so they can be found. It opens once after an update (on the first visit to the Port screen) and
   // any time from the Log screen. Add an entry to NEWS and raise NEWS_VERSION to show it again. "Seen" is a per-device note (localStorage).
   // -------------------------------------------------------------------
-  const NEWS_VERSION = 20;
+  const NEWS_VERSION = 21;
   const NEWS = [
+    ['🌄', 'Daybreak crossover', 'A 🌄 Daybreak tab, once you own the Lodestar and reach Level 700. Sail San and Joel to 63 places of Legends of Daybreak across five maps: a what-if, not a story chapter, and no Crimson Horizon chapters needed. Each place is a port with its own goods.'],
     ['🧺', 'Trade categories', 'Market: a row of chips (Food & Drink, Cloth, Ship & Hardware, and more) filters the goods list. Cargo hold: goods are grouped by type.'],
     ['📖', 'Reading days', 'Log screen, from Chapter 200. On a free day, open a longer reading day: up to 20 or 30 chapters instead of 10, with a small reward of potions and Repair Kits for each tier you reach. Level, Renown and trade gates still apply.'],
     ['🧭', 'Sail sections', 'The Sail screen now groups destinations: Home waters, the Lunareth side, and Crimson Horizon. Tap a heading to fold a group. The chart trail colours Lunareth-side ports teal.'],
