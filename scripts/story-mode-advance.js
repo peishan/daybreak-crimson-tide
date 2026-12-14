@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V790 · Daybreak party rules';
+window.__CT_BUILD__='V791 · Daybreak comic pages 006-010';
