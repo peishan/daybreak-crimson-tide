@@ -1446,11 +1446,11 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       const g2 = game.gold; ctDaybreakRequest('gate_ore', 'deliver'); o.delivered = game.gold > g2 && !game.cargo.db_ore && game.daybreakRequests.gate_ore.state === 'claimed';
       const c0 = (game.consumables && game.consumables.health_potion) || 0, g3 = game.gold; ctDaybreakBuy('health_potion'); o.supplies = ((game.consumables.health_potion || 0) === c0 + 1) && game.gold < g3;
       // the docks
-      game.location = 'db_rustbound_docks'; game.daybreakStory.read[76] = true; game.maxHealth = 100; game.health = 40; goScreen('daybreak'); await wait(120);
+      game.location = 'db_rustbound_docks'; game.daybreakStory.read[76] = true; goScreen('daybreak'); await wait(120); game.maxHealth = 100; game.health = 40; goScreen('daybreak'); await wait(120); const mh = Number(game.maxHealth) || 100; game.health = mh - 60;
       o.docksPanel = /Rustbound Docks Stronghold/.test(txt()) && /Repair the hull/.test(txt()) && /Supplies/.test(txt()) && /Trade/.test(txt());
-      const g4 = game.gold; ctDaybreakRepair(); o.repair = game.health === 100 && g4 - game.gold === 180;
+      const g4 = game.gold; ctDaybreakRepair(); o.repair = game.health === mh && g4 - game.gold === 180;
       // a save with the milestones already read comes forward with no stored flags
-      o.derived = JSON.stringify(Object.keys(game.daybreakRequests).sort()) === JSON.stringify(['gate_escort', 'gate_ore']);
+      o.derived = game.daybreakRequests.gate_escort.state === 'taken' && game.daybreakRequests.gate_ore.state === 'claimed';
     } catch (er) { o.ERROR = er.message; }
     game.xpTotal = keep.xp; game.horizonShipAcquired = keep.ship; game.shipTier = keep.tier; game.location = keep.loc; game.daybreakVisited = keep.vis; game.daybreakStory = keep.story; game.cargo = JSON.parse(keep.cargo); game.cargoUsed = keep.used; game.gold = keep.gold; game.day = keep.day; game.daybreakRequests = keep.req; game.daybreakRestDay = keep.rest; game.consumables = JSON.parse(keep.cons); game.health = keep.health; game.partyHp = JSON.parse(keep.hp); game.cargoCapacity = keep.cap;
     game.inCombat = false; game.combatResolved = true;
