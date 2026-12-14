@@ -1217,6 +1217,7 @@
     return '<div class="panel" style="margin-top:10px;"><div class="panel-title">📖 When Daybreak meets Crimson Tide <span style="font-size:.74rem;opacity:.7;font-weight:400;">· ' + readN + ' of ' + CHAPTERS.length + ' read</span></div>' +
       '<div style="font-size:.76rem;opacity:.75;margin-bottom:6px;">The crew’s own version of Aethon. Each chapter charts the next place. More chapters are on the way.</div>' +
       (next ? '<div style="font-size:.74rem;opacity:.75;margin-bottom:2px;">Next chapter</div>' + row(next) : '<div style="font-size:.84rem;margin-bottom:6px;">✓ Every chapter so far is read. More are on the way.</div>') +
+      '<details style="margin-top:6px;"><summary style="cursor:pointer;font-size:.8rem;opacity:.85;">Who is in the comics</summary><img src="assets/daybreak/cast.webp" alt="Character reference: San, Joel, Aisyah, Eliz, Senedra, Renn, Erynn, Zaki and Soel" style="width:100%;border-radius:10px;margin-top:6px;display:block;" loading="lazy"><div style="font-size:.74rem;opacity:.75;margin-top:4px;">The comic pages draw this crew. In the game your own party sails; these are the suggested defaults.</div></details>' +
       '<details style="margin-top:6px;"><summary style="cursor:pointer;font-size:.8rem;opacity:.85;">All chapters</summary>' + CHAPTERS.map(row).join('') + '</details></div>';
   }
   const oldRender = window.renderDaybreak;
