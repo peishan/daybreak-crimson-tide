@@ -253,6 +253,20 @@ window.DAYBREAK_REGIONS = [
     ],
     "blurb": "A labyrinth of venomous tunnels where basilisks breed.",
     "scene": "The tunnels twist back on themselves like rope in a locker, and the air tastes of green. Joel marks every turning with chalk, an old sailor’s habit, and the basilisks, which are used to prey that panics, find the neat white arrows more unsettling than any weapon. They keep a respectful distance the whole way out."
+   },
+   {
+    "id": "db_wayside_camp",
+    "n": "The Wayside Camp",
+    "x": 63,
+    "y": 65,
+    "lv": 9,
+    "dg": 2,
+    "goods": [
+     "db_ore",
+     "db_relics"
+    ],
+    "blurb": "A staffed camp on the carriers’ road, below a sealed survey door.",
+    "scene": "The camp is a few tents, a cookfire and a board of route notes, kept by people who have spent years watching the road for what it might bring down. A carrier makes room on a bench without asking where the crew came from. Joel reads the pinned notes the way he reads a chart. San looks at the hillside, where a door has been sealed for longer than the camp has stood, and thinks that somebody once copied a star above a tower onto it so that someone, one day, would ask."
    }
   ]
  },
