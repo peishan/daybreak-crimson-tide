@@ -137,11 +137,12 @@
   };
   if (typeof doVoyage !== 'undefined') { try { doVoyage = window.doVoyage; } catch (e) {} }
 
+  // The suggested party is the one drawn in the comic pages (the cast sheet in the Daybreak tab): Senedra, Eliz, Zaki, Renn and Erynn, whoever of them has joined
+  // (Renn and Erynn only before Crimson Horizon, see above). It is only a default: tick or untick anyone.
+  const COMIC_PARTY = ['senedra', 'eliz', 'zaki', 'renn', 'erynn'];
   function defaults(){
     const ok = pool().map(function(m){ return m.id; });
-    const cur = (game.fieldedIds || []).filter(function(i){ return ok.indexOf(i) !== -1 && OPTIONAL_PAIR.indexOf(i) === -1; });
-    ARCANE_TRIO.forEach(function(i){ if (ok.indexOf(i) !== -1 && cur.indexOf(i) === -1) cur.push(i); });   // only in the pool before Crimson Horizon
-    return cur;
+    return COMIC_PARTY.filter(function(i){ return ok.indexOf(i) !== -1; });
   }
 
   // ---- the chooser ----
