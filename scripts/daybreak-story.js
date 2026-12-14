@@ -19,7 +19,7 @@
   const XP = 3400;
 
   // place id -> the chapter whose reading opens it
-  const GATES = { db_silver_inlet: 2, db_whispering_woods: 3, db_cursed_catacombs: 4, db_frostspire_ruins: 10, db_abyssal_depths: 16, db_starlight_spire: 22, db_the_astral_maelstrom: 27, db_infernal_crucible: 32, db_the_shattered_veil: 38, db_dragon_s_maw: 43, db_wayside_camp: 50, db_gatehouse_stronghold: 55, db_ashfall_market: 61, db_rustbound_docks: 70 };
+  const GATES = { db_silver_inlet: 2, db_whispering_woods: 3, db_cursed_catacombs: 4, db_frostspire_ruins: 10, db_abyssal_depths: 16, db_starlight_spire: 22, db_the_astral_maelstrom: 27, db_infernal_crucible: 32, db_the_shattered_veil: 38, db_dragon_s_maw: 43, db_wayside_camp: 50, db_gatehouse_stronghold: 55, db_ashfall_market: 61, db_rustbound_docks: 70, db_the_widow_s_watch: 79 };
   // boss lair id -> the chapter that must be read before the area boss can be fought from the Daybreak tab
   const BOSS_GATES = { db_whispering_woods: 4, db_cursed_catacombs: 9, db_abyssal_depths: 22, db_the_astral_maelstrom: 31, db_infernal_crucible: 37, db_the_shattered_veil: 43, db_dragon_s_maw: 48, db_gatehouse_stronghold: 59, db_ashfall_market: 67 };
 
@@ -1377,7 +1377,352 @@
       ],
       result: 'The crew are on the river road, in sight of the cranes of Rustbound Docks and a bell that never seems to end a shift.',
       chronicle: ['A traveller says no old crew has ever walked out of Rustbound Docks, and Joel and San take the river road towards the cranes.', '🔔'],
-      charts: 'Rustbound Docks is on the map.' }
+      charts: 'Rustbound Docks is on the map.' },
+
+    { id: 71, title: 'The Shift That Kept Going', place: 'db_rustbound_docks', where: '⚓ Rustbound Docks · The rail above the platform',
+      focus: 'The traveller finds her brother in a faded blue shirt, still bent to the next load, while a fresh crew files down the ramp.',
+      scene: [
+        `Aisyah came down from the rise with the meal sack. The traveller hurried ahead of her. At the water she took the sack and called across to a man in a faded blue shirt.`,
+        `He lifted one hand. Just then the bell rang. A fresh crew filed down the ramp, and the men already on the platform bent to the next load.`,
+        `“That’s him,” she told Joel. “He still thinks I’m going back to the market.”`,
+        `There was a rail between them and the platform, its paint worn off where hands had held it. Joel waited for the crane to stop swinging before he called to the man. By the time his voice carried, the man was back under the beam.`
+      ],
+      objective: 'Find the traveller’s brother at Rustbound Docks.',
+      choices: [
+        ['🙋 Watch him lift one hand', 'Then the bell rings. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🏗️ Wait for the crane to stop swinging', 'By the time Joel calls, he is back under the beam. (+3 boat fittings in the hold.)', { goods: { boat_fittings: 3 } }],
+        ['🔔 Count the crew on the ramp', 'A fresh one, filing down. (+3 Rust Haulers’ ore in the hold.)', { goods: { db_ore: 3 } }]
+      ],
+      result: 'The crew have found the traveller’s brother, who is still at his post at the rail and cannot hear them.',
+      chronicle: ['At Rustbound Docks the traveller finds her brother in a faded blue shirt, still bent to the next load.', '🏗️'] },
+
+    { id: 72, title: 'A Meal at the Rail', place: 'db_rustbound_docks', where: '⚓ Rustbound Docks · The rail',
+      focus: 'Joel passes the meal across the rail while the crane returns empty, and the brother eats two mouthfuls before the hook comes back.',
+      scene: [
+        `Joel took the sack as far as the rail. The brother came over while the crane was returning empty. He ate two mouthfuls and folded the cloth.`,
+        `“Tell her I got it.”`,
+        `“She’s right there,” Joel said.`,
+        `The man looked up. His sister lifted a hand from the far side of the rail. He smiled at her and took one more bite. Then the hook came rattling back over the platform.`,
+        function(c){ return `${c.E ? 'Eliz' : 'Aisyah'} noticed that his hand shook when he tried to wrap the food. ${c.E ? 'She' : 'She'} held the cloth still for him. He tucked the bundle inside his shirt, where it would stay warm a little longer.`; }
+      ],
+      objective: 'Bring the meal to the rail.',
+      choices: [
+        ['🍞 Pass the sack across the rail', 'As the crane returns empty. (+3 island grain in the hold.)', { goods: { island_grain: 3 } }],
+        ['👋 Wave to the sister', 'He smiles at her and takes one more bite. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🧣 Hold the cloth still', 'His hand shakes. (+3 woven cloth in the hold.)', { goods: { woven_cloth: 3 } }]
+      ],
+      result: 'The brother has eaten what he could, and put the rest inside his shirt where it will stay warm.',
+      chronicle: ['Joel passes a meal over the rail to the traveller’s brother, who eats two mouthfuls before the hook comes back.', '🍞'] },
+
+    { id: 73, title: 'The Foreman’s Ledger', place: 'db_rustbound_docks', where: '⚓ Rustbound Docks · The Foreman’s desk',
+      focus: 'Every worker has a time beside their name, and the space for the closing signature is blank.',
+      scene: [
+        `The Foreman worked at a low desk under the lifting platform. Every time a load went overhead, dust fell beside his inkpot. He brushed it away with the edge of his hand.`,
+        `San could see the names in the ledger. Each worker had a time beside their name. Across the fold, the space for the closing signature was blank.`,
+        `“What time did the first crew start?” Joel asked.`,
+        `“Yesterday,” the Foreman said. He turned the ledger around to show him.`,
+        `Joel ran his eye down the page. There was another sheet under it, drawn up the same way, with the same blank space. The Foreman straightened the two pages and set the inkpot back on the corner.`
+      ],
+      objective: 'Speak to the Foreman and read the shift ledger.',
+      choices: [
+        ['📒 Read the names and times', 'Each with a start, and none with an end. (+3 Old Ledgers in the hold.)', { goods: { db_ledgers: 3 } }],
+        ['🖋️ Look at the blank closing line', 'Across the fold. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['❓ Ask when the first crew started', 'Yesterday. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'The crew have read the ledger: every shift has a start and a name, and not one has a signature to close it.',
+      chronicle: ['The Foreman’s ledger lists every worker’s start time, and the space for the closing signature is blank on every page.', '📒'] },
+
+    { id: 74, title: 'Who Takes the Next Shift', place: 'db_rustbound_docks', where: '⚓ Rustbound Docks · The rail and the platform',
+      focus: 'The Foreman asks Joel to stand in for one turn, and Joel, with his scarf half off, asks what about the man behind.',
+      scene: [
+        `The Foreman looked at Joel’s hands. “You could stand in for him. One turn. He might eat the rest of his meal.”`,
+        `Joel had his scarf half off before he caught himself. He’d been about to ask where to stand.`,
+        `From the rail the brother said, “What about the man behind me?”`,
+        `That man had found a place against a post to rest his head. When the hook creaked, he stood up before he was fully awake.`,
+        `Joel put his scarf back on. He walked along the rail and asked the waiting crew when they’d last been home. One of them started to answer. Another quietly corrected the day.`
+      ],
+      objective: 'Hear from the workers waiting to come off shift.',
+      choices: [
+        ['🧣 Put the scarf back on', 'He caught himself. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🙋 Ask the waiting crew when they were last home', 'One starts to answer, another corrects the day. (+3 Old Ledgers in the hold.)', { goods: { db_ledgers: 3 } }],
+        ['🪨 Look at the man asleep on his feet', 'He stands before he is awake. (+3 felt blankets in the hold.)', { goods: { felt_blankets: 3 } }]
+      ],
+      result: 'Joel has heard from the workers waiting to come off shift, and knows now there is no one just behind the first man, only a line.',
+      chronicle: ['Joel is asked to stand in for one turn and catches himself with his scarf half off, then asks the waiting crew when they last went home.', '🧣'] },
+
+    { id: 75, title: 'Put My Name There', place: 'db_rustbound_docks', where: '⚓ Rustbound Docks · The Foreman’s desk and the platform',
+      focus: 'Joel asks what happens if the book is closed, and puts his own name against the last load.',
+      scene: [
+        `“What happens if you close the book?” Joel asked.`,
+        `“The next watch opens it. Someone has to sign this load off first.”`,
+        `The hook hung above the platform. The workers had already brought the load down. It was sitting squarely on the boards while everyone waited for another order.`,
+        `“Put my name there,” Joel said.`,
+        `The Foreman turned the book. Joel signed across from the whole crew, then waited while the Foreman checked the platform. The man took the bell rope and pulled once.`,
+        `For a moment the brother stayed where he was. Then he stepped across the rail, still holding the meal against his chest. His sister met him at the foot of the ramp with the coat he’d left with her.`
+      ],
+      objective: 'End the shift at the ledger and see the workers off the platform.',
+      result: 'The shift is closed with Joel’s name, the bell has rung once, and the workers are stepping across the rail.',
+      chronicle: ['Joel signs the last load into the Foreman’s ledger, the bell rings once, and the brother steps across the rail to his sister.', '✍️'],
+      noChoices: true },
+
+    { id: 76, title: 'The Docks at Rest', place: 'db_rustbound_docks', where: '⚓ Rustbound Docks · The first berth',
+      focus: 'The cranes are still and the water taps the ramp, and the docks hang a shift sheet with a closing time written in.',
+      scene: [
+        `The first sound after the cranes stopped was water tapping the underside of the ramp. A worker sat down on the planks to listen. He said he hadn’t noticed it in years.`,
+        `By the afternoon some of the crew had come back for their things. They decided which berth could open first and hung a new shift sheet at the entrance. It had a closing time written in before the first name went down.`,
+        `Aisyah found someone to patch torn sailcloth and a storekeeper willing to open the riverside room for supplies. On the door, workers put up requests for things they could use a hand with. The Foreman ate on the bench outside while the ink dried.`
+      ],
+      objective: 'Reopen the first berth and unlock Rustbound Docks Stronghold.',
+      choices: [
+        ['🌊 Listen to the water on the ramp', 'He hadn’t noticed it in years. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['📋 Hang the new shift sheet', 'A closing time, before the first name. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['⛵ Patch the torn sailcloth', 'A berth can open first. (+3 sailcloth in the hold.)', { goods: { sailcloth: 3 } }]
+      ],
+      result: 'The first berth is open and the docks are keeping hours. Rustbound Docks Stronghold is open for repair, supply and requests.',
+      chronicle: ['The cranes stop, the docks hang a shift sheet with a closing time, and the first berth reopens.', '⚓'],
+      charts: 'Rustbound Docks Stronghold is open: repair, supply, and requests.' },
+
+    { id: 77, title: 'Water Beyond the Inlet', place: 'db_rustbound_docks', where: '⚓ Rustbound Docks · A skiff to the inlet',
+      focus: 'A pilot hears how the return bearing was lost, and takes the crew out past the headlands to the mouth of the original inlet.',
+      scene: [
+        function(c){ return `A pilot at the reopened berth listened while ${c.R ? 'Renn' : 'Aisyah'} described how they’d lost the return bearing. Then she tapped the inlet on ${c.R ? 'his' : 'the'} chart.`; },
+        `“You’ve been taking that reading from inside the headland?”`,
+        `She lent them a skiff and took them downstream herself. They followed the river out to the wooded headlands where the Lodestar had first taken soundings. Beyond the mouth she let the boat drift until the cliffs no longer overlapped.`,
+        function(c){ return `${c.R ? 'Renn' : 'Aisyah'}’s bearing settled. ${c.R ? 'He' : 'She'} waited for the boat to swing, then took it again.`; },
+        `Joel looked toward the sheltered anchorage. They’d been close enough to row there all along, if only they’d known where to look.`
+      ],
+      objective: 'Follow the pilot to the mouth of the original inlet and take a return bearing.',
+      choices: [
+        ['🛶 Take the pilot’s skiff', 'Downstream to the wooded headlands. (+3 rope in the hold.)', { goods: { rope: 3 } }],
+        ['📐 Take the bearing again', 'The boat swings, and it settles. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['⚓ Look at the sheltered anchorage', 'Close enough to row to. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'The crew are at the mouth of the original inlet with a steady bearing, taken from the right side of the headlands.',
+      chronicle: ['A river pilot takes the crew out past the headlands, and the return bearing settles for the first time since the crossing.', '🧭'] },
+
+    { id: 78, title: 'The Bearing Home', place: 'db_silver_inlet', where: '🧭 The Silver Inlet · Aboard the Lodestar',
+      focus: 'The bearing holds, a second horizon comes up with the light over Veyren on it, and San chooses to stay a while.',
+      scene: [
+        function(c){ return `Aboard the Lodestar, ${c.R ? 'Renn' : 'Aisyah'} passed the reading to the ship’s link with the Horizon Engine. The bearing held as the ship moved beyond the headlands. From the bow, San saw a second horizon come into view. She recognized the shape of the light over Veyren.`; },
+        `Joel stood beside her for a while. “We could go.”`,
+        `San had thought about hearing those words every day since they’d anchored. She let herself look at the other horizon a little longer.`,
+        `“I want them to know we can,” she said. “And that we’ve decided to stay a while.”`,
+        function(c){ return `Joel went to tell ${c.R ? 'Renn' : 'Aisyah'} to write down exactly where they were. Then he came back to stand with her as the ship turned toward Aethon.`; }
+      ],
+      objective: 'Record the route to Veyren and unlock Voyage.',
+      choices: [
+        ['🌅 Look at the second horizon', 'The light over Veyren. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['📝 Write down exactly where they are', 'Latitude, headland and hour. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['🤝 Stay beside her', 'As the ship turns toward Aethon. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'The route to Veyren is recorded. Voyage is open: the Lodestar can sail between Aethon and the crew’s other campaigns, and San and Joel have chosen to stay a while.',
+      chronicle: ['A second horizon shows the light over Veyren. San and Joel record the way home, and decide to stay in Aethon a while.', '🌅'],
+      charts: 'Voyage is open: the Lodestar can now sail between Aethon and Veyren.' },
+
+    { id: 79, title: 'What We’d Tell Them', place: 'db_silver_inlet', where: '🧭 The Silver Inlet · The captain’s cabin',
+      focus: 'Both phones are dead on the cabin table, and San writes a letter that begins We’re safe.',
+      scene: [
+        `San laid both phones on the cabin table before she went looking for paper. Neither screen came on.`,
+        `She tried the letter three times. On the third sheet she began with We’re safe. That much could go down without any crossing out.`,
+        `“What do we tell the twins when they ask when?” Joel said.`,
+        `“Tell them we’re thinking about them. We’ll write again as soon as we can.”`,
+        `At the bottom Joel added a question about the small thing one of the twins always insisted on bringing to breakfast. Whoever read the letter at home would know the answer. San folded the sheet while he warmed a little wax over the lamp. She put it in her coat when it was ready.`
+      ],
+      objective: 'Write the letter to Fair Tide.',
+      choices: [
+        ['📱 Lay the phones on the table', 'Neither screen comes on. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['✍️ Begin with We’re safe', 'It goes down without crossing out. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['🕯️ Warm the wax over the lamp', 'Joel’s question goes in at the bottom. (+3 lamp oil in the hold.)', { goods: { lamp_oil: 3 } }]
+      ],
+      result: 'The letter to Fair Tide is written and sealed, with one question at the bottom that only someone at home will know how to answer.',
+      chronicle: ['San writes to Fair Tide, beginning We’re safe, and Joel adds a question only someone at breakfast could answer.', '✉️'],
+      charts: 'The Widow’s Watch is on the map, on the outer headland.' },
+
+    { id: 80, title: 'A Light Out of Place', place: 'db_the_widow_s_watch', where: '🏮 Widow’s Watch · The outer headland',
+      focus: 'A light at dusk beyond the bare rock the pilot drew, old mooring rings, slick steps and a board that says Widow’s Watch.',
+      scene: [
+        `The pilot had told them where the outer headland ended. At dusk there was a light beyond it, high enough that its reflection broke across several lines of waves.`,
+        function(c){ return `“I thought you said there was bare rock out there,” Joel called to ${c.R ? 'Renn' : 'Aisyah'}.`; },
+        `“That’s what she drew.”`,
+        `They followed the light far enough to find old mooring rings below a flight of steps. The steps were slick, but there were fresh marks in the moss where someone had been putting a foot of late.`,
+        `At the top San found a small board turned toward the water. She wiped it with her sleeve until she could read Widow’s Watch.`,
+        `Above them a chair scraped across a floor.`
+      ],
+      objective: 'Land at the outer headland and climb to Widow’s Watch.',
+      choices: [
+        ['🏮 Follow the light', 'High enough to break across the waves. (+3 lamp oil in the hold.)', { goods: { lamp_oil: 3 } }],
+        ['🪜 Climb the slick steps', 'Fresh marks in the moss. (+3 rope in the hold.)', { goods: { rope: 3 } }],
+        ['🪧 Wipe the board with a sleeve', 'Widow’s Watch. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'The crew are on the outer headland below a lit window, with a chair scraping across a floor above them.',
+      chronicle: ['A light beyond the outer headland leads the crew up slick steps to a board that reads Widow’s Watch.', '🏮'] },
+
+    { id: 81, title: 'The Man at the Window', place: 'db_the_widow_s_watch', where: '🏮 Widow’s Watch · The watchroom',
+      focus: 'The man at the top has hung his scarf away from the damp, and Joel knows the knot.',
+      scene: [
+        `The man at the top had hung his scarf away from the damp. Joel recognized the knot before the man turned.`,
+        `From the window the water looked grey all the way out. The other Joel had brought the chair so close to the glass that his boots knocked the sill whenever he stood.`,
+        `“Was there anyone on the stairs?” he asked.`,
+        `“Just us.”`,
+        `“Sometimes someone comes with a letter. You can hear them stop at the first landing while they decide which way.”`,
+        `The Echo stood anyway. For a moment Joel thought he would go and look for himself. He sat back down, pulling the chair an inch closer to the window.`
+      ],
+      objective: 'Meet Joel’s Echo in the watchroom.',
+      choices: [
+        ['🧣 Look at the knot in the scarf', 'Joel knows it. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🪑 Watch the chair move an inch', 'Closer to the window. (+3 Ruin Relics in the hold.)', { goods: { db_relics: 3 } }],
+        ['✉️ Ask about the letters', 'You can hear them stop at the first landing. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }]
+      ],
+      result: 'The crew have met the figure at the window: a Joel who stayed, waiting for letters that stop at the first landing.',
+      chronicle: ['In the watchroom at Widow’s Watch, an Echo of Joel sits at the window, waiting for someone who comes with a letter.', '🪑'] },
+
+    { id: 82, title: 'Breakfast?', place: 'db_the_widow_s_watch', where: '🏮 Widow’s Watch · The watchroom',
+      focus: 'Joel offers the Echo breakfast, and stays by the second chair until the lamp has turned.',
+      scene: [
+        `Joel looked around the room. There was a cup by the window and another on the table, turned upside down.`,
+        `“Breakfast?”`,
+        `The Echo looked at him. “You came all the way up here to ask me that?”`,
+        `“I came up to see who was keeping the light. Have you eaten?”`,
+        `The Echo lowered his eyes to the overturned cup. “What have you got?”`,
+        `“Bread. There might be a little jam left, if Soel didn’t get into the basket.”`,
+        `The man’s mouth had just begun to turn up at one side. In the next breath, the light came through his fingers. His outline thinned into the air, and the chair stood empty. Joel pulled the second chair up beside it and stayed there until the lamp turned again.`
+      ],
+      objective: 'Speak with the Echo and stay until it dissipates.',
+      result: 'The Echo has gone out on the turn of the lamp, with breakfast offered, and Joel is sitting beside the empty chair.',
+      chronicle: ['Joel offers the Echo breakfast, and sits by the empty second chair until the lamp has turned again.', '🍞'],
+      noChoices: true },
+
+    { id: 83, title: 'The Shelf Beneath the Slot', place: 'db_the_widow_s_watch', where: '🏮 Widow’s Watch · The lower landing',
+      focus: 'A narrow slot in the wall at hand height, a stone shelf beneath it, and a crumb of sealing wax.',
+      scene: [
+        `San came down to the lower landing while Joel was still upstairs. In the wall beside the entrance there was a narrow slot, set at about the height of her hand. A shallow stone shelf ran underneath it.`,
+        `She leaned close enough to see scratches across the lip where paper had gone in. On the shelf was an old crumb of sealing wax. It was soft enough to lift on a fingertip.`,
+        `Joel came down and saw the letter in her hand.`,
+        `“You think it takes one?”`,
+        `“I think somebody used to leave one here.”`,
+        `They read the address once more before going back to the wall.`
+      ],
+      objective: 'Examine the letter slot beneath the lighthouse stairs.',
+      choices: [
+        ['🔍 Look at the scratches on the lip', 'Where paper has gone in. (+3 Ruin Relics in the hold.)', { goods: { db_relics: 3 } }],
+        ['🕯️ Lift the crumb of wax', 'Soft enough for a fingertip. (+3 lamp oil in the hold.)', { goods: { lamp_oil: 3 } }],
+        ['📜 Read the address again', 'Fair Tide. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'The crew have found a letter slot with a shelf, still soft with wax, that somebody used to leave letters in.',
+      chronicle: ['Beneath the stairs at Widow’s Watch, San finds a slot in the wall and a crumb of sealing wax that is still soft.', '📮'] },
+
+    { id: 84, title: 'Where the Letter Went', place: 'db_the_widow_s_watch', where: '🏮 Widow’s Watch · The lower landing',
+      focus: 'San feeds the letter through the slot, and neither of them hears it land.',
+      scene: [
+        `San fed the letter through by one corner. Joel crouched so he could see whether it fell onto the shelf.`,
+        `The paper slid under her thumb. Then the remaining fold was gone. Neither of them heard it hit stone.`,
+        `They stayed on the landing until the light on the floor moved from one side of the stairs to the other. Joel slid his fingers along the front of the shelf one more time. It was smooth and empty.`,
+        function(c){ return `Outside, ${c.S ? 'Senedra' : 'Aisyah'} called them to look at the coast while there was still light. San rested a hand on the wall before she went.`; }
+      ],
+      objective: 'Post the Fair Tide letter at Widow’s Watch.',
+      result: 'The first letter is posted. There is nothing to do now but wait for a reply, if one is coming.',
+      chronicle: ['San posts the first letter to Fair Tide through the slot at Widow’s Watch, and nobody hears it land.', '✉️'],
+      noChoices: true },
+
+    { id: 85, title: 'The Other Side of the Headland', place: 'db_the_widow_s_watch', where: '🏮 Widow’s Watch · The sheltered landing',
+      focus: 'A cut in the headland with flat stones laid above the waterline, and a footpath behind it.',
+      scene: [
+        `From the deck they found a cut in the headland wide enough for a boat and sheltered from the swell. Inside it there were flat stones laid just above the waterline. Someone had set them so a person could step ashore without climbing over the bow.`,
+        function(c){ return `${c.S ? 'Senedra' : 'Aisyah'} found a footpath at the back of the landing. It kept the cliff between them and the wind. In the mud were older prints, and above them a stone worn smooth where people put their hands on the turn.`; },
+        function(c){ return `The path led halfway toward the road they’d taken to Rustbound Docks. ${c.R ? 'Renn' : 'Joel'} drew in the junction as ${c.S ? 'Senedra' : 'Aisyah'} went ahead to see what lay beyond it.`; }
+      ],
+      objective: 'Find the sheltered landing and follow the headland footpath.',
+      choices: [
+        ['⚓ Look at the flat stones', 'Set so a person can step ashore. (+3 Ruin Relics in the hold.)', { goods: { db_relics: 3 } }],
+        ['🤚 Find the stone worn smooth', 'Where people put their hands on the turn. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🗺️ Draw in the junction', 'Halfway to the Docks road. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }]
+      ],
+      result: 'The crew have a sheltered landing and a footpath that reaches halfway to the road they took to Rustbound Docks.',
+      chronicle: ['A sheltered landing and a footpath behind Widow’s Watch join the headland to the road to Rustbound Docks.', '🥾'] },
+
+    { id: 86, title: 'A Bench Out of the Wind', place: 'db_the_widow_s_watch', where: '🏮 Widow’s Watch · The bench in the landward wall',
+      focus: 'San and Aisyah sit out of the wind and try lines of a second letter on each other.',
+      scene: [
+        `Aisyah found San at a bench let into the landward wall. From there they could hear the sea and sit without having to lean into the wind.`,
+        `“Who do you think opened it?” San asked.`,
+        `“Whoever was nearest when it came in. Then they’ll spend half an hour deciding how to tell everyone else.”`,
+        `San laughed. She’d been thinking of a single pair of hands all morning. Now she could see somebody getting up too fast and leaving a chair in the middle of the room.`,
+        `“I should’ve said they needn’t come looking,” she said.`,
+        `Aisyah sat beside her. “I’ve been writing a second letter in my head since breakfast.”`,
+        `They tried out a few lines on the walk back. Most of them started with somebody’s name.`
+      ],
+      objective: 'Rest with Aisyah at the sheltered bench.',
+      choices: [
+        ['🪑 Sit out of the wind', 'You can hear the sea. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['😂 Picture the chair left in the middle of the room', 'Somebody getting up too fast. (+3 preserves in the hold.)', { goods: { preserves: 3 } }],
+        ['✍️ Try a few lines of the second letter', 'Most start with a name. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }]
+      ],
+      result: 'San and Aisyah have rested out of the wind, and have the first lines of a second letter, most of them starting with somebody’s name.',
+      chronicle: ['On a bench out of the wind San and Aisyah picture who opened the letter at home, and begin a second one.', '🪑'] },
+
+    { id: 87, title: 'Back Before Dark', place: 'db_the_widow_s_watch', where: '🏮 Widow’s Watch · The watchroom',
+      focus: 'A carter remembers when someone still came down from the watch to meet the carts, and the crew stay the night.',
+      scene: [
+        `They let a cart pass at the junction before taking the path back. The driver had come from the docks and knew the headland by its old footpath. He could remember when someone still came down from the watch to meet the carts.`,
+        function(c){ return `On the way up, ${c.S ? 'Senedra' : 'Aisyah'} showed him the turn to the sheltered landing. He stood there long enough to see exactly where it came out.`; },
+        function(c){ return `The letter shelf was empty when San reached the door. She put the kettle on in the watchroom. Joel set out two cups and found a third for ${c.S ? 'Senedra when she came in with wet cuffs' : 'Aisyah when she came in with wet cuffs'}. They ate while the light turned above them, then stayed the night.`; }
+      ],
+      objective: 'Return to Widow’s Watch by the footpath and stay the night.',
+      choices: [
+        ['🛒 Let the cart pass at the junction', 'The driver remembers the watch. (+3 baskets in the hold.)', { goods: { baskets: 3 } }],
+        ['🫖 Put the kettle on', 'In the watchroom. (+3 moonleaf tea in the hold.)', { goods: { moonleaf_tea: 3 } }],
+        ['💡 Watch the light turn', 'Then stay the night. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'The crew are back at Widow’s Watch for the night, with the kettle on and the light turning overhead.',
+      chronicle: ['A carter remembers someone coming down from the watch to meet the carts, and the crew stay the night in the watchroom.', '🫖'] },
+
+    { id: 88, title: 'Fair Tide Paper', place: 'db_the_widow_s_watch', where: '🏮 Widow’s Watch · The lower landing',
+      focus: 'A reply on harbour-book paper with faint blue lines, and a crooked mooring post drawn in the margin.',
+      scene: [
+        `Joel came down first in the morning. The paper on the shelf had the faint blue lines Fair Tide used for its harbour books. He knew the handwriting before he saw his own name.`,
+        `“San,” he called.`,
+        `He waited until she reached the landing to open it. The first lines said they were glad the two of them were safe. Then came the answer to Joel’s question about breakfast, followed by a note that one of the mooring posts had come loose after the last rain. Someone had drawn the crooked post in the margin.`,
+        `San put her thumb on the drawing. “They got it.”`,
+        `Joel turned the sheet over to see if there was more. There was another line at the bottom, squeezed in sideways to fit.`
+      ],
+      objective: 'Read the first reply and confirm contact with Fair Tide.',
+      result: 'The first reply is in hand, in Fair Tide handwriting. Contact is confirmed.',
+      chronicle: ['A reply on Fair Tide harbour paper waits on the shelf at Widow’s Watch, with a crooked mooring post drawn in the margin.', '📨'],
+      noChoices: true },
+
+    { id: 89, title: 'Breakfast for Two', place: 'db_the_widow_s_watch', where: '🏮 Widow’s Watch · The window',
+      focus: 'The twins have been laying a second spoon at breakfast, and San tells Joel to begin their reply with: we got your letter.',
+      scene: [
+        `Joel brought the last of the bread to the window. San was reading the breakfast bit again. The twins had started setting a second spoon beside the first, even on mornings when nobody needed it. The person writing the letter had asked what the extra one was for. The twins had looked at each other and refused to say.`,
+        `San managed one bite before she put the bread down.`,
+        `“Tell them we got their letter,” she said. “Start there.”`,
+        `Joel set the ink between their cups. He wrote slowly so there would be room for San to add her own lines. By the time they folded the reply, the jam had gone sticky at the edges and neither of them had finished eating.`
+      ],
+      objective: 'Write back to Fair Tide over breakfast.',
+      choices: [
+        ['🥄 Read about the second spoon', 'The twins refuse to say what it is for. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🖋️ Set the ink between the cups', 'Slowly, so there is room for her lines. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['🍯 Leave the jam sticky', 'Neither finishes eating. (+3 preserves in the hold.)', { goods: { preserves: 3 } }]
+      ],
+      result: 'The reply to Fair Tide is written and folded, beginning with: we got your letter.',
+      chronicle: ['Over breakfast San and Joel answer Fair Tide, starting with: we got your letter.', '🥄'] },
+
+    { id: 90, title: 'The Watch We Leave Lit', place: 'db_the_widow_s_watch', where: '🏮 Widow’s Watch · The path and the lamp',
+      focus: 'The dock crews bring oil and a spare pane, and the crew post the reply and leave the watch lit.',
+      scene: [
+        `The dockworkers sent two people up the footpath with lamp oil and a spare pane. One of them had been following the light since before she was old enough to take a boat out. She said the dock crews could take turns keeping it, now that they knew the road.`,
+        `San showed them the shelf. The letters sometimes needed time, she said. If one came for the Crimson Tide while they were out, there was a dry drawer upstairs where it could wait.`,
+        `Joel posted their reply on the way out. Then he took the steps down to the landing with San. Halfway along the headland he looked back. Someone had wiped the watchroom glass, and the light was already turning behind it.`
+      ],
+      objective: 'Post the reply and unlock Widow’s Watch as a returnable letter stop.',
+      choices: [
+        ['🛢️ Take the lamp oil and spare pane', 'From the dock crews. (+3 lamp oil in the hold.)', { goods: { lamp_oil: 3 } }],
+        ['🗄️ Show them the dry drawer', 'For letters that need time. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['✉️ Post the reply on the way out', 'Through the slot. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'The reply is posted and the watch is left lit, with the dock crews taking turns to keep it. Widow’s Watch is a letter stop the crew can return to.',
+      chronicle: ['The dock crews take turns keeping the light, and San and Joel post their reply and leave the Watch lit.', '🏮'],
+      charts: 'Widow’s Watch is now a letter stop you can return to.' }
   ];
   window.DAYBREAK_CHAPTERS = CHAPTERS;
   const byId = function(id){ return CHAPTERS.find(function(c){ return c.id === id; }); };
@@ -1480,6 +1825,7 @@
       (checked || fought ? '' : '<div style="margin-bottom:8px;"><strong>Purpose</strong><br>' + esc(ch.focus) + '</div>') +
       '<div><strong>Objective</strong><br>' + esc(ch.objective) + '</div>';
     if (ch.fight && fought) html += '<div style="margin-top:10px;color:var(--success);">✓ Victory. The way is clear.</div><div style="margin-top:10px;"><strong>Result</strong><br>' + esc(ch.result) + '</div>';
+    if (!ch.choices && !ch.fight) html += '<div style="margin-top:10px;"><strong>Result</strong><br>' + esc(ch.result) + '</div>';
     if (checked) html += '<div style="margin-top:10px;"><strong>Result</strong><br>' + esc(resultText || ch.choices[st.choice[id]][1] + ' ' + ch.result) + '</div>';
     else if (ch.choices) html += '<div style="margin-top:10px;font-size:.84rem;opacity:.85;">Choose how to do it. Each choice has its own result.</div>';
     if (ch.fight && !fought) html += '<div style="margin-top:10px;font-size:.84rem;opacity:.85;">' + esc(ch.fight.text) + '</div>';
@@ -1548,6 +1894,7 @@
     try {
       if (typeof window.daybreakStartTrip === 'function') window.daybreakStartTrip(extras);
       st.crossed = true;
+      game.veyrenCheckpoint = { location: game.location, day: game.day };
       game.location = 'db_silver_inlet';
       game.day = (game.day || 0) + 5;
       game.daybreakVisited = game.daybreakVisited || {}; game.daybreakVisited.db_silver_inlet = true;

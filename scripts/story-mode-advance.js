@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V797 · Daybreak comic pages 051-054';
+window.__CT_BUILD__='V798 · Daybreak 071-090, strongholds, Voyage and exploring';

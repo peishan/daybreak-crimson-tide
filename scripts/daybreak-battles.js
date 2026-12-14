@@ -114,7 +114,6 @@
     ['db_the_apex', 'The Apex Arbiter', '⚖️', 'At the top of the Wars, a judge. The verdict is already in.'],
     ['db_ashfall_market', 'Scavenger King', '🪙', 'He runs the market, and everything on the stalls was someone else’s.'],
     ['db_the_breaking', 'The Fracture', '💔', 'Where the world broke, the break is still there, and it is not quiet.'],
-    ['db_rustbound_docks', 'The Foreman', '🏗️', 'The shift never ended at the docks. He is still counting heads.'],
     ['db_the_architect_s_chamber', 'The Draft That Kept Drawing', '📐', 'A plan that outlived its architect, and has not stopped revising.'],
     ['db_the_unbroken_vale', 'The Vale Warden', '🌿', 'He keeps the vale unbroken. He does not distinguish between visitors and damage.'],
     ['db_sunreach_fields', 'The Sunreach Elder', '☀️', 'The fields are hers, and she has opinions about everything that crosses them.'],
@@ -158,6 +157,21 @@
     const dlv = r.dlv; r.__lvl = true;
     Object.defineProperty(r, 'unlockLevel', { get: function(){ return liveLevel(dlv); }, enumerable: true, configurable: true });
   });
+  // Extra bosses (scripts/daybreak-explore.js): optional bosses and Hardened rematches. def: {id, name, icon, desc, lair, tier:'optional'|'rematch', open:function, hpMult, dmgMult, xpMult, good, first, repeat}
+  window.daybreakAddBoss = function(def){
+    const L = LOC[def.lair]; if (!L || RAIDS.some(function(r){ return r.id === def.id; })) return null;
+    const hp = Math.round(bossHp(L.lv) * (def.hpMult || 1)), dmg = Math.round(bossDmg(L.lv) * (def.dmgMult || 1)), xp = Math.round(bossXp(L.lv) * (def.xpMult || 1));
+    SPECS[def.id] = { region: L.region, good: def.good || L.goods[0], kind: 'boss', loc: L.id, first: def.first, repeat: def.repeat };
+    const r = {
+      id: def.id, name: def.name, icon: def.icon, dlv: L.lv, daybreak: true, areaBoss: true, tier: def.tier, region: L.region, lair: L.id, openFn: def.open,
+      requires: function(){ return isOpen() && game.location === L.id && !!(def.open ? def.open() : true); },
+      requiresText: def.needText || ('Be at ' + L.n),
+      desc: def.desc + ' (' + (def.tier === 'rematch' ? 'Hardened rematch' : 'Optional boss') + ' at ' + L.n + '.)',
+      stages: [{ id: 1, type: 'boss', key: def.id, name: def.name, art: def.icon, desc: def.desc, hp: hp, dmg: dmg, xp: xp, gold: Math.round(xp * 0.55) }]
+    };
+    Object.defineProperty(r, 'unlockLevel', { get: function(){ return liveLevel(L.lv); }, enumerable: true, configurable: true });
+    RAIDS.push(r); return r;
+  };
   // Raids open when the journal charts them (none yet); a save made before the journal, or a test, can open them all.
   const RAID_CH = {};
   function raidCharted(r){
@@ -166,7 +180,8 @@
   }
   const isDbRaid = function(r){ return !!(r && r.daybreak); };
   window.daybreakRaids = function(){ return RAIDS.filter(function(r){ return isDbRaid(r) && !r.areaBoss; }); };
-  window.daybreakAreaBosses = function(){ return RAIDS.filter(function(r){ return isDbRaid(r) && r.areaBoss; }); };
+  window.daybreakAreaBosses = function(){ return RAIDS.filter(function(r){ return isDbRaid(r) && r.areaBoss && !r.tier; }); };
+  window.daybreakExtraBosses = function(){ return RAIDS.filter(function(r){ return isDbRaid(r) && r.areaBoss && !!r.tier; }); };
 
   // ---- entering: the party stands in, and the fight returns to the Daybreak tab ----
   const oldEnter = window.enterRaid;
@@ -214,7 +229,7 @@
     if (final) {
       try {
         const spec = SPECS[raid.id] || {};
-        const qty = giveGoods(spec.good, first ? (spec.kind === 'boss' ? 4 : 8) : (spec.kind === 'boss' ? 1 : 3));
+        const qty = giveGoods(spec.good, first ? (spec.first || (spec.kind === 'boss' ? 4 : 8)) : (spec.repeat || (spec.kind === 'boss' ? 1 : 3)));
         game.daybreakClears = game.daybreakClears || {}; game.daybreakClears[raid.id] = (game.daybreakClears[raid.id] || 0) + 1;
         if (typeof window.notify === 'function') window.notify({ icon: raid.icon, title: (first ? 'Cleared: ' : 'Cleared again: ') + raid.name,
           text: (first ? 'A first clear for the Daybreak crossing.' : 'Training complete.') + (qty ? ' ' + qty + ' × ' + GOODS[spec.good].name + ' come home with the crew.' : ' (The hold was full, so no goods came home.)'), kind: 'info', duration: 6000 });
@@ -244,7 +259,7 @@
   function status(r){
     const L = level();
     if (L < r.unlockLevel) return { ok: false, text: '🔒 Level ' + r.unlockLevel };
-    if (r.areaBoss && window.daybreakBossOpen && !window.daybreakBossOpen(r.lair)) return { ok: false, text: '🔒 The journal has not reached it' };
+    if (r.areaBoss && (r.openFn ? !r.openFn() : (window.daybreakBossOpen && !window.daybreakBossOpen(r.lair)))) return { ok: false, text: r.tier === 'rematch' ? '🔒 Defeat it first' : '🔒 The journal has not reached it' };
     if (!r.areaBoss && !raidCharted(r)) return { ok: false, text: '🔒 Not yet charted' };
     if (r.areaBoss) { const v = (game.daybreakVisited || {})[r.lair]; if (!v) return { ok: false, text: '🔒 Visit ' + LOC[r.lair].n }; if (game.location !== r.lair) return { ok: false, text: '📍 Sail to ' + LOC[r.lair].n }; return { ok: true, text: '' }; }
     if (!here()) return { ok: false, text: '📍 Be in Daybreak' };
@@ -267,6 +282,7 @@
       (s.ok ? '<button class="btn btn-small" onclick="enterRaid(\'' + r.id + '\')">' + (cleared ? '🔁 Again' : '⚔️ Enter') + '</button>' : '<div style="font-size:.72rem;opacity:.75;text-align:right;max-width:34%;">' + esc(s.text) + '</div>') + '</div>' +
       '<details style="margin-top:4px;"><summary style="font-size:.72rem;opacity:.7;cursor:pointer;">About</summary><div style="font-size:.78rem;opacity:.85;margin-top:4px;line-height:1.4;">' + esc(r.desc) + '</div></details></article>';
   }
+  window.daybreakCardHtml = function(r){ return card(r); };
   function panels(){
     const regs = window.daybreakRegions ? window.daybreakRegions() : [];
     const rid = window.daybreakRegionId ? window.daybreakRegionId() : null;
