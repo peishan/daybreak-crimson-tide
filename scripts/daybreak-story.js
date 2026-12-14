@@ -33,8 +33,8 @@
         `“You said you didn’t remember.”`,
         `“I barely remembered my own name.”`,
         `She set the lantern beside him. That search had come after she’d found him at the ruins, when both of them were still piecing together what the storm had taken. Joel had put the shield away. There had been other shields since, and after he mastered Shield Wall, he could cover an entire doorway with an empty hand.`,
-        `San had meant to go back upstairs. Instead, she sat beside him and tilted the lantern to see where the crest’s lines joined.`,
-        `A fine thread of light crept along one of the grooves. San lowered the lantern. The thread kept moving.`,
+        `San had meant to go back upstairs. Instead, she sat beside him and tilted the lantern to see where the star’s rays met the ring.`,
+        `A fine thread of light crept along one of the star’s rays. San lowered the lantern. The thread kept moving.`,
         `Renn called from the deck. “Captain? Fair Tide’s picking up a bearing.”`,
         `Joel lifted the shield. The light gathered at one edge, then ran back toward the centre as he turned it.`,
         `Renn called down again. “Did you just move something?”`,
@@ -121,7 +121,7 @@
       scene: [
         `The barrier lay halfway down the stair. Aisyah knelt at the top, brushed loose dirt from the edge of the road, and found a crack running beneath it.`,
         `“Single file,” she said. “Stay on the stone.”`,
-        `Joel held the shield beside the block the carter had described. The carving shared two lines with the crest, but the corner that would have settled it had chipped away.`,
+        `Joel held the shield beside the block the carter had described. The carving shared a ray and a stretch of the ring with the crest, but the corner that would have settled it had chipped away.`,
         `“Close?” San asked.`,
         `“Close enough to look for another.”`,
         function(c){ return `From below came a scrape of wood against stone. The barrier jerked down a step, knocking a loose slab from the stair wall over ${c.E ? 'Eliz' : 'San'}.`; },
@@ -163,7 +163,7 @@
       focus: 'A keeper’s crank with a snapped pin, and a carved block that shares a stroke with the shield.',
       scene: [
         `The passage rose into a keeper’s room with a pulley set into its ceiling. Aisyah followed the chain to a hand crank. Its retaining pin had snapped. A broken length of it lay beside an oil flask, right where the keeper would have reached for it.`,
-        `Joel had come in behind her with the shield wrapped across his back. He set it down when San found a carved block beneath the crank. The weather had spared this one. In the shield’s crest and on the stone, a short diagonal stroke ended at the same split in the outer circle.`,
+        `Joel had come in behind her with the shield wrapped across his back. He set it down when San found a carved block beneath the crank. The weather had spared this one. In the shield’s crest and on the stone, one long ray of the star ended at the same break in the outer ring.`,
         `“That part’s the same,” Joel said, putting a finger over the rest of the shield.`,
         `The stone had two additional marks beside it. One resembled a narrow gate. The other was too worn to make out. Aisyah took a rubbing with paper and the side of a piece of charcoal.`,
         `Joel turned the shield over in his hands. It had lit up aboard the Lodestar. It had stayed dark since they crossed, and it stayed dark now.`,
