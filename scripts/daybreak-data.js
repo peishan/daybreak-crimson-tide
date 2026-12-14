@@ -952,6 +952,20 @@ window.DAYBREAK_REGIONS = [
     ],
     "blurb": "The furthest point this road has got to.",
     "scene": "It is not a destination. It is a stone at the end of a path, with the sea beyond it, and a small, plain bench. San and Joel sit on it. The compass is quiet. After a while they find that they are talking about nothing at all: the twins, the boat, the price of lamp oil. It seems, to both of them, the right way to end a very long walk."
+   },
+   {
+    "id": "db_gatehouse_stronghold",
+    "n": "The Gatehouse Stronghold",
+    "x": 42,
+    "y": 23,
+    "lv": 31,
+    "dg": 3,
+    "goods": [
+     "db_ore",
+     "db_ledgers"
+    ],
+    "blurb": "A ruined gate on the hill above the camp, now a shelter for those who climb it.",
+    "scene": "The courtyard has a pump, a covered passage and a row of hooks that are slowly filling. Blankets dry on the wall, a pot sits in the watchroom, and a route note hangs at the entrance with a dozen hands added to it. The Last Guard sits in the sun by the wall with a cup beside him, and tells anyone who asks that the watch has been relieved. Joel takes the early shift without being asked. San, looking down the valley road, thinks that a place becomes a refuge the day someone is allowed to put down what they were holding."
    }
   ]
  },
