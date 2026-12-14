@@ -19,9 +19,9 @@
   const XP = 3400;
 
   // place id -> the chapter whose reading opens it
-  const GATES = { db_silver_inlet: 2, db_whispering_woods: 3, db_cursed_catacombs: 4, db_frostspire_ruins: 10, db_abyssal_depths: 16, db_starlight_spire: 22, db_the_astral_maelstrom: 27 };
+  const GATES = { db_silver_inlet: 2, db_whispering_woods: 3, db_cursed_catacombs: 4, db_frostspire_ruins: 10, db_abyssal_depths: 16, db_starlight_spire: 22, db_the_astral_maelstrom: 27, db_infernal_crucible: 32, db_the_shattered_veil: 38, db_dragon_s_maw: 43, db_wayside_camp: 50 };
   // boss lair id -> the chapter that must be read before the area boss can be fought from the Daybreak tab
-  const BOSS_GATES = { db_whispering_woods: 4, db_cursed_catacombs: 9, db_abyssal_depths: 22 };
+  const BOSS_GATES = { db_whispering_woods: 4, db_cursed_catacombs: 9, db_abyssal_depths: 22, db_the_astral_maelstrom: 31, db_infernal_crucible: 37, db_the_shattered_veil: 43, db_dragon_s_maw: 48 };
 
   const CHAPTERS = [
     { id: 1, title: 'The Shield in the Hold', place: 'fair_tide', where: '⚓ Fair Tide · Aboard the Lodestar, in the hold',
@@ -665,7 +665,356 @@
         ['🐾 Heed Soel’s hiss', 'At a road that still looks empty. (+3 Planar Essence in the hold.)', { goods: { db_essence: 3 } }]
       ],
       result: 'The crew are falling back to the marked post, with the Astral Devourer’s hum closing on the near road.',
-      chronicle: ['The Astral Devourer takes the edges off the far slope, and the crew fall back to the marked post.', '🌌'] }
+      chronicle: ['The Astral Devourer takes the edges off the far slope, and the crew fall back to the marked post.', '🌌'] },
+
+    { id: 31, title: 'The Verge That Held', place: 'db_the_astral_maelstrom', where: '🌌 Astral Maelstrom · The leaning post and the verge',
+      focus: 'The Devourer sweeps the bend, and the crew follow the grass, not the paving, to firm ground.',
+      fight: { raid: 'db_boss_the_astral_maelstrom', label: '⚔️ Hold the verge', text: 'The Astral Devourer comes back across the slope. Hold the verge until the crew are over the saddle.' },
+      scene: [
+        function(c){ return `The hum moved up the road. ${c.S ? 'Senedra' : 'Aisyah'} got her boot onto the grass just as the stone beneath her other foot went white. Joel pulled her the rest of the way. The Astral Devourer swept through the bend they had just left, and the paving disappeared behind it.`; },
+        function(c){ return `At the leaning post, the strip ${c.S ? 'Senedra' : 'Aisyah'} had tied was gone. Two strands were still caught in the knot. She touched them, then looked across the saddle at the bare copy of the post.`; },
+        `“Here,” she said. “It’s this one.”`,
+        function(c){ return c.E ? `Eliz watched the grass. When it bent uphill, San could see the gravel move with it. A line of gravel on the far road went through the same motions a beat later.` : `San watched the grass. When it bent uphill, she could see the gravel move with it. A line of gravel on the far road went through the same motions a beat later.`; },
+        `“Follow the grass when it moves first,” San called. “Leave the paving.”`,
+        `The Devourer came back across the slope. Joel set Shield Wall across the mouth of the verge. The impact put him on one knee. Aisyah took his arm when the last of the crew passed, and they backed together onto exposed bedrock. The hum fell away behind them. From the far rise, all San could see of the saddle was one broken road.`
+      ],
+      objective: 'Regroup at the leaning post and clear the Astral Devourer encounter by reaching the far ridge.',
+      result: 'The crew are over the saddle and on firm ground, and the Devourer has not followed.',
+      chronicle: ['Joel holds Shield Wall at the verge while the crew follow the grass over the saddle, and the Astral Devourer falls away behind them.', '🌌'] },
+
+    { id: 32, title: 'Over the Ridge', place: 'db_the_astral_maelstrom', where: '🌌 Astral Maelstrom · The far ridge',
+      focus: 'Carriers with iron fittings are bound for the Crucible, and the southern road junction is marked.',
+      scene: [
+        function(c){ return `${c.S ? 'Senedra' : 'Aisyah'} could see a shelf all the way down the far side. ${c.R ? 'Renn' : 'Joel'} struck ${c.R ? 'his' : 'his'} walking stick once against a boulder. ${c.R ? 'He' : 'He'} waited. The wind was the only answer.`; },
+        `At the first bend they found fresh wheel tracks, deep on one side where a wagon had braked. Farther along, two carriers were doing the same descent on foot with baskets of iron fittings. Aisyah asked them where they were bound.`,
+        `“The Crucible,” one said. “We can get you to the upper yard. After that, ask where the smoke goes.”`,
+        function(c){ return `Aisyah helped him retie a basket strap. The other carrier showed ${c.R ? 'Renn' : 'Joel'} where their track joined the southern road the Astral Lord had pointed out. ${c.R ? 'Renn' : 'Joel'} marked the junction while San took one last look at the saddle. If they had to return this way, she wanted the crew to know where to turn for the long road.`; }
+      ],
+      objective: 'Mark the southern road junction and follow the carriers to the Infernal Crucible.',
+      choices: [
+        ['🪨 Test the ridge with a walking stick', 'The wind is the only answer. (+3 Storm Cores in the hold.)', { goods: { db_storm: 3 } }],
+        ['🧺 Help retie the basket strap', 'Iron fittings for the Crucible. (+3 Aethon Ore in the hold.)', { goods: { db_ore: 3 } }],
+        ['🗺️ Mark the southern junction', 'Where to turn for the long road. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }]
+      ],
+      result: 'The crew are on the carriers’ track to the Infernal Crucible, with the southern junction marked on the chart.',
+      chronicle: ['Carriers with iron fittings lead the crew down from the saddle, and the southern road junction is marked.', '🧺'],
+      charts: 'The Infernal Crucible is on the map.' },
+
+    { id: 33, title: 'Where the Smoke Went', place: 'db_infernal_crucible', where: '🔥 Infernal Crucible · The upper yard',
+      focus: 'Smoke lies flat over the roofs, and the trough’s feed pipe is dry.',
+      scene: [
+        `The upper yard smelled of wet iron. There was no wind at ground level, but smoke lay flat above the roofs, all of it going in the same direction.`,
+        `At the public trough, a yard keeper took the iron fittings from the carriers and set half aside. She said the lower yard had asked for them three days running. Nobody had come up to collect.`,
+        `“Do they have enough water down there?” Aisyah asked.`,
+        `The keeper tipped her chin at the trough. Its feed pipe was dry. What water remained had been carried up in buckets.`,
+        `Joel looked through the gate. There were stairs straight down to the foundry floor and a narrow walk running above it. Smoke covered the bottom half of the stairs.`,
+        `“Take us around by the high walk,” San told the keeper. “Show us where the water ought to come through.”`
+      ],
+      objective: 'Reach the Crucible’s upper yard and survey the high walk with the yard keeper.',
+      choices: [
+        ['🪣 Look at the bucket line', 'Water carried up by hand. (+3 Frostglass in the hold.)', { goods: { db_frost: 3 } }],
+        ['🔥 Watch the smoke all go one way', 'Flat above the roofs. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🚪 Look through the gate', 'Stairs to the foundry floor, and a high walk. (+3 Ember Glass in the hold.)', { goods: { db_embers: 3 } }]
+      ],
+      result: 'The crew are in the Crucible’s upper yard, with a keeper who will take them along the high walk.',
+      chronicle: ['In the Crucible’s upper yard the smoke all runs one way, and the trough’s feed pipe is dry.', '🔥'] },
+
+    { id: 34, title: 'The Pipe Under the Walk', place: 'db_infernal_crucible', where: '🔥 Infernal Crucible · The high walk',
+      focus: 'A pipe is sweating at the rock and dry beyond the first joint, and something hammers in the lower yard.',
+      scene: [
+        `The pipe crossed beneath the gangway at shoulder height. It was sweating where it came out of the rock and dry from the first joint onward.`,
+        `Joel put a hand on the railing. Something knocked beneath it, then a rush of heat sent him a step back. Through the slats he saw a loose length of pipe lift and settle.`,
+        `“There’s water behind it,” he said. “Something’s closed the feed.”`,
+        `The keeper showed Aisyah where the intake handle used to be. The fitting beside it was empty. The new parts in the carriers’ basket were meant for that very joint.`,
+        `A sound like a hammer striking an anvil came from the lower yard. At the same time a red seam appeared under the closed doors. The keeper pulled everyone back behind the stone pier.`,
+        `“That’s the Tyrant,” she said. “When it comes through, stay above the floor.”`
+      ],
+      objective: 'Locate the blocked water feed and identify a sheltered route to the intake.',
+      choices: [
+        ['🔧 Find the empty fitting', 'The carriers’ parts were meant for that joint. (+3 boat fittings in the hold.)', { goods: { boat_fittings: 3 } }],
+        ['🌡️ Feel the heat through the railing', 'Something knocks beneath it. (+3 Ember Glass in the hold.)', { goods: { db_embers: 3 } }],
+        ['🧱 Shelter behind the stone pier', 'Stay above the floor. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'The crew know where the feed is blocked, and that the Infernal Tyrant is behind it.',
+      chronicle: ['Under the high walk, a closed water feed and a red seam under the doors point to the Infernal Tyrant.', '🔧'] },
+
+    { id: 35, title: 'Those Still Below', place: 'db_infernal_crucible', where: '🔥 Infernal Crucible · The high walk and the lower yard',
+      focus: 'Three workers are sheltering in a brick recess, and the landing to the service stair is shining with heat.',
+      scene: [
+        function(c){ return `${c.E ? 'Eliz' : 'Aisyah'} heard somebody cough from the far end of the walk. ${c.E ? 'She' : 'She'} called down and got three answers from a brick recess beside the lower yard.`; },
+        function(c){ return `A worker inside held up a lantern. From above, ${c.S ? 'Senedra' : 'Joel'} could see a service stair on the far wall. The landing between it and the recess was already shining with heat.`; },
+        function(c){ return `Aisyah took stock of their water and sent two bottles down on a rope. The worker caught the first and gave it to someone ${c.E ? 'Eliz' : 'she'} couldn’t see.`; },
+        `Joel watched another red line run across the yard. It reached the service stair before the lantern below stopped shaking.`,
+        `“I can cover that distance,” he told San. “I need to know where they’ll come out.”`,
+        function(c){ return `${c.S ? 'Senedra' : 'San'} made for the other end of the high walk. ${c.E ? 'Eliz' : 'Aisyah'} stayed on the rope so the workers could hear ${c.E ? 'her' : 'her'} when it was time.`; }
+      ],
+      objective: 'Locate the stranded workers and mark their exit at the service stair.',
+      choices: [
+        ['🍶 Send water down on the rope', 'The worker passes the first bottle on. (+3 Frostglass in the hold.)', { goods: { db_frost: 3 } }],
+        ['🏮 Answer the lantern', 'Three voices from the recess. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🪜 Mark the service stair', 'Their way out. (+3 rope in the hold.)', { goods: { rope: 3 } }]
+      ],
+      result: 'The workers are found and their exit at the service stair is marked, if Joel can hold the distance.',
+      chronicle: ['Three workers shelter in a brick recess beside the lower yard, and the crew mark their way out by the service stair.', '🏮'] },
+
+    { id: 36, title: 'Across the Foundry Floor', place: 'db_infernal_crucible', where: '🔥 Infernal Crucible · The foundry floor',
+      focus: 'The Tyrant comes through the doors, and Joel opens Shield Wall across the floor to cover the workers’ crossing.',
+      scene: [
+        `The Infernal Tyrant came through the doors while Joel was halfway down. Its shoulders caught on the lintel and the iron bent out around it. The first sweep of heat struck the steps.`,
+        function(c){ return `Joel opened Shield Wall from the support pier to the mouth of the recess. ${c.E ? 'Eliz' : 'Aisyah'} called the workers out, one at a time. As the first two reached the service stair, the third stopped to look back for her tool bag.`; },
+        `“I’ll go with you tomorrow,” said the worker beside her. He held out a hand. She took it.`,
+        `Joel held the Wall until all three were on the stair. When the Tyrant turned, San called him up to the intake ledge. Behind him, the first iron tread softened at the bolts and dropped flat onto the foundry floor.`
+      ],
+      objective: 'Escort the three foundry workers to the service stair under Joel’s Shield Wall.',
+      choices: [
+        ['🛡️ Hold the Wall across the floor', 'From the support pier to the recess. (+3 Ember Glass in the hold.)', { goods: { db_embers: 3 } }],
+        ['🤝 Take the worker’s hand', 'Tomorrow, then. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['⏫ Call Joel up to the ledge', 'Before the tread falls. (+3 Aethon Ore in the hold.)', { goods: { db_ore: 3 } }]
+      ],
+      result: 'All three workers are on the service stair, and Joel is back on the intake ledge.',
+      chronicle: ['Joel’s Shield Wall covers the foundry floor while the three workers are led to the service stair.', '🛡️'] },
+
+    { id: 37, title: 'Heart of the Crucible', place: 'db_infernal_crucible', where: '🔥 Infernal Crucible · The intake ledge',
+      focus: 'The new fitting goes into the intake, and the cooling water finds the trench.',
+      fight: { raid: 'db_boss_infernal_crucible', label: '⚔️ Hold the intake', text: 'The Infernal Tyrant pulls heat through the open doors. Keep it off the intake until the water runs.' },
+      scene: [
+        `From the intake ledge, San could see the Tyrant returning to the same glowing trench in the floor. With every pass it drew more heat through the open doors.`,
+        `The yard keeper set a new fitting into the intake. It slipped out before she could seat it. San held it square while Aisyah braced the feed pipe against the stone. Joel kept the heat off them from the head of the stair.`,
+        `When the handle finally moved, the pipe filled with a sound like loose stones. Water ran down the cooling channel along the side of the trench. Steam hid the Tyrant. For a while they could still hear it striking the floor. The blows went deeper into the foundry until the last one was barely audible from the ledge.`,
+        `The keeper put her palm against the wall. “Give it a while. It’s going to stay hot.”`
+      ],
+      objective: 'Resolve the Infernal Tyrant encounter and restore the Crucible’s cooling water.',
+      result: 'The cooling water is running, the Infernal Tyrant has gone deep into the foundry, and the yard keeper says it will stay hot for a while.',
+      chronicle: ['San holds the fitting, Aisyah braces the pipe and Joel holds off the heat, and cooling water returns to the Crucible.', '💧'] },
+
+    { id: 38, title: 'The Road the Carriers Used', place: 'db_infernal_crucible', where: '🔥 Infernal Crucible · The upper yard',
+      focus: 'The workers are back on the stair, the keeper pays for the water, and an old slate marks an arch called the Shattered Veil.',
+      scene: [
+        `They waited in the upper yard until the service stair was cool enough for boots. One worker was already walking up and down the first few steps, testing them with the heel of her boot. She kept looking at the tool bag lying where she had left it.`,
+        `The keeper paid Aisyah for the two bottles and packed fresh water for the crew. She asked whether they were headed for the arch the old carriers used.`,
+        `“Is there still a road through it?” Aisyah asked.`,
+        `“There’s a road to it. The last two loads came back by the long way.”`,
+        `On the old delivery slate, the arch was marked Shattered Veil. Aisyah copied the carrier marks beside it before they left. Two of the marks stood for places to set a loaded pack down. She guessed someone had put them there for good reason.`
+      ],
+      objective: 'Resupply in the upper yard and take the old carrier road to the Shattered Veil.',
+      choices: [
+        ['💧 Take the packed fresh water', 'The keeper paid for the bottles. (+3 Frostglass in the hold.)', { goods: { db_frost: 3 } }],
+        ['📜 Copy the carrier marks', 'Two for setting a load down. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['🥾 Watch the worker test the stair', 'Heel first, one step at a time. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'The crew are resupplied and have the carrier marks for the road to the Shattered Veil.',
+      chronicle: ['The keeper pays for the water, and Aisyah copies the carrier marks for the old road to the Shattered Veil.', '📜'],
+      charts: 'The old carrier road to the Shattered Veil is open.' },
+
+    { id: 39, title: 'One Track Through the Arch', place: 'db_the_shattered_veil', where: '🎭 Shattered Veil · The first resting place',
+      focus: 'Two grooves cross the arch, and a second bench shows the pack they have just left.',
+      scene: [
+        function(c){ return `They reached the first resting place late in the day. A stone bench crossed the width of the path. The hillside beyond it was thick with low brush. ${c.S ? 'Senedra' : 'Joel'} found a cart groove running straight under the brush, through an arch ${c.S ? 'she' : 'he'} could barely see.`; },
+        `Aisyah brushed dirt out of the groove with a boot. Above it, a second groove crossed the arch at knee height. Through the opening she could see the same bench they had just left, with a pack resting on it.`,
+        `Joel looked back. Their own bench was empty.`,
+        `Soel crept forward until he could see both benches. The tip of his tail flicked every time the pack in the arch blurred. He kept his paws on the near side.`,
+        `Aisyah set her canteen in the cart groove. They watched it roll a handspan across the line and come to rest against the real bench on the far side.`
+      ],
+      objective: 'Test the two tracks at the arch and enter the Shattered Veil along the lower groove.',
+      choices: [
+        ['🪵 Brush the dirt from the groove', 'A cart groove runs straight under the brush. (+3 Ruin Relics in the hold.)', { goods: { db_relics: 3 } }],
+        ['🐾 Watch Soel’s tail', 'It flicks every time the pack blurs. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🥤 Roll the canteen', 'It rests against the real bench. (+3 Voidglass in the hold.)', { goods: { db_void: 3 } }]
+      ],
+      result: 'The crew have found the lower groove, the one the canteen followed, and are entering the Shattered Veil by it.',
+      chronicle: ['At the arch, a canteen shows which of the two grooves is real, and Soel keeps his paws on the near side.', '🥤'] },
+
+    { id: 40, title: 'The Carrier’s Marks', place: 'db_the_shattered_veil', where: '🎭 Shattered Veil · The bright road',
+      focus: 'Chalked carrier marks stay steady while the wall behind them flickers.',
+      scene: [
+        function(c){ return `Inside the Veil, the space between two walls opened onto a bright road. ${c.R ? 'Renn' : 'Joel'} could see carts on it from one angle. From another ${c.R ? 'he' : 'he'} saw the same road empty, with grass growing through the middle.`; },
+        `Aisyah found three shallow cuts on the left-hand wall. The middle one curved like the mark on the delivery slate. She rubbed it with chalk, and the white stayed steady even while the wall behind it flickered.`,
+        `“The carriers had a way of telling which road they were on,” she said.`,
+        function(c){ return c.S
+          ? `Senedra went ahead to the next mark. From there she called back that the near path led down to a platform. She could hear a cart wheel ticking above her, though she had passed nothing on the way down.`
+          : `Joel went ahead to the next mark. From there he called back that the near path led down to a platform. He could hear a cart wheel ticking above him, though he had passed nothing on the way down.`; },
+        `Aisyah took the chalk with her. By the time they reached the platform, there was a clean mark at every turning they had actually made.`
+      ],
+      objective: 'Follow Aisyah’s carrier marks and establish a return route to the arch.',
+      choices: [
+        ['🖍️ Chalk the middle cut', 'The white stays steady. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['👂 Listen for the cart wheel', 'Ticking above, with nothing passed. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🧭 Mark every turning', 'A clean mark where they actually turned. (+3 Planar Essence in the hold.)', { goods: { db_essence: 3 } }]
+      ],
+      result: 'The crew have a chalked route through the Veil and a way back to the arch.',
+      chronicle: ['Aisyah chalks the carriers’ marks through the Veil, and every turning the crew make is marked clean.', '🖍️'] },
+
+    { id: 41, title: 'The Room With Two Doors', place: 'db_the_shattered_veil', where: '🎭 Shattered Veil · The weighing room',
+      focus: 'Two doors show the same stair, one dusty and one in warm light, and the warm one creaks like their own ship.',
+      scene: [
+        `The platform led into an old weighing room. One door beyond the scales stood open on a dusty staircase. The other showed the same staircase with a shaft of late sun across it.`,
+        `Joel stood between the doors. From the warm one came the creak of tackle taking weight. For a moment it sounded exactly like the deck of their ship.`,
+        `San came up beside him. She could hear the same creak. Then a pulley gave its little squeal twice, exactly alike.`,
+        `Aisyah knelt at the dusty threshold. She found a carrier’s mark low on the jamb, where a person with a full load could touch it without bending. The door with the warm light had one too. It ran across a hinge without a break.`,
+        `San took the dusty stair down. The creaking above them carried on at the same interval after Joel shut the door.`
+      ],
+      objective: 'Identify the original weighing-room exit and descend to the lower passage.',
+      choices: [
+        ['⚖️ Look over the old scales', 'A weighing room, left as it was. (+3 Ruin Relics in the hold.)', { goods: { db_relics: 3 } }],
+        ['⚓ Listen to the tackle creak', 'For a moment, the deck of their ship. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🖍️ Read the mark on the jamb', 'Low, where a full load could touch it. (+3 Voidglass in the hold.)', { goods: { db_void: 3 } }]
+      ],
+      result: 'The crew have found the real exit by its carrier’s mark, and gone down the dusty stair.',
+      chronicle: ['In a weighing room with two doors, the carrier’s mark shows the real way out, and the warm one creaks like the Lodestar.', '🚪'] },
+
+    { id: 42, title: 'Where the Light Bent', place: 'db_the_shattered_veil', where: '🎭 Shattered Veil · The loading court',
+      focus: 'The Veilshaper turns the court into folded walls, and the true passage shows at the join with the blue line.',
+      scene: [
+        `The lower passage let out onto an old loading court. In the middle stood the Veilshaper. Facets turned across its body, each catching a different angle of the court. As it moved, walls folded between the crew and the stair they had come down.`,
+        `Aisyah watched the light crawl across the paving. One join cut through a carrier’s mark. Each time the join reached the blue line in the stone, she saw the true passage behind it for the length of a breath.`,
+        `“Next time it reaches here,” she told San. “I’ll call it.”`,
+        function(c){ const who = c.S && c.E ? 'Senedra and Eliz' : (c.S ? 'Senedra' : (c.E ? 'Eliz' : 'the others')); return `Joel held the space by the stair with Shield Wall while ${who} got clear of the court. On Aisyah’s call, San struck the join. The Veilshaper lurched and the false wall slipped sideways. In that opening Aisyah saw another carrier’s mark, this one high on an exit post at the far side.`; }
+      ],
+      objective: 'Find the Veilshaper’s exposed seam and clear the route to the far exit post.',
+      choices: [
+        ['🔷 Follow the join to the blue line', 'The true passage shows for a breath. (+3 Voidglass in the hold.)', { goods: { db_void: 3 } }],
+        ['🛡️ Hold the stair with the Wall', 'While the others clear the court. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['⚡ Strike the join on Aisyah’s call', 'The false wall slips sideways. (+3 Planar Essence in the hold.)', { goods: { db_essence: 3 } }]
+      ],
+      result: 'The seam is found, the false wall has slipped, and the far exit post is in sight.',
+      chronicle: ['Aisyah calls the moment the join meets the blue line, and San’s strike opens the Veilshaper’s court.', '🔷'] },
+
+    { id: 43, title: 'The Door That Stayed Open', place: 'db_the_shattered_veil', where: '🎭 Shattered Veil · The far exit post',
+      focus: 'Aisyah wedges the door open, and a second strike at the blue line tears the Veilshaper apart.',
+      fight: { raid: 'db_boss_the_shattered_veil', label: '⚔️ Break the Veilshaper at the blue line', text: 'The Veilshaper turns the whole court. Strike on Aisyah’s call, when the join meets the blue line.' },
+      scene: [
+        function(c){ const who = c.R && c.E ? 'Renn and Eliz' : (c.R ? 'Renn' : (c.E ? 'Eliz' : 'the others')); return `Aisyah crossed to the far post first. Its door had dropped on one hinge. She pushed it open with her shoulder and wedged it on a stone while ${who} came through.`; },
+        `The Veilshaper turned the whole court. San saw the stair to the weighing room swing past in the wrong wall. She kept her eyes on Aisyah’s chalk instead. It stayed level with the floor.`,
+        `“Again,” Aisyah called. “At the blue line.”`,
+        `San waited until the join broke across the paving. Her second strike opened it from wall to wall. The Veilshaper folded along the tear and scattered across the court in fragments too thin to hold a reflection. In the quiet that followed, Joel walked through the wedged door under his own shadow.`,
+        `On the outside of the jamb Aisyah found the marks for loaded carts and fresh water. She could hear running water beyond the trees.`
+      ],
+      objective: 'Resolve the Veilshaper encounter and open the carrier route beyond the court.',
+      result: 'The Veilshaper is scattered, the door stays open, and the carrier route runs on past the trees towards water.',
+      chronicle: ['San’s second strike at the blue line tears the Veilshaper apart, and Joel walks out through the wedged door.', '🚪'],
+      charts: 'The carrier road to the Elder Dragon’s ridge is open.' },
+
+    { id: 44, title: 'A Road for Loaded Carts', place: 'db_dragon_s_maw', where: '🐉 Dragon’s Maw · The spillway and the lay-by',
+      focus: 'A spillway, a pair of boot prints with a hole in the heel, and a carrier hiding behind a low wall.',
+      scene: [
+        `The water came from a spillway above a little lay-by. In the mud below it ran a pair of fresh boot prints. The left one had a hole through the heel.`,
+        function(c){ return `Beyond the lay-by, the road broadened and the wheel ruts deepened. ${c.S ? 'Senedra' : 'Joel'} found the prints again where they left the road abruptly. Whoever had made them had dragged something heavy into the brush.`; },
+        `Aisyah followed the drag marks while Joel went round on the uphill side. Behind a low wall they found a carrier and a broken cart with a load of meal wrapped in oilcloth. The carrier had spent the night there waiting for the air on the road to clear.`,
+        `“Did you see what blocked it?” San asked.`,
+        `“I heard wings. Big enough to clear the smoke right off the slope. After that I heard stone come down.”`
+      ],
+      objective: 'Find the stranded carrier and inspect the road beyond the spillway.',
+      choices: [
+        ['👢 Follow the boot prints', 'The left one has a hole in the heel. (+3 Ruin Relics in the hold.)', { goods: { db_relics: 3 } }],
+        ['🌾 Check the load of meal', 'Wrapped in oilcloth. (+3 island grain in the hold.)', { goods: { island_grain: 3 } }],
+        ['👂 Hear what the carrier heard', 'Wings, then stone. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'The carrier is found, and the road beyond the spillway has been blocked by something with wings.',
+      chronicle: ['The crew find a carrier hiding behind a low wall, who heard wings and then stone come down on the road.', '🧺'] },
+
+    { id: 45, title: 'A Place to Set the Load Down', place: 'db_dragon_s_maw', where: '🐉 Dragon’s Maw · The storehouse and the gully',
+      focus: 'The carrier’s meal is stored, and a dry gully leads up past a burnt hitching ring.',
+      scene: [
+        function(c){ return `The carrier could walk once ${c.E ? 'Eliz' : 'San'} bound his ankle. He knew a storehouse on the lee side of the ridge where they could leave the meal out of the weather. Aisyah and Joel made two trips with it while ${c.S ? 'Senedra' : 'San'} scouted ahead.`; },
+        function(c){ return `${c.S ? 'Senedra' : 'San'} came back with ash on ${c.S ? 'her' : 'her'} sleeves. The main road ended in a fall of black stone. Beyond it, a dry gully led up toward a cavern. An iron hitching ring sat halfway up the slope, its shadow burned into the rock.`; },
+        function(c){ return `The carrier watched her draw the gully for ${c.R ? 'Renn' : 'Aisyah'}. “That’s the Elder Dragon’s side of the ridge,” he said. “We used to keep to the road and leave it the high ground.”`; },
+        `San looked over the map with him. He showed her a shoulder of rock where they could see the blockage from the other side.`
+      ],
+      objective: 'Bring the cargo to the storehouse and follow the gully toward the Elder Dragon’s ridge.',
+      choices: [
+        ['🩹 Bind the carrier’s ankle', 'He can walk on it now. (+3 Aethon Herbs in the hold.)', { goods: { db_herbs: 3 } }],
+        ['📦 Carry the meal to the storehouse', 'Two trips, out of the weather. (+3 island grain in the hold.)', { goods: { island_grain: 3 } }],
+        ['🔥 Look at the burned hitching ring', 'Its shadow burned into the rock. (+3 Dragon Scale in the hold.)', { goods: { db_scale: 3 } }]
+      ],
+      result: 'The meal is safe in the storehouse, and the crew know where to watch the blockage from the other side.',
+      chronicle: ['The carrier’s meal goes into a lee-side storehouse, and a gully leads up towards the Elder Dragon’s ridge.', '🏚️'] },
+
+    { id: 46, title: 'Where the Ash Lay', place: 'db_dragon_s_maw', where: '🐉 Dragon’s Maw · The shoulder above the rockfall',
+      focus: 'A spur has fallen across the road, ash lies over claw marks, and a dragon with a dragging wing passes overhead.',
+      scene: [
+        `From the shoulder, Joel saw where the fall had started. A long spur of rock had cracked away and dropped across the road. Fresh ash lay over the fracture, with a trail of deep claw marks leading uphill.`,
+        function(c){ return `${c.S ? 'Senedra' : 'Aisyah'} tested the bank below. ${c.S ? 'She' : 'She'} found an old footpath beside the main road, pinched at the point where the fall met the cliff.`; },
+        `Then the wind stopped. Ash lifted off the ground as the Elder Dragon passed over them. Its right wing dragged low. A torn length of old chain struck the ridge after it went by.`,
+        `San and Joel watched it circle back toward the cavern. The slack chain swung close enough to the footpath to knock a shower of stone across it.`,
+        `“That path would get people through,” Joel said. “Once we know where it’ll land.”`
+      ],
+      objective: 'Scout the footpath around the rockfall and track the Elder Dragon to its cavern.',
+      choices: [
+        ['🪨 Study the fallen spur', 'A long crack, and fresh ash. (+3 Ruin Relics in the hold.)', { goods: { db_relics: 3 } }],
+        ['🥾 Test the old footpath', 'Pinched where the fall met the cliff. (+3 rope in the hold.)', { goods: { rope: 3 } }],
+        ['🐉 Watch the dragon circle', 'Its right wing drags low. (+3 Dragon Scale in the hold.)', { goods: { db_scale: 3 } }]
+      ],
+      result: 'The crew have an old footpath around the fall, and a dragon with a torn chain trailing from it.',
+      chronicle: ['The Elder Dragon passes overhead with a torn length of chain trailing from its wing, and the crew find a footpath round the fall.', '🐉'] },
+
+    { id: 47, title: 'The Chain on the Ridge', place: 'db_dragon_s_maw', where: '🐉 Dragon’s Maw · The ridge above the hitching ring',
+      focus: 'The chain is wedged under the fallen rock, and Joel can reach the trapped link only while the dragon is above its cavern.',
+      scene: [
+        function(c){ return `${c.S ? 'Senedra' : 'Aisyah'} climbed past the hitching ring and found the other end of the chain. It was wedged under the rock that had split off the spur. Each time the dragon circled, it dragged a little more stone down onto the road.`; },
+        `Joel watched one full pass from behind the shoulder. He could get to the trapped link while the dragon was above the cavern. Getting back out would be slower.`,
+        function(c){ return c.S ? `Aisyah and Senedra took a rope up the gully to mark the way back to cover. San went with Joel as far as the rockfall. She took one look at the gap above the link and moved to the side where she could see his hands.` : `Aisyah took a rope up the gully to mark the way back to cover. San went with Joel as far as the rockfall. She took one look at the gap above the link and moved to the side where she could see his hands.`; },
+        `“If I tell you to come away, leave it where it is.”`,
+        `Joel counted the wingbeats. “I know.”`
+      ],
+      objective: 'Reach the trapped link and prepare a covered withdrawal before the dragon circles back.',
+      choices: [
+        ['🪢 Mark the way back with a rope', 'To cover, up the gully. (+3 rope in the hold.)', { goods: { rope: 3 } }],
+        ['🔢 Count the wingbeats', 'Joel knows how long he has. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['⛓️ Look at the trapped link', 'Wedged under the split rock. (+3 Aethon Ore in the hold.)', { goods: { db_ore: 3 } }]
+      ],
+      result: 'The crew know where the link is trapped, and the way back to cover is roped.',
+      chronicle: ['Joel counts the dragon’s wingbeats and San watches his hands, with a rope marking the way back to cover.', '⛓️'] },
+
+    { id: 48, title: 'The Elder Dragon', place: 'db_dragon_s_maw', where: '🐉 Dragon’s Maw · The ledge above the trapped link',
+      focus: 'San splits the rock beside the link, and the Elder Dragon pitches forward and catches itself on both wings.',
+      fight: { raid: 'db_boss_dragon_s_maw', label: '⚔️ Hold the ledge', text: 'The chain draws tight as the Elder Dragon drops. Hold the ledge while the rock is split and the link slips free.' },
+      scene: [
+        `The chain drew tight as Joel reached it. He pulled his hand back before the link jumped. Above him the Elder Dragon dropped toward the ridge, and the beat of its wings took the ash off the stone in one sweep.`,
+        `Joel raised Shield Wall over the ledge. San struck the cracked rock beside the trapped link. It split where she had aimed. The chain slipped through, dragging the smaller stones with it. The dragon pitched forward and caught itself on both wings.`,
+        `They took cover until the air cleared. Farther up the ridge the dragon landed, lifted its injured wing once, then folded it close. The cut end of the old chain lay slack beside the road.`,
+        function(c){ return `Joel waited until ${c.S ? 'Senedra' : 'Aisyah'} called down from the shoulder. Her voice came clearly. They could hear the running water again.`; }
+      ],
+      objective: 'Resolve the Elder Dragon encounter and clear the footpath around the fall.',
+      result: 'The chain is out, the Elder Dragon has landed and folded its wing, and the footpath is clear.',
+      chronicle: ['Joel holds Shield Wall and San splits the rock beside the trapped link, and the Elder Dragon is freed of its chain.', '🐲'] },
+
+    { id: 49, title: 'The First Cart Through', place: 'db_dragon_s_maw', where: '🐉 Dragon’s Maw · The footpath around the fall',
+      focus: 'An empty handcart tests the footpath, and a dated route note goes to travellers from the inlet.',
+      scene: [
+        function(c){ return `Aisyah went back to the storehouse for the carrier. By the time she returned, ` + (c.S ? `Senedra had flagged the narrowest part of the footpath and Joel had levered the worst stones out of the wheel ruts at the far end.` : `Joel had flagged the narrowest part of the footpath and levered the worst stones out of the wheel ruts at the far end.`); },
+        `The carrier looked at the passage. “A small cart would make it if we carried the load past the pinch first.”`,
+        function(c){ return `They tried it with an empty handcart from the storehouse. At the tight bend the wheel caught once. ${c.S ? 'Senedra' : 'San'} shifted a marker the width of ${c.S ? 'her' : 'her'} hand, and the carrier made the turn.`; },
+        `He offered to take a message as far as the next staffed shelter. San wrote for anyone travelling down from the inlet. She put their route and the fork by the ridge on one side, and the date on the other. Aisyah made a copy for their own chart case.`
+      ],
+      objective: 'Test the reopened route with the carrier and leave a dated route note for travellers from the inlet.',
+      choices: [
+        ['🛒 Push the empty handcart through', 'The wheel catches once at the bend. (+3 boat fittings in the hold.)', { goods: { boat_fittings: 3 } }],
+        ['📝 Write the route note', 'The route and the fork on one side, the date on the other. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['📒 Copy it for the chart case', 'Aisyah keeps a copy. (+3 Old Ledgers in the hold.)', { goods: { db_ledgers: 3 } }]
+      ],
+      result: 'The footpath is open to carts, and a dated note will go to travellers from the inlet.',
+      chronicle: ['The first handcart passes the rockfall, and San leaves a dated route note for travellers coming up from the inlet.', '📝'] },
+
+    { id: 50, title: 'Below the Survey Door', place: 'db_dragon_s_maw', where: '🐉 Dragon’s Maw · The survey door',
+      focus: 'A stair of old distance marks ends at a sealed door with a star above a tower and a circle with a square at its centre.',
+      scene: [
+        `Beyond the first shelter, they found a cut stone stair with old distance marks. The newest marks stopped at a door set deep into the hillside.`,
+        function(c){ return `${c.R ? 'Renn' : 'San'} laid the Queen’s chart beside an etching on the jamb. The stair and the star above a tower were both there. A line ran from the tower down to a circular mark with a square at its centre. Someone had gone over that last mark often enough to wear the stone smooth around it.`; },
+        `Aisyah called from the far side of the landing. A second path continued along the slope. This one had fresh footprints and a board pointing to a wayside camp.`,
+        function(c){ return c.R
+          ? `San put a hand against the survey door. Cool air moved under it, carrying the sound of water. Renn set his instrument down beside her. Its needle trembled once and settled.`
+          : `San put a hand against the survey door. Cool air moved under it, carrying the sound of water. Joel stood beside her, listening. The sound carried on, steady.`; },
+        function(c){ return `“Copy the door,” she told ${c.R ? 'him' : 'Aisyah'}. “Then let’s see who’s at the camp.”`; }
+      ],
+      objective: 'Record the survey-door markings and unlock the nearby wayside camp.',
+      choices: [
+        ['🚪 Put a hand to the survey door', 'Cool air moves under it. (+3 Planar Essence in the hold.)', { goods: { db_essence: 3 } }],
+        ['⭐ Compare the star above the tower', 'It matches the Queen’s chart. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['⛺ Read the board to the camp', 'Fresh footprints lead that way. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'The survey door is recorded as a lead, and the way to the wayside camp is open.',
+      chronicle: ['Below a survey door marked with a star above a tower, a board points the crew to a wayside camp.', '🚪'],
+      charts: 'The Wayside Camp is on the map.' }
   ];
   window.DAYBREAK_CHAPTERS = CHAPTERS;
   const byId = function(id){ return CHAPTERS.find(function(c){ return c.id === id; }); };
