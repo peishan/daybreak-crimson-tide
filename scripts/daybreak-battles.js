@@ -105,6 +105,7 @@
     ['db_ember_peak', 'Ember Dragon', '🐲', 'The peak is warm, and then it is not a peak.'],
     ['db_dragon_s_maw', 'Elder Dragon', '🐉', 'The Maw is a mouth. The thing inside is older than the idea.'],
     ['db_abyssal_depths', 'Abyssal Leviathan', '🐋', 'The Depths are drawn down by something vast, and the water follows it.'],
+    ['db_gatehouse_stronghold', 'The Last Guard', '🛡️', 'He holds a gate whose stair has fallen, and has never been relieved.'],
     ['db_starlight_spire', 'Starlord', '✨', 'The Spire’s light all comes from one place, and it has noticed the crew.'],
     ['db_the_shattered_veil', 'The Veilshaper', '🎭', 'It rewrites the Veil as it walks, and asks the crew to hold still.'],
     ['db_the_nexus', 'The Nexus Planarch', '🌀', 'Every road in the Ascent meets here, and so does everything that uses them.'],

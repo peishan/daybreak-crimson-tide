@@ -19,9 +19,9 @@
   const XP = 3400;
 
   // place id -> the chapter whose reading opens it
-  const GATES = { db_silver_inlet: 2, db_whispering_woods: 3, db_cursed_catacombs: 4, db_frostspire_ruins: 10, db_abyssal_depths: 16, db_starlight_spire: 22, db_the_astral_maelstrom: 27, db_infernal_crucible: 32, db_the_shattered_veil: 38, db_dragon_s_maw: 43, db_wayside_camp: 50 };
+  const GATES = { db_silver_inlet: 2, db_whispering_woods: 3, db_cursed_catacombs: 4, db_frostspire_ruins: 10, db_abyssal_depths: 16, db_starlight_spire: 22, db_the_astral_maelstrom: 27, db_infernal_crucible: 32, db_the_shattered_veil: 38, db_dragon_s_maw: 43, db_wayside_camp: 50, db_gatehouse_stronghold: 55, db_ashfall_market: 61, db_rustbound_docks: 70 };
   // boss lair id -> the chapter that must be read before the area boss can be fought from the Daybreak tab
-  const BOSS_GATES = { db_whispering_woods: 4, db_cursed_catacombs: 9, db_abyssal_depths: 22, db_the_astral_maelstrom: 31, db_infernal_crucible: 37, db_the_shattered_veil: 43, db_dragon_s_maw: 48 };
+  const BOSS_GATES = { db_whispering_woods: 4, db_cursed_catacombs: 9, db_abyssal_depths: 22, db_the_astral_maelstrom: 31, db_infernal_crucible: 37, db_the_shattered_veil: 43, db_dragon_s_maw: 48, db_gatehouse_stronghold: 59, db_ashfall_market: 67 };
 
   const CHAPTERS = [
     { id: 1, title: 'The Shield in the Hold', place: 'fair_tide', where: '⚓ Fair Tide · Aboard the Lodestar, in the hold',
@@ -1014,7 +1014,370 @@
       ],
       result: 'The survey door is recorded as a lead, and the way to the wayside camp is open.',
       chronicle: ['Below a survey door marked with a star above a tower, a board points the crew to a wayside camp.', '🚪'],
-      charts: 'The Wayside Camp is on the map.' }
+      charts: 'The Wayside Camp is on the map.' },
+
+    { id: 51, title: 'The Lantern Below the Gate', place: 'db_wayside_camp', where: '⛺ The Wayside Camp · The lower slope',
+      focus: 'Renn copies the survey door, and the crew reach a camp on a wet slope with a lantern hung where the path bends.',
+      scene: [
+        function(c){ return c.R
+          ? `Renn finished copying the survey door and slid the paper into the chart case. By the time he caught up, Aisyah was on the other side of the landing, following the fresh prints down through the scrub.`
+          : `Joel finished copying the survey door and slid the paper into the chart case. By the time he caught up, Aisyah was on the other side of the landing, following the fresh prints down through the scrub.`; },
+        `Wayside Camp occupied the dry half of a slope. The wet half had taken two tents and was working on a third. A woman in a patched coat carried a lit lantern above the tents and hung it where the path bent.`,
+        `“Is anyone still coming?” San asked.`,
+        `“A family from the lower road. They said they’d walk after dark if they had to.” The woman looked past San at the people coming down the trail. “You’ve got room by the fire if you don’t mind sitting close.”`,
+        `Straight above them, a second lantern burned over a stone gate. Nothing moved behind it.`
+      ],
+      objective: 'Reach Wayside Camp before nightfall.',
+      choices: [
+        ['🏮 Watch her hang the lantern', 'Where the path bends. (+3 lamp oil in the hold.)', { goods: { lamp_oil: 3 } }],
+        ['⛺ Count the tents on the dry half', 'The wet half has taken two. (+3 felt blankets in the hold.)', { goods: { felt_blankets: 3 } }],
+        ['🔥 Take a place by the fire', 'Sitting close. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'The crew are at Wayside Camp, with a family still expected from the lower road and a second lantern burning over a gate above.',
+      chronicle: ['At Wayside Camp a woman hangs a lantern where the path bends, and another burns over a gate above.', '🏮'] },
+
+    { id: 52, title: 'The Dry Half', place: 'db_wayside_camp', where: '⛺ The Wayside Camp · The fire',
+      focus: 'San’s route note is pinned under the lantern with a line added below it, and the campkeeper sleeps under the awning.',
+      scene: [
+        function(c){ return `The carrier from the ridge had reached camp ahead of them. He was sitting with his ankle on a folded blanket, arguing that it was perfectly good enough to stand on. ${c.E ? 'Eliz' : 'Aisyah'} put a cup into his hands before he could prove it.`; },
+        `Aisyah noticed the paper tucked under the lantern bracket. It was San’s route note, soft along the folds. Someone had written below the fork she’d drawn: The little cart made it.`,
+        `“The next people will know, then,” Aisyah said.`,
+        `San counted the bedrolls nearest the fire. The campkeeper had left a whole dry platform bare for the family. She was sleeping under the awning herself.`,
+        `Across the slope Joel tried to light a second fire. Soel walked off with the driest piece of kindling.`
+      ],
+      objective: 'Spend the evening at Wayside Camp.',
+      choices: [
+        ['📝 Read the line under the fork', 'The little cart made it. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['🛏️ Count the bedrolls', 'A dry platform, left bare for the family. (+3 felt blankets in the hold.)', { goods: { felt_blankets: 3 } }],
+        ['🐾 Chase Soel and the kindling', 'He has the driest piece. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'The route note has done its work, and a dry platform waits by the fire for a family still on the road.',
+      chronicle: ['San’s route note hangs at Wayside Camp with a line added: the little cart made it.', '📝'] },
+
+    { id: 53, title: 'The Last Guard', place: 'db_wayside_camp', where: '🛡️ Above the Wayside Camp · The ruined gate',
+      focus: 'A guard stands at a gate whose west stair has fallen, and still admits people by it until the last bell.',
+      scene: [
+        function(c){ return `In the morning ${c.S ? 'Senedra' : 'Aisyah'} led them up to the gate. One shutter in the watchroom had fallen in. Along the wall, runoff poured through a stone mouth and out over the slope below. There was room inside for the whole camp.`; },
+        `The guard came out carrying a shield with a dent at its lower edge. His boots had worn two shallow hollows into the threshold.`,
+        `“We’re asking for shelter,” Joel said. “For the people below.”`,
+        `“Admission by the west stair until the last bell,” the guard said. He pointed past them. The stair ended twelve feet down, at an old break in the cliff.`,
+        `Joel looked at the missing stair and back at the man. “Who relieves you?”`,
+        `The guard lowered his pointing hand. “The watch changes at dawn.”`,
+        `Morning light lay across both their boots.`
+      ],
+      objective: 'Meet the Last Guard at the ruined gate.',
+      choices: [
+        ['🛡️ Look at the dent in his shield', 'At its lower edge. (+3 Ruin Relics in the hold.)', { goods: { db_relics: 3 } }],
+        ['🪜 Look at where the stair ends', 'Twelve feet down, at a break in the cliff. (+3 rope in the hold.)', { goods: { rope: 3 } }],
+        ['❓ Ask who relieves him', 'The watch changes at dawn. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'The Last Guard is holding a gate whose stair has fallen, and says his watch changes at dawn, which it already has.',
+      chronicle: ['At a ruined gate the Last Guard still admits people by a stair that has fallen, and says his watch changes at dawn.', '🛡️'] },
+
+    { id: 54, title: 'Three at the Fire', place: 'db_wayside_camp', where: '⛺ The Wayside Camp · The fire and the lantern',
+      focus: 'Soel hears the family before anyone, and the youngest holds one end of a rope.',
+      scene: [
+        `Soel heard them first. He was under Aisyah’s coat until he wasn’t, and then his tail was vanishing around the bend beneath the lantern.`,
+        function(c){ return `The family came in single file. The youngest held one end of a rope. His mother held the other, and his older brother walked between them with someone else’s arm around his shoulders. ${c.E ? 'Eliz' : 'The campkeeper'} went out to meet them.`; },
+        `“Was that your map?” the mother asked San later. “I thought the fork meant we’d gone wrong. Then I saw where you’d drawn the ridge.”`,
+        `There was enough room on the dry platform for the three of them. By then the water was lapping at the legs beneath it.`
+      ],
+      objective: 'Help the family reach the campfire.',
+      choices: [
+        ['🐾 Follow Soel’s tail', 'He heard them first. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🪢 Take the rope from the youngest', 'One end held, one end given. (+3 rope in the hold.)', { goods: { rope: 3 } }],
+        ['🗺️ Show the mother the ridge', 'Where the fork had been drawn. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }]
+      ],
+      result: 'The family are at the fire on the dry platform, with the water already lapping at its legs.',
+      chronicle: ['A family walks into Wayside Camp in single file on a rope, and the water is already lapping at the dry platform.', '🪢'] },
+
+    { id: 55, title: 'Before the Bell', place: 'db_wayside_camp', where: '⛺ The Wayside Camp · The foot of the climb',
+      focus: 'The camp rises and takes to the hill, and a mother stops to look at a small wooden chest.',
+      scene: [
+        `The campkeeper asked everyone who could walk to put their boots back on. Nobody argued. One of the tent poles had already lifted out of the ground.`,
+        `At the foot of the climb, water was running over the first stones. The mother tried to bring a small wooden chest as well as her youngest. When she put it down to help him across, she stood looking at it for a moment.`,
+        `Aisyah picked it up. “I’ll have it when you get there.”`,
+        `Above them the gate bell rang once. The Guard began to pull the gate across.`,
+        `“Up,” San said. “Everyone up.”`
+      ],
+      objective: 'Lead the camp uphill before the lower path floods.',
+      choices: [
+        ['🥾 Put your boots back on', 'Nobody argues. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['📦 Pick up the wooden chest', 'Aisyah will have it when they get there. (+3 baskets in the hold.)', { goods: { baskets: 3 } }],
+        ['🔔 Listen for the gate bell', 'Once, above them. (+3 lamp oil in the hold.)', { goods: { lamp_oil: 3 } }]
+      ],
+      result: 'The camp is climbing, with Aisyah carrying the chest, and the gate is closing above them.',
+      chronicle: ['The camp climbs from the rising water with Aisyah carrying a small wooden chest, and the gate bell rings above them.', '🔔'],
+      charts: 'The ruined gate above the camp, the Gatehouse, is on the map.' },
+
+    { id: 56, title: 'Room Behind the Wall', place: 'db_gatehouse_stronghold', where: '🛡️ The Gatehouse · The approach to the gate',
+      focus: 'Joel sees an empty courtyard through the closing gap, and the Guard says the lower entrance is shut after the bell.',
+      scene: [
+        `Joel reached the top first. He could see the empty courtyard through the gap. There was a pump, a covered passage beside the wall, and a row of hooks with nothing hanging from them.`,
+        `“The west stair is gone,” he called. “Open this one.”`,
+        `The Last Guard put his shoulder to the gate. “The lower entrance is closed after the bell.”`,
+        `The youngest boy was near enough to hear him. He put his foot back onto the step below, as if he’d been told he’d walked into the wrong room.`,
+        `San brought him up beside her. “You’re in the right place.”`,
+        function(c){ return c.S && c.E
+          ? `Senedra saw a recess outside the wall where she and Eliz could get the others clear of the gate. San waited for her signal before stepping onto the threshold.`
+          : `The campkeeper saw a recess outside the wall where the others could be got clear of the gate. San waited for her signal before stepping onto the threshold.`; }
+      ],
+      objective: 'Get the camp residents clear of the gate approach.',
+      choices: [
+        ['🚪 Look through the gap', 'A pump, a covered passage and empty hooks. (+3 Ruin Relics in the hold.)', { goods: { db_relics: 3 } }],
+        ['🧒 Bring the boy up beside you', 'You’re in the right place. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🪨 Mark the recess outside the wall', 'Clear of the gate. (+3 rope in the hold.)', { goods: { rope: 3 } }]
+      ],
+      result: 'The residents are in a recess clear of the gate, and San is about to step onto the threshold.',
+      chronicle: ['The Last Guard says the lower entrance is closed after the bell, and the residents wait in a recess outside the wall.', '🚪'] },
+
+    { id: 57, title: 'A Watch with No Relief', place: 'db_gatehouse_stronghold', where: '🛡️ The Gatehouse · The threshold',
+      focus: 'Joel sees how a watch with no relief could go on, and draws his sword.',
+      scene: [
+        `Joel looked through the narrowing gap.`,
+        `“Have you been here since the stair fell?”`,
+        `The Guard kept his eyes on the approach. “I was told to hold it until the next watch.”`,
+        `For a moment Joel could imagine how that might happen. One night nobody comes. The next night you’ve already done it once. After that, the people who count on you start to think you don’t get tired.`,
+        function(c){ return `He glanced back. ${c.E ? 'Eliz' : 'The campkeeper'} had reached the recess. The older boy was trying to stand up so he could see what his mother was seeing.`; },
+        `Joel drew his sword. “San. I’m ready.”`
+      ],
+      objective: 'Face the Last Guard at the threshold.',
+      choices: [
+        ['❓ Ask how long he has held it', 'Since the stair fell. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🛡️ Read the worn threshold', 'Two shallow hollows for his boots. (+3 Ruin Relics in the hold.)', { goods: { db_relics: 3 } }],
+        ['⚔️ Draw the sword', 'San, I’m ready. (+3 boat fittings in the hold.)', { goods: { boat_fittings: 3 } }]
+      ],
+      result: 'Joel understands how the watch went on, and is ready to face the Guard at the threshold.',
+      chronicle: ['Joel understands how a watch with no relief could go on for years, and draws his sword.', '⚔️'] },
+
+    { id: 58, title: 'Against the Gate', place: 'db_gatehouse_stronghold', where: '🛡️ The Gatehouse · The steps',
+      focus: 'The Guard strikes Joel back two steps while Aisyah slips through the closing gate and looks for its track.',
+      scene: [
+        `The Last Guard came out fast. The first strike caught Joel across the flat of his blade and drove him back two steps. San sent light across the paving. The Guard turned into it, shield up, and caught her next cast square on.`,
+        `Behind him the gate began to slide. Aisyah laid the wooden chest in the recess and slipped through before the opening could close. From inside she could see where the gate ran into a track cut into the ground.`,
+        function(c){ return `The Guard heard her boots and turned. Joel raised Shield Wall across the steps, closing off the drop behind them. ${c.S ? 'Senedra' : 'The campkeeper'} called from the recess. The residents were clear.`; },
+        `The Guard’s next strike shook grit out of the wall above Joel’s head.`
+      ],
+      objective: 'Hold the approach while Aisyah secures the gate from inside.',
+      choices: [
+        ['🛡️ Raise the Wall across the steps', 'Closing off the drop behind them. (+3 Ember Glass in the hold.)', { goods: { db_embers: 3 } }],
+        ['🚪 Slip through before it closes', 'Aisyah sees the track in the ground. (+3 boat fittings in the hold.)', { goods: { boat_fittings: 3 } }],
+        ['✨ Send light across the paving', 'He turns into it, shield up. (+3 Crystal Shards in the hold.)', { goods: { db_crystal: 3 } }]
+      ],
+      result: 'The residents are clear, the gate is sliding, and Aisyah is inside looking for the counterweight.',
+      chronicle: ['Joel raises Shield Wall across the steps while Aisyah slips through the closing gate to find its track.', '🛡️'] },
+
+    { id: 59, title: 'The Gate Stays Open', place: 'db_gatehouse_stronghold', where: '🛡️ The Gatehouse · The gate',
+      focus: 'Aisyah finds the counterweight, and the Guard, disarmed, asks Joel if he is the relief.',
+      fight: { raid: 'db_boss_gatehouse_stronghold', label: '⚔️ Face the Last Guard', text: 'The gate is starting back. Take the Last Guard down, gently, while Aisyah holds the counterweight.' },
+      scene: [
+        `The gate started back. Aisyah had found the counterweight and put the whole movement behind one hard pull. The guard looked over his shoulder at the sound. When he looked back, San was inside the reach of his shield.`,
+        `Her strike knocked him against the stonework. He came down on one knee. Joel caught his sword on the next swing, and it slid across the paving into the open courtyard.`,
+        `For a few breaths the man tried to push himself up. Then he sat with his back to the wall. His eyes went to the boy waiting in the recess.`,
+        `“Are you the relief?” he asked Joel.`,
+        `Joel set the sword within his sight and out of the doorway. “There are enough of us to take a watch.”`,
+        `The Guard closed his eyes. Aisyah waved the first people through.`
+      ],
+      objective: 'Defeat the Last Guard and bring the camp inside.',
+      result: 'The Last Guard sits against the wall, the gate stays open, and Aisyah is waving the first of the camp through.',
+      chronicle: ['The Last Guard is defeated, asks Joel if he is the relief, and Joel says there are enough of them to take a watch.', '🛡️'] },
+
+    { id: 60, title: 'From the Inside', place: 'db_gatehouse_stronghold', where: '🛡️ The Gatehouse Stronghold · The courtyard and the wall',
+      focus: 'Blankets dry in the courtyard, the route note is pinned at the entrance, and Joel takes his first watch with tea.',
+      scene: [
+        `By morning there were blankets drying in the courtyard and a cooking pot in the watchroom. The boy had set his mother’s chest on the highest shelf he could reach. When Aisyah passed, he made her come back and check it for him.`,
+        `The campkeeper pinned San’s route note beside the entrance. Under it she left space for travellers to write what they’d found along the way. A woman with a torn pack was the first to add something.`,
+        `Joel came up to the wall to take his watch. The carrier was already there, sitting with his ankle up and an extra cup beside him.`,
+        `“Breakfast?” Joel asked.`,
+        `“After your tea,” the carrier said. “I’ve just put it down.”`,
+        `Joel sat.`
+      ],
+      objective: 'Settle the rescued camp at the Gatehouse Stronghold.',
+      choices: [
+        ['📦 Check the chest on the shelf', 'The boy made Aisyah come back for it. (+3 baskets in the hold.)', { goods: { baskets: 3 } }],
+        ['📝 Add to the route note', 'Space for travellers to write what they’ve found. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['🍵 Take the cup on the wall', 'Joel sits. (+3 moonleaf tea in the hold.)', { goods: { moonleaf_tea: 3 } }]
+      ],
+      result: 'The camp is settled inside the Gatehouse, and Joel has his first watch on its wall. The Gatehouse is now a stronghold the crew can shelter at.',
+      chronicle: ['The rescued camp settles inside the Gatehouse, and Joel takes his first watch on the wall with an extra cup beside him.', '🏰'],
+      charts: 'The Gatehouse Stronghold is open as a shelter.' },
+
+    { id: 61, title: 'The Smoke from Ashfall', place: 'db_gatehouse_stronghold', where: '🛡️ The Gatehouse Stronghold · The valley road',
+      focus: 'Smoke rises along the valley floor, and the crew leave the last of the bread for those still inside.',
+      scene: [
+        `By the third morning, the people at the Gatehouse could see smoke rising along the valley floor. The campkeeper said that was Ashfall Market. On a clear day you could smell bread when the wind came up from it.`,
+        `“I can smell it,” Joel said.`,
+        `There was one heel of bread left beside the cooking pot. He cut it into thin slices and left them there before he went down to the road.`,
+        `They walked under trees pale with dust. Long before they saw the market, they heard a hammer striking a metal plate, and heard the hammer stop between each customer.`
+      ],
+      objective: 'Follow the valley road to Ashfall Market.',
+      choices: [
+        ['🍞 Slice the last heel of bread', 'Left beside the pot. (+3 preserves in the hold.)', { goods: { preserves: 3 } }],
+        ['👃 Follow the smell', 'Bread, when the wind comes up. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🔨 Listen to the hammer', 'It stops between each customer. (+3 Aethon Ore in the hold.)', { goods: { db_ore: 3 } }]
+      ],
+      result: 'The crew are on the valley road to Ashfall Market, walking towards the sound of a hammer on a plate.',
+      chronicle: ['Smoke rises from Ashfall Market, and the crew leave the last of the bread at the Gatehouse before taking the valley road.', '🍞'],
+      charts: 'Ashfall Market is on the map.' },
+
+    { id: 62, title: 'The Price of a Coat', place: 'db_ashfall_market', where: '🪙 Ashfall Market · The entrance',
+      focus: 'A trader offers a patched coat for a bag so small it would fit in one of its pockets.',
+      scene: [
+        `At the entrance to the market a trader held a winter coat over one arm. She had sewn a fresh patch over each elbow. She was offering it for a bag so small Aisyah could have put it inside one of the coat pockets.`,
+        `“Does that buy enough for everyone?” Aisyah asked.`,
+        `“It buys tonight.”`,
+        `The man at the scale set the bag down. “Coat first.”`,
+        `Aisyah paid with her own bread. She waited until the trader had put the coat back on to ask her name. Mara had kept a stall in Ashfall since she was old enough to stand behind one.`,
+        `“Whose scale is it?” Aisyah asked.`,
+        `Mara rubbed the sleeve where the patch was still stiff. “These days? His.”`
+      ],
+      objective: 'Enter Ashfall Market with Aisyah.',
+      choices: [
+        ['🧥 Look at the patched coat', 'A fresh patch over each elbow. (+3 woven cloth in the hold.)', { goods: { woven_cloth: 3 } }],
+        ['🍞 Pay with Aisyah’s bread', 'It buys tonight. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['⚖️ Ask whose scale it is', 'These days, his. (+3 Old Ledgers in the hold.)', { goods: { db_ledgers: 3 } }]
+      ],
+      result: 'The crew have met Mara, who has kept a stall here all her life, and learned the scale in Ashfall belongs to one man.',
+      chronicle: ['At Ashfall Market a trader named Mara offers a patched coat for a bag of meal, and says the scale belongs to him these days.', '🧥'] },
+
+    { id: 63, title: 'A Market with One Scale', place: 'db_ashfall_market', where: '🪙 Ashfall Market · The square',
+      focus: 'Scales hang from empty stalls, and everyone waits at one counter under the Scavenger King’s people.',
+      scene: [
+        `There were plenty of scales in Ashfall. Most hung by their chains from empty stalls. People who had once weighed grain on both sides of the street now waited at one counter.`,
+        `The Scavenger King’s people rolled a full grain cart into a locked arcade. A man asked whether he could buy from that cart. The woman at the counter pointed to the little bag already in front of him.`,
+        `Aisyah watched him lift it by the neck. She could see the bottom of the bag through the cloth.`,
+        `“What happens to the rest?” San asked.`,
+        `“It waits,” Mara said. “People offer more tomorrow.”`,
+        `Across the square someone put both hands on a shutter and tried to open his old stall. One of the guards shoved the shutter shut from the other side.`
+      ],
+      objective: 'Reach the market square and witness the levy.',
+      choices: [
+        ['⚖️ Count the scales on their chains', 'Most hang from empty stalls. (+3 Old Ledgers in the hold.)', { goods: { db_ledgers: 3 } }],
+        ['🌾 Watch the grain cart roll into the arcade', 'Locked, and full. (+3 island grain in the hold.)', { goods: { island_grain: 3 } }],
+        ['🚪 See the old stall’s shutter shoved shut', 'From the other side. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'The crew have seen the levy: one counter, one little bag, and the rest waiting in a locked arcade.',
+      chronicle: ['In Ashfall Market everyone waits at one counter while the Scavenger King’s people lock the grain in an arcade.', '⚖️'] },
+
+    { id: 64, title: 'After the Shutters Close', place: 'db_ashfall_market', where: '🪙 Ashfall Market · The loading yard',
+      focus: 'Mara shows them a yard behind the cloth stalls, and asks for help opening the market.',
+      scene: [
+        `Mara brought them to a loading yard behind the cloth stalls. There was a well, a sheltered bench and a painted door where the traders used to keep their spare weights. Years ago, she said, the yard had opened straight onto the square. People still knew how to get there through their own shops.`,
+        `Aisyah showed her the Gatehouse on the chart.`,
+        `“We can take anyone who wants to go uphill.”`,
+        `Mara studied the road. “Will you help us open here?”`,
+        `Aisyah let her finish. Mara put her finger back on the market. Her daughter was due down from the farms in two days. She wanted to be behind her stall when she came.`,
+        `“All right,” Aisyah said. “Tell me where you want people when the shutters go up.”`
+      ],
+      objective: 'Join the traders in the loading yard before the square opens.',
+      choices: [
+        ['🚰 Look at the yard’s well', 'And a sheltered bench. (+3 Frostglass in the hold.)', { goods: { db_frost: 3 } }],
+        ['🗺️ Show Mara the Gatehouse', 'We can take anyone who wants to go uphill. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['📍 Ask where she wants people', 'When the shutters go up. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'The traders have a plan for opening the market, and Aisyah has said she will help.',
+      chronicle: ['Mara shows the crew a loading yard behind the cloth stalls, and Aisyah agrees to help the traders open the market.', '🚪'] },
+
+    { id: 65, title: 'What You Were Carrying', place: 'db_ashfall_market', where: '🪙 Ashfall Market · Outside the yard',
+      focus: 'San and Aisyah share half a biscuit and what they have been carrying since the last answer from Fair Tide.',
+      scene: [
+        `San found Aisyah outside the yard, eating half a biscuit she’d been carrying since the ridge.`,
+        `“I keep thinking about the last answer from Fair Tide,” San said. “I was going to tell them we’d found somewhere to anchor. I thought I’d have time.”`,
+        `“I heard you hail them twice.”`,
+        `“I figured you thought I should try again.”`,
+        `Aisyah broke the biscuit and gave her the larger piece. “I was trying to think who’d tell the twins. Then I went down to count the drinking water because I could finish that.”`,
+        `San leaned her shoulder against hers. They stayed there until Mara opened the yard door. Aisyah put the rest of the biscuit in San’s hand and went in with her.`
+      ],
+      objective: 'Speak with Aisyah before dawn.',
+      choices: [
+        ['🍪 Take the larger piece', 'Half a biscuit, carried since the ridge. (+3 preserves in the hold.)', { goods: { preserves: 3 } }],
+        ['📒 Say what you were going to say', 'That they’d found somewhere to anchor. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🤝 Lean your shoulder against hers', 'Until the yard door opens. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'San and Aisyah have said what they were carrying, and gone into the yard together.',
+      chronicle: ['Outside the loading yard, San and Aisyah share half a biscuit and say what neither could say to Fair Tide.', '🍪'] },
+
+    { id: 66, title: 'The Stalls Open', place: 'db_ashfall_market', where: '🪙 Ashfall Market · The square at first light',
+      focus: 'The traders open their stalls, and the Scavenger King tips Mara’s scale off its table.',
+      scene: [
+        `At first light Mara carried an old set of brass weights into the square. The man whose shutter had been forced closed brought out his own scale. A third trader set down two baskets of onions and asked who was first.`,
+        `The Scavenger King came through the arcade in a coat lined with pieces of other people’s armour. He looked at Mara’s scale and tipped it off the table with a gloved hand.`,
+        `Mara picked it up. One of the bowls had folded at the rim. She set it flat anyway.`,
+        `San saw Aisyah move into the space between them. At either end of the square, the King’s people started closing the grilles.`
+      ],
+      objective: 'Stand with the traders as the market opens.',
+      choices: [
+        ['⚖️ Set out the brass weights', 'An old set, from the yard. (+3 Old Ledgers in the hold.)', { goods: { db_ledgers: 3 } }],
+        ['🧅 Set down the onions', 'And ask who is first. (+3 preserves in the hold.)', { goods: { preserves: 3 } }],
+        ['🛡️ Watch Aisyah step between them', 'At either end the grilles are closing. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'The market has opened, the Scavenger King has tipped Mara’s scale, and Aisyah is between them.',
+      chronicle: ['The traders open their stalls at first light, and the Scavenger King tips Mara’s scale off its table.', '⚖️'] },
+
+    { id: 67, title: 'The Scavenger King', place: 'db_ashfall_market', where: '🪙 Ashfall Market · The square',
+      focus: 'The King’s cudgel breaks the table, Aisyah cuts a strap on his borrowed armour, and San strikes the paving at his feet.',
+      fight: { raid: 'db_boss_ashfall_market', label: '⚔️ Face the Scavenger King', text: 'The Scavenger King swings his cudgel. Protect the traders and take him down.' },
+      scene: [
+        `The King swung his iron cudgel at the table. Aisyah shoved Mara out of its reach. The table broke, and the brass weights scattered across the stones.`,
+        function(c){ return `Joel caught the next swing with Shield Wall. Beyond it, ${c.S ? 'Senedra' : 'two of the traders'} opened the way into the yard while ${c.E ? 'Eliz' : 'another'} got a fallen trader back on his feet. The King saw the square emptying and went for the passage.`; },
+        `Aisyah slipped under his arm and cut the strap holding one side of his borrowed shoulder armour. It shifted when he lifted the cudgel, dragging his swing wide. San struck the paving at his feet. He came down hard, tried to rise, and found Joel and Aisyah already between him and the yard.`,
+        function(c){ return `Mara came out when ${c.S ? 'Senedra' : 'the traders'} called. She found three of her weights before she looked at the man on the ground.`; }
+      ],
+      objective: 'Defeat the Scavenger King and protect the traders.',
+      result: 'The Scavenger King is down, the square is clear, and Mara has found three of her weights.',
+      chronicle: ['Aisyah cuts a strap on the Scavenger King’s borrowed armour, San strikes the paving, and the King comes down.', '⚔️'] },
+
+    { id: 68, title: 'The First Full Measure', place: 'db_ashfall_market', where: '🪙 Ashfall Market Stronghold · The arcade',
+      focus: 'The grain is lifted from the arcade, Mara weighs the first full bag, and the injured trader gets a cot.',
+      scene: [
+        `Inside the arcade, the grain smelled warm. Some sacks had been there long enough for their bottom corners to darken. The traders made room on the floor and started lifting the good ones out.`,
+        `Aisyah waited while Mara weighed the first bag herself. The scale bowl sat unevenly after the fall. Mara steadied it, waited for the beam, then shook another handful into the bag.`,
+        `The woman who bought it offered a little more. Mara closed her fingers around the woman’s hand and pushed the extra coin back.`,
+        `By evening buyers had a place to sit, and the injured trader had a cot behind his stall. He kept propping himself up to tell people which shops would be open in the morning.`
+      ],
+      objective: 'Reopen Ashfall Market and unlock the Market Stronghold.',
+      choices: [
+        ['🌾 Lift the good sacks out', 'The bottom corners have darkened. (+3 island grain in the hold.)', { goods: { island_grain: 3 } }],
+        ['⚖️ Watch Mara weigh the first bag', 'Then shake another handful in. (+3 Old Ledgers in the hold.)', { goods: { db_ledgers: 3 } }],
+        ['🪙 See the extra coin pushed back', 'A full measure, and no more. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'Ashfall Market is open, with full measures and a place to sit. The Market Stronghold is open for resupply and trade.',
+      chronicle: ['The grain comes out of the arcade, Mara weighs the first full measure, and Ashfall Market opens again.', '🌾'],
+      charts: 'Ashfall Market Stronghold is open for resupply.' },
+
+    { id: 69, title: 'Anyone Heading Downriver', place: 'db_ashfall_market', where: '🪙 Ashfall Market · The loading yard door',
+      focus: 'Mara’s daughter arrives, and a board on the yard door asks: anyone heading downriver?',
+      scene: [
+        `Mara’s daughter arrived a day early with soil on her boots. She walked past the crew to the stall, set down her bundle and put both arms around her mother. Aisyah turned back toward the others and found San watching her. They took their breakfast out into the square.`,
+        `On the door to the loading yard someone had started a board for travellers. One note offered coin to anyone who could clear the animals out of the old lime shed. Another asked for company on the Gatehouse road. Aisyah left a small list of goods the Gatehouse could use, and Mara promised to send them when the next cart went up.`,
+        `At the bottom of the board was a rough waterline and three words: Anyone heading downriver?`
+      ],
+      objective: 'Visit the reopened market and meet the downriver traveller.',
+      choices: [
+        ['🤱 Watch the daughter reach the stall', 'Soil on her boots, a day early. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['📋 Read the traveller’s board', 'The old lime shed, and the Gatehouse road. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['📦 Leave a list for the Gatehouse', 'Mara promises to send it up. (+3 preserves in the hold.)', { goods: { preserves: 3 } }]
+      ],
+      result: 'The market is busy and a board on the yard door has started: someone is asking for anyone heading downriver.',
+      chronicle: ['Mara’s daughter arrives a day early, and a board on the yard door asks: anyone heading downriver?', '📋'] },
+
+    { id: 70, title: 'The Shift Bell Downriver', place: 'db_ashfall_market', where: '🪙 Ashfall Market · The market fire',
+      focus: 'A traveller from the docks says the new crews come in, and she has never seen an old crew walk out.',
+      scene: [
+        `The traveller had come upriver with a barge crew. She’d left the docks to get meal for her brother. His shift should have ended while she was gone. She’d heard the bell twice on the walk back and still found him on the same platform when she called across.`,
+        `“The new crews come in,” she said. “I haven’t seen an old crew walk out.”`,
+        `She showed Joel the river road. From the last rise he could see cranes moving above the roofs of Rustbound Docks. A bell carried across the water. Below it, the same line of workers bent to the next load.`,
+        `Aisyah gave the traveller a place by the market fire and took the meal sack when she offered it. Joel waited for the bell to finish. Then he and San started down toward the water.`
+      ],
+      objective: 'Reach the approach to Rustbound Docks.',
+      choices: [
+        ['🔔 Count the shift bells', 'The traveller heard it twice on the walk back. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🗺️ Take the river road', 'From the last rise, the cranes. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['🔥 Give the traveller a place by the fire', 'And take her meal sack. (+3 island grain in the hold.)', { goods: { island_grain: 3 } }]
+      ],
+      result: 'The crew are on the river road, in sight of the cranes of Rustbound Docks and a bell that never seems to end a shift.',
+      chronicle: ['A traveller says no old crew has ever walked out of Rustbound Docks, and Joel and San take the river road towards the cranes.', '🔔'],
+      charts: 'Rustbound Docks is on the map.' }
   ];
   window.DAYBREAK_CHAPTERS = CHAPTERS;
   const byId = function(id){ return CHAPTERS.find(function(c){ return c.id === id; }); };
