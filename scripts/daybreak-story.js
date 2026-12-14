@@ -19,9 +19,9 @@
   const XP = 3400;
 
   // place id -> the chapter whose reading opens it
-  const GATES = { db_silver_inlet: 2, db_whispering_woods: 3, db_cursed_catacombs: 4, db_frostspire_ruins: 10, db_abyssal_depths: 16 };
+  const GATES = { db_silver_inlet: 2, db_whispering_woods: 3, db_cursed_catacombs: 4, db_frostspire_ruins: 10, db_abyssal_depths: 16, db_starlight_spire: 22, db_the_astral_maelstrom: 27 };
   // boss lair id -> the chapter that must be read before the area boss can be fought from the Daybreak tab
-  const BOSS_GATES = { db_whispering_woods: 4, db_cursed_catacombs: 9 };
+  const BOSS_GATES = { db_whispering_woods: 4, db_cursed_catacombs: 9, db_abyssal_depths: 22 };
 
   const CHAPTERS = [
     { id: 1, title: 'The Shield in the Hold', place: 'fair_tide', where: '⚓ Fair Tide · Aboard the Lodestar, in the hold',
@@ -460,10 +460,218 @@
         ['🪢 Check the guide rope', 'Its lowest stretch has gone slack. (+3 rope in the hold.)', { goods: { rope: 3 } }]
       ],
       result: 'The Abyssal Leviathan’s pull floods and uncovers the causeway, and the crew have a safe way out and the time to learn its pattern.',
-      chronicle: ['The Abyssal Leviathan rises below the arch and its pull floods the causeway, and the crew fall back to watch.', '🌊'] }
+      chronicle: ['The Abyssal Leviathan rises below the arch and its pull floods the causeway, and the crew fall back to watch.', '🌊'] },
+
+    { id: 21, title: 'The Bell Below the Bell', place: 'db_abyssal_depths', where: '🌊 Abyssal Depths · The upper landing',
+      focus: 'A chain with a rusted bell runs through a notch in the Leviathan’s fin, and every turn it tries is pulled back.',
+      scene: [
+        function(c){ return `${c.S ? 'Senedra' : 'Aisyah'} came back from the upper stair with daylight on ${c.S ? 'her' : 'her'} shoulders. It opened onto a path above the river. From there ${c.S ? 'she' : 'she'} could see where the causeway ought to emerge, though the far arch was still under water.`; },
+        function(c){ return `“I can reach the other end from above,” she told San. “It takes a while. There’s a place where the path is down to one boot’s width.”`; },
+        function(c){ return `${c.R ? 'Renn' : 'Joel'} had used the time to count the intervals between bells. ${c.R ? 'He' : 'He'} read back four numbers. Each was shorter than the one before.`; },
+        function(c){ return `${c.E ? 'Eliz' : 'San'} leaned over the landing. On the next draw, water slipped away from a stone pier and revealed a chain running down into the cleft. A rusted bell hung from it. Beneath it, a great pale fin broke the surface. The chain slid through a deep notch in its edge. The Leviathan turned, the bell swung, and the current pulled hard enough to take ${c.R ? 'Renn’s' : 'the'} chart off the step. ${c.E ? 'Eliz' : 'San'} caught it against ${c.E ? 'her' : 'her'} boot.`; },
+        `“It’s been trying to turn out of the channel,” she said.`,
+        `Joel looked toward the bell. “Every time it tries, that chain pulls it back.”`,
+        function(c){ return `The next surge struck the underside of the landing. San waited for ${c.R ? 'Renn' : 'Joel'} to call the lull, then pointed out a narrow shelf behind the pier. From there they could reach the chain where it passed through the stone.`; },
+        function(c){ return `“${c.S ? 'Senedra' : 'Aisyah'}, take the upper path. Tell us when you can see the far end. I want a clear route before we go down.”`; }
+      ],
+      objective: 'Reach the overlook and locate the chain holding the Leviathan.',
+      choices: [
+        ['🔢 Count the bell intervals', 'Each shorter than the one before. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['⛓️ Study the chain through the notch', 'It pulls the Leviathan back each time it turns. (+3 Aethon Ore in the hold.)', { goods: { db_ore: 3 } }],
+        ['🗺️ Catch the chart', 'It was nearly gone with the current. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }]
+      ],
+      result: 'The crew know what is holding the Leviathan and where to reach the chain, once the upper path is scouted.',
+      chronicle: ['A rusted bell on a chain pulls the Abyssal Leviathan back each time it tries to turn out of the channel.', '⛓️'] },
+
+    { id: 22, title: 'The Width of the Causeway', place: 'db_abyssal_depths', where: '🌊 Abyssal Depths · The pier and the causeway',
+      focus: 'Joel holds the Wall against the surge while San strikes the old fastening, and the Leviathan is freed.',
+      fight: { raid: 'db_boss_abyssal_depths', label: '⚔️ Free the Leviathan', text: 'The Abyssal Leviathan fights the chain, and the crew. Hold the pier until the fastening gives.' },
+      scene: [
+        function(c){ return `${c.S ? 'Senedra' : 'Aisyah'} waved from above the far arch. San could see ${c.S ? 'her' : 'her'} in the daylight through the cleft. The high path ran all the way through.`; },
+        `When the bell rang, Joel took the lower steps two at a time. San reached the pier beside him. The first wash came across the shelf before they could put a hand on the chain. Joel spread Shield Wall across the opening. Water burst along its edge and ran back into the cleft.`,
+        function(c){ return c.E ? `From the dry landing Eliz called, “It’s turning!”` : `From the high path, ${c.S ? 'Senedra' : 'Aisyah'} called down, “It’s turning!”`; },
+        `The chain rose taut. San struck the old fastening where it was sunk into the stone. The first blow loosened the ring. A second took it out of the pier.`,
+        `The bell fell into the water and rang once on its way down. For a moment the Leviathan rose high enough that Joel could see its eye from the shelf. It rolled, pulled the chain clear of its fin, and moved through the deepest part of the cleft. One last wave came over the causeway. Then the stones began to show, and stayed above water.`,
+        function(c){ return `${c.S ? 'Senedra' : 'Aisyah'} came down from the far arch to meet them. ${c.S ? 'She' : 'She'} had crossed half the causeway before she realized she was walking at an ordinary pace.`; },
+        `Beyond the arch, the road curved uphill. Cut into the first milestone was the star above a tower from the Frost Queen’s chart.`
+      ],
+      objective: 'Resolve the Abyssal Leviathan encounter and cross the exposed causeway.',
+      result: 'The chain is out of the pier, the Leviathan has gone down into deep water, and the causeway stays above the waterline.',
+      chronicle: ['Joel holds Shield Wall against the surge while San breaks the old fastening, and the Abyssal Leviathan goes free.', '🐋'],
+      charts: 'The upland road to Starlight Spire is open.' },
+
+    { id: 23, title: 'The Star Above the Road', place: 'db_starlight_spire', where: '⭐ Starlight Spire · The upland road',
+      focus: 'The star above a tower appears again on a shepherd’s gate, and a woman points the way to a pale spire between two peaks.',
+      scene: [
+        function(c){ return `They found the same star again on a shepherd’s gate, where the road separated from the river. A woman carrying a sack of salt stopped to let them through. When ${c.R ? 'Renn' : 'Aisyah'} showed her the mark, she looked over ${c.R ? 'his' : 'her'} shoulder and pointed with her chin.`; },
+        `“There. Between those peaks.”`,
+        `San had taken the Spire for a narrow bank of cloud. Now she could make out its stonework, pale above the dark shoulder of the mountain.`,
+        `“Can you reach it from this road?” she asked.`,
+        `“You can reach the foot of it. People used to go higher when the lamps were kept.”`,
+        `The woman was headed for a hamlet above the treeline. Aisyah bought bread and lamp oil from her and carried the salt the rest of the climb. By the time they parted, the woman had shown them a path around a fallen section of the main road. It would get them to the Spire before dark if they kept moving.`,
+        `Joel unwrapped the shield at the gate. The star was new to him. He wrapped it up again before following San through.`
+      ],
+      objective: 'Follow the marked upland road to the base of Starlight Spire.',
+      choices: [
+        ['🧂 Carry the salt for the climb', 'Aisyah takes the sack the rest of the way. (+3 salt in the hold.)', { goods: { salt: 3 } }],
+        ['🍞 Buy bread and lamp oil', 'Supplies for the foot of the Spire. (+3 lamp oil in the hold.)', { goods: { lamp_oil: 3 } }],
+        ['⭐ Compare the star on the gate', 'The same mark as on the Queen’s chart. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'The crew are on the upland road with the Spire in sight, and a way round the fallen stretch.',
+      chronicle: ['A woman with a sack of salt points out Starlight Spire between two peaks, and shows a way round the fallen road.', '⭐'] },
+
+    { id: 24, title: 'The Unlit Stair', place: 'db_starlight_spire', where: '⭐ Starlight Spire · The first terrace',
+      focus: 'An empty lantern, a fork between an inner and an outer stair, and a thin line of light that Soel follows.',
+      scene: [
+        `The first stair was wide enough for two people and worn smooth down the middle. Halfway up, it opened onto a terrace with an empty wall lantern and a fork. One stair curled back inside. The other climbed the outside of the Spire.`,
+        function(c){ return c.R ? `Renn stepped onto the outside stair, looked down, and stepped back.` : `Aisyah stepped onto the outside stair, looked down, and stepped back.`; },
+        function(c){ return `“Several fine reasons to go inside,” ${c.R ? 'he' : 'she'} said.`; },
+        function(c){ return `${c.E ? 'Eliz' : 'San'} crouched at the foot of the wall. Narrow brass strips ran from the lantern bracket into the stone. Above them, a thin line of light appeared, traced three steps, and went out.`; },
+        `“Did you see that?” she asked.`,
+        `Soel had. He put one paw on the first step and waited for the line to come back. When it did, he followed it to a recess under the railing, where the draft from inside barely stirred the dust.`,
+        function(c){ return `${c.S ? 'Senedra' : 'Aisyah'} checked beyond it. The inside stair climbed past an old lamp room and opened onto a sheltered balcony. It was slow going, but they could climb it with their packs on.`; },
+        `San left one of the new lamps burning in the terrace bracket for anyone who might come down after them.`
+      ],
+      objective: 'Light the terrace lamp and climb the sheltered interior stair.',
+      choices: [
+        ['🏮 Light the terrace lamp', 'For anyone who comes up after. (+3 lamp oil in the hold.)', { goods: { lamp_oil: 3 } }],
+        ['🐾 Follow Soel’s paw', 'The line of light finds the recess. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🪜 Test the inside stair', 'Slow going, but sheltered. (+3 rope in the hold.)', { goods: { rope: 3 } }]
+      ],
+      result: 'The terrace lamp is burning, and the crew are on the sheltered inner stair.',
+      chronicle: ['San leaves a lamp burning on the Spire’s terrace, and Soel finds the way to the inside stair.', '🏮'] },
+
+    { id: 25, title: 'A Light for the Late', place: 'db_starlight_spire', where: '⭐ Starlight Spire · The sheltered balcony',
+      focus: 'A workbench of lamp chimneys and a reflector in the wall, and two walkers on the road below.',
+      scene: [
+        `On the balcony, Aisyah found a workbench with lamp chimneys laid out in order of size. One had cracked down the seam. Someone had wrapped it in cloth and left it with a pile of good ones.`,
+        `Joel was looking across the valley at another light, much lower down. It came and went behind a stand of trees.`,
+        `“Someone with a lantern?” he asked.`,
+        function(c){ return `${c.S ? 'Senedra' : 'Aisyah'} watched through two turns of the road. “Two people. They’ll take the outside steps if they miss the terrace.”`; },
+        function(c){ return `San took an intact chimney from the bench. The balcony had a reflector set high in the wall, angled toward the foot of the Spire. ${c.R ? 'Renn' : 'Joel'} wiped the dust from it. Aisyah fitted the chimney to their spare lamp, and Joel held it in place while she fastened the catch.`; },
+        `The reflected light reached the lower path. One of the walkers stopped and raised a lantern in reply. Both turned toward the sheltered stair.`,
+        `By the time San turned back to the workbench, she could see white light coming through an opening above it. The steps to the summit had lit up, from the balcony to the final arch.`
+      ],
+      objective: 'Restore the balcony light and follow the lit steps to the summit.',
+      choices: [
+        ['🔍 Pick out an intact chimney', 'One of the good ones. (+3 glass lamps in the hold.)', { goods: { glass_lamps: 3 } }],
+        ['🪞 Wipe the reflector', 'Angled toward the foot of the Spire. (+3 Crystal Shards in the hold.)', { goods: { db_crystal: 3 } }],
+        ['🔦 Signal the walkers below', 'One of them raises a lantern in reply. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'The balcony light is burning, the walkers are on their way up, and the steps to the summit are lit.',
+      chronicle: ['Aisyah fits a lamp chimney, the reflector throws light down the valley, and the steps to the summit light up.', '💡'] },
+
+    { id: 26, title: 'The Astral Lord', place: 'db_starlight_spire', where: '⭐ Starlight Spire · The summit',
+      focus: 'A man at the parapet, whose stars move when the clouds do, asks who lit the lower lamp.',
+      scene: [
+        `The man waiting at the summit was standing close to the parapet, where the wind blew the ends of his coat straight behind him. San would have taken him for another traveller if the stars above him had moved when the clouds did.`,
+        `“Who lit the lower lamp?” he asked.`,
+        `“Aisyah got it working,” San said. “We saw people on the road.”`,
+        `“Did they reach the stair?”`,
+        function(c){ return `${c.S ? 'Senedra' : 'Aisyah'} went to the parapet. Past the mouth of the stair, just inside the terrace, two lights had come to rest. She waved down. One of the lights went up and down twice.`; },
+        `The man moved aside. The summit opened onto a broad viewing floor that had been hidden behind him. When he introduced himself as the Astral Lord, Joel looked down at the terrace again, then back at the man.`,
+        `“Do you watch the lower road every night?”`,
+        `“Whenever I can see it.” The Astral Lord pointed east. “Come. There’s a stretch I haven’t been able to see clearly for some time. Perhaps you’ll recognize where it begins.”`
+      ],
+      objective: 'Meet the Astral Lord and reach the summit overlook.',
+      choices: [
+        ['🌠 Watch the stars move with the clouds', 'They do not belong to the sky. (+3 Planar Essence in the hold.)', { goods: { db_essence: 3 } }],
+        ['🤝 Answer for Aisyah’s lamp', 'He was watching the lower road. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['👀 Look back at the terrace', 'Two lights, and then a wave. (+3 lamp oil in the hold.)', { goods: { lamp_oil: 3 } }]
+      ],
+      result: 'The Astral Lord is a watcher, not a threat, and he is showing the crew a stretch of road he cannot see.',
+      chronicle: ['At the top of the Spire, the Astral Lord asks who lit the lower lamp, and invites the crew to look east.', '🌠'] },
+
+    { id: 27, title: 'What the Summit Shows', place: 'db_starlight_spire', where: '⭐ Starlight Spire · The summit overlook',
+      focus: 'From the top, the whole road can be charted, and two routes lead to the Astral Maelstrom.',
+      scene: [
+        function(c){
+          const tracer = c.S ? 'Senedra' : 'Aisyah';
+          if (c.R) return `${tracer} traced the river all the way back to the cleft from the summit. Renn set the Frost Queen’s chart against the stone rail and turned it to match the bends. For the first time since they’d landed, he could draw the road they’d walked without leaving a gap.`;
+          if (c.S) return `Senedra traced the river all the way back to the cleft. Aisyah set the Frost Queen’s chart against the stone rail and turned it to match the bends. For the first time since they’d landed, she could draw the road they’d walked without leaving a gap.`;
+          return `Aisyah traced the river all the way back to the cleft from the summit, then set the Frost Queen’s chart against the stone rail and turned it to match the bends. For the first time since they’d landed, she could draw the road they’d walked without leaving a gap.`;
+        },
+        `Beyond the eastern ridge, a pale band lay across a saddle between two peaks. Below it were the remains of a road. San could see one section on the near slope and another much higher on the far side, apparently ending in empty air.`,
+        `“Astral Maelstrom,” said the Astral Lord. “If you’re going that way, take the lower road as far as the ridge shelter. From there you can see both sides before you cross.”`,
+        `Joel pointed farther out. “Is there a way around it?”`,
+        `“There’s a southern road. From here you can see why it takes longer.”`,
+        `They could. The road doubled back around the mountain and dropped into a valley they hadn’t known was there. Aisyah drew that route on the chart too. If the saddle proved impassable, she wanted them to have another direction to take.`
+      ],
+      objective: 'Chart the two routes from the summit. Unlock the approach to the Astral Maelstrom.',
+      choices: [
+        ['🗺️ Trace the river back to the cleft', 'The road walked, without a gap. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['🌉 Look at the broken saddle road', 'One section near, another ending in empty air. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🧭 Draw the southern road', 'A fallback, if the saddle fails. (+3 Planar Essence in the hold.)', { goods: { db_essence: 3 } }]
+      ],
+      result: 'The crew have both routes on the chart: the lower road to the ridge shelter, and the southern road as a fallback.',
+      chronicle: ['From the summit of the Spire, the crew chart the road to the Astral Maelstrom and a southern fallback.', '🗺️'],
+      charts: 'The approach to the Astral Maelstrom is charted.' },
+
+    { id: 28, title: 'The Ridge Shelter', place: 'db_the_astral_maelstrom', where: '🌌 Astral Maelstrom · The ridge shelter',
+      focus: 'A shelter window faces a saddle where two lines of posts lean at the same angle, and something hums through the sill.',
+      scene: [
+        `On the way down, they met the two walkers from the night before. One had a basket with a cracked handle. The other had borrowed a strip from her own sleeve to tie it together. Between them they were carrying fresh lamp wicks up to the workbench.`,
+        `“The lower light works,” Aisyah told them.`,
+        `“We know.” The woman with the basket lifted it a little. “We thought we’d bring enough for next time.”`,
+        function(c){ return `The crew took the ridge path as far as the shelter. Inside, ${c.S ? 'Senedra' : 'Aisyah'} found a narrow window facing the saddle. Through it ${c.S ? 'she' : 'she'} saw a line of stone posts marking the road as it climbed toward the pale band.`; },
+        function(c){ return `Then ${c.S ? 'she' : 'she'} heard the hum. It was low enough to mistake for wind until ${c.S ? 'she' : 'she'} shut the window and could still feel it through the sill.`; },
+        `Soel had gone rigid on the bench. He was looking past the window, at a second line of posts on the opposite side of the saddle. San followed his gaze. One of the far posts leaned at exactly the same angle as the nearest one.`
+      ],
+      objective: 'Reach the ridge shelter and locate the marked route into the Maelstrom.',
+      choices: [
+        ['🧺 Take the walkers’ spare wicks', 'Enough for next time. (+3 lamp oil in the hold.)', { goods: { lamp_oil: 3 } }],
+        ['🪟 Look through the shelter window', 'Two lines of posts, one on each side. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🐾 Follow Soel’s stare', 'The far post leans the same way. (+3 Storm Cores in the hold.)', { goods: { db_storm: 3 } }]
+      ],
+      result: 'The crew are at the ridge shelter, with a hum in the sill and a road that seems to be on both sides of the saddle.',
+      chronicle: ['At the ridge shelter, a low hum comes through the sill and two lines of posts lean at the same angle.', '🌫️'] },
+
+    { id: 29, title: 'The Road Twice Seen', place: 'db_the_astral_maelstrom', where: '🌌 Astral Maelstrom · The leaning post',
+      focus: 'A pebble that taps twice, a needle that points both ways, and grass that bends toward a road that is not there.',
+      scene: [
+        function(c){ return `${c.S ? 'Senedra' : 'Aisyah'} took them out as far as the leaning post. There was a deep chip near the foot. Through the haze ${c.S ? 'she' : 'she'} could see the same chip on the post across the saddle.`; },
+        `Joel tossed a pebble onto the road between them. It struck the paving once. A second tap came from uphill, where they hadn’t seen it land.`,
+        function(c){ return c.R
+          ? `Renn set his instrument on the leaning post. The needle swung east. A moment later it swung directly west and stopped there too.`
+          : `Aisyah set the ship’s compass on the leaning post. The needle swung east. A moment later it swung directly west and stopped there too.`; },
+        `“Could you plot that?” San asked.`,
+        function(c){ return c.R ? `“I could draw both readings. I wouldn’t know which one to hand you.”` : `“I could draw both readings. I wouldn’t know which one to hand you.”`; },
+        function(c){ return `${c.E ? 'Eliz' : 'San'} watched the grass at the edge of the road. Every time the hum fell, the blades bent toward the higher posts. When it rose, the far grass turned first and the near grass followed. ${c.E ? 'She' : 'She'} waited through another cycle to be sure.`; },
+        function(c){ return `${c.S ? 'Senedra' : 'Aisyah'} tied a strip of plain cloth to the near post and took them along the verge, where they could keep the grass in sight. Behind them the two taps came again. Joel looked down at his hand. He still held the only other pebble he’d picked up.`; }
+      ],
+      objective: 'Follow Senedra along the marked verge and find the next sound stretch of road.',
+      choices: [
+        ['🪨 Toss the pebble', 'Once here, and once uphill. (+3 Ruin Relics in the hold.)', { goods: { db_relics: 3 } }],
+        ['🧭 Check the needle', 'East, and then west. (+3 Storm Cores in the hold.)', { goods: { db_storm: 3 } }],
+        ['🌾 Watch the grass bend', 'The far grass turns first. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'The crew are on the verge, with a cloth marker on the near post, and one pebble that still has not landed twice.',
+      chronicle: ['A pebble taps twice, the needle points both ways, and the crew follow the grass along the verge.', '🌾'] },
+
+    { id: 30, title: 'What the Devourer Took', place: 'db_the_astral_maelstrom', where: '🌌 Astral Maelstrom · The broken road',
+      focus: 'The far road looks close, a paving stone gives way, and something tall takes the edges off the slope.',
+      scene: [
+        function(c){ return `At the next bend, the far stretch of road looked close enough to step onto. ${c.S ? 'Senedra' : 'Aisyah'} put ${c.S ? 'her' : 'her'} boot on a paving stone and it gave under ${c.S ? 'her' : 'her'}. Joel caught ${c.S ? 'her' : 'her'} elbow. The stone dropped through a gap that had looked solid a moment before.`; },
+        `On the far slope, their cloth marker fluttered from a post they hadn’t reached. Something passed in front of it, tall enough to hide nearly the whole slope. Where it moved, edges disappeared first. The marker went white, then vanished. A section of road disappeared with it.`,
+        `“The Devourer,” Aisyah said. The name had been carved beneath the window at the shelter. She’d read it aloud once and then gone back to checking the packs.`,
+        `San heard the next low hum begin under her boots. She looked down and saw dust lifting from the join between two paving stones.`,
+        `“Back to the post. One at a time.”`,
+        function(c){ return `Joel turned to help ${c.S ? 'Senedra' : 'Aisyah'} over the gap. The hum came a second time, much closer. Up on the verge behind them, Soel hissed at a stretch of road that still looked empty.`; }
+      ],
+      objective: 'Regroup at the marked post before the Astral Devourer reaches the near road.',
+      choices: [
+        ['🤝 Catch the elbow', 'Joel gets there first. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🌫️ Watch the edges vanish', 'The marker goes white, then goes. (+3 Voidglass in the hold.)', { goods: { db_void: 3 } }],
+        ['🐾 Heed Soel’s hiss', 'At a road that still looks empty. (+3 Planar Essence in the hold.)', { goods: { db_essence: 3 } }]
+      ],
+      result: 'The crew are falling back to the marked post, with the Astral Devourer’s hum closing on the near road.',
+      chronicle: ['The Astral Devourer takes the edges off the far slope, and the crew fall back to the marked post.', '🌌'] }
   ];
   window.DAYBREAK_CHAPTERS = CHAPTERS;
   const byId = function(id){ return CHAPTERS.find(function(c){ return c.id === id; }); };
+  // The comic page for a chapter (art is supplied later by the author; a missing page just says it is not ready yet).
+  const comicPath = function(id){ return 'assets/comics/daybreak/ch' + String(id).padStart(3, '0') + '.webp'; };
+  window.daybreakComicPath = comicPath;
 
   // ---- state ----
   function S(){
@@ -548,7 +756,7 @@
   }
   function showScene(ch){
     const done = read(ch.id), st = S();
-    showModal(ch.title, '<div style="font-size:.78rem;opacity:.75;margin-bottom:8px;">' + esc(ch.where) + '</div>' + sceneHtml(ch, ctx && ctx.extras), [{ text: done ? 'Close' : 'Continue', action: function(){
+    showModal(ch.title, '<div style="font-size:.78rem;opacity:.75;margin-bottom:8px;">' + esc(ch.where) + '</div>' + sceneHtml(ch, ctx && ctx.extras), [{ text: '🖼️ View comic', action: function(){ if (typeof openComicImage === 'function') openComicImage(comicPath(ch.id)); } }, { text: done ? 'Close' : 'Continue', action: function(){
       closeModal();
       if (!done) { st.seen[ch.id] = true; if (typeof saveGameQuiet === 'function') saveGameQuiet(); setTimeout(function(){ openObjective(ch.id); }, 250); }
     } }]);
@@ -647,7 +855,7 @@
     function row(ch){
       const done = read(ch.id), problem = why(ch), n = String(ch.id).padStart(3, '0');
       let act;
-      if (done) act = '<button class="btn btn-small" onclick="ctDaybreakChapter(' + ch.id + ')">↺ Replay</button>';
+      if (done) act = '<button class="btn btn-small" onclick="ctDaybreakChapter(' + ch.id + ')">↺ Replay</button> <button class="btn btn-small" onclick="openComicImage(\'' + comicPath(ch.id) + '\')">🖼️ View comic</button>';
       else if (!problem) act = '<button class="btn btn-small btn-success" onclick="ctDaybreakChapter(' + ch.id + ')">📖 Read Chapter</button>';
       else if (ch.id > 1 && !read(ch.id - 1)) act = '<span style="font-size:.72rem;opacity:.7;">🔒 Read the chapter before it first.</span>';
       else if (game.location !== ch.place && isDb(ch.place) && placeOpen(ch.place)) act = '<button class="btn btn-small btn-magic" onclick="sailTo(\'' + ch.place + '\')">⛵ Sail to ' + esc(placeName(ch.place)) + '</button>';

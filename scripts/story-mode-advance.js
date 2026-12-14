@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V787 · When Daybreak meets Crimson Tide';
+window.__CT_BUILD__='V788 · Daybreak chapters 021-030 and comics';

@@ -1237,7 +1237,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('Aethon lock: Veyren’s places and the campaigns are out of reach in Aethon, the departure chapter opens at the Unbroken Vale with 20 places explored, restores the campaigns and opens the voyage home, and the lock is just where the ship is', !aet.ERROR && aet.homeOpen && aet.storyLocked && aet.placeLocked && aet.archiveLocked && aet.noLeave && aet.panelLocked && aet.navNote && aet.need20 && aet.needVale && aet.readBtn && aet.chapter && aet.departed && aet.storyBack && aet.placeStillLocked && aet.onlyHome && aet.homeVoyage && aet.survives && aet.freed && aet.placeOpen, JSON.stringify(aet));
 
-  // 3a58. When Daybreak meets Crimson Tide, chapters 001 to 020: 001-002 are read at Fair Tide and 002 is the crossing (the party is chosen first, the lock begins), each chapter charts the next place, 009 is the Bone Tyrant fight, scenes read without gaps for any cast
+  // 3a58. When Daybreak meets Crimson Tide, chapters 001 to 030: 001-002 are read at Fair Tide and 002 is the crossing (the party is chosen first, the lock begins), each chapter charts the next place, 009 is the Bone Tyrant fight, scenes read without gaps for any cast
   const dbs = await page.evaluate(async () => {
     const o = {};
     const keep = { xp: game.xpTotal, ship: game.horizonShipAcquired, tier: game.shipTier, loc: game.location, vis: game.daybreakVisited, dep: game.daybreakDeparture, trip: game.daybreakTrip, fielded: (game.fieldedIds || []).slice(), story: game.daybreakStory, found: Object.assign({}, game.foundCompanions), cargo: JSON.stringify(game.cargo), used: game.cargoUsed, cleared: JSON.stringify(game.raidsCleared || {}), avatar: game.avatar };
@@ -1265,7 +1265,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       game.location = 'fair_tide'; closeModal();
       const S = () => game.daybreakStory; const xp0 = game.xpTotal;
       o.fresh = S() === undefined && !daybreakPlaceOpen('db_silver_inlet') && daybreakChapterWhy(DAYBREAK_CHAPTERS[1]) !== '' && daybreakChapterWhy(DAYBREAK_CHAPTERS[0]) === '';
-      o.two = DAYBREAK_CHAPTERS.length >= 20 && DAYBREAK_CHAPTERS.every((c, i) => c.id === i + 1);
+      o.two = DAYBREAK_CHAPTERS.length >= 30 && DAYBREAK_CHAPTERS.every((c, i) => c.id === i + 1);
       o.c1 = await readCh(1); o.c1text = /Shield Wall/.test(texts[1]) && /Lodestar’s hold/.test(texts[1]) && !/Crimson Tide’s hold/.test(texts[1]);
       o.c2 = await readCh(2) && daybreakStoryState().crossed === true;
       o.crossed = game.location === 'db_silver_inlet' && !!game.daybreakTrip && daybreakCampaignLocked() === true && daybreakPlaceOpen('db_silver_inlet') && !daybreakPlaceOpen('db_whispering_woods');
@@ -1297,6 +1297,22 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       game.location = 'db_abyssal_depths';
       ok = true; for (let i = 17; i <= 20; i++) ok = (await readCh(i)) && ok;
       o.c17to20 = ok && daybreakStoryState().read[20] === true;
+      o.c21 = await readCh(21);
+      o.f22 = (await readCh(22)) === true && !!btn(/Free the Leviathan/);
+      btn(/Free the Leviathan/).click(); await wait(300);
+      o.fight22 = !!(game.raid && game.raid.active) && game.combatEnemy && game.combatEnemy.name === 'Abyssal Leviathan';
+      game.combatEnemyHp = 0; handleVictory(); await wait(300); game.inCombat = false; game.combatResolved = true;
+      exitRaidBattleToArchive(); await wait(900);
+      btn(/^Continue$/).click(); await wait(250);
+      o.c22 = daybreakStoryState().read[22] === true && daybreakPlaceOpen('db_starlight_spire') && isPortUnlocked('db_starlight_spire') && daybreakBossOpen('db_abyssal_depths') && !daybreakPlaceOpen('db_the_astral_maelstrom');
+      game.location = 'db_starlight_spire';
+      ok = true; for (let i = 23; i <= 27; i++) ok = (await readCh(i)) && ok;
+      o.c23to27 = ok && daybreakPlaceOpen('db_the_astral_maelstrom') && isPortUnlocked('db_the_astral_maelstrom');
+      game.location = 'db_the_astral_maelstrom';
+      ok = true; for (let i = 28; i <= 30; i++) ok = (await readCh(i)) && ok;
+      o.c28to30 = ok && daybreakStoryState().read[30] === true;
+      const heads = await Promise.all([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(i => fetch(daybreakComicPath(i), { method: 'HEAD' }).then(r => r.ok)));
+      o.comics = heads.every(Boolean) && /^assets\/comics\/daybreak\/ch011\.webp$/.test(daybreakComicPath(11));
       o.xp = game.xpTotal > xp0;
       goScreen('daybreak'); await wait(150);
       o.journal = /20 of 20 read/.test(document.getElementById('daybreakContent').innerText) || /read/.test(document.getElementById('daybreakContent').innerText);
@@ -1309,7 +1325,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     try { exitRaid(); closeModal(); goScreen('port'); } catch (e) {}
     return o;
   });
-  check('Daybreak chapters 001 to 020: read at Fair Tide, 002 is the crossing with a chosen party and begins the lock, each chapter charts the next place, 009 is the Bone Tyrant fight, and every scene reads cleanly for any cast', !dbs.ERROR && dbs.fresh && dbs.two && dbs.c1 && dbs.c1text && dbs.c2 && dbs.crossed && dbs.party && dbs.c2text && dbs.lockedStory && dbs.c3 && dbs.c3cast && dbs.woods && dbs.c4 && dbs.catacombs && dbs.c5to8 && dbs.c8cast && dbs.fightBtn && dbs.fight && dbs.back && dbs.c9 && dbs.c10 && dbs.frost && dbs.c11to16 && dbs.c17to20 && dbs.xp && dbs.journal && dbs.scenes && dbs.meta, JSON.stringify(dbs));
+  check('Daybreak chapters 001 to 030: read at Fair Tide, 002 is the crossing with a chosen party and begins the lock, each chapter charts the next place, 009 is the Bone Tyrant fight, and every scene reads cleanly for any cast', !dbs.ERROR && dbs.fresh && dbs.two && dbs.c1 && dbs.c1text && dbs.c2 && dbs.crossed && dbs.party && dbs.c2text && dbs.lockedStory && dbs.c3 && dbs.c3cast && dbs.woods && dbs.c4 && dbs.catacombs && dbs.c5to8 && dbs.c8cast && dbs.fightBtn && dbs.fight && dbs.back && dbs.c9 && dbs.c10 && dbs.frost && dbs.c11to16 && dbs.c17to20 && dbs.c21 && dbs.f22 && dbs.fight22 && dbs.c22 && dbs.c23to27 && dbs.c28to30 && dbs.comics && dbs.xp && dbs.journal && dbs.scenes && dbs.meta, JSON.stringify(dbs));
 
   // 3a55. Arc LVI: sixteen-plus chapters (776 to 791); the riverside mill and market open at 784, the sail chain holds, no fights
   const a56 = await page.evaluate(() => {
