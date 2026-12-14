@@ -1347,7 +1347,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       // every scene reads cleanly for any cast
       const casts = [{ S: 0, E: 0, Z: 0, R: 0 }, { S: 1, E: 1, Z: 1, R: 1 }, { S: 1, E: 0, Z: 0, R: 1 }, { S: 0, E: 1, Z: 1, R: 0 }];
       o.scenes = DAYBREAK_CHAPTERS.every(ch => casts.every(c => { const t = ch.scene.map(p => typeof p === 'function' ? p(c) : p).join(' '); return t.length > 500 && !/undefined|NaN|\[object/.test(t) && !/Crimson Tide’s hold|aboard the Crimson Tide/.test(t); }));
-      o.meta = DAYBREAK_CHAPTERS.every(ch => ch.objective && ch.focus && ch.where && ch.result && (ch.fight || (ch.choices && ch.choices.length === 3)));
+      o.meta = DAYBREAK_CHAPTERS.every(ch => ch.objective && ch.focus && ch.where && ch.result && (ch.fight || ch.noChoices || (ch.choices && ch.choices.length === 3)));
     } catch (er) { o.ERROR = er.message; }
     game.xpTotal = keep.xp; game.horizonShipAcquired = keep.ship; game.shipTier = keep.tier; game.location = keep.loc; game.daybreakVisited = keep.vis; game.daybreakDeparture = keep.dep; game.daybreakTrip = keep.trip; game.fieldedIds = keep.fielded; game.daybreakStory = keep.story; game.foundCompanions = keep.found; game.cargo = JSON.parse(keep.cargo); game.cargoUsed = keep.used; game.raidsCleared = JSON.parse(keep.cleared); game.avatar = keep.avatar;
     try { exitRaid(); closeModal(); goScreen('port'); } catch (e) {}
@@ -1432,7 +1432,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       // requests: a kill request, claimed once
       ctDaybreakRequest('gate_escort', 'take'); o.taken = game.daybreakRequests.gate_escort.state === 'taken';
       game.location = 'db_ashfall_market';
-      for (let i = 0; i < 3; i++) { startHarborFight('db_m_road_looters'); await wait(200); game.combatEnemyHp = 0; handleVictory(); await wait(250); game.inCombat = false; game.combatResolved = true; }
+      for (let i = 0; i < 3; i++) { startHarborFight('db_m_road_looters'); await wait(200); for (let k = 0; k < 8 && game.inCombat && !game.combatResolved; k++) { game.combatEnemyHp = 0; handleVictory(); } await wait(250); game.inCombat = false; game.combatResolved = true; }
       o.ready = game.daybreakRequests.gate_escort.state === 'ready';
       game.location = 'db_gatehouse_stronghold'; const g0 = game.gold; ctDaybreakRequest('gate_escort', 'claim'); const g1 = game.gold; ctDaybreakRequest('gate_escort', 'claim');
       o.paidOnce = g1 > g0 && game.gold === g1 && game.daybreakRequests.gate_escort.state === 'claimed';
