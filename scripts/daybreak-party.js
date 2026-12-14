@@ -5,8 +5,11 @@
   //   * The party size is the SHIP's: getShipFieldCap(), the same number that limits who is fielded on the Crew screen.
   //   * San, Joel, Aisyah and Soel are always aboard (they cannot be sent to Fair Tide), and so is the Helmsman if you sail as one. San, Joel, Soel and
   //     the Helmsman do not use a slot (as on the Crew screen); Aisyah does.
-  //   * Jade's group (Jade, Devon, Sky, Levi, Sally) is not part of this crossing: this is San and Joel's what-if. The twins and Sairen can come once unlocked, and
-  //     take no slot; nor do Renn, Erynn and Mimi, the Arcane Trio.
+  //   * Once Arc XLII is complete, the twins (Vaeren and Joelle) and Sairen are with the crew as well: they are always aboard if they have joined, and take no
+  //     slot (as on the Crew screen).
+  //   * Renn, Erynn and Mimi (the Arcane Trio) take no slot. They go with the main-campaign crew, so they are offered, ticked by default, only if the player has
+  //     not started Crimson Horizon (once it has begun they stay with the research team at Fair Tide).
+  //   * Jade and Devon are not needed, but can be taken along (they use a slot, and are not ticked by default). Sky, Levi and Sally are not part of this crossing.
   //   * Everyone else who has joined the crew can be picked, up to the ship's limit.
   //
   // How it works: a trip is {party, backup}. Setting sail for a Daybreak port from anywhere else starts it: the ordinary fielded crew (game.fieldedIds) is
@@ -15,22 +18,25 @@
   // State: game.daybreakTrip = {party:[ids], backup:[ids]}, game.daybreakSailing, game.daybreakPartyPref = [ids].
   // -------------------------------------------------------------------
   const ALWAYS = ['san', 'joel', 'aisyah', 'soel'];
-  const NOT_THIS_CROSSING = ['jade', 'devon', 'sky', 'levi', 'sally'];
-  // The twins and Sairen (free fielders on the Crew screen) can come once they are unlocked; so can the Arcane Trio, who also take no slot here.
+  const NOT_THIS_CROSSING = ['sky', 'levi', 'sally'];
+  const ARC42_CREW = ['vaeren', 'joelle', 'sairen'];   // with the crew once Arc XLII is complete
   const ARCANE_TRIO = ['renn', 'erynn', 'mimi'];
+  const OPTIONAL_PAIR = ['jade', 'devon'];             // may be taken along, never by default
+  function crimsonHorizonStarted(){ try { return !!(game.sequelCrewApplied || (game.comicProgressCrimsonHorizon && game.comicProgressCrimsonHorizon[1])); } catch (e) { return false; } }
   const isDb = function(id){ return typeof window.isDaybreakPort === 'function' && window.isDaybreakPort(id); };
   const free = function(id){ return ARCANE_TRIO.indexOf(id) !== -1 || (typeof window.isFreeFieldId === 'function' && window.isFreeFieldId(id)); };
   const unlocked = function(){ try { return getActiveParty(); } catch (e) { return []; } };
   const helmsman = function(){ try { return typeof window.helmsmanActive === 'function' && window.helmsmanActive(); } catch (e) { return false; } };
   const cap = function(){ try { return window.getShipFieldCap(); } catch (e) { return 4; } };
   const nameOf = function(m){ const n = String(m.name || m.id); return n.charAt(0).toUpperCase() + n.slice(1).toLowerCase(); };
-  const locked = function(){ return ALWAYS.concat(helmsman() ? ['helmsman'] : []); };
+  const locked = function(){ return ALWAYS.concat(helmsman() ? ['helmsman'] : [], game.arc42Complete ? ARC42_CREW : []); };
 
   // Who can be chosen on top of the locked crew.
   function pool(){
     const have = {}; unlocked().forEach(function(m){ have[m.id] = m; });
     return unlocked().filter(function(m){
       if (locked().indexOf(m.id) !== -1 || NOT_THIS_CROSSING.indexOf(m.id) !== -1) return false;
+      if (ARCANE_TRIO.indexOf(m.id) !== -1 && crimsonHorizonStarted()) return false;
       if (typeof window.isTrainingLocked === 'function' && window.isTrainingLocked(m.id)) return false;
       return true;
     });
@@ -133,7 +139,8 @@
 
   function defaults(){
     const ok = pool().map(function(m){ return m.id; });
-    const cur = (game.fieldedIds || []).filter(function(i){ return ok.indexOf(i) !== -1; });
+    const cur = (game.fieldedIds || []).filter(function(i){ return ok.indexOf(i) !== -1 && OPTIONAL_PAIR.indexOf(i) === -1; });
+    ARCANE_TRIO.forEach(function(i){ if (ok.indexOf(i) !== -1 && cur.indexOf(i) === -1) cur.push(i); });   // only in the pool before Crimson Horizon
     return cur;
   }
 
@@ -167,7 +174,7 @@
       const pick = pool().map(function(m){ return row(m, false, sel.indexOf(m.id) !== -1); }).join('') || '<div style="font-size:.84rem;opacity:.75;">Nobody else has joined the crew yet.</div>';
       o.innerHTML = '<div style="max-width:440px;width:100%;max-height:92vh;overflow:auto;background:#101826;border:1px solid #c9a24a;border-radius:12px;padding:16px;color:#f2ead7;">' +
         '<div style="font-size:1.1rem;font-weight:700;margin-bottom:4px;">' + (opts.title || '🌄 Daybreak party') + '</div>' +
-        '<p style="font-size:.82rem;opacity:.85;margin:0 0 10px;line-height:1.45;">Your ship takes <strong>' + max + '</strong> in the fielded party (' + ((typeof currentVessel === 'function' && currentVessel()) ? currentVessel().name : 'your ship') + '). San, Joel, Aisyah and Soel always go, and so does the Helmsman if you sail as one. Jade’s group is not part of this crossing. The twins, Sairen and the Arcane Trio (Renn, Erynn and Mimi) take no slot, if they have joined. The Crew screen returns when you sail home.</p>' +
+        '<p style="font-size:.82rem;opacity:.85;margin:0 0 10px;line-height:1.45;">Your ship takes <strong>' + max + '</strong> in the fielded party (' + ((typeof currentVessel === 'function' && currentVessel()) ? currentVessel().name : 'your ship') + '). San, Joel, Aisyah and Soel always go, and so does the Helmsman if you sail as one. The twins and Sairen come too once Arc XLII is done, and take no slot. Renn, Erynn and Mimi take no slot either, and come along if you have not started Crimson Horizon. Jade and Devon are optional; Sky, Levi and Sally stay home. The Crew screen returns when you sail home.</p>' +
         (opts.crossing ? '<p style="font-size:.8rem;line-height:1.45;margin:0 0 10px;padding:8px;border-radius:8px;border:1px solid rgba(232,197,71,.5);">⚠️ <strong>Crossing into Aethon.</strong> While the crew are there, Fair Tide, every place of Veyren' + (game.daybreakDeparture ? '' : ', the main campaign and Crimson Horizon') + ' are out of reach' + (game.daybreakDeparture ? '' : ' until the crew find the way back (a chapter in the Daybreak tab)') + '. You return by sailing home to Fair Tide. Saving and loading in Aethon keeps you there.</p>' : '') +
         '<div style="font-size:.8rem;margin-bottom:6px;"><strong>Party slots: ' + used + ' / ' + max + '</strong></div>' +
         '<div style="font-size:.76rem;opacity:.75;margin:6px 0 4px;">Always aboard</div>' + lockRows +
