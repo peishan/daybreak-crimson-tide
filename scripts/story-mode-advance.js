@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V792 · Daybreak comic pages 011-015';
+window.__CT_BUILD__='V793 · Daybreak comic pages 016-020';
