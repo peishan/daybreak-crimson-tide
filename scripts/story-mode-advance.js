@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V789 · Daybreak shield and comic pages';
+window.__CT_BUILD__='V790 · Daybreak party rules';

@@ -1141,18 +1141,24 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   // 3a56. Daybreak raids and area bosses, and the travelling party: the ship's size picks the party, San, Joel, Aisyah, Soel (and a Helmsman) always go, Jade's group does not, the crew comes back when you sail home; six raids and 18 area bosses, fought from the Daybreak tab
   const dbb = await page.evaluate(async () => {
     const o = {};
-    const keep = { xp: game.xpTotal, ship: game.horizonShipAcquired, tier: game.shipTier, loc: game.location, vis: game.daybreakVisited, arc: game.arc42Complete, fielded: (game.fieldedIds || []).slice(), found: Object.assign({}, game.foundCompanions), avatar: game.avatar, trip: game.daybreakTrip, cargo: JSON.stringify(game.cargo), used: game.cargoUsed, cleared: JSON.stringify(game.raidsCleared || {}), rand: Math.random, food: game.food, story: game.daybreakStory };
+    const keep = { xp: game.xpTotal, ship: game.horizonShipAcquired, tier: game.shipTier, loc: game.location, vis: game.daybreakVisited, arc: game.arc42Complete, fielded: (game.fieldedIds || []).slice(), found: Object.assign({}, game.foundCompanions), avatar: game.avatar, trip: game.daybreakTrip, cargo: JSON.stringify(game.cargo), used: game.cargoUsed, cleared: JSON.stringify(game.raidsCleared || {}), rand: Math.random, food: game.food, story: game.daybreakStory, cp: game.comicProgressCrimsonHorizon, seq: game.sequelCrewApplied, found: Object.assign({}, game.foundCompanions) };
     try {
       game.daybreakStory = { read: {}, seen: {}, choice: {}, checked: {}, fights: {}, crossed: true, legacy: 'all' }; game.horizonShipAcquired = true; game.arc42Complete = true; game.xpTotal = xpForLevel(790); game.shipTier = VESSELS.findIndex(v => v.id === 'horizon_junk');
-      ['jade', 'devon', 'sky', 'levi', 'sally', 'aisyah', 'mezstorm', 'senedra', 'zaki', 'eliz', 'joel', 'soel', 'renn', 'erynn', 'mimi'].forEach(i => game.foundCompanions[i] = true);
+      ['jade', 'devon', 'sky', 'levi', 'sally', 'aisyah', 'mezstorm', 'senedra', 'zaki', 'eliz', 'joel', 'soel', 'renn', 'erynn', 'mimi', 'vaeren', 'joelle', 'sairen'].forEach(i => game.foundCompanions[i] = true);
+      if (window.restoreLateRecruits) window.restoreLateRecruits();
+      game.comicProgressCrimsonHorizon = Object.assign({}, keep.cp, { 1: true }); game.sequelCrewApplied = true;   // Crimson Horizon started: the Arcane Trio stay with the research team
+      delete game.daybreakPartyPref; delete game.daybreakTrip;
+      ctDaybreakParty(); await new Promise(r => setTimeout(r, 100));
+      o.noTrio = !document.querySelector('#dbPartyChoose .dbp-row[data-id="renn"]') && !!document.querySelector('#dbPartyChoose .dbp-row[data-id="jade"]') && !!document.querySelector('#dbPartyChoose .dbp-row[data-id="devon"]'); document.getElementById('dbpCancel').click();
+      game.comicProgressCrimsonHorizon = {}; game.sequelCrewApplied = false;
       game.avatar = { gender: 'male', name: 'Kael' }; if (window.syncHelmsman) window.syncHelmsman();
       delete game.daybreakTrip; game.daybreakSailing = false; game.location = 'fair_tide';
       game.fieldedIds = ['san', 'joel', 'aisyah', 'soel', 'zaki', 'eliz', 'jade', 'devon']; game.fieldingDecided = Object.keys(game.foundCompanions).concat(game.fieldedIds);
       o.data = daybreakRaids().length === 6 && daybreakAreaBosses().length === 18 && daybreakRaids().concat(daybreakAreaBosses()).every(r => r.stages.every(s => s.hp > 0 && s.dmg > 0 && s.xp > 0));
       o.cap = getShipFieldCap() >= 12;
-      sailTo('db_whispering_woods'); await new Promise(r => setTimeout(r, 100));
+      delete game.daybreakPartyPref; sailTo('db_whispering_woods'); await new Promise(r => setTimeout(r, 100));
       const box = document.getElementById('dbPartyChoose');
-      o.chooser = !!box && /Helmsman|Kael/i.test(box.innerText) && box.querySelectorAll('.dbp-row[disabled]').length === 5 && !/Jade|Devon|Levi|Sally/.test(box.innerText.replace(/Jade’s group/g, ''));
+      o.chooser = !!box && /Helmsman|Kael/i.test(box.innerText) && box.querySelectorAll('.dbp-row[disabled]').length === 8 && ['vaeren', 'joelle', 'sairen'].every(i => { const b = box.querySelector('.dbp-row[data-id="' + i + '"]'); return b && b.disabled; }) && !box.querySelector('.dbp-row[data-id="levi"]') && !box.querySelector('.dbp-row[data-id="sally"]') && !box.querySelector('.dbp-row[data-id="sky"]') && box.querySelector('.dbp-row[data-id="jade"]').getAttribute('aria-pressed') !== 'true' && box.querySelector('.dbp-row[data-id="renn"]').getAttribute('aria-pressed') === 'true';
       o.trio = ['renn', 'erynn', 'mimi'].every(i => { const b = box.querySelector('.dbp-row[data-id="' + i + '"]'); return !b || /no slot/.test(b.innerText); }) && !!box.querySelector('.dbp-row[data-id="renn"]');
       const pick = box.querySelector('.dbp-row[data-id="mezstorm"]'); if (pick && pick.getAttribute('aria-pressed') !== 'true') pick.click();
       document.querySelectorAll('#dbPartyChoose .dbp-row:not([disabled])').forEach(b => { if (b.getAttribute('data-id') !== 'mezstorm' && b.getAttribute('aria-pressed') === 'true') b.click(); });
@@ -1162,7 +1168,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       doVoyage('db_whispering_woods', 1, 1); await new Promise(r => setTimeout(r, 2200));
       o.arrived = game.location === 'db_whispering_woods';
       const ids = getFieldedIds();
-      o.party = ['san', 'joel', 'aisyah', 'soel', 'helmsman', 'mezstorm'].every(i => ids.indexOf(i) !== -1) && ids.length === 6 && ['jade', 'devon', 'sky', 'levi', 'sally', 'zaki', 'eliz'].every(i => ids.indexOf(i) === -1);
+      o.party = ['san', 'joel', 'aisyah', 'soel', 'helmsman', 'mezstorm', 'vaeren', 'joelle', 'sairen'].every(i => ids.indexOf(i) !== -1) && ids.length === 9 && ['jade', 'devon', 'sky', 'levi', 'sally', 'zaki', 'eliz', 'renn'].every(i => ids.indexOf(i) === -1);
       let said = ''; const ot = window.toast; window.toast = function (m) { said = String(m); }; toggleFielded('zaki'); window.toast = ot;
       o.locked = /Daybreak party/.test(said) && getFieldedIds().indexOf('zaki') === -1;
       game.daybreakVisited = { db_whispering_woods: true, db_cursed_catacombs: true, db_crystal_caverns: true, db_ember_peak: true };
@@ -1185,11 +1191,11 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     } catch (er) { o.ERROR = er.message; }
     Math.random = keep.rand; game.food = keep.food;
     game.xpTotal = keep.xp; game.horizonShipAcquired = keep.ship; game.shipTier = keep.tier; game.location = keep.loc; game.daybreakVisited = keep.vis; game.arc42Complete = keep.arc; game.avatar = keep.avatar; game.foundCompanions = keep.found;
-    game.daybreakTrip = keep.trip; game.fieldedIds = keep.fielded; game.cargo = JSON.parse(keep.cargo); game.cargoUsed = keep.used; game.raidsCleared = JSON.parse(keep.cleared); game.daybreakStory = keep.story;
+    game.daybreakTrip = keep.trip; game.fieldedIds = keep.fielded; game.cargo = JSON.parse(keep.cargo); game.cargoUsed = keep.used; game.raidsCleared = JSON.parse(keep.cleared); game.daybreakStory = keep.story; game.comicProgressCrimsonHorizon = keep.cp; game.sequelCrewApplied = keep.seq; game.foundCompanions = keep.found;
     try { exitRaid(); closeModal(); goScreen('port'); } catch (e) {}
     return o;
   });
-  check('Daybreak raids and area bosses: the ship sets the party size, San, Joel, Aisyah, Soel and a Helmsman always go, Jade’s group does not, six raids and 18 area bosses are fought from the Daybreak tab and the crew returns on the way home', !dbb.ERROR && dbb.data && dbb.cap && dbb.chooser && dbb.trio && dbb.setSail && dbb.arrived && dbb.party && dbb.locked && dbb.panels && dbb.gates && dbb.archive && dbb.fight && dbb.cleared && dbb.home, JSON.stringify(dbb));
+  check('Daybreak raids and area bosses: the ship sets the party size, San, Joel, Aisyah, Soel and a Helmsman always go, Jade’s group does not, six raids and 18 area bosses are fought from the Daybreak tab and the crew returns on the way home', !dbb.ERROR && dbb.data && dbb.cap && dbb.noTrio && dbb.chooser && dbb.trio && dbb.setSail && dbb.arrived && dbb.party && dbb.locked && dbb.panels && dbb.gates && dbb.archive && dbb.fight && dbb.cleared && dbb.home, JSON.stringify(dbb));
 
   // 3a57. Aethon locks the crew in: while in Aethon the places of Veyren are out of reach and the campaigns are locked until the departure chapter, which opens once the Unbroken Vale is reached and 20 places are explored; it restores the campaigns and opens the voyage home; the lock is just where the ship is, so it survives a save and load
   const aet = await page.evaluate(async () => {
