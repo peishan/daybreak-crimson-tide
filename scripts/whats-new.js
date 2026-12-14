@@ -3,8 +3,9 @@
   // WHAT'S NEW -- the recent additions in one place, so they can be found. It opens once after an update (on the first visit to the Port screen) and
   // any time from the Log screen. Add an entry to NEWS and raise NEWS_VERSION to show it again. "Seen" is a per-device note (localStorage).
   // -------------------------------------------------------------------
-  const NEWS_VERSION = 33;
+  const NEWS_VERSION = 34;
   const NEWS = [
+    ['🗓️', 'Weekly check-in', 'The daily reward is now a seven-day calendar (Tavern and the quest tracker). Tap Check in to claim: a coin purse, a lesson, potions, a strongbox, a shield, and on Day 7 the Captain’s Chest. Rewards grow 15% each week you keep the streak.'],
     ['🏰', 'Aethon: strongholds, Voyage and letters', 'Chapters 071 to 090 open three strongholds (the Gatehouse, Ashfall Market, Rustbound Docks) with rest, trade, supplies, repair and optional requests, and Voyage at chapter 078: the Lodestar can sail home to Fair Tide (the campaigns are open there) and back to Aethon, where the journal waits. Widow’s Watch becomes a letter stop. The old departure chapter is gone.'],
     ['🛤️', 'Exploring Aethon', 'Every Daybreak place has regional monsters, a two-notice board, a roadside event each day, optional bosses that open with the journal and Hardened rematches of the story bosses.'],
     ['📖', 'When Daybreak meets Crimson Tide', 'The Daybreak crossing is now a story: chapters 001 to 090 are in the Daybreak tab, with a View comic button (comic pages 001 to 054 so far). Chapters 001 and 002 start at Fair Tide once you own the Lodestar and reach Level 700, and 002 is the crossing itself (choose your party first). Each chapter charts the next place: the Silver Inlet, Whispering Woods, the Cursed Catacombs (and the Bone Tyrant), Frostspire Ruins, the Abyssal Depths (and the Abyssal Leviathan), Starlight Spire, the Astral Maelstrom, the Infernal Crucible, the Shattered Veil, the Elder Dragon’s ridge, a wayside camp, the Gatehouse Stronghold and Ashfall Market. Places and bosses are now levelled to your group.'],

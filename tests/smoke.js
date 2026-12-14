@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -1458,6 +1458,37 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     return o;
   });
   check('Daybreak strongholds: the Gatehouse, Ashfall Market and Rustbound Docks open from the chapters read with only their own actions, requests pay once per claim, persist and reset after three days, and deliveries are handed in at another stronghold', !dsh.ERROR && dsh.closed && dsh.noPanelWhenClosed && dsh.gateOpen && dsh.gatePanel && dsh.restOnce && dsh.restNextDay && dsh.taken && dsh.ready && dsh.paidOnce && dsh.reloadOnce && dsh.stillClosed && dsh.resets && dsh.ashPanel && dsh.delivered && dsh.supplies && dsh.docksPanel && dsh.repair && dsh.derived, JSON.stringify(dsh));
+
+  // 3a61. Weekly check-in: a seven-day calendar, a different reward each day, nothing paid until the click, once a day, day 7 is the chest and then a new week
+  const wci = await page.evaluate(async () => {
+    const o = {};
+    const keep = { streak: game.loginStreak, last: game.lastLoginDate, claimed: game.dailyRewardClaimed, gold: game.gold, cons: JSON.stringify(game.consumables || {}), sh: game.streakShields, days: JSON.stringify(game.checkinDays || {}), xp: game.xpTotal };
+    try {
+      game.consumables = {}; game.streakShields = 0; game.checkinDays = {};
+      game.lastLoginDate = realDateKey(); game.loginStreak = 1; game.dailyRewardClaimed = false;
+      const html = () => loginRewardsHTML();
+      o.cal = (html().match(/class="d/g) || []).length >= 7 && /DAY 1/.test(html()) && /DAY 7/.test(html()) && /Check in/.test(html());
+      const g0 = game.gold; renderLoginRewards();
+      o.noAuto = game.gold === g0 && game.dailyRewardClaimed === false;
+      claimDailyReward(); o.day1 = game.gold > g0 && game.dailyRewardClaimed === true;
+      const g1 = game.gold; claimDailyReward(); o.once = game.gold === g1;
+      o.claimedUi = /Checked in/.test(html());
+      // each day differs, and day 3 gives potions, day 7 a shield and both potions
+      const sig = d => { const r = ctCheckinReward(d); return JSON.stringify([r.gold, r.xp, r.items, r.shield]); };
+      o.distinct = new Set([1,2,3,4,5,6,7].map(sig)).size === 7;
+      game.loginStreak = 3; game.dailyRewardClaimed = false; claimDailyReward();
+      o.potions = (game.consumables.health_potion || 0) === 2;
+      game.loginStreak = 7; game.dailyRewardClaimed = false; claimDailyReward();
+      o.chest = game.streakShields === 1 && game.consumables.mana_potion === 1 && game.dailyRewardClaimed === true;
+      o.week2 = ctCheckinReward(8).d.name === ctCheckinReward(1).d.name && ctCheckinReward(8).gold > ctCheckinReward(1).gold;
+      game.loginStreak = 4; game.dailyRewardClaimed = false; game.lastLoginDate = realDateKey();
+      o.today4 = /DAY 4/.test(html()) && /Check in · Day 4/.test(html());
+    } catch (er) { o.ERROR = er.message; }
+    game.loginStreak = keep.streak; game.lastLoginDate = keep.last; game.dailyRewardClaimed = keep.claimed; game.gold = keep.gold; game.consumables = JSON.parse(keep.cons); game.streakShields = keep.sh; game.checkinDays = JSON.parse(keep.days); game.xpTotal = keep.xp;
+    try { renderLoginRewards(); } catch (e) {}
+    return o;
+  });
+  check('Weekly check-in: a seven-day calendar, a different reward each day, paid only on the click and only once a day, Day 7 is the chest, then a new week', !wci.ERROR && wci.cal && wci.noAuto && wci.day1 && wci.once && wci.claimedUi && wci.distinct && wci.potions && wci.chest && wci.week2 && wci.today4, JSON.stringify(wci));
 
   // 3a55. Arc LVI: sixteen-plus chapters (776 to 791); the riverside mill and market open at 784, the sail chain holds, no fights
   const a56 = await page.evaluate(() => {
