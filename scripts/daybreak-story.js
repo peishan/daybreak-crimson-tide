@@ -1731,9 +1731,16 @@
   window.daybreakComicPath = comicPath;
   // ---- chapter clips: a short video that plays once before the chapter's first reading (Skip is always there), and can be watched again later ----
   // Only chapters with a real file are listed. State: game.daybreakStory.clips = {id: true} once shown. Videos are never pre-cached by the service worker.
-  const CLIPS = { 1: 'assets/daybreak/clips/ch001.mp4', 2: 'assets/daybreak/clips/ch002.mp4' };
-  window.DAYBREAK_CLIPS = CLIPS;
-  function stopClip(){ try { const v = document.getElementById('ctDbClipVideo'); if (v) { v.pause(); v.removeAttribute('src'); v.load(); } } catch (e) {} }
+  const CLIPS = { 1: 'assets/daybreak/clips/ch001.mp4', 2: 'assets/daybreak/clips/ch002.mp4', 3: 'assets/daybreak/clips/ch003.mp4', 9: 'assets/daybreak/clips/ch009.mp4', 15: 'assets/daybreak/clips/ch015.mp4', 22: 'assets/daybreak/clips/ch022.mp4' };
+  // Most clips open the chapter. These show how it ends, so they play after it: a fight chapter after the win, any other after the last line of the scene.
+  const AFTER = { 9: true, 15: true, 22: true };
+  window.DAYBREAK_CLIPS = CLIPS; window.DAYBREAK_CLIPS_AFTER = AFTER;
+  // the game music steps aside while a clip plays (as with the story cinematics), and comes back when it ends or is skipped
+  let musicHeld = false;
+  function holdMusic(){ try { if (typeof ctAudio !== 'undefined' && ctAudio && !ctAudio.paused) { ctAudio.pause(); musicHeld = true; } } catch (e) {} }
+  function releaseMusic(){ if (!musicHeld) return; musicHeld = false; try { if (typeof ctMusicEnabled !== 'undefined' && ctMusicEnabled && typeof ctAudio !== 'undefined' && ctAudio) { const p = ctAudio.play(); if (p && p.catch) p.catch(function(){}); } } catch (e) {} }
+  window.daybreakClipMusicHeld = function(){ return musicHeld; };
+  function stopClip(){ try { const v = document.getElementById('ctDbClipVideo'); if (v) { v.pause(); v.removeAttribute('src'); v.load(); } } catch (e) {} releaseMusic(); }
   const oldCloseModal = window.closeModal;
   window.closeModal = function(){ stopClip(); return oldCloseModal.apply(this, arguments); };
 
@@ -1820,7 +1827,7 @@
   }
   function playClip(ch, then){
     const src = CLIPS[ch.id]; if (!src) { if (then) then(); return; }
-    let finished = false;
+    let finished = false; holdMusic();
     const done = function(){ if (finished) return; finished = true; stopClip(); closeModal(); if (then) setTimeout(then, 150); };
     showModal(ch.title + ' · clip', '<video id="ctDbClipVideo" src="' + src + '" playsinline controls autoplay preload="auto" style="width:100%;border-radius:8px;background:#000;"></video><div style="font-size:.74rem;opacity:.7;margin-top:6px;">If there is no sound, tap the video once.</div>', [{ text: '⏭ Continue', action: done }]);
     setTimeout(function(){
@@ -1833,7 +1840,7 @@
   // the first reading of a chapter with a clip plays the clip first
   function openScene(ch){
     const st = S();
-    if (CLIPS[ch.id] && !read(ch.id) && !(st.clips && st.clips[ch.id])) {
+    if (CLIPS[ch.id] && !AFTER[ch.id] && !read(ch.id) && !(st.clips && st.clips[ch.id])) {
       st.clips = st.clips || {}; st.clips[ch.id] = true; if (typeof saveGameQuiet === 'function') saveGameQuiet();
       playClip(ch, function(){ showScene(ch); }); return;
     }
@@ -1841,10 +1848,19 @@
   }
   function showScene(ch){
     const done = read(ch.id), st = S();
-    showModal(ch.title, '<div style="font-size:.78rem;opacity:.75;margin-bottom:8px;">' + esc(ch.where) + '</div>' + sceneHtml(ch, ctx && ctx.extras), [{ text: '🖼️ View comic', action: function(){ if (typeof openComicImage === 'function') openComicImage(comicPath(ch.id)); } }].concat(CLIPS[ch.id] ? [{ text: '▶ Watch clip', action: function(){ closeModal(); setTimeout(function(){ playClip(ch, function(){ showScene(ch); }); }, 150); } }] : []).concat([{ text: done ? 'Close' : 'Continue', action: function(){
+    showModal(ch.title, '<div style="font-size:.78rem;opacity:.75;margin-bottom:8px;">' + esc(ch.where) + '</div>' + sceneHtml(ch, ctx && ctx.extras), [{ text: '🖼️ View comic', action: function(){ if (typeof openComicImage === 'function') openComicImage(comicPath(ch.id)); } }].concat(CLIPS[ch.id] && (!AFTER[ch.id] || done) ? [{ text: '▶ Watch clip', action: function(){ closeModal(); setTimeout(function(){ playClip(ch, function(){ showScene(ch); }); }, 150); } }] : []).concat([{ text: done ? 'Close' : 'Continue', action: function(){
       closeModal();
-      if (!done) { st.seen[ch.id] = true; if (typeof saveGameQuiet === 'function') saveGameQuiet(); setTimeout(function(){ openObjective(ch.id); }, 250); }
+      if (!done) { st.seen[ch.id] = true; if (typeof saveGameQuiet === 'function') saveGameQuiet(); setTimeout(function(){ openObjectiveAfterClip(ch); }, 250); }
     } }]));
+  }
+  // a clip that closes the chapter plays once, just before the objective (a fight chapter plays it after the win, from daybreakResumeChapter)
+  function openObjectiveAfterClip(ch){
+    const st = S();
+    if (CLIPS[ch.id] && AFTER[ch.id] && !(st.clips && st.clips[ch.id]) && (!ch.fight || st.fights[ch.id])) {
+      st.clips = st.clips || {}; st.clips[ch.id] = true; if (typeof saveGameQuiet === 'function') saveGameQuiet();
+      playClip(ch, function(){ openObjective(ch.id); }); return;
+    }
+    openObjective(ch.id);
   }
   function openObjective(id, resultText){
     const ch = byId(id); if (!ch) return;
@@ -1869,7 +1885,7 @@
     showModal('Objective · ' + ch.title, html, buttons);
     if (!canContinue) { const b = document.querySelectorAll('#modalButtons button'); const last = b[b.length - 1]; if (last) { last.disabled = true; last.style.opacity = '.45'; } }
   }
-  window.daybreakResumeChapter = function(id){ try { const st = S(); if (!read(id) && st.seen[id]) openObjective(id); } catch (e) {} };
+  window.daybreakResumeChapter = function(id){ try { const st = S(); if (!read(id) && st.seen[id]) { const ch = byId(id); if (ch) openObjectiveAfterClip(ch); else openObjective(id); } } catch (e) {} };
   function applyEffect(e){
     if (!e) return;
     if (e.mood && typeof window.addFairTideMood === 'function') window.addFairTideMood(e.mood);

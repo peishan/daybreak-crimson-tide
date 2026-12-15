@@ -81,29 +81,76 @@
     document.head.appendChild(st);
   }
 
-  window.loginRewardsHTML = function(){
+  // the calendar and the lines around it; the button is added by the panel (or by the popup, which has its own)
+  function calendarParts(){
     prepareLoginRewards(); style();
     const s = streakNow(), td = dayOf(s), claimed = !!game.dailyRewardClaimed, L = log();
     const cells = DAYS.map(function(d, i){
       const sn = s - td + i;                                            // the streak number this cell stands for
-      let cls = 'd', mark = '';
+      let cls = 'd';
       if (i < td) cls += (L[sn] || sn < 1) ? ' done' : ' missed';
       else if (i === td) { cls += ' today' + (claimed ? ' done' : ''); if (claimed && window.__checkinFresh === s) cls += ' fresh'; }
       if (d.big) cls += ' big';
       const r = reward(sn < 1 ? s : sn);
       return '<div class="' + cls + '" title="' + d.name + ': ' + rewardLine(r).replace(/"/g, '') + '"><b>DAY ' + (i + 1) + '</b><i>' + d.icon + '</i><small>' + d.name + '</small></div>';
     }).join('');
-    const rt = reward(s), next = reward(s + 1);
-    const shields = Number(game.streakShields || 0);
-    return '<div style="font-size:.82rem;line-height:1.5;"><strong>🔥 Streak: ' + s + ' day' + (s === 1 ? '' : 's') + '</strong>'
-      + ' <span style="opacity:.7;">· Week ' + (Math.floor((s - 1) / 7) + 1) + '</span></div>'
-      + '<div class="ctci">' + cells + '</div>'
-      + '<div style="font-size:.8rem;line-height:1.45;">' + (claimed
+    const rt = reward(s), next = reward(s + 1), shields = Number(game.streakShields || 0);
+    return {
+      s: s, td: td, claimed: claimed,
+      head: '<div style="font-size:.82rem;line-height:1.5;"><strong>🔥 Streak: ' + s + ' day' + (s === 1 ? '' : 's') + '</strong> <span style="opacity:.7;">· Week ' + (Math.floor((s - 1) / 7) + 1) + '</span></div>',
+      cells: '<div class="ctci">' + cells + '</div>',
+      line: '<div style="font-size:.8rem;line-height:1.45;">' + (claimed
         ? '<span style="opacity:.85;">✓ Checked in. Tomorrow: <strong>' + next.d.icon + ' ' + next.d.name + '</strong> (' + rewardLine(next) + ')</span>'
-        : 'Today: <strong>' + rt.d.icon + ' ' + rt.d.name + '</strong> (' + rewardLine(rt) + ')') + '</div>'
-      + '<button class="btn btn-success btn-small" style="margin-top:8px;" onclick="claimDailyReward()" ' + (claimed ? 'disabled' : '') + '>'
-      + (claimed ? '✓ Checked in' : '🎁 Check in · Day ' + (td + 1)) + '</button>'
-      + '<div style="font-size:.7rem;opacity:.7;margin-top:6px;">🛡️ Streak Shields ' + shields + '/' + MAX_SHIELDS + ': one covers a missed day. Day 6 and Day 7 each give one. Rewards grow 15% each week you keep the streak.</div>';
+        : 'Today: <strong>' + rt.d.icon + ' ' + rt.d.name + '</strong> (' + rewardLine(rt) + ')') + '</div>',
+      foot: '<div style="font-size:.7rem;opacity:.7;margin-top:6px;">🛡️ Streak Shields ' + shields + '/' + MAX_SHIELDS + ': one covers a missed day. Day 6 and Day 7 each give one. Rewards grow 15% each week you keep the streak.</div>'
+    };
+  }
+  window.loginRewardsHTML = function(){
+    const p = calendarParts();
+    return p.head + p.cells + p.line
+      + '<button class="btn btn-success btn-small" style="margin-top:8px;" onclick="claimDailyReward()" ' + (p.claimed ? 'disabled' : '') + '>'
+      + (p.claimed ? '✓ Checked in' : '🎁 Check in · Day ' + (p.td + 1)) + '</button>' + p.foot;
   };
+
+  // ---- the popup after Continue Voyage: the calendar, with Check in and Later. Once a day while it is unclaimed. ----
+  let popupPending = false;
+  function popupOpen(){ const o = document.getElementById('modalOverlay'); return !!(o && o.classList.contains('active')); }
+  window.ctCheckinPopup = function(){
+    if (typeof showModal !== 'function') return false;
+    const p = calendarParts(); if (p.claimed) return false;
+    showModal('🗓️ Weekly check-in', p.head + p.cells + p.line + p.foot, [
+      { text: '🎁 Check in · Day ' + (p.td + 1), action: function(){
+        window.claimDailyReward();
+        const q = calendarParts();
+        showModal('🗓️ Checked in', q.head + q.cells + q.line, [{ text: '⛵ Continue voyage', action: function(){ closeModal(); } }]);
+      } },
+      { text: 'Later', action: function(){ closeModal(); } }
+    ]);
+    return true;
+  };
+  // after the voyage is loaded: wait for the screen, then for any popup already open (What's new, an AFK welcome, a story popup) to be closed first
+  function schedulePopup(){
+    if (popupPending) return;
+    popupPending = true;
+    let tries = 0;
+    const tick = function(){
+      tries++;
+      try {
+        if (typeof gameSessionActive !== 'undefined' && !gameSessionActive) { if (tries < 30) setTimeout(tick, 600); else popupPending = false; return; }
+        if (game.inCombat || popupOpen()) { if (tries < 40) setTimeout(tick, 800); else popupPending = false; return; }
+        popupPending = false; window.ctCheckinPopup();
+      } catch (e) { popupPending = false; }
+    };
+    setTimeout(tick, 1800);
+  }
+  if (typeof window.landingPrimaryAction === 'function') {
+    const oldAction = window.landingPrimaryAction;
+    window.landingPrimaryAction = function(){
+      const saved = typeof hasSavedVoyage === 'function' && hasSavedVoyage();
+      const r = oldAction.apply(this, arguments);
+      if (saved) schedulePopup();
+      return r;
+    };
+  }
   try { if (typeof renderLoginRewards === 'function') renderLoginRewards(); } catch (e) {}
 })();

@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -1252,6 +1252,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const wait = ms => new Promise(r => setTimeout(r, ms));
     const btn = re => [...document.querySelectorAll('#modalButtons button')].find(b => re.test(b.textContent));
     const texts = {}, clipSeen = {};
+    const skipClip = async (id) => { if (document.getElementById('ctDbClipVideo')) { clipSeen[id] = (document.getElementById('ctDbClipVideo').getAttribute('src') || ''); document.querySelector('#modalButtons button').click(); await wait(400); return true; } return false; };
     async function readCh(id) {
       ctDaybreakChapter(id); await wait(150);
       if (document.getElementById('dbPartyChoose')) {
@@ -1261,6 +1262,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       if (document.getElementById('ctDbClipVideo')) { clipSeen[id] = (document.getElementById('ctDbClipVideo').getAttribute('src') || ''); document.querySelector('#modalButtons button').click(); await wait(400); }
       texts[id] = (document.getElementById('modalText') || {}).textContent || '';
       const c = btn(/^Continue$/); if (!c) return false; c.click(); await wait(450);
+      await skipClip(id);   // a clip that closes the chapter plays before its objective
       const ch = DAYBREAK_CHAPTERS.find(x => x.id === id);
       if (ch.fight) return true;
       if (ch.choices) { document.querySelectorAll('#modalButtons button')[0].click(); await wait(150); }
@@ -1278,8 +1280,12 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       o.c1 = await readCh(1); o.clip = /assets\/daybreak\/clips\/ch001\.mp4$/.test(clipSeen[1] || '') && !!(window.DAYBREAK_CLIPS && window.DAYBREAK_CLIPS[1]);
       ctDaybreakChapter(1); await wait(200); o.clipAgain = !document.getElementById('ctDbClipVideo') && !!btn(/Watch clip/); closeModal();
       ctDaybreakClip(1); await wait(200); o.clipBtn = !!document.getElementById('ctDbClipVideo'); document.querySelector('#modalButtons button').click(); await wait(300); o.clipGone = !document.getElementById('ctDbClipVideo') || !document.getElementById('modalOverlay').classList.contains('active');
+      // the game music steps aside for a clip and comes back after
+      { const keepA = ctAudio, keepE = ctMusicEnabled; let pauses = 0, plays = 0; ctAudio = { paused: false, pause() { pauses++; this.paused = true; }, play() { plays++; this.paused = false; return Promise.resolve(); } }; ctMusicEnabled = true;
+        ctDaybreakClip(1); await wait(200); const held = pauses === 1 && daybreakClipMusicHeld() === true; document.querySelector('#modalButtons button').click(); await wait(300);
+        o.music = held && plays === 1 && daybreakClipMusicHeld() === false; ctAudio = keepA; ctMusicEnabled = keepE; }
        o.c1text = /Shield Wall/.test(texts[1]) && /Lodestar’s hold/.test(texts[1]) && !/Crimson Tide’s hold/.test(texts[1]);
-      o.c2 = await readCh(2) && daybreakStoryState().crossed === true; o.clip2 = /assets\/daybreak\/clips\/ch002\.mp4$/.test(clipSeen[2] || '') && !clipSeen[1 + 2] && !clipSeen[4];
+      o.c2 = await readCh(2) && daybreakStoryState().crossed === true; o.clip2 = /assets\/daybreak\/clips\/ch002\.mp4$/.test(clipSeen[2] || '') && !clipSeen[4];
       o.crossed = game.location === 'db_silver_inlet' && !!game.daybreakTrip && daybreakCampaignLocked() === true && daybreakPlaceOpen('db_silver_inlet') && !daybreakPlaceOpen('db_whispering_woods');
       o.party = getFieldedIds().indexOf('senedra') !== -1 && getFieldedIds().indexOf('eliz') !== -1 && getFieldedIds().indexOf('aisyah') !== -1;
       o.c2text = /two horizons/.test(texts[2]) && /return bearing/.test(texts[2]);
@@ -1289,6 +1295,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       game.location = 'db_whispering_woods';
       o.c4 = await readCh(4); o.catacombs = daybreakPlaceOpen('db_cursed_catacombs') && daybreakBossOpen('db_whispering_woods') && !daybreakBossOpen('db_cursed_catacombs');
       game.location = 'db_cursed_catacombs';
+      o.clip3 = /ch003\.mp4$/.test(clipSeen[3] || '');
       o.c5to8 = (await readCh(5)) && (await readCh(6)) && (await readCh(7)) && (await readCh(8));
       o.c8cast = /Senedra, take Eliz to the sluice/.test(texts[8]);
       // 009: the Bone Tyrant
@@ -1299,12 +1306,14 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       game.combatEnemyHp = 0; handleVictory(); await wait(300);
       game.inCombat = false; game.combatResolved = true;
       exitRaidBattleToArchive(); await wait(900);
+      o.clip9 = await skipClip(9) && /ch009\.mp4$/.test(clipSeen[9] || '');
       o.back = !!btn(/^Continue$/) && !btn(/^Continue$/).disabled && daybreakStoryState().fights[9] === true;
       btn(/^Continue$/).click(); await wait(250);
       o.c9 = daybreakStoryState().read[9] === true && daybreakBossOpen('db_cursed_catacombs') && !daybreakPlaceOpen('db_frostspire_ruins');
       o.c10 = await readCh(10); o.frost = daybreakPlaceOpen('db_frostspire_ruins') && isPortUnlocked('db_frostspire_ruins') && !daybreakPlaceOpen('db_abyssal_depths');
       game.location = 'db_frostspire_ruins';
       let ok = true; for (let i = 11; i <= 16; i++) ok = (await readCh(i)) && ok;
+      o.clip15 = /ch015\.mp4$/.test(clipSeen[15] || '');
       o.c11to16 = ok && daybreakPlaceOpen('db_abyssal_depths') && isPortUnlocked('db_abyssal_depths');
       game.location = 'db_abyssal_depths';
       ok = true; for (let i = 17; i <= 20; i++) ok = (await readCh(i)) && ok;
@@ -1315,6 +1324,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       o.fight22 = !!(game.raid && game.raid.active) && game.combatEnemy && game.combatEnemy.name === 'Abyssal Leviathan';
       game.combatEnemyHp = 0; handleVictory(); await wait(300); game.inCombat = false; game.combatResolved = true;
       exitRaidBattleToArchive(); await wait(900);
+      o.clip22 = await skipClip(22) && /ch022\.mp4$/.test(clipSeen[22] || '');
       btn(/^Continue$/).click(); await wait(250);
       o.c22 = daybreakStoryState().read[22] === true && daybreakPlaceOpen('db_starlight_spire') && isPortUnlocked('db_starlight_spire') && daybreakBossOpen('db_abyssal_depths') && !daybreakPlaceOpen('db_the_astral_maelstrom');
       game.location = 'db_starlight_spire';
@@ -1357,7 +1367,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     try { exitRaid(); closeModal(); goScreen('port'); } catch (e) {}
     return o;
   });
-  check('Daybreak chapters 001 to 090: read at Fair Tide, 002 is the crossing with a chosen party and begins the lock, each chapter charts the next place, 009 is the Bone Tyrant fight, and every scene reads cleanly for any cast', !dbs.ERROR && dbs.fresh && dbs.two && dbs.c1 && dbs.clip && dbs.clip2 && dbs.clipAgain && dbs.clipBtn && dbs.clipGone && dbs.c1text && dbs.c2 && dbs.crossed && dbs.party && dbs.c2text && dbs.lockedStory && dbs.c3 && dbs.c3cast && dbs.woods && dbs.c4 && dbs.catacombs && dbs.c5to8 && dbs.c8cast && dbs.fightBtn && dbs.fight && dbs.back && dbs.c9 && dbs.c10 && dbs.frost && dbs.c11to16 && dbs.c17to20 && dbs.c21 && dbs.f22 && dbs.fight22 && dbs.c22 && dbs.c23to27 && dbs.c28to30 && dbs.c31to50 && dbs.letters && dbs.noReward && dbs.c32text && dbs.comics && dbs.xp && dbs.journal && dbs.scenes && dbs.meta, JSON.stringify(dbs));
+  check('Daybreak chapters 001 to 090: read at Fair Tide, 002 is the crossing with a chosen party and begins the lock, each chapter charts the next place, 009 is the Bone Tyrant fight, and every scene reads cleanly for any cast', !dbs.ERROR && dbs.fresh && dbs.two && dbs.c1 && dbs.clip && dbs.clip2 && dbs.clip3 && dbs.clip9 && dbs.clip15 && dbs.clip22 && dbs.music && dbs.clipAgain && dbs.clipBtn && dbs.clipGone && dbs.c1text && dbs.c2 && dbs.crossed && dbs.party && dbs.c2text && dbs.lockedStory && dbs.c3 && dbs.c3cast && dbs.woods && dbs.c4 && dbs.catacombs && dbs.c5to8 && dbs.c8cast && dbs.fightBtn && dbs.fight && dbs.back && dbs.c9 && dbs.c10 && dbs.frost && dbs.c11to16 && dbs.c17to20 && dbs.c21 && dbs.f22 && dbs.fight22 && dbs.c22 && dbs.c23to27 && dbs.c28to30 && dbs.c31to50 && dbs.letters && dbs.noReward && dbs.c32text && dbs.comics && dbs.xp && dbs.journal && dbs.scenes && dbs.meta, JSON.stringify(dbs));
 
   // 3a59. Daybreak explore: three regional monsters per place in the Explore tab (counting for the bounty board only once crossed), a two-notice board (hunt and haul), one roadside event a day, optional bosses that open with the journal and Hardened rematches that open once a story boss is beaten
   const dbe = await page.evaluate(async () => {
@@ -1548,6 +1558,54 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     return o;
   });
   check('Update banner: shown for a new version with Refresh now and Later, once only, Later hides it, Refresh saves and reloads and waits while a fight is on', !upd.ERROR && upd.none && upd.one && upd.hidden && upd.back && upd.waits && upd.reloads, JSON.stringify(upd));
+
+  // 3a64. The Tribute House is only open at Fair Tide itself: Remote Access cannot reach its tab
+  const tri = await page.evaluate(async () => {
+    const o = {};
+    const keep = { loc: game.location, tab: game.fairTideActiveTab, remote: game.fairTideEnteringRemotely };
+    try {
+      o.listed = typeof switchFairTideTab === 'function' && typeof fairTideIsRemote === 'function';
+      game.location = 'dragonvale'; game.fairTideEnteringRemotely = false; game.fairTideActiveTab = 'buildings';
+      o.remote = fairTideIsRemote() === true;
+      switchFairTideTab('tribute_house'); o.blocked = game.fairTideActiveTab === 'buildings';
+      game.fairTideEnteringRemotely = true; switchFairTideTab('tribute_house'); o.blockedRemote = game.fairTideActiveTab === 'buildings';
+      game.fairTideEnteringRemotely = false; game.location = 'fair_tide'; switchFairTideTab('tribute_house'); o.atFairTide = game.fairTideActiveTab === 'tribute_house';
+    } catch (er) { o.ERROR = er.message; }
+    game.location = keep.loc; game.fairTideActiveTab = keep.tab; game.fairTideEnteringRemotely = keep.remote;
+    try { closeModal(); goScreen('port'); } catch (e) {}
+    return o;
+  });
+  check('Tribute House: its tab opens only at Fair Tide, never through Remote Access or from another port', !tri.ERROR && tri.listed && tri.remote && tri.blocked && tri.blockedRemote && tri.atFairTide, JSON.stringify(tri));
+
+  // 3a65. Weekly check-in popup: after Continue Voyage an unclaimed day opens the calendar with Check in and Later, once, after other popups are closed
+  const cip = await page.evaluate(async () => {
+    const o = {};
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const keep = { streak: game.loginStreak, last: game.lastLoginDate, claimed: game.dailyRewardClaimed, gold: game.gold, xp: game.xpTotal, days: JSON.stringify(game.checkinDays || {}), saved: window.hasSavedVoyage, load: window.loadGame, session: gameSessionActive, combat: [game.inCombat, game.combatResolved] };
+    const active = () => document.getElementById('modalOverlay').classList.contains('active');
+    const title = () => (document.getElementById('modalTitle') || {}).textContent || '';
+    const btn = re => [...document.querySelectorAll('#modalButtons button')].find(b => re.test(b.textContent));
+    try {
+      closeModal(); gameSessionActive = true; game.inCombat = false; game.checkinDays = {}; game.lastLoginDate = realDateKey(); game.loginStreak = 2; game.dailyRewardClaimed = false;
+      let loads = 0; window.hasSavedVoyage = () => true; window.loadGame = () => { loads++; };
+      // another popup is open: the check-in waits for it
+      showModal('Other popup', '<div>hello</div>', [{ text: 'Close', action: () => closeModal() }]);
+      landingPrimaryAction(); o.loaded = loads === 1;
+      await wait(2800); o.waits = title() === 'Other popup';
+      closeModal(); await wait(1700);
+      o.popup = title() === '🗓️ Weekly check-in' && /DAY 2/.test(document.getElementById('modalText').innerText) && !!btn(/Check in/) && !!btn(/Later/);
+      const g0 = game.gold, x0 = game.xpTotal; o.noAuto = game.dailyRewardClaimed === false && game.gold === g0 && game.xpTotal === x0;
+      btn(/Check in/).click(); await wait(300);
+      o.claimed = game.dailyRewardClaimed === true && (game.gold > g0 || game.xpTotal > x0) && /Checked in/.test(title()) && !!btn(/Continue voyage/);
+      btn(/Continue voyage/).click(); await wait(200); o.closed = !active();
+      o.again = window.ctCheckinPopup() === false;
+    } catch (er) { o.ERROR = er.message; }
+    window.hasSavedVoyage = keep.saved; window.loadGame = keep.load; gameSessionActive = keep.session; game.inCombat = keep.combat[0]; game.combatResolved = keep.combat[1];
+    game.loginStreak = keep.streak; game.lastLoginDate = keep.last; game.dailyRewardClaimed = keep.claimed; game.gold = keep.gold; game.xpTotal = keep.xp; game.checkinDays = JSON.parse(keep.days);
+    try { closeModal(); renderLoginRewards(); } catch (e) {}
+    return o;
+  });
+  check('Weekly check-in popup: Continue Voyage opens the calendar once the other popups are closed, Check in pays once, Later and Continue close it, and a claimed day shows nothing', !cip.ERROR && cip.loaded && cip.waits && cip.popup && cip.noAuto && cip.claimed && cip.closed && cip.again, JSON.stringify(cip));
 
   // 3a55. Arc LVI: sixteen-plus chapters (776 to 791); the riverside mill and market open at 784, the sail chain holds, no fights
   const a56 = await page.evaluate(() => {
