@@ -10,13 +10,14 @@
   const G = window.guildChat;
   if (!G || typeof window.ctMusterRoster !== 'function') return;
   const MAX_DAYS = 3, FUNDS = 450;
+  const NOT_RECRUITABLE = ['san', 'joel', 'aisyah', 'soel'];   // never the deputy, never listed as sent away
   const away = function(){ try { return !!(window.daybreakInAethon && window.daybreakInAethon()); } catch (e) { return false; } };
   const sequel = function(){ return !!(game && game.arc42Complete); };
   const lvl = function(){ try { return Math.max(1, level()); } catch (e) { return 1; } };
   const esc2 = function(s){ return typeof esc === 'function' ? esc(s) : String(s); };
 
   function pick(){
-    const r = window.ctMusterRoster().filter(function(m){ return String(m.id).indexOf('vol') !== 0; });
+    const r = window.ctMusterRoster().filter(function(m){ return String(m.id).indexOf('vol') !== 0 && NOT_RECRUITABLE.indexOf(String(m.id).toLowerCase()) < 0; });
     const crew = r.filter(function(m){ return m.party; }).sort(function(a, b){ return window.ctMusterGearRatio(b) - window.ctMusterGearRatio(a); });
     const m = crew[0] || r[0];
     return m ? { id: m.id, name: m.name } : { id: 'steward', name: 'The Hall’s steward' };
@@ -58,7 +59,7 @@
   function panel(){
     if (!sequel() || !away()) return '';
     const d = window.guildDeputy(), days = window.guildDeputyDays();
-    let sent = ''; try { const n = window.daybreakPartyNames ? window.daybreakPartyNames() : []; sent = (Array.isArray(n) ? n : []).join(', '); } catch (e) {}
+    let sent = ''; try { const n = window.daybreakPartyNames ? window.daybreakPartyNames() : []; sent = (Array.isArray(n) ? n : []).filter(function(x){ return NOT_RECRUITABLE.indexOf(String(x).toLowerCase()) < 0 && String(x).toLowerCase() !== 'helmsman'; }).join(', '); } catch (e) {}
     return '<div class="panel" style="margin-top:10px;"><div class="panel-title">🏰 The guild while you are away</div><div style="font-size:.84rem;line-height:1.5;">'
       + '<strong>' + esc2(d.name) + '</strong> is keeping Fair Tide’s guild. Each full day away they keep the daily Muster for half the usual reward (a rune and ' + FUNDS + ' Hall funds), up to ' + MAX_DAYS + ' days, handed over when you are back in Fair Tide.<br>'
       + '<span style="opacity:.85;">Banked so far: <strong>' + days + '</strong> of ' + MAX_DAYS + ' days.' + (sent ? ' With you in Aethon, and off the Muster for now: ' + esc2(sent) + '.' : '') + '</span></div></div>';
