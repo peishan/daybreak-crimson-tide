@@ -11,7 +11,7 @@
   function bar(){ return document.getElementById('ctUpdateBar'); }
   window.ctReloadNow = function(){ location.reload(); };
   window.ctUpdateRefresh = function(){
-    try { if (window.game && game.inCombat && !game.combatResolved) { if (typeof toast === 'function') toast('Finish the fight first, then refresh.', 3200); return; } } catch (e) {}
+    try { if (typeof game !== 'undefined' && game && game.inCombat && !game.combatResolved) { if (typeof toast === 'function') toast('Finish the fight first, then refresh.', 3200); return; } } catch (e) {}
     try { if (typeof saveGame === 'function') saveGame(); else if (typeof saveGameQuiet === 'function') saveGameQuiet(); } catch (e) {}
     window.ctReloadNow();
   };
