@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -1251,9 +1251,10 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const keep = { xp: game.xpTotal, ship: game.horizonShipAcquired, tier: game.shipTier, loc: game.location, vis: game.daybreakVisited, dep: game.daybreakDeparture, trip: game.daybreakTrip, fielded: (game.fieldedIds || []).slice(), story: game.daybreakStory, found: Object.assign({}, game.foundCompanions), cargo: JSON.stringify(game.cargo), used: game.cargoUsed, cleared: JSON.stringify(game.raidsCleared || {}), avatar: game.avatar };
     const wait = ms => new Promise(r => setTimeout(r, ms));
     const btn = re => [...document.querySelectorAll('#modalButtons button')].find(b => re.test(b.textContent));
-    const texts = {};
+    const texts = {}, clipSeen = {};
     async function readCh(id) {
       ctDaybreakChapter(id); await wait(150);
+      if (document.getElementById('ctDbClipVideo')) { clipSeen[id] = (document.getElementById('ctDbClipVideo').getAttribute('src') || ''); document.querySelector('#modalButtons button').click(); await wait(400); }
       if (document.getElementById('dbPartyChoose')) {
         ['senedra', 'eliz'].forEach(i => { const b = document.querySelector('#dbPartyChoose .dbp-row[data-id="' + i + '"]'); if (b && b.getAttribute('aria-pressed') !== 'true') b.click(); });
         document.getElementById('dbpOk').click(); await wait(150);
@@ -1274,7 +1275,10 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       const S = () => game.daybreakStory; const xp0 = game.xpTotal;
       o.fresh = S() === undefined && !daybreakPlaceOpen('db_silver_inlet') && daybreakChapterWhy(DAYBREAK_CHAPTERS[1]) !== '' && daybreakChapterWhy(DAYBREAK_CHAPTERS[0]) === '';
       o.two = DAYBREAK_CHAPTERS.length >= 90 && DAYBREAK_CHAPTERS.every((c, i) => c.id === i + 1);
-      o.c1 = await readCh(1); o.c1text = /Shield Wall/.test(texts[1]) && /Lodestar’s hold/.test(texts[1]) && !/Crimson Tide’s hold/.test(texts[1]);
+      o.c1 = await readCh(1); o.clip = /assets\/daybreak\/clips\/ch001\.mp4$/.test(clipSeen[1] || '') && !!(window.DAYBREAK_CLIPS && window.DAYBREAK_CLIPS[1]) && !clipSeen[2];
+      ctDaybreakChapter(1); await wait(200); o.clipAgain = !document.getElementById('ctDbClipVideo') && !!btn(/Watch clip/); closeModal();
+      ctDaybreakClip(1); await wait(200); o.clipBtn = !!document.getElementById('ctDbClipVideo'); document.querySelector('#modalButtons button').click(); await wait(300); o.clipGone = !document.getElementById('ctDbClipVideo') || !document.getElementById('modalOverlay').classList.contains('active');
+       o.c1text = /Shield Wall/.test(texts[1]) && /Lodestar’s hold/.test(texts[1]) && !/Crimson Tide’s hold/.test(texts[1]);
       o.c2 = await readCh(2) && daybreakStoryState().crossed === true;
       o.crossed = game.location === 'db_silver_inlet' && !!game.daybreakTrip && daybreakCampaignLocked() === true && daybreakPlaceOpen('db_silver_inlet') && !daybreakPlaceOpen('db_whispering_woods');
       o.party = getFieldedIds().indexOf('senedra') !== -1 && getFieldedIds().indexOf('eliz') !== -1 && getFieldedIds().indexOf('aisyah') !== -1;
@@ -1353,7 +1357,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     try { exitRaid(); closeModal(); goScreen('port'); } catch (e) {}
     return o;
   });
-  check('Daybreak chapters 001 to 090: read at Fair Tide, 002 is the crossing with a chosen party and begins the lock, each chapter charts the next place, 009 is the Bone Tyrant fight, and every scene reads cleanly for any cast', !dbs.ERROR && dbs.fresh && dbs.two && dbs.c1 && dbs.c1text && dbs.c2 && dbs.crossed && dbs.party && dbs.c2text && dbs.lockedStory && dbs.c3 && dbs.c3cast && dbs.woods && dbs.c4 && dbs.catacombs && dbs.c5to8 && dbs.c8cast && dbs.fightBtn && dbs.fight && dbs.back && dbs.c9 && dbs.c10 && dbs.frost && dbs.c11to16 && dbs.c17to20 && dbs.c21 && dbs.f22 && dbs.fight22 && dbs.c22 && dbs.c23to27 && dbs.c28to30 && dbs.c31to50 && dbs.letters && dbs.noReward && dbs.c32text && dbs.comics && dbs.xp && dbs.journal && dbs.scenes && dbs.meta, JSON.stringify(dbs));
+  check('Daybreak chapters 001 to 090: read at Fair Tide, 002 is the crossing with a chosen party and begins the lock, each chapter charts the next place, 009 is the Bone Tyrant fight, and every scene reads cleanly for any cast', !dbs.ERROR && dbs.fresh && dbs.two && dbs.c1 && dbs.clip && dbs.clipAgain && dbs.clipBtn && dbs.clipGone && dbs.c1text && dbs.c2 && dbs.crossed && dbs.party && dbs.c2text && dbs.lockedStory && dbs.c3 && dbs.c3cast && dbs.woods && dbs.c4 && dbs.catacombs && dbs.c5to8 && dbs.c8cast && dbs.fightBtn && dbs.fight && dbs.back && dbs.c9 && dbs.c10 && dbs.frost && dbs.c11to16 && dbs.c17to20 && dbs.c21 && dbs.f22 && dbs.fight22 && dbs.c22 && dbs.c23to27 && dbs.c28to30 && dbs.c31to50 && dbs.letters && dbs.noReward && dbs.c32text && dbs.comics && dbs.xp && dbs.journal && dbs.scenes && dbs.meta, JSON.stringify(dbs));
 
   // 3a59. Daybreak explore: three regional monsters per place in the Explore tab (counting for the bounty board only once crossed), a two-notice board (hunt and haul), one roadside event a day, optional bosses that open with the journal and Hardened rematches that open once a story boss is beaten
   const dbe = await page.evaluate(async () => {

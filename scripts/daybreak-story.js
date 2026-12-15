@@ -1729,6 +1729,13 @@
   // The comic page for a chapter (art is supplied later by the author; a missing page just says it is not ready yet).
   const comicPath = function(id){ return 'assets/comics/daybreak/ch' + String(id).padStart(3, '0') + '.webp'; };
   window.daybreakComicPath = comicPath;
+  // ---- chapter clips: a short video that plays once before the chapter's first reading (Skip is always there), and can be watched again later ----
+  // Only chapters with a real file are listed. State: game.daybreakStory.clips = {id: true} once shown. Videos are never pre-cached by the service worker.
+  const CLIPS = { 1: 'assets/daybreak/clips/ch001.mp4' };
+  window.DAYBREAK_CLIPS = CLIPS;
+  function stopClip(){ try { const v = document.getElementById('ctDbClipVideo'); if (v) { v.pause(); v.removeAttribute('src'); v.load(); } } catch (e) {} }
+  const oldCloseModal = window.closeModal;
+  window.closeModal = function(){ stopClip(); return oldCloseModal.apply(this, arguments); };
 
   // ---- state ----
   function S(){
@@ -1805,18 +1812,39 @@
     if (problem && !done) { if (typeof toast === 'function') toast('📖 ' + problem, 3600); return; }
     if (ch.chooseParty && !done && !S().seen[id]) {
       if (typeof window.daybreakChoose !== 'function') return;
-      window.daybreakChoose({ title: '⛵ Who crosses with the shield?', ok: '📖 Read the chapter', crossing: true }, function(extras){ S().extras = extras.slice(); ctx = { id: id, extras: extras }; showScene(ch); });
+      window.daybreakChoose({ title: '⛵ Who crosses with the shield?', ok: '📖 Read the chapter', crossing: true }, function(extras){ S().extras = extras.slice(); ctx = { id: id, extras: extras }; openScene(ch); });
       return;
     }
     ctx = { id: id, extras: ch.chooseParty ? S().extras : null };
+    openScene(ch);
+  }
+  function playClip(ch, then){
+    const src = CLIPS[ch.id]; if (!src) { if (then) then(); return; }
+    let finished = false;
+    const done = function(){ if (finished) return; finished = true; stopClip(); closeModal(); if (then) setTimeout(then, 150); };
+    showModal(ch.title + ' · clip', '<video id="ctDbClipVideo" src="' + src + '" playsinline controls autoplay preload="auto" style="width:100%;border-radius:8px;background:#000;"></video><div style="font-size:.74rem;opacity:.7;margin-top:6px;">If there is no sound, tap the video once.</div>', [{ text: '⏭ Continue', action: done }]);
+    setTimeout(function(){
+      const v = document.getElementById('ctDbClipVideo'); if (!v) return;
+      v.addEventListener('error', done); v.addEventListener('ended', function(){ const b = document.querySelector('#modalButtons button'); if (b) b.textContent = '📖 Continue to the chapter'; });
+      const p = v.play(); if (p && p.catch) p.catch(function(){ v.muted = true; v.play().catch(function(){}); });
+    }, 50);
+  }
+  window.ctDaybreakClip = function(id){ const ch = byId(id); if (ch && CLIPS[id]) playClip(ch, function(){}); };
+  // the first reading of a chapter with a clip plays the clip first
+  function openScene(ch){
+    const st = S();
+    if (CLIPS[ch.id] && !read(ch.id) && !(st.clips && st.clips[ch.id])) {
+      st.clips = st.clips || {}; st.clips[ch.id] = true; if (typeof saveGameQuiet === 'function') saveGameQuiet();
+      playClip(ch, function(){ showScene(ch); }); return;
+    }
     showScene(ch);
   }
   function showScene(ch){
     const done = read(ch.id), st = S();
-    showModal(ch.title, '<div style="font-size:.78rem;opacity:.75;margin-bottom:8px;">' + esc(ch.where) + '</div>' + sceneHtml(ch, ctx && ctx.extras), [{ text: '🖼️ View comic', action: function(){ if (typeof openComicImage === 'function') openComicImage(comicPath(ch.id)); } }, { text: done ? 'Close' : 'Continue', action: function(){
+    showModal(ch.title, '<div style="font-size:.78rem;opacity:.75;margin-bottom:8px;">' + esc(ch.where) + '</div>' + sceneHtml(ch, ctx && ctx.extras), [{ text: '🖼️ View comic', action: function(){ if (typeof openComicImage === 'function') openComicImage(comicPath(ch.id)); } }].concat(CLIPS[ch.id] ? [{ text: '▶ Watch clip', action: function(){ closeModal(); setTimeout(function(){ playClip(ch, function(){ showScene(ch); }); }, 150); } }] : []).concat([{ text: done ? 'Close' : 'Continue', action: function(){
       closeModal();
       if (!done) { st.seen[ch.id] = true; if (typeof saveGameQuiet === 'function') saveGameQuiet(); setTimeout(function(){ openObjective(ch.id); }, 250); }
-    } }]);
+    } }]));
   }
   function openObjective(id, resultText){
     const ch = byId(id); if (!ch) return;
@@ -1914,7 +1942,7 @@
     function row(ch){
       const done = read(ch.id), problem = why(ch), n = String(ch.id).padStart(3, '0');
       let act;
-      if (done) act = '<button class="btn btn-small" onclick="ctDaybreakChapter(' + ch.id + ')">↺ Replay</button> <button class="btn btn-small" onclick="openComicImage(\'' + comicPath(ch.id) + '\')">🖼️ View comic</button>';
+      if (done) act = '<button class="btn btn-small" onclick="ctDaybreakChapter(' + ch.id + ')">↺ Replay</button> <button class="btn btn-small" onclick="openComicImage(\'' + comicPath(ch.id) + '\')">🖼️ View comic</button>' + (CLIPS[ch.id] ? ' <button class="btn btn-small" onclick="ctDaybreakClip(' + ch.id + ')">▶ Watch clip</button>' : '');
       else if (!problem) act = '<button class="btn btn-small btn-success" onclick="ctDaybreakChapter(' + ch.id + ')">📖 Read Chapter</button>';
       else if (ch.id > 1 && !read(ch.id - 1)) act = '<span style="font-size:.72rem;opacity:.7;">🔒 Read the chapter before it first.</span>';
       else if (game.location !== ch.place && isDb(ch.place) && placeOpen(ch.place)) act = '<button class="btn btn-small btn-magic" onclick="sailTo(\'' + ch.place + '\')">⛵ Sail to ' + esc(placeName(ch.place)) + '</button>';
