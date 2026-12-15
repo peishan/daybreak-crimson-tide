@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V802 · Comic page 048';
+window.__CT_BUILD__='V803 · Daybreak clip 002';

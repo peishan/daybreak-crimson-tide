@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -1254,11 +1254,11 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const texts = {}, clipSeen = {};
     async function readCh(id) {
       ctDaybreakChapter(id); await wait(150);
-      if (document.getElementById('ctDbClipVideo')) { clipSeen[id] = (document.getElementById('ctDbClipVideo').getAttribute('src') || ''); document.querySelector('#modalButtons button').click(); await wait(400); }
       if (document.getElementById('dbPartyChoose')) {
         ['senedra', 'eliz'].forEach(i => { const b = document.querySelector('#dbPartyChoose .dbp-row[data-id="' + i + '"]'); if (b && b.getAttribute('aria-pressed') !== 'true') b.click(); });
         document.getElementById('dbpOk').click(); await wait(150);
       }
+      if (document.getElementById('ctDbClipVideo')) { clipSeen[id] = (document.getElementById('ctDbClipVideo').getAttribute('src') || ''); document.querySelector('#modalButtons button').click(); await wait(400); }
       texts[id] = (document.getElementById('modalText') || {}).textContent || '';
       const c = btn(/^Continue$/); if (!c) return false; c.click(); await wait(450);
       const ch = DAYBREAK_CHAPTERS.find(x => x.id === id);
@@ -1275,7 +1275,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       const S = () => game.daybreakStory; const xp0 = game.xpTotal;
       o.fresh = S() === undefined && !daybreakPlaceOpen('db_silver_inlet') && daybreakChapterWhy(DAYBREAK_CHAPTERS[1]) !== '' && daybreakChapterWhy(DAYBREAK_CHAPTERS[0]) === '';
       o.two = DAYBREAK_CHAPTERS.length >= 90 && DAYBREAK_CHAPTERS.every((c, i) => c.id === i + 1);
-      o.c1 = await readCh(1); o.clip = /assets\/daybreak\/clips\/ch001\.mp4$/.test(clipSeen[1] || '') && !!(window.DAYBREAK_CLIPS && window.DAYBREAK_CLIPS[1]) && !clipSeen[2];
+      o.c1 = await readCh(1); o.clip = /assets\/daybreak\/clips\/ch001\.mp4$/.test(clipSeen[1] || '') && !!(window.DAYBREAK_CLIPS && window.DAYBREAK_CLIPS[1]) && /assets\/daybreak\/clips\/ch002\.mp4$/.test(clipSeen[2] || '') && !clipSeen[3] && !clipSeen[4];
       ctDaybreakChapter(1); await wait(200); o.clipAgain = !document.getElementById('ctDbClipVideo') && !!btn(/Watch clip/); closeModal();
       ctDaybreakClip(1); await wait(200); o.clipBtn = !!document.getElementById('ctDbClipVideo'); document.querySelector('#modalButtons button').click(); await wait(300); o.clipGone = !document.getElementById('ctDbClipVideo') || !document.getElementById('modalOverlay').classList.contains('active');
        o.c1text = /Shield Wall/.test(texts[1]) && /Lodestar’s hold/.test(texts[1]) && !/Crimson Tide’s hold/.test(texts[1]);

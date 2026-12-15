@@ -3,8 +3,9 @@
   // WHAT'S NEW -- the recent additions in one place, so they can be found. It opens once after an update (on the first visit to the Port screen) and
   // any time from the Log screen. Add an entry to NEWS and raise NEWS_VERSION to show it again. "Seen" is a per-device note (localStorage).
   // -------------------------------------------------------------------
-  const NEWS_VERSION = 36;
+  const NEWS_VERSION = 37;
   const NEWS = [
+    ['🎬', 'Daybreak chapter 002 clip', 'Chapter 002, The Bearing That Held, plays a short clip of the Lodestar crossing into the inlet, once, after you choose who sails. Watch it again from the chapter or the journal.'],
     ['🎬', 'Daybreak chapter 001 clip', 'Chapter 001, The Shield in the Hold, now opens with a short clip the first time you read it (Skip any time). Watch it again from the chapter or the journal. Comic pages 055 to 062 are in, so the journal has pages up to 062.'],
     ['🏰', 'Guild deputy', 'While the crew are in Aethon, someone keeps the guild automatically: the best-geared crew member left on the bench. Each full day away (up to 3) they keep the daily Muster for half the reward, handed over when you are back in Fair Tide. Members you take with you are off the Muster for the trip.'],
     ['🗓️', 'Weekly check-in', 'The daily reward is now a seven-day calendar (Tavern and the quest tracker). Tap Check in to claim: a coin purse, a lesson, potions, a strongbox, a shield, and on Day 7 the Captain’s Chest. Rewards grow 15% each week you keep the streak.'],

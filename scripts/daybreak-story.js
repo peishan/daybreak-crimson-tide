@@ -1731,7 +1731,7 @@
   window.daybreakComicPath = comicPath;
   // ---- chapter clips: a short video that plays once before the chapter's first reading (Skip is always there), and can be watched again later ----
   // Only chapters with a real file are listed. State: game.daybreakStory.clips = {id: true} once shown. Videos are never pre-cached by the service worker.
-  const CLIPS = { 1: 'assets/daybreak/clips/ch001.mp4' };
+  const CLIPS = { 1: 'assets/daybreak/clips/ch001.mp4', 2: 'assets/daybreak/clips/ch002.mp4' };
   window.DAYBREAK_CLIPS = CLIPS;
   function stopClip(){ try { const v = document.getElementById('ctDbClipVideo'); if (v) { v.pause(); v.removeAttribute('src'); v.load(); } } catch (e) {} }
   const oldCloseModal = window.closeModal;
