@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V803 · Daybreak clip 002';
+window.__CT_BUILD__='V804 · Update banner';

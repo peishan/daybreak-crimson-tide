@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -1528,6 +1528,26 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     return o;
   });
   check('Guild deputy: named automatically when the crew cross to Aethon, banks a half-rate Muster for each full day away (up to three), pays once on the return and nothing for under a day', !gdp.ERROR && gdp.homeNone && gdp.named && gdp.stable && gdp.sameDay && gdp.panel && gdp.notRecruitable && gdp.shortNone && gdp.capped && gdp.paid && gdp.once && gdp.gated, JSON.stringify(gdp));
+
+  // 3a63. Update banner: a new version shows a banner with Refresh now and Later, one banner only, Later hides it, Refresh saves and reloads, and waits while a fight is on
+  const upd = await page.evaluate(async () => {
+    const o = {};
+    const keepReload = window.ctReloadNow, keepCombat = [game.inCombat, game.combatResolved];
+    try {
+      let reloads = 0; window.ctReloadNow = () => { reloads++; };
+      o.none = !document.getElementById('ctUpdateBar');
+      ctUpdateAvailable(); ctUpdateAvailable();
+      o.one = document.querySelectorAll('#ctUpdateBar').length === 1 && /new update is available/i.test(document.getElementById('ctUpdateBar').innerText) && /Refresh now/.test(document.getElementById('ctUpdateBar').innerText) && /Later/.test(document.getElementById('ctUpdateBar').innerText);
+      ctUpdateLater(); o.hidden = document.getElementById('ctUpdateBar').style.display === 'none';
+      ctUpdateAvailable(); o.back = document.getElementById('ctUpdateBar').style.display !== 'none' && document.querySelectorAll('#ctUpdateBar').length === 1;
+      game.inCombat = true; game.combatResolved = false; ctUpdateRefresh(); o.waits = reloads === 0;
+      game.inCombat = false; game.combatResolved = true; ctUpdateRefresh(); o.reloads = reloads === 1;
+    } catch (er) { o.ERROR = er.message; }
+    window.ctReloadNow = keepReload; game.inCombat = keepCombat[0]; game.combatResolved = keepCombat[1];
+    const b = document.getElementById('ctUpdateBar'); if (b) b.remove();
+    return o;
+  });
+  check('Update banner: shown for a new version with Refresh now and Later, once only, Later hides it, Refresh saves and reloads and waits while a fight is on', !upd.ERROR && upd.none && upd.one && upd.hidden && upd.back && upd.waits && upd.reloads, JSON.stringify(upd));
 
   // 3a55. Arc LVI: sixteen-plus chapters (776 to 791); the riverside mill and market open at 784, the sail chain holds, no fights
   const a56 = await page.evaluate(() => {
