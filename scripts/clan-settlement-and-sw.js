@@ -456,8 +456,12 @@
 // few seconds before checking.
 if ('serviceWorker' in navigator) {
   let refreshing = false;
+  // Only a page that already had a worker is being UPDATED. A first install claims the page too, but there is nothing to refresh then.
+  const hadController = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (refreshing) return;
+    if (refreshing || !hadController) return;
+    // an update: ask with a banner (scripts/update-toast.js) instead of reloading in the middle of a fight or a story popup
+    if (typeof window.ctUpdateAvailable === 'function') { window.ctUpdateAvailable(); return; }
     refreshing = true;
     location.reload();
   });
