@@ -1581,18 +1581,19 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   const cip = await page.evaluate(async () => {
     const o = {};
     const wait = ms => new Promise(r => setTimeout(r, ms));
-    const keep = { streak: game.loginStreak, last: game.lastLoginDate, claimed: game.dailyRewardClaimed, gold: game.gold, days: JSON.stringify(game.checkinDays || {}), saved: window.hasSavedVoyage, load: window.loadGame, shown: window.__ctNone };
+    const keep = { streak: game.loginStreak, last: game.lastLoginDate, claimed: game.dailyRewardClaimed, gold: game.gold, days: JSON.stringify(game.checkinDays || {}), saved: window.hasSavedVoyage, load: window.loadGame, session: gameSessionActive, combat: [game.inCombat, game.combatResolved] };
     const active = () => document.getElementById('modalOverlay').classList.contains('active');
     const title = () => (document.getElementById('modalTitle') || {}).textContent || '';
     const btn = re => [...document.querySelectorAll('#modalButtons button')].find(b => re.test(b.textContent));
     try {
-      closeModal(); game.checkinDays = {}; game.lastLoginDate = realDateKey(); game.loginStreak = 2; game.dailyRewardClaimed = false;
+      closeModal(); gameSessionActive = true; game.inCombat = false; game.checkinDays = {}; game.lastLoginDate = realDateKey(); game.loginStreak = 2; game.dailyRewardClaimed = false;
       let loads = 0; window.hasSavedVoyage = () => true; window.loadGame = () => { loads++; };
       // another popup is open: the check-in waits for it
       showModal('Other popup', '<div>hello</div>', [{ text: 'Close', action: () => closeModal() }]);
       landingPrimaryAction(); o.loaded = loads === 1;
       await wait(2800); o.waits = title() === 'Other popup';
       closeModal(); await wait(1700);
+      o.dbg = [gameSessionActive, game.inCombat, title(), active()];
       o.popup = title() === '🗓️ Weekly check-in' && /DAY 2/.test(document.getElementById('modalText').innerText) && !!btn(/Check in/) && !!btn(/Later/);
       const g0 = game.gold; o.noAuto = game.dailyRewardClaimed === false && game.gold === g0;
       btn(/Check in/).click(); await wait(300);
@@ -1600,7 +1601,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       btn(/Continue voyage/).click(); await wait(200); o.closed = !active();
       o.again = window.ctCheckinPopup() === false;
     } catch (er) { o.ERROR = er.message; }
-    window.hasSavedVoyage = keep.saved; window.loadGame = keep.load;
+    window.hasSavedVoyage = keep.saved; window.loadGame = keep.load; gameSessionActive = keep.session; game.inCombat = keep.combat[0]; game.combatResolved = keep.combat[1];
     game.loginStreak = keep.streak; game.lastLoginDate = keep.last; game.dailyRewardClaimed = keep.claimed; game.gold = keep.gold; game.checkinDays = JSON.parse(keep.days);
     try { closeModal(); renderLoginRewards(); } catch (e) {}
     return o;
