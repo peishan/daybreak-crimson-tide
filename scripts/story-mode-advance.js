@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V804 · Update banner';
+window.__CT_BUILD__='V805 · Clips 003-022, pages 063-071, check-in popup';
