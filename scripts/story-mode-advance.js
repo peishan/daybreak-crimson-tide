@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V799 · Weekly check-in';
+window.__CT_BUILD__='V800 · Guild deputy';

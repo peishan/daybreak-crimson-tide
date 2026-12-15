@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -1489,6 +1489,41 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     return o;
   });
   check('Weekly check-in: a seven-day calendar, a different reward each day, paid only on the click and only once a day, Day 7 is the chest, then a new week', !wci.ERROR && wci.cal && wci.noAuto && wci.day1 && wci.once && wci.claimedUi && wci.distinct && wci.potions && wci.chest && wci.week2 && wci.today4, JSON.stringify(wci));
+
+  // 3a62. Guild deputy: the best-geared crew member left behind is named when the crew cross to Aethon, banks a half-rate Muster for each full day away (up to 3), pays once on the return, and nothing for a trip of less than a day
+  const gdp = await page.evaluate(async () => {
+    const o = {};
+    const keep = { xp: game.xpTotal, ship: game.horizonShipAcquired, tier: game.shipTier, story: game.daybreakStory, loc: game.location, sequel: game.arc42Complete, dep: game.guildDeputy, trip: game.daybreakTrip, field: game.fieldedIds, giveRune: window.ctGiveRune, hallAdd: window.guildHallAdd, daysKeep: 0 };
+    try {
+      game.arc42Complete = true; game.horizonShipAcquired = true; game.xpTotal = xpForLevel(790); game.shipTier = VESSELS.findIndex(v => v.id === 'horizon_junk'); game.daybreakStory = Object.assign({ read: {}, seen: {}, choice: {}, checked: {}, fights: {} }, { crossed: true }); delete game.guildDeputy; game.location = 'fair_tide';
+      let runes = 0, funds = 0; window.ctGiveRune = () => { runes++; }; window.guildHallAdd = n => { funds += n; };
+      guildDeputyTick(); o.homeNone = !game.guildDeputy;
+      game.location = 'db_silver_inlet'; guildDeputyTick();
+      o.named = !!(game.guildDeputy && game.guildDeputy.id && game.guildDeputy.name) && game.guildDeputy.since === realDateKey();
+      const who = game.guildDeputy.id; guildDeputyTick(); o.stable = game.guildDeputy.id === who;
+      o.sameDay = guildDeputyDays() === 0;
+      // the panel
+      goScreen('daybreak'); await new Promise(r => setTimeout(r, 150));
+      o.panel = /The guild while you are away/.test(document.getElementById('daybreakContent').innerText);
+      // San, Joel, Aisyah and Soel are never the deputy and never listed as sent away
+      o.notRecruitable = ['san', 'joel', 'aisyah', 'soel'].indexOf(game.guildDeputy.id) < 0 && !/sent away[^\n]*(San|Joel|Aisyah|Soel)/i.test(document.getElementById('daybreakContent').innerText) && !/off the Muster for now: [^\n]*(San|Joel|Aisyah|Soel)/.test(document.getElementById('daybreakContent').innerText);
+      // a trip of less than a day pays nothing
+      game.location = 'fair_tide'; guildDeputyTick(); o.shortNone = runes === 0 && funds === 0 && !game.guildDeputy;
+      // five days away is capped at three
+      game.location = 'db_silver_inlet'; guildDeputyTick();
+      const d = new Date(); d.setDate(d.getDate() - 5); game.guildDeputy.since = realDateKey(d);
+      o.capped = guildDeputyDays() === 3;
+      game.location = 'fair_tide'; guildDeputyTick();
+      o.paid = runes === 3 && funds === 1350 && !game.guildDeputy;
+      guildDeputyTick(); o.once = runes === 3 && funds === 1350;
+      // without the sequel nothing starts
+      game.arc42Complete = false; game.location = 'db_silver_inlet'; guildDeputyTick(); o.gated = !game.guildDeputy;
+    } catch (er) { o.ERROR = er.message; }
+    game.xpTotal = keep.xp; game.horizonShipAcquired = keep.ship; game.shipTier = keep.tier; game.daybreakStory = keep.story; game.location = keep.loc; game.arc42Complete = keep.sequel; game.guildDeputy = keep.dep; if (keep.dep === undefined) delete game.guildDeputy; window.ctGiveRune = keep.giveRune; window.guildHallAdd = keep.hallAdd;
+    try { closeModal(); goScreen('port'); } catch (e) {}
+    return o;
+  });
+  check('Guild deputy: named automatically when the crew cross to Aethon, banks a half-rate Muster for each full day away (up to three), pays once on the return and nothing for under a day', !gdp.ERROR && gdp.homeNone && gdp.named && gdp.stable && gdp.sameDay && gdp.panel && gdp.notRecruitable && gdp.shortNone && gdp.capped && gdp.paid && gdp.once && gdp.gated, JSON.stringify(gdp));
 
   // 3a55. Arc LVI: sixteen-plus chapters (776 to 791); the riverside mill and market open at 784, the sail chain holds, no fights
   const a56 = await page.evaluate(() => {
