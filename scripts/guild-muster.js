@@ -85,6 +85,7 @@
     return { roster: r, pct: Math.min(CAP, pct), tanks: tanks, healers: healers, benched: benched, geared: geared, heal: Math.min(HEAL.cap, tanks * HEAL.tank + healers * HEAL.healer) };
   }
   window.ctMusterSummary = summary;
+  window.ctMusterRoster = roster; window.ctMusterGearRatio = gearRatio;   // the guild deputy (scripts/guild-deputy.js) picks from these
 
   function enemyFor(idx){
     const def = BOSSES[idx];
