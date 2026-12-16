@@ -19,9 +19,9 @@
   const XP = 3400;
 
   // place id -> the chapter whose reading opens it
-  const GATES = { db_silver_inlet: 2, db_whispering_woods: 3, db_cursed_catacombs: 4, db_frostspire_ruins: 10, db_abyssal_depths: 16, db_starlight_spire: 22, db_the_astral_maelstrom: 27, db_infernal_crucible: 32, db_the_shattered_veil: 38, db_dragon_s_maw: 43, db_wayside_camp: 50, db_gatehouse_stronghold: 55, db_ashfall_market: 61, db_rustbound_docks: 70, db_the_widow_s_watch: 79, db_the_drowned_ledger: 91, db_the_upper_landing: 100 };
+  const GATES = { db_silver_inlet: 2, db_whispering_woods: 3, db_cursed_catacombs: 4, db_frostspire_ruins: 10, db_abyssal_depths: 16, db_starlight_spire: 22, db_the_astral_maelstrom: 27, db_infernal_crucible: 32, db_the_shattered_veil: 38, db_dragon_s_maw: 43, db_wayside_camp: 50, db_gatehouse_stronghold: 55, db_ashfall_market: 61, db_rustbound_docks: 70, db_the_widow_s_watch: 79, db_the_drowned_ledger: 91, db_the_upper_landing: 100, db_the_ridge_waystation: 103, db_the_stonecutters_terrace: 104, db_the_boundary_watch: 110 };
   // boss lair id -> the chapter that must be read before the area boss can be fought from the Daybreak tab
-  const BOSS_GATES = { db_whispering_woods: 4, db_cursed_catacombs: 9, db_abyssal_depths: 22, db_the_astral_maelstrom: 31, db_infernal_crucible: 37, db_the_shattered_veil: 43, db_dragon_s_maw: 48, db_gatehouse_stronghold: 59, db_ashfall_market: 67, db_the_drowned_ledger: 96 };
+  const BOSS_GATES = { db_whispering_woods: 4, db_cursed_catacombs: 9, db_abyssal_depths: 22, db_the_astral_maelstrom: 31, db_infernal_crucible: 37, db_the_shattered_veil: 43, db_dragon_s_maw: 48, db_gatehouse_stronghold: 59, db_ashfall_market: 67, db_the_drowned_ledger: 96, db_the_stonecutters_terrace: 107 };
 
   const CHAPTERS = [
     { id: 1, title: 'The Shield in the Hold', place: 'fair_tide', where: '⚓ Fair Tide · Aboard the Lodestar, in the hold',
@@ -1906,7 +1906,356 @@
       ],
       result: 'The upper landing is charted, and the onward route is open.',
       chronicle: ['San marks the upper landing on the chart, and Aisyah looks up the higher path.', '⛵'],
-      charts: 'The upper landing is charted, and the onward route is open.' }
+      charts: 'The upper landing is charted, and the onward route is open.' },
+    { id: 101, title: 'Above the Floodmarks', place: 'db_the_upper_landing', where: '⛵ The Upper Landing · The higher path',
+      focus: 'Aisyah takes the higher path and finds a carved marker on an old ridge road.',
+      scene: [
+        `Aisyah took the higher path. By the time San caught up, the boat had become a small patch of brown against the water below. Joel came up behind them, carrying the bag with the charts.`,
+        `The steps ended at an old road running along the ridge. Aisyah brushed grass away from a stone marker and found a carving of two curved lines meeting around an empty circle.`,
+        `San knelt beside it. The shape looked familiar, but she could not immediately place it.`,
+        `“Bring the rubbing from the Catacombs,” she told Joel.`,
+        `Aisyah looked along the ridge. Someone had cleared the road farther ahead. Freshly cut branches lay beside the old stones.`
+      ],
+      objective: 'Follow the higher path and examine the ridge marker.',
+      choices: [
+        ['🗺️ Check the chart against the road', 'The ridge road is not on it. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['🌿 Look at the freshly cut branches', 'Someone has cleared the road ahead. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['📜 Send for the Catacombs rubbing', 'Joel has it in the bag. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }]
+      ],
+      result: 'The crew are on the ridge road, and the marker has been examined.',
+      chronicle: ['Aisyah takes the higher path and finds a carved marker on an old ridge road above the landing.', '🪨'] },
+    { id: 102, title: 'The Mark Between Them', place: 'db_the_upper_landing', where: '⛵ The Upper Landing · The ridge marker',
+      focus: 'The ridge carving shares part of the design from the Catacombs rubbing, and the two pendants sit beside it.',
+      scene: [
+        `Joel spread the old rubbing on a flat stone. The ridge carving shared part of the design they had seen during their first days in Aethon. The outer lines, however, were different.`,
+        `San leaned forward, and her blue pendant slipped from beneath her collar. Aisyah glanced between the pendant and the carving.`,
+        `“Hold that there a moment.”`,
+        `Joel took out his own pendant. Beside one another, their settings resembled the two curved lines around the empty circle.`,
+        `“Did we ever find out who made these?” San asked.`,
+        `Joel shook his head. They had carried the pendants for years. Neither could supply a reliable account of their maker.`,
+        `Aisyah copied the marker rather than removing anything from it.`
+      ],
+      objective: 'Record the resemblance between the ridge carving and the matching pendants.',
+      choices: [
+        ['✍️ Copy the marker', 'Aisyah copies it rather than removing anything. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['📿 Hold the pendants beside the carving', 'Their settings resemble the two curved lines. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🤔 Ask who made the pendants', 'Neither of them can say. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'The resemblance between the ridge carving and the matching pendants is recorded.',
+      chronicle: ['San and Joel hold their pendants beside the ridge carving, and Aisyah copies the marker.', '📿'] },
+    { id: 103, title: 'The Road Above the Road', place: 'db_the_upper_landing', where: '🛤️ The Upper Landing · The ridge road',
+      focus: 'Senedra reports the water path is gone, and a porter points them to a waystation up the road.',
+      scene: [
+        `Senedra joined them at the ridge with a report from the water path. It followed the bank for a while, then disappeared beneath a fallen section of cliff. The high road was the better route for travellers.`,
+        `A porter passed with a basket of tools. He told them that an old waystation stood beyond the next rise. Stonecutters still used it when they worked along the ridge.`,
+        `Aisyah asked whether anyone there might know the old markers.`,
+        `“Ask the woman who keeps the place. She has more old bits of stone than chairs.”`,
+        `They followed him uphill. San put the new rubbing beside the first one in her chart case.`
+      ],
+      objective: 'Reach the ridge waystation.',
+      choices: [
+        ['🧺 Ask the porter about the waystation', 'He says the keeper has more old stone than chairs. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🗺️ Mark the high road on the chart', 'The better route for travellers. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['📄 Set the rubbings side by side', 'In San’s chart case. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }]
+      ],
+      result: 'The crew are climbing the high road to the ridge waystation.',
+      chronicle: ['Senedra reports the water path gone, and the crew take the high road to the ridge waystation.', '🛤️'],
+      charts: 'The ridge waystation is charted.' },
+    { id: 104, title: 'A Room of Old Things', place: 'db_the_ridge_waystation', where: '🪨 The Ridge Waystation · The keeper’s room',
+      focus: 'The keeper recognises the marker from a lintel at an abandoned terrace.',
+      scene: [
+        `The waystation keeper had indeed collected more stone than furniture. Small fragments stood along the windowsill, each with a scrap of paper recording where it had been found.`,
+        `Renn turned one of the fragments toward the light. Erynn examined a second piece without touching its worn surface.`,
+        `The keeper recognized the marker on Aisyah’s rubbing. A similar design had been cut into a lintel at an abandoned terrace farther inland.`,
+        `“People used to bring broken fittings down from there,” she said. “Before the steps fell.”`,
+        `Joel asked whether those fittings included jewellery.`,
+        `“Some were small enough. I never saw anyone wear them.”`
+      ],
+      objective: 'Obtain directions to the old stonecutters’ terrace.',
+      choices: [
+        ['🪟 Look at the fragments on the sill', 'Each with a paper saying where it was found. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['💍 Ask about jewellery', 'Some were small enough. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🧭 Ask the way to the terrace', 'Farther inland, before the steps fell. (+3 rope in the hold.)', { goods: { rope: 3 } }]
+      ],
+      result: 'The keeper has given directions to the old stonecutters’ terrace.',
+      chronicle: ['The waystation keeper recognises the marker and points the crew towards the old stonecutters’ terrace.', '🪨'],
+      charts: 'The old stonecutters’ terrace is charted.' },
+    { id: 105, title: 'A Place to Sit', place: 'db_the_ridge_waystation', where: '🪨 The Ridge Waystation · The bench by the window',
+      focus: 'Tea, a copied set of fragments, and the waystation joins the chart as a return stop.',
+      scene: [
+        `The keeper brought tea while Renn copied the fragments. Soel claimed the patch of sunlight nearest the window.`,
+        `Aisyah watched San take out the Fair Tide letter. Its folds had softened since Widow’s Watch, but the two little spoons remained intact.`,
+        `“You’ve read that enough times to know it by heart,” Aisyah said.`,
+        `“I know.”`,
+        `San folded it again. Joel set a fresh cup beside her.`,
+        `The keeper showed Aisyah where she kept spare blankets and supplies for travellers. Before they left, Aisyah bought provisions for the next climb and marked the waystation on the chart.`
+      ],
+      objective: 'Resupply and register the ridge waystation as a return stop.',
+      choices: [
+        ['🍵 Take the tea', 'Soel has the sunlit patch. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🛏️ Look at the spare blankets', 'Kept for travellers. (+3 felt blankets in the hold.)', { goods: { felt_blankets: 3 } }],
+        ['🥫 Buy provisions for the next climb', 'And mark the waystation on the chart. (+3 preserves in the hold.)', { goods: { preserves: 3 } }]
+      ],
+      result: 'The ridge waystation is registered as a return stop, with a place to rest and supplies for travellers.',
+      chronicle: ['Aisyah buys provisions and marks the ridge waystation on the chart as a place to return to.', '🍵'],
+      charts: 'The ridge waystation is now a rest and resupply stop.' },
+    { id: 106, title: 'The Broken Terrace', place: 'db_the_stonecutters_terrace', where: '🧱 The Stonecutters’ Terrace · The broken steps',
+      focus: 'The crew cross the slid terrace to a workshop under the same carved lintel.',
+      scene: [
+        `Senedra found the missing steps. A section of the terrace had slid into a hollow, leaving a gap between the upper path and the old workshop.`,
+        `Joel crossed first by the intact outer ledge and secured a line. San followed. Aisyah waited until the footing was clear before sending the others over.`,
+        `The workshop door stood beneath a lintel that carried the same two curved lines. Inside lay broken stone moulds, metal scraps and a shallow basin filled with rainwater.`,
+        `Renn started toward the bench. Erynn stopped him with a hand on his sleeve.`,
+        `“There is something moving behind it.”`
+      ],
+      objective: 'Cross the damaged terrace and reach the abandoned workshop.',
+      choices: [
+        ['🪢 Secure the line', 'Joel crosses first by the outer ledge. (+3 rope in the hold.)', { goods: { rope: 3 } }],
+        ['👣 Wait for clear footing', 'Aisyah sends the others over only when it is safe. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🚪 Look at the lintel', 'The same two curved lines. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }]
+      ],
+      result: 'The crew are across the damaged terrace and at the workshop door.',
+      chronicle: ['The crew cross the slid terrace by the outer ledge and reach the abandoned workshop.', '🧱'] },
+    { id: 107, title: 'The Terrace Guardian', place: 'db_the_stonecutters_terrace', where: '🧱 The Stonecutters’ Terrace · The workshop',
+      focus: 'A stone guardian rises from the rubble and blocks the only clear way out.',
+      scene: [
+        `A shape rose from the rubble beside the bench, scattering old tools as it straightened. The stone guardian stepped toward the doorway, blocking the only clear way out.`,
+        `Senedra drew the others back from the unstable floor. Joel raised Shield Wall across the doorway as the guardian struck. San drove it away from the passage with a burst of magic.`,
+        `Aisyah called out the sound of shifting stone behind it. The crew drew the guardian onto solid ground before engaging it again.`,
+        `When it finally fell still, the roof held. Renn waited for Aisyah’s signal before approaching the bench.`
+      ],
+      objective: 'Defeat the terrace guardian and secure the workshop.',
+      fight: { raid: 'db_boss_the_stonecutters_terrace', label: '⚔️ Face the terrace guardian', text: 'The guardian blocks the doorway and the floor is unsafe. Hold the doorway, draw it onto solid ground and bring it down.' },
+      result: 'The terrace guardian is down, and the workshop is secure.',
+      chronicle: ['The crew draw the terrace guardian onto solid ground and bring it down, and the workshop is secure.', '🗿'] },
+    { id: 108, title: 'Two Impressions', place: 'db_the_stonecutters_terrace', where: '🧱 The Stonecutters’ Terrace · The workshop',
+      focus: 'A paired stone mould, two recesses, and an extra mark with a short outward line.',
+      scene: [
+        `Renn cleared loose dust from a shallow stone mould. Two recesses lay side by side, each framed by an arrangement of curved lines.`,
+        `San held her pendant above one recess. Joel did the same with the other. The resemblance was close, although the fittings were not identical and neither pendant sat neatly inside.`,
+        `“Related work, perhaps,” Renn said. “Not proof these were made here.”`,
+        `Erynn noticed a small mark beside the recesses. It resembled the mark on the ridge stone but included a short line pointing outward.`,
+        `He copied it separately. San and Joel put their pendants back on.`
+      ],
+      objective: 'Record the paired mould and its additional mark.',
+      choices: [
+        ['📿 Hold the pendants over the recesses', 'Close, but neither sits neatly. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['✍️ Copy the extra mark separately', 'Erynn’s copy of the outward line. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['📝 Note it as related work, not proof', 'Renn’s caution. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'The paired mould and its additional mark are recorded.',
+      chronicle: ['Renn and Erynn record a paired stone mould and a mark with a short outward line.', '📐'] },
+    { id: 109, title: 'What We Already Have', place: 'db_the_stonecutters_terrace', where: '🧱 The Stonecutters’ Terrace · The terrace wall',
+      focus: 'Joel and San rest on the wall, and Aisyah finds a direction stone pointing up a trail.',
+      scene: [
+        `They rested on the terrace wall while Renn finished his notes. Joel turned his pendant over in his hand.`,
+        `“Strange, carrying something this long and still knowing so little about it.”`,
+        `San touched hers. “We know what it means to us.”`,
+        `He smiled and let the chain fall back against his shirt.`,
+        `Aisyah called from the workshop. She had found an old direction stone among the fallen pieces. Its mark matched Erynn’s copy, and an arrow pointed along a trail above the terrace.`,
+        `San stood and offered Joel her hand.`
+      ],
+      objective: 'Identify the onward trail from the workshop.',
+      choices: [
+        ['📿 Turn the pendant over', 'Strange, carrying it so long. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🪨 Look at the direction stone', 'Its mark matches Erynn’s copy. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['🤝 Offer a hand up', 'San to Joel. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'The onward trail from the workshop is identified.',
+      chronicle: ['Aisyah finds a direction stone whose mark matches Erynn’s copy, with an arrow along a trail above the terrace.', '➡️'] },
+    { id: 110, title: 'Where the Watchers Went', place: 'db_the_stonecutters_terrace', where: '🧱 The Stonecutters’ Terrace · The trail above',
+      focus: 'The little outward line appears again beside a narrow opening, and a traveller speaks of a watcher at the boundary station.',
+      scene: [
+        `The trail climbed past a row of low stone posts. Erynn stopped at the last one. The little outward line from the workshop appeared again, this time beside a narrow opening cut through the stone.`,
+        `A traveller approaching from the other direction told them that someone still watched the ridge from the old boundary station.`,
+        `“Quiet fellow. Always writing down what the sky does.”`,
+        `Renn asked whether the watcher studied the carvings.`,
+        `“Take him your drawings. He might be glad of something else to look at.”`,
+        `San marked the junction, then sent word back to the ship by the established route. They would visit the station before moving on.`
+      ],
+      objective: 'Open the path to the boundary watch.',
+      choices: [
+        ['🪧 Look at the last stone post', 'The outward line again. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['🧳 Ask the traveller about the watcher', 'Always writing down what the sky does. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['📬 Send word back to the ship', 'By the established route. (+3 rope in the hold.)', { goods: { rope: 3 } }]
+      ],
+      result: 'The path to the boundary watch is open.',
+      chronicle: ['The crew follow the outward line to a narrow opening and learn of a watcher at the old boundary station.', '🔭'],
+      charts: 'The path to the boundary watch is open.' },
+    { id: 111, title: 'The Watcher on the Ridge', place: 'db_the_boundary_watch', where: '🔭 The Boundary Watch · The platform',
+      focus: 'A young watcher at a sighting frame has a face Erynn knows, younger than he remembers.',
+      scene: [
+        `The boundary station was smaller than Renn expected: a stone room, a covered table and an open platform facing the hills.`,
+        `A young man stood at the rail, adjusting the position of a simple sighting frame. He looked up when Aisyah called a greeting.`,
+        `Erynn stopped halfway across the platform.`,
+        `The man’s face was younger than the one Erynn knew, but the concentration in his eyes and the way he paused before answering were unmistakable.`,
+        `“Can I help you?” the watcher asked.`,
+        `Erynn took a breath before stepping forward.`
+      ],
+      objective: 'Meet the watcher at the boundary station.',
+      choices: [
+        ['👋 Call a greeting', 'Aisyah’s hail. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🔭 Look at the sighting frame', 'A simple frame on the rail. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['🫁 Give Erynn a moment', 'He takes a breath before he steps forward. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'The watcher at the boundary station has been met.',
+      chronicle: ['The crew reach the boundary station, and Erynn stops short at the sight of the young watcher.', '🔭'] },
+    { id: 112, title: 'A Familiar Name', place: 'db_the_boundary_watch', where: '🔭 The Boundary Watch · The covered table',
+      focus: 'The watcher is called Varel, and he has marks of his own to compare.',
+      scene: [
+        `Renn showed the watcher their drawings and introduced the group. The young man set his pencil down.`,
+        `“Varel,” he said when it was his turn.`,
+        `Erynn looked at San. She had already noticed his reaction.`,
+        `Varel studied the two curved lines on the rubbing and asked where they had found them. Aisyah explained the route from the landing to the terrace.`,
+        `He fetched a sheet of his own. It carried several variations of the same mark, all labelled with places rather than explanations.`,
+        `“You’ve brought me one I haven’t seen.”`
+      ],
+      objective: 'Compare the expedition’s rubbings with Varel’s records.',
+      choices: [
+        ['📜 Show him the drawings', 'Renn does the introductions. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['🗺️ Explain the route', 'From the landing to the terrace. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['📄 Look at his sheet of marks', 'Labelled with places, not explanations. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }]
+      ],
+      result: 'The expedition’s rubbings are compared with Varel’s records.',
+      chronicle: ['Varel compares the crew’s rubbings with his own sheet of marks, all labelled with places.', '📄'] },
+    { id: 113, title: 'Someone Erynn Knows', place: 'db_the_boundary_watch', where: '🔭 The Boundary Watch · Outside the door',
+      focus: 'Erynn recognises the name and the face, and the crew agree not to tell him what he might become.',
+      scene: [
+        `Erynn asked San and Joel to step outside with him.`,
+        `“I know that name. And that face.”`,
+        `Joel glanced through the doorway. “You’re sure?”`,
+        `“Enough to be careful.” Erynn looked back toward Varel, who was arguing with a loose sheet in the wind. “The man I remember has had considerably more years to learn his work.”`,
+        `San asked whether Varel had shown any sign of knowing him.`,
+        `“None.”`,
+        `They agreed that Erynn would not tell him what he might become. They could learn from the young man without treating him as the person he might one day be.`
+      ],
+      objective: 'Discuss Erynn’s recognition privately with San and Joel.',
+      choices: [
+        ['🤫 Agree to say nothing', 'Erynn will not tell him what he might become. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['👀 Ask whether Varel knew him', 'None. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['📖 Agree to learn from him', 'Without treating him as the man he might one day be. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }]
+      ],
+      result: 'Erynn’s recognition is shared with San and Joel, and the crew agree how to treat Varel.',
+      chronicle: ['Erynn tells San and Joel privately that he knows Varel, and the three agree to say nothing of it.', '🤫'] },
+    { id: 114, title: 'Watching the Boundary', place: 'db_the_boundary_watch', where: '🔭 The Boundary Watch · The observation platform',
+      focus: 'Varel shows how he records the light through the sighting frame, blanks included.',
+      scene: [
+        `Varel showed them how he recorded the direction of light through the sighting frame. Most evenings it pointed toward the same distant ridge. On certain nights it shifted without the frame moving.`,
+        `Renn asked what happened if he followed the light.`,
+        `“I haven’t found a road that goes there.”`,
+        `Erynn examined the dated observations. There were gaps in the records where cloud or rain had hidden the horizon. Varel had left those entries blank.`,
+        `San liked that. He had not written down an answer merely because he wanted one.`,
+        `They agreed to help take an additional reading that evening.`
+      ],
+      objective: 'Assist Varel with a boundary observation.',
+      choices: [
+        ['📓 Read the dated observations', 'Blank where cloud hid the horizon. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['💡 Ask about following the light', 'He has found no road there. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🕯️ Offer to help with tonight’s reading', 'An additional observation. (+3 lamp oil in the hold.)', { goods: { lamp_oil: 3 } }]
+      ],
+      result: 'The crew have agreed to help with an evening boundary observation.',
+      chronicle: ['Varel shows the crew how he records the light, and they agree to help take a reading that evening.', '🌅'] },
+    { id: 115, title: 'A Shield and Two Pendants', place: 'db_the_boundary_watch', where: '🔭 The Boundary Watch · The covered table',
+      focus: 'Varel sketches the shield and the pendants, and nothing answers.',
+      scene: [
+        `Joel brought out the old shield after the evening reading. Varel recognized part of its crest from his collection of drawings, although he could not identify the maker.`,
+        `San showed him the pendants. Their paired design drew his attention to the workshop mark.`,
+        `“May I draw them?” he asked.`,
+        `She agreed. He made a careful sketch while Joel held the shield upright. No passage opened. No familiar voice came from the horizon.`,
+        `Renn recorded the lack of a response as carefully as he would have recorded a successful one.`
+      ],
+      objective: 'Allow Varel to document the shield and the matching pendants.',
+      choices: [
+        ['🛡️ Hold the shield upright', 'While Varel draws. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['📿 Show him the pendants', 'Their paired design draws his eye to the workshop mark. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['📝 Record that nothing happened', 'As carefully as a success. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }]
+      ],
+      result: 'Varel has documented the shield and the matching pendants, and no passage opened.',
+      chronicle: ['Varel sketches the shield and the matching pendants, and Renn records that nothing answered.', '🛡️'] },
+    { id: 116, title: 'The Empty Page', place: 'db_the_boundary_watch', where: '🔭 The Boundary Watch · The map table',
+      focus: 'Varel’s map has blank spaces, and only confirmed roads are copied.',
+      scene: [
+        `Varel spread a map of his observation sites on the table. Some of the roads were familiar to the crew. Others ended at spaces where nothing had been drawn.`,
+        `Renn asked about the gaps.`,
+        `“I haven’t been there.”`,
+        `Erynn looked at the map for a long time. There was no reason to expect every place he remembered to exist in precisely the same form today.`,
+        `San asked Aisyah to copy only the roads Varel could confirm. Whatever had brought them to Aethon, they would not send anyone down a route on the strength of a guess.`
+      ],
+      objective: 'Exchange verified route information with Varel.',
+      choices: [
+        ['🗺️ Copy only the confirmed roads', 'Aisyah copies what Varel can confirm. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['❓ Ask about the blank spaces', '“I haven’t been there.” (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🤝 Share the roads the crew know', 'Verified routes only. (+3 rope in the hold.)', { goods: { rope: 3 } }]
+      ],
+      result: 'Verified route information has been exchanged with Varel.',
+      chronicle: ['San has Aisyah copy only the roads Varel can confirm, and no one is sent down a route on a guess.', '🗺️'] },
+    { id: 117, title: 'A Letter for Home', place: 'db_the_boundary_watch', where: '🔭 The Boundary Watch · The corner of Varel’s table',
+      focus: 'San writes a short reply to Fair Tide, and Joel draws two spoons.',
+      scene: [
+        `At the watch station, San used a corner of Varel’s table to write a short reply to Fair Tide. She told the twins that she had seen a road above the sea and that Aisyah had found them a place to rest along it.`,
+        `Joel leaned over her shoulder and drew two spoons in the margin, one noticeably larger than the other.`,
+        `“That’s not fair,” San said, laughing.`,
+        `Aisyah placed the letter in the outgoing packet for Widow’s Watch. The next time they returned by the established route, they would leave it where the earlier messages had passed.`,
+        `Varel did not see the letter leave, and no one tried to use his instruments to send it.`
+      ],
+      objective: 'Prepare the next Fair Tide letter for delivery at Widow’s Watch.',
+      choices: [
+        ['✉️ Write the reply', 'A road above the sea, and a place to rest. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['🥄 Draw the second spoon', 'The larger one. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['📦 Put it in the outgoing packet', 'For Widow’s Watch. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'A reply to Fair Tide is written and waits in the outgoing packet for Widow’s Watch. It has not been posted yet.',
+      chronicle: ['San writes a reply to Fair Tide, Joel draws two spoons in the margin, and Aisyah puts it in the packet for Widow’s Watch.', '✉️'],
+      charts: 'A reply to Fair Tide is waiting to be posted at Widow’s Watch.' },
+    { id: 118, title: 'The Light That Moved', place: 'db_the_boundary_watch', where: '🔭 The Boundary Watch · The platform before dawn',
+      focus: 'A pale band of light lies farther east than any earlier reading, and nothing answers the shield.',
+      scene: [
+        `Before dawn, Varel called them to the platform. His sighting frame was fixed in the same position as before, but a pale band of light lay farther east than his earlier readings.`,
+        `Renn checked the joints. Nothing had slipped.`,
+        `Erynn watched the horizon while Joel took out the shield. A faint thread passed along one groove and disappeared before Renn could establish a bearing. The pendants stayed with their owners.`,
+        `Varel wrote down what each person had seen. None of them could say whether the light had crossed the ridge or merely appeared beyond it.`
+      ],
+      objective: 'Observe and record the unexpected boundary light.',
+      choices: [
+        ['🔧 Check the frame’s joints', 'Renn: nothing slipped. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🛡️ Watch the groove in the shield', 'A faint thread that vanished. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['📝 Write down what each person saw', 'Varel keeps the record. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }]
+      ],
+      result: 'The unexpected boundary light is observed and recorded.',
+      chronicle: ['Before dawn a pale band of light lies farther east than Varel’s earlier readings, and each person’s account is written down.', '🌅'] },
+    { id: 119, title: 'Before the Sky Changed', place: 'db_the_boundary_watch', where: '🔭 The Boundary Watch · The ridge lookout',
+      focus: 'The lookout is quiet, the light has gone, and the road is safe for now.',
+      scene: [
+        `Senedra reached the lookout above the station and signalled that the path was clear. San, Joel and Aisyah joined her there while Renn and Erynn remained with Varel’s notes.`,
+        `The hills were quiet. Far below, a boat was moving along the coast. The pale line of light had vanished, leaving an ordinary morning sky.`,
+        `San asked Joel whether the shield had responded again.`,
+        `“Nothing since the station.”`,
+        `She put her hand over his. For now, they had a safe road, a new acquaintance and drawings they could bring back to Fair Tide.`,
+        `Beyond the ridge, the light began to gather again, out of sight of the people on the lookout.`
+      ],
+      objective: 'Secure the ridge lookout and complete the boundary survey.',
+      choices: [
+        ['🚩 Wait for Senedra’s signal', 'The path is clear. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🌊 Watch the boat on the coast', 'Far below. (+3 rope in the hold.)', { goods: { rope: 3 } }],
+        ['🤝 Put a hand over Joel’s', 'Nothing from the shield since the station. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'The ridge lookout is secure and the boundary survey is complete.',
+      chronicle: ['San, Joel and Aisyah reach the ridge lookout, with a safe road, a new acquaintance and drawings to bring back to Fair Tide.', '⛰️'] },
+    { id: 120, title: 'The Breaking', place: 'db_the_boundary_watch', where: '📖 Interlude · The original Daybreak',
+      focus: 'The original Daybreak journey begins, told from the original side.',
+      scene: [
+        `Reader-only interlude — the original Legends of Daybreak continuity, beginning in a parallel Brunei.`,
+        `Rain fell over familiar streets. Somewhere, a light reflected in the wet road and stretched farther than the street itself. The familiar world gave way in a single impossible moment.`,
+        `Then there was silver grass.`,
+        `San opened her eyes beneath a sky she did not recognize. Two moons hung overhead, one tinged with red. A silver mark pulsed at her wrist. Soel curled close to her feet.`,
+        `Elsewhere, Joel opened his eyes in Aethon. He had not yet found San. The others had crossed in the same Breaking, although their whereabouts were still unknown to one another.`,
+        `San lifted her hand toward the unfamiliar sky. There was something different about it that she had no words for yet.`,
+        `Soel stirred. She looked down at him, then toward the trees.`,
+        `The original Daybreak journey had begun.`
+      ],
+      objective: 'Witness the Breaking and open the next crossover chapter.',
+      noChoices: true,
+      result: 'The Breaking is told from the original Daybreak side. The Crimson Tide expedition does not witness it, and the next crossover chapter is open.' }
   ];
   window.DAYBREAK_CHAPTERS = CHAPTERS;
   const byId = function(id){ return CHAPTERS.find(function(c){ return c.id === id; }); };

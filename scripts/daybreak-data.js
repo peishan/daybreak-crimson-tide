@@ -980,6 +980,48 @@ window.DAYBREAK_REGIONS = [
     ],
     "blurb": "A ring to tie to, steps worn hollow, and two paths going up.",
     "scene": "There is an iron ring to tie the boat to and a run of steps worn hollow in the middle. At the top, one path follows the water and the other climbs out of sight above the bank. San marks the landing on the chart and leaves the space beyond it blank."
+   },
+   {
+    "id": "db_the_ridge_waystation",
+    "n": "The Ridge Waystation",
+    "x": 23,
+    "y": 36,
+    "lv": 36,
+    "dg": 3,
+    "goods": [
+     "db_ledgers",
+     "db_relics"
+    ],
+    "blurb": "An old waystation where a keeper has more stone than chairs.",
+    "scene": "Small fragments stand along the windowsill, each with a scrap of paper recording where it was found. The keeper has spare blankets and supplies for travellers, and tea for anyone who sits down. Soel finds the patch of sunlight nearest the window."
+   },
+   {
+    "id": "db_the_stonecutters_terrace",
+    "n": "The Stonecutters’ Terrace",
+    "x": 17,
+    "y": 43,
+    "lv": 37,
+    "dg": 3,
+    "goods": [
+     "db_ore",
+     "db_relics"
+    ],
+    "blurb": "A broken terrace above a hollow, and a workshop under a carved lintel.",
+    "scene": "A section of the terrace has slid into a hollow, leaving a gap between the upper path and the old workshop. Over the door, the lintel carries two curved lines around an empty circle. Inside there are broken stone moulds, metal scraps and a shallow basin of rainwater."
+   },
+   {
+    "id": "db_the_boundary_watch",
+    "n": "The Boundary Watch",
+    "x": 17,
+    "y": 50,
+    "lv": 38,
+    "dg": 3,
+    "goods": [
+     "db_essence",
+     "db_ledgers"
+    ],
+    "blurb": "A stone room, a covered table and an open platform facing the hills.",
+    "scene": "The boundary station is smaller than expected: a stone room, a covered table and a platform at the rail, where a simple sighting frame points at a distant ridge. The records on the table are handwritten, with gaps where cloud or rain hid the horizon, left blank."
    }
   ]
  },
