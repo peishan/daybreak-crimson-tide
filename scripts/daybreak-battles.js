@@ -120,6 +120,12 @@
     ['db_the_rootbound_sanctuary', 'The Verdant Heart', '💚', 'The deepest place in the Reach, and it is awake.']
   ];
 
+  // Places that are meant to have NO area boss yet. The Daybreak tab shows a locked slot for each, so it is clear it is deliberate. They stay locked until
+  // Daybreak's own San and Joel arrive in the story (not planned yet): when that chapter is decided, add the bosses (AREA_BOSSES, or daybreakAddBoss) and
+  // a boss registered at the same lair replaces the slot automatically. [place id, icon]
+  const LOCKED_SLOTS = [['db_the_retainer_s_hollow', '🌳'], ['db_the_treeline_detail', '🪵']];
+  window.DAYBREAK_LOCKED_SLOTS = LOCKED_SLOTS;
+
   // ---- register ----
   const DLV = { db_trial_of_fangs: 9, db_elemental_gauntlet: 22, db_dragons_reckoning: 29, db_fractured_passage: 36, db_the_shattered_now: 44, db_the_verdant_heart: 95 };
   const SPECS = {};   // raid id -> {region, reward good, qty (first clear), kind}
@@ -283,6 +289,21 @@
       '<details style="margin-top:4px;"><summary style="font-size:.72rem;opacity:.7;cursor:pointer;">About</summary><div style="font-size:.78rem;opacity:.85;margin-top:4px;line-height:1.4;">' + esc(r.desc) + '</div></details></article>';
   }
   window.daybreakCardHtml = function(r){ return card(r); };
+  // the area bosses of the region in level order, with a locked slot for each place that has no boss yet
+  function lockedCard(id){
+    const L = LOC[id], ic = (LOCKED_SLOTS.find(function(s){ return s[0] === id; }) || [])[1] || '🔒';
+    return '<article class="quest-item ct-locked-slot" style="opacity:.62;"><div style="display:flex;gap:10px;align-items:center;"><div style="font-size:1.4rem;">' + ic + '</div>' +
+      '<div style="flex:1;min-width:0;"><strong>🔒 No area boss yet</strong><br><span style="font-size:.72rem;opacity:.65;">Area boss · ' + esc(L.n) + ' · Lv. ' + L.lv + '</span></div>' +
+      '<div style="font-size:.72rem;opacity:.75;text-align:right;max-width:34%;">🔒 Not yet</div></div>' +
+      '<details style="margin-top:4px;"><summary style="font-size:.72rem;opacity:.7;cursor:pointer;">About</summary><div style="font-size:.78rem;opacity:.85;margin-top:4px;line-height:1.4;">Nothing waits in ' + esc(L.n) + ' yet. That changes when Daybreak’s own San and Joel arrive.</div></details></article>';
+  }
+  function areaList(rb, R){
+    const have = {}; window.daybreakAreaBosses().forEach(function(b){ have[b.lair] = true; });
+    const items = rb.map(function(b){ return { lv: (LOC[b.lair] || {}).lv || 0, html: card(b) }; });
+    LOCKED_SLOTS.forEach(function(s){ const L = LOC[s[0]]; if (L && !have[s[0]] && (!R || L.region === R.id)) items.push({ lv: L.lv, html: lockedCard(s[0]) }); });
+    items.sort(function(a, b){ return a.lv - b.lv; });
+    return items.map(function(x){ return x.html; }).join('');
+  }
   function panels(){
     const regs = window.daybreakRegions ? window.daybreakRegions() : [];
     const rid = window.daybreakRegionId ? window.daybreakRegionId() : null;
@@ -301,7 +322,7 @@
       '</div>';
     const rb = bosses.filter(function(r){ return !R || r.region === R.id; });
     h += '<div class="panel" style="margin-top:10px;"><div class="panel-title">👑 Area bosses <span style="font-size:.74rem;opacity:.7;font-weight:400;">· ' + clearedB + ' of ' + bosses.length + ' defeated</span></div>' +
-      '<div style="font-size:.76rem;opacity:.75;margin-bottom:6px;">One boss in each of these places of ' + esc(R ? R.name : 'Daybreak') + '. Sail to its lair, then challenge it from here. A repeat fight pays a quarter.</div>' + rb.map(card).join('') + '</div>';
+      '<div style="font-size:.76rem;opacity:.75;margin-bottom:6px;">One boss in each of these places of ' + esc(R ? R.name : 'Daybreak') + '. Sail to its lair, then challenge it from here. A repeat fight pays a quarter.</div>' + areaList(rb, R) + '</div>';
     return h;
   }
   const oldRender = window.renderDaybreak;

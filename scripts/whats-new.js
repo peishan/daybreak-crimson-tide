@@ -3,8 +3,9 @@
   // WHAT'S NEW -- the recent additions in one place, so they can be found. It opens once after an update (on the first visit to the Port screen) and
   // any time from the Log screen. Add an entry to NEWS and raise NEWS_VERSION to show it again. "Seen" is a per-device note (localStorage).
   // -------------------------------------------------------------------
-  const NEWS_VERSION = 40;
+  const NEWS_VERSION = 41;
   const NEWS = [
+    ['🔒', 'Locked area-boss slots', 'In the Verdant Reach, two places have no area boss yet and now say so in the Daybreak tab with a locked slot. They open when Daybreak’s own San and Joel arrive in the story.'],
     ['💧', 'Water tracker', 'Tavern, and the quest tracker drawer on every screen. Tap a glass to log it: a row of glasses for today, a litre total, a goal and glass size you can change, and the last seven days. Kept on this device only. The water reminder now says how many you have had.'],
     ['🗓️', 'Check-in popup, more clips', 'Continue Voyage now opens the weekly check-in calendar when today is unclaimed. Daybreak chapters 003, 009, 015 and 022 have clips (003 opens the chapter; the others play after it, or after the fight), and all six clips are brought up to the same volume. Comic pages 063 to 071 are in. The Tribute House can now only be opened at Fair Tide itself.'],
     ['🔄', 'Update banner', 'When a new version is ready, a banner now says so and lets you Refresh now (it saves first) or choose Later, instead of the page reloading by itself in the middle of what you were doing.'],

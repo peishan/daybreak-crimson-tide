@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -1413,6 +1413,11 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       game.raidsCleared = Object.assign({}, game.raidsCleared, { db_boss_cursed_catacombs: true }); o.hardOpen = lock('db_hard_cursed_catacombs') === true;
       goScreen('daybreak'); ctDaybreakRegion('starting-lands'); await wait(150);
       o.panel = /Optional bosses and rematches/.test(document.getElementById('daybreakContent').innerText) && /Hardened/.test(document.getElementById('daybreakContent').innerText);
+      // the Verdant Reach: two places have no area boss yet, shown as locked slots in level order
+      ctDaybreakRegion('verdant-reach'); await wait(150);
+      { const items = [...document.querySelectorAll('#daybreakContent .quest-item')].map(a => a.innerText); const idx = n => items.findIndex(t => t.indexOf(n) >= 0);
+        o.lockedSlots = document.querySelectorAll('#daybreakContent .ct-locked-slot').length === 2 && /Nothing waits in The Retainer’s Hollow yet/.test(document.getElementById('daybreakContent').innerText) && idx('The Unbroken Vale') < idx('The Retainer’s Hollow') && idx('The Retainer’s Hollow') < idx('Sunreach Fields') && idx('Sunreach Fields') < idx('The Treeline Detail') && idx('The Treeline Detail') < idx('The Rootbound Sanctuary') && daybreakAreaBosses().every(b => b.lair !== 'db_the_retainer_s_hollow' && b.lair !== 'db_the_treeline_detail');
+        ctDaybreakRegion('starting-lands'); await wait(100); o.noSlotElsewhere = document.querySelectorAll('#daybreakContent .ct-locked-slot').length === 0; }
       enterRaid('db_hard_cursed_catacombs'); await wait(200);
       o.fight = !!(game.raid && game.raid.active) && game.combatEnemy && /Hardened/.test(game.combatEnemy.name);
     } catch (er) { o.ERROR = er.message; }
@@ -1422,7 +1427,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     try { closeModal(); goScreen('port'); } catch (e) {}
     return o;
   });
-  check('Daybreak explore: regional monsters in the Explore tab, kill bounties only once crossed, the notice board (hunt and haul), one roadside event a day, optional bosses that open with the journal and Hardened rematches that open after the first defeat', !dbe.ERROR && dbe.bountyHidden && dbe.bountyRegion && dbe.monsters && dbe.cards && dbe.huntCount && dbe.huntPaid && dbe.haulPaid && dbe.newDay && dbe.event && dbe.eventOnce && dbe.extra && dbe.optLocked && dbe.optOpen && dbe.hardLocked && dbe.hardOpen && dbe.panel && dbe.fight, JSON.stringify(dbe));
+  check('Daybreak explore: regional monsters in the Explore tab, kill bounties only once crossed, the notice board (hunt and haul), one roadside event a day, optional bosses that open with the journal and Hardened rematches that open after the first defeat', !dbe.ERROR && dbe.bountyHidden && dbe.bountyRegion && dbe.monsters && dbe.cards && dbe.huntCount && dbe.huntPaid && dbe.haulPaid && dbe.newDay && dbe.event && dbe.eventOnce && dbe.extra && dbe.optLocked && dbe.optOpen && dbe.hardLocked && dbe.hardOpen && dbe.panel && dbe.lockedSlots && dbe.noSlotElsewhere && dbe.fight, JSON.stringify(dbe));
 
   // 3a60. Daybreak strongholds: the Gatehouse (060), Ashfall Market (068) and Rustbound Docks (076) open from the chapters read, each with only its own actions (rest, trade, supplies, repair, requests); requests pay once per claim, survive a save and come back three days later; deliveries are handed in at another stronghold
   const dsh = await page.evaluate(async () => {
