@@ -1731,7 +1731,7 @@
   window.daybreakComicPath = comicPath;
   // ---- chapter clips: a short video that plays once before the chapter's first reading (Skip is always there), and can be watched again later ----
   // Only chapters with a real file are listed. State: game.daybreakStory.clips = {id: true} once shown. Videos are never pre-cached by the service worker.
-  const CLIPS = { 1: 'assets/daybreak/clips/ch001.mp4', 2: 'assets/daybreak/clips/ch002.mp4', 3: 'assets/daybreak/clips/ch003.mp4', 9: 'assets/daybreak/clips/ch009.mp4', 15: 'assets/daybreak/clips/ch015.mp4', 22: 'assets/daybreak/clips/ch022.mp4' };
+  const CLIPS = { 1: 'assets/daybreak/clips/ch001.mp4', 2: 'assets/daybreak/clips/ch002.mp4', 3: 'assets/daybreak/clips/ch003.mp4', 9: 'assets/daybreak/clips/ch009.mp4', 15: 'assets/daybreak/clips/ch015.mp4', 22: 'assets/daybreak/clips/ch022.mp4', 60: 'assets/daybreak/clips/ch060.mp4', 78: 'assets/daybreak/clips/ch078.mp4' };
   // Most clips open the chapter. These show how it ends, so they play after it: a fight chapter after the win, any other after the last line of the scene.
   const AFTER = { 9: true, 15: true, 22: true };
   window.DAYBREAK_CLIPS = CLIPS; window.DAYBREAK_CLIPS_AFTER = AFTER;
