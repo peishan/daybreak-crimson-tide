@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V810 · Daybreak 091-100, the Drowned Ledger';
+window.__CT_BUILD__='V811 · Comic pages 091-098';
