@@ -966,6 +966,20 @@ window.DAYBREAK_REGIONS = [
     ],
     "blurb": "A ruined gate on the hill above the camp, now a shelter for those who climb it.",
     "scene": "The courtyard has a pump, a covered passage and a row of hooks that are slowly filling. Blankets dry on the wall, a pot sits in the watchroom, and a route note hangs at the entrance with a dozen hands added to it. The Last Guard sits in the sun by the wall with a cup beside him, and tells anyone who asks that the watch has been relieved. Joel takes the early shift without being asked. San, looking down the valley road, thinks that a place becomes a refuge the day someone is allowed to put down what they were holding."
+   },
+   {
+    "id": "db_the_upper_landing",
+    "n": "The Upper Landing",
+    "x": 20,
+    "y": 31,
+    "lv": 36,
+    "dg": 3,
+    "goods": [
+     "db_ledgers",
+     "db_essence"
+    ],
+    "blurb": "A ring to tie to, steps worn hollow, and two paths going up.",
+    "scene": "There is an iron ring to tie the boat to and a run of steps worn hollow in the middle. At the top, one path follows the water and the other climbs out of sight above the bank. San marks the landing on the chart and leaves the space beyond it blank."
    }
   ]
  },

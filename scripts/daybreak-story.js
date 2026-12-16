@@ -19,9 +19,9 @@
   const XP = 3400;
 
   // place id -> the chapter whose reading opens it
-  const GATES = { db_silver_inlet: 2, db_whispering_woods: 3, db_cursed_catacombs: 4, db_frostspire_ruins: 10, db_abyssal_depths: 16, db_starlight_spire: 22, db_the_astral_maelstrom: 27, db_infernal_crucible: 32, db_the_shattered_veil: 38, db_dragon_s_maw: 43, db_wayside_camp: 50, db_gatehouse_stronghold: 55, db_ashfall_market: 61, db_rustbound_docks: 70, db_the_widow_s_watch: 79 };
+  const GATES = { db_silver_inlet: 2, db_whispering_woods: 3, db_cursed_catacombs: 4, db_frostspire_ruins: 10, db_abyssal_depths: 16, db_starlight_spire: 22, db_the_astral_maelstrom: 27, db_infernal_crucible: 32, db_the_shattered_veil: 38, db_dragon_s_maw: 43, db_wayside_camp: 50, db_gatehouse_stronghold: 55, db_ashfall_market: 61, db_rustbound_docks: 70, db_the_widow_s_watch: 79, db_the_drowned_ledger: 91, db_the_upper_landing: 100 };
   // boss lair id -> the chapter that must be read before the area boss can be fought from the Daybreak tab
-  const BOSS_GATES = { db_whispering_woods: 4, db_cursed_catacombs: 9, db_abyssal_depths: 22, db_the_astral_maelstrom: 31, db_infernal_crucible: 37, db_the_shattered_veil: 43, db_dragon_s_maw: 48, db_gatehouse_stronghold: 59, db_ashfall_market: 67 };
+  const BOSS_GATES = { db_whispering_woods: 4, db_cursed_catacombs: 9, db_abyssal_depths: 22, db_the_astral_maelstrom: 31, db_infernal_crucible: 37, db_the_shattered_veil: 43, db_dragon_s_maw: 48, db_gatehouse_stronghold: 59, db_ashfall_market: 67, db_the_drowned_ledger: 96 };
 
   const CHAPTERS = [
     { id: 1, title: 'The Shield in the Hold', place: 'fair_tide', where: '⚓ Fair Tide · Aboard the Lodestar, in the hold',
@@ -1722,7 +1722,191 @@
       ],
       result: 'The reply is posted and the watch is left lit, with the dock crews taking turns to keep it. Widow’s Watch is a letter stop the crew can return to.',
       chronicle: ['The dock crews take turns keeping the light, and San and Joel post their reply and leave the Watch lit.', '🏮'],
-      charts: 'Widow’s Watch is now a letter stop you can return to.' }
+      charts: 'Widow’s Watch is now a letter stop you can return to.' },
+    { id: 91, title: 'On the Ebb', place: 'db_the_widow_s_watch', where: '🏮 Widow’s Watch · The low-tide stair',
+      focus: 'The ebb uncovers a fourth step, and Aisyah ties a cord where the path drops out of sight.',
+      scene: [
+        `Below Widow’s Watch, the ebb uncovered three steps in the rock. Aisyah waited until the wash slid off the lowest one. There was a fourth underneath it, a little farther out than she’d expected.`,
+        `One of the dockworkers from the Watch came down to see what she was looking at. “That was the way to the counting-house. My mother used to take it on foot.”`,
+        `“Would she take it today?”`,
+        `“At this tide, yes. She’d have come back by the road, though. That part’s gone.”`,
+        `Aisyah took a length of cord from her bag and tied it where the path dropped out of sight. On the way back, they’d be looking up at the steps with the sun in their eyes.`,
+        `San waited for her at the first step. “How far?”`,
+        `“As far as we can walk back from,” Aisyah said, and went first.`
+      ],
+      objective: 'Follow the low-tide path to the Drowned Ledger.',
+      choices: [
+        ['🪢 Tie the cord at the drop', 'Aisyah’s cord will be there on the way back. (+3 rope in the hold.)', { goods: { rope: 3 } }],
+        ['🗣️ Ask about the old road', 'The dockworker’s mother walked it. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🧭 Check the tide first', 'Before anyone goes down. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }]
+      ],
+      result: 'The cord is tied where the path drops out of sight, and the crew are on the low-tide path to the Drowned Ledger.',
+      chronicle: ['Aisyah ties a cord where the low-tide path drops out of sight, and the crew follow it towards the Drowned Ledger.', '🪢'],
+      charts: 'The low-tide path to the Drowned Ledger is open.' },
+    { id: 92, title: 'The Numbers Underwater', place: 'db_the_drowned_ledger', where: '📒 The Drowned Ledger · The counting-house',
+      focus: 'A flooded counting-house, three swollen books, and a voice below the floor carrying forty-two forward.',
+      scene: [
+        `The counting-house had two doors. One stood open at water level. The other, narrow enough for one person at a time, led into a hall where people had once waited to be paid.`,
+        `Aisyah held the lamp over the counter. Three books lay beside a set of scales. Their covers had curled up and the pages inside had swollen together.`,
+        `“Forty-two,” someone said below the floor.`,
+        `They stood still. Water moved through a gap between the boards.`,
+        `“Forty-two carried forward.”`,
+        `Joel bent to see into the dark. There was just enough room beneath them for the water to run the length of the hall. At the far end, something scraped as if someone had pulled a chair up to a desk.`,
+        `Aisyah set the lamp down. “There’s a higher door past the counter. Let’s see where it goes.”`
+      ],
+      objective: 'Explore the flooded counting-house and locate the high doorway.',
+      choices: [
+        ['🪔 Hold the lamp over the counter', 'The three books can be looked at, if not read. (+3 lamp oil in the hold.)', { goods: { lamp_oil: 3 } }],
+        ['📚 Take a look at the books', 'Swollen shut, but the covers can be read. (+3 Old Ledgers in the hold.)', { goods: { db_ledgers: 3 } }],
+        ['🤫 Listen at the gap in the boards', 'Forty-two, carried forward. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'The crew have found the higher door past the counter.',
+      chronicle: ['The crew explore the flooded counting-house and find a higher door past the counter.', '📒'] },
+    { id: 93, title: 'Across the Sill', place: 'db_the_drowned_ledger', where: '📒 The Drowned Ledger · The high doorway',
+      focus: 'A surge takes the lamp, and Joel holds Shield Wall while the crew cross the sill.',
+      scene: [
+        `They were halfway back from the high doorway when a surge ran through the lower entrance. The first wave took the lamp off the counter. The second covered the bottom of the stair they’d come down.`,
+        `“Through here,” Aisyah called, pushing the high door the rest of the way open.`,
+        `Joel planted his feet between the crew and the water. Shield Wall rose in front of him. The surge broke around it and came through at both edges, but the water behind him slowed enough for people to cross.`,
+        `Aisyah reached back over the sill for the last person. San stayed beside the door with a hand on the frame.`,
+        `“You can let it come now,” she told Joel.`,
+        `He stepped through and the water struck the wall behind him. For a little while they could hear it reaching for the sill. Then it began to go down.`
+      ],
+      objective: 'Get the crew onto higher ground while Joel holds the surge.',
+      choices: [
+        ['🛡️ Hold the surge with Shield Wall', 'Joel plants his feet between the crew and the water. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🤝 Reach back over the sill', 'For the last person across. (+3 preserves in the hold.)', { goods: { preserves: 3 } }],
+        ['🚪 Push the high door all the way open', 'So the crew have a way through. (+3 rope in the hold.)', { goods: { rope: 3 } }]
+      ],
+      result: 'The crew are on higher ground, and the surge has gone down behind them.',
+      chronicle: ['Joel holds the surge with Shield Wall while the crew cross the sill to higher ground.', '🛡️'] },
+    { id: 94, title: 'Aisyah’s Share', place: 'db_the_drowned_ledger', where: '📒 The Drowned Ledger · The upper passage',
+      focus: 'The crew wait out the water, and San splits her meal with Aisyah.',
+      scene: [
+        `They sat on the floor of the upper passage and waited for the water to drop. San opened the meal sack. Each bundle had been tied with a different scrap of string so Aisyah could tell them apart in the dark.`,
+        `There was one for Joel. One for San. Enough for everyone else, down to the last bundle.`,
+        `“Where’s yours?” San asked.`,
+        `“I thought I’d eat when we got back.”`,
+        `San split hers and put half down beside Aisyah’s hand. Aisyah finished checking the buckle on her wet boot before she picked it up.`,
+        `“What do you need for the next crossing?” San asked.`,
+        `“Someone to carry the lamp. I want both hands free.”`,
+        `“I can do that.”`,
+        `Aisyah ate while San went to see whose lamp was still dry. When she came back, Aisyah had left a little room for her on the step.`
+      ],
+      objective: 'Rest with Aisyah and plan the next crossing.',
+      choices: [
+        ['🥣 Split the meal with Aisyah', 'Half beside her hand. (+3 preserves in the hold.)', { goods: { preserves: 3 } }],
+        ['🪔 Offer to carry the lamp', 'So Aisyah has both hands free. (+3 lamp oil in the hold.)', { goods: { lamp_oil: 3 } }],
+        ['🥾 Check whose boots are dry', 'Before the next crossing. (+3 felt blankets in the hold.)', { goods: { felt_blankets: 3 } }]
+      ],
+      result: 'The crew have eaten and rested, and the next crossing is planned.',
+      chronicle: ['San splits her meal with Aisyah and offers to carry the lamp on the next crossing.', '🥣'] },
+    { id: 95, title: 'The Debt Wraith', place: 'db_the_drowned_ledger', where: '📒 The Drowned Ledger · The counting room',
+      focus: 'A figure behind the desk keeps asking who will cover the shortfall, until Aisyah closes the book.',
+      scene: [
+        `The water had dropped below the narrow sill. San held the lamp high while Aisyah went into the counting room.`,
+        `A figure stood behind the desk, its sleeves dripping onto a book that lay open before it. The sound of each drop was followed by a number.`,
+        `“Who’ll cover the shortfall?” it asked.`,
+        `“I can cover it if you tell me what’s—”`,
+        `“Who’ll cover the shortfall?”`,
+        `Aisyah looked down. The same figure was entered on every line, although the dates beside it had changed. Halfway down the page a pen had gone through the paper from pressing too hard.`,
+        `“Who’ll cover the shortfall?”`,
+        `Aisyah put her hand on the cover and closed the book.`,
+        `For a moment the figure kept its hands poised above the desk. Then the sound of dripping stopped. The wet outline of its sleeves thinned and dispersed in the lamplight.`,
+        `From the passage outside, Joel called that he’d found the gate.`
+      ],
+      objective: 'Face the Debt Wraith and close its ledger.',
+      noChoices: true,
+      result: 'The Debt Wraith has faded, and its ledger is closed. Joel has found the gate.',
+      chronicle: ['Aisyah closes the Debt Wraith’s ledger, and the wet outline of its sleeves thins and fades.', '📒'] },
+    { id: 96, title: 'Hold the Gate', place: 'db_the_drowned_ledger', where: '📒 The Drowned Ledger · The floodgate',
+      focus: 'The floodgate wheel sticks, and something pale and flat-headed comes at the platform.',
+      scene: [
+        `The wheel turned a quarter of the way and stuck. Beyond the bars, the narrow channel led out to open water. On their side, the surge was beginning to fill the lower passage again.`,
+        `Joel took the strain on the wheel while a crew member worked the latch free. Aisyah climbed onto the gate platform to see where the current was coming from.`,
+        `Something struck the bars from outside. When the gate lifted a little, a pale, flat head slid beneath it.`,
+        `“Keep the wheel,” Aisyah told Joel. “San, left of the post. It’s coming around.”`,
+        `The creature lunged for the platform. San drove it back from the steps, and Aisyah called its turn as it swung through the flooded passage again. By the time the latch cleared, the crew had forced it back past the gate.`,
+        `The wheel moved. Water ran beneath the raised bars, and the crew held the platform until the last person was through.`
+      ],
+      objective: 'Win the floodgate encounter and open the channel.',
+      fight: { raid: 'db_boss_the_drowned_ledger', label: '⚔️ Hold the gate', text: 'The wheel has stuck and the surge is rising. Hold the platform until the latch clears and the gate lifts.' },
+      result: 'The floodgate is open, and the channel runs out to open water.',
+      chronicle: ['Joel holds the wheel, San holds the post, and the crew force the creature back past the gate and raise it.', '⚔️'],
+      charts: 'The floodgate is open.' },
+    { id: 97, title: 'The First Dry Room', place: 'db_the_drowned_ledger', where: '🏚️ The Drowned Ledger · The storehouse above the vaults',
+      focus: 'A dry storehouse above the vaults becomes a place to rest and resupply.',
+      scene: [
+        `There was still water in the lower vaults. In the old storehouse above them, Aisyah pushed back a shutter and found a dry floor, two shelves, and a bench long enough for someone to sleep on.`,
+        `The dockworkers came in by the channel with a lamp and a small sack of supplies. One left a water jug by the door. The other tried the shutter and wedged it open with a chip of wood.`,
+        `“We can keep a few things here,” she said. “Somewhere to wait if the water comes up before you’re across.”`,
+        `Aisyah tested the shelf nearest the window and took her hand away when it shifted. She moved the jug to the floor under the bench. Then she sat for a minute with the door open. From there she could see the gate and the boats beyond it.`
+      ],
+      objective: 'Open the storehouse as a rest and resupply stop.',
+      choices: [
+        ['🪟 Wedge the shutter open', 'With a chip of wood, as the dockworker did. (+3 lamp oil in the hold.)', { goods: { lamp_oil: 3 } }],
+        ['🛏️ Try the bench', 'Long enough for someone to sleep on. (+3 felt blankets in the hold.)', { goods: { felt_blankets: 3 } }],
+        ['🫙 Move the jug to the floor', 'Under the bench, where the shelf cannot drop it. (+3 preserves in the hold.)', { goods: { preserves: 3 } }]
+      ],
+      result: 'The counting-house storehouse is open as a rest and resupply stop.',
+      chronicle: ['Aisyah finds a dry floor, two shelves and a bench above the vaults, and the storehouse becomes a place to rest.', '🏚️'],
+      charts: 'The counting-house storehouse is open as a rest and resupply stop.' },
+    { id: 98, title: 'A Letter in the Drawer', place: 'db_the_widow_s_watch', where: '🏮 Widow’s Watch · The drawer upstairs',
+      focus: 'The reply from Fair Tide is waiting in the drawer, with two spoons drawn in the margin.',
+      scene: [
+        `The dockworker at Widow’s Watch saw San on the path and held up the key to the upstairs drawer.`,
+        `“It came while you were down there. I put it where you said.”`,
+        `The fold in the letter was still sharp. San opened it at the window with Joel. Fair Tide had received their reply. At the bottom of the sheet were two spoons drawn in different hands. One was about the length of a thumb. The other curved up the margin and nearly reached the fold.`,
+        `“Someone’s expecting a lot of breakfast,” Joel said.`,
+        `San laughed before she could look away. She read the short note again, then folded it along its old creases so neither drawing would get caught in a new one.`
+      ],
+      objective: 'Collect the new Fair Tide reply at Widow’s Watch.',
+      choices: [
+        ['🥄 Look at the two spoons', 'One thumb-length, one nearly to the fold. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🗝️ Thank the dockworker for the key', 'For putting it where San said. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['✉️ Fold it along its old creases', 'So neither drawing is caught in a new one. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'The new reply from Fair Tide is collected at Widow’s Watch.',
+      chronicle: ['San and Joel collect Fair Tide’s new reply from the drawer at Widow’s Watch.', '✉️'],
+      charts: 'The new reply is kept with the Widow’s Watch letters.' },
+    { id: 99, title: 'The Work We Leave Here', place: 'db_the_drowned_ledger', where: '🏚️ The Drowned Ledger · The storehouse',
+      focus: 'The keys go to the dockworkers, and Aisyah finds there is room at the bench.',
+      scene: [
+        `Back at the storehouse, Aisyah set the keys down on the bench between the dockworkers. They tried the lock, agreed who would open up on the early shift, and pinned a bit of sailcloth to the wall for requests. The shelf by the window went on the list first.`,
+        `Aisyah had one foot out the door when someone asked whether she’d eaten.`,
+        `“I was going to wait for the boat,” she said. Then she looked at the bowl they’d already set out. “Is there room?”`,
+        `They moved along the bench. When Aisyah reached the landing later, she was still brushing crumbs from her sleeve. San had kept the boat tied up.`,
+        `“Ready?” San asked.`,
+        `Aisyah stepped in and took the line. “Now I am.”`
+      ],
+      objective: 'Hand over the storehouse and unlock optional dock crew requests.',
+      choices: [
+        ['🔑 Set the keys on the bench', 'Between the dockworkers. (+3 rope in the hold.)', { goods: { rope: 3 } }],
+        ['🧵 Pin up the sailcloth', 'For requests. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['🍲 Take the place at the bench', 'They moved along. (+3 preserves in the hold.)', { goods: { preserves: 3 } }]
+      ],
+      result: 'The storehouse is in the dockworkers’ hands, and optional dock crew requests are posted there.',
+      chronicle: ['Aisyah hands the storehouse keys to the dockworkers, and requests go up on a bit of sailcloth.', '🏚️'],
+      charts: 'Optional dock crew requests are now posted at the storehouse.' },
+    { id: 100, title: 'Beyond the Floodmarks', place: 'db_the_drowned_ledger', where: '⛵ The Drowned Ledger · The channel and the upper landing',
+      focus: 'The boat goes out through the opened channel to an upper landing with two paths above it.',
+      scene: [
+        `At the ebb they took the boat through the opened channel. Joel could see the old floodmarks on either side long after the counting-house passed out of sight.`,
+        `At the upper landing, there was a ring to tie to and a run of steps worn hollow in the middle. Aisyah went up far enough to see two paths. One followed the water. The other climbed out of sight above the bank.`,
+        `San marked the landing on the chart. She left the space beyond it blank and brought the chart up to where Aisyah was standing.`,
+        `“Where do you want to go first?”`,
+        `Aisyah looked down at the boat, then back up the higher path. There was still a good stretch of daylight.`,
+        `“Let’s see what we can see from up there.”`
+      ],
+      objective: 'Chart the upper landing and open the onward route.',
+      choices: [
+        ['🗺️ Mark the landing on the chart', 'And leave the space beyond it blank. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['🪢 Tie up at the ring', 'Before anyone climbs. (+3 rope in the hold.)', { goods: { rope: 3 } }],
+        ['⛰️ Climb the higher path first', 'To see what can be seen from up there. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'The upper landing is charted, and the onward route is open.',
+      chronicle: ['San marks the upper landing on the chart, and Aisyah looks up the higher path.', '⛵'],
+      charts: 'The upper landing is charted, and the onward route is open.' }
   ];
   window.DAYBREAK_CHAPTERS = CHAPTERS;
   const byId = function(id){ return CHAPTERS.find(function(c){ return c.id === id; }); };
