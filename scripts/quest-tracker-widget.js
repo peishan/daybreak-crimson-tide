@@ -32,6 +32,7 @@
     try {
       html += '<div class="panel"><div class="panel-title">🎁 Captain\'s Rewards</div>' + loginRewardsHTML() + '</div>';
     } catch(e) {}
+    try { if (typeof window.ctWaterWrapHTML === 'function') html += window.ctWaterWrapHTML(); } catch(e) {}
     try {
       html += '<div class="panel"><div class="panel-title">🎯 Quest Board</div>' + questBoardHTML() + '</div>';
     } catch(e) {}
