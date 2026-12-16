@@ -115,6 +115,7 @@
     ['db_ashfall_market', 'Scavenger King', '🪙', 'He runs the market, and everything on the stalls was someone else’s.'],
     ['db_the_breaking', 'The Fracture', '💔', 'Where the world broke, the break is still there, and it is not quiet.'],
     ['db_the_architect_s_chamber', 'The Draft That Kept Drawing', '📐', 'A plan that outlived its architect, and has not stopped revising.'],
+    ['db_the_drowned_ledger', 'The Pale Lurker', '🐟', 'Something pale and flat-headed that tests the floodgate bars from outside, and has been waiting for them to lift.'],
     ['db_the_unbroken_vale', 'The Vale Warden', '🌿', 'He keeps the vale unbroken. He does not distinguish between visitors and damage.'],
     ['db_sunreach_fields', 'The Sunreach Elder', '☀️', 'The fields are hers, and she has opinions about everything that crosses them.'],
     ['db_the_rootbound_sanctuary', 'The Verdant Heart', '💚', 'The deepest place in the Reach, and it is awake.']

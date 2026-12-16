@@ -25,7 +25,8 @@
   const STRONG = {
     db_gatehouse_stronghold: { chapter: 60, name: 'Gatehouse Stronghold', icon: '🛡️', actions: ['rest', 'requests'], text: 'A courtyard with a pump, a covered passage, and a wall where someone is always on watch. A place to put your boots down.' },
     db_ashfall_market:       { chapter: 68, name: 'Ashfall Market Stronghold', icon: '🪙', actions: ['trade', 'supplies', 'requests'], text: 'The loading yard behind the cloth stalls, and a market that has gone back to honest weights. Mara keeps the first stall.' },
-    db_rustbound_docks:      { chapter: 76, name: 'Rustbound Docks Stronghold', icon: '⚓', actions: ['repair', 'supplies', 'trade', 'requests'], text: 'The first berth, with a shift sheet that has a closing time on it, a storekeeper with the riverside room open, and the Foreman on the bench outside.' }
+    db_rustbound_docks:      { chapter: 76, name: 'Rustbound Docks Stronghold', icon: '⚓', actions: ['repair', 'supplies', 'trade', 'requests'], text: 'The first berth, with a shift sheet that has a closing time on it, a storekeeper with the riverside room open, and the Foreman on the bench outside.' },
+    db_the_drowned_ledger:   { chapter: 97, requestsFrom: 99, name: 'Counting-House Storehouse', icon: '🏚️', actions: ['rest', 'supplies', 'requests'], text: 'A dry floor, two shelves and a bench long enough to sleep on, in the old storehouse above the flooded vaults. The dockworkers keep a lamp and a water jug by the door, a place to wait if the water comes up before you are across.' }
   };
   window.daybreakStrongholdOpen = function(id){
     const s = STRONG[id]; if (!s) return false;
@@ -42,6 +43,9 @@
     { id: 'ash_lime', at: 'db_ashfall_market', icon: '🐀', name: 'The old lime shed', type: 'kill_any', need: 4, desc: 'Someone pays coin to clear the animals out of the old lime shed. Anything of Aethon’s counts.' },
     { id: 'ash_grain', at: 'db_ashfall_market', icon: '🌾', name: 'Meal for the Gatehouse', type: 'deliver', good: 'island_grain', need: 5, to: 'db_gatehouse_stronghold', desc: 'Mara promised the Gatehouse a sack. Carry five lots up the hill.' },
     { id: 'dock_berth', at: 'db_rustbound_docks', icon: '⚙️', name: 'Clear the second berth', type: 'kill_region', region: 'aftermath-roads', need: 3, desc: 'The second berth is full of old machinery that still thinks it has a shift. See off three.' },
+    { id: 'ledger_vaults', at: 'db_the_drowned_ledger', icon: '🌊', name: 'The lower vaults', type: 'kill_region', region: 'aftermath-roads', need: 4, desc: 'The dock crews will not take the lower vaults while things still wander them. See off four.' },
+    { id: 'ledger_sums', at: 'db_the_drowned_ledger', icon: '📒', name: 'The damp sums', type: 'kill_any', need: 5, desc: 'Something keeps adding columns in the dark. The crews would like it to stop. Five of Aethon’s creatures will do.' },
+    { id: 'ledger_oil', at: 'db_the_drowned_ledger', icon: '🏮', name: 'Oil for the Docks', type: 'deliver', good: 'lamp_oil', need: 6, to: 'db_rustbound_docks', desc: 'The dock crews take turns keeping lights, and need oil for them. Six lots, handed in at the Rustbound Docks.' },
     { id: 'dock_rope', at: 'db_rustbound_docks', icon: '🪢', name: 'Rope for the Gatehouse gate', type: 'deliver', good: 'rope', need: 6, to: 'db_gatehouse_stronghold', desc: 'The Gatehouse gate runs on a counterweight, and the counterweight on rope. Six lots, delivered.' }
   ];
   const RESET_DAYS = 3;
@@ -70,6 +74,7 @@
   }
   window.ctDaybreakRequest = function(id, action){
     const r = REQUESTS.find(function(q){ return q.id === id; }); if (!r) return;
+    if (!boardOpen(r.at)) return;
     const x = rq(r);
     if (action === 'take' && x.state === 'open' && game.location === r.at) { x.state = 'taken'; x.c = 0; }
     else if (action === 'claim' && x.state === 'ready' && game.location === r.at) pay(r);
@@ -147,6 +152,8 @@
   window.ctDaybreakBuy = function(id){ if (typeof buyPotion === 'function') { buyPotion(id); if (typeof window.renderDaybreak === 'function') window.renderDaybreak(); } };
   window.ctDaybreakTrade = function(){ goScreen('port'); };
   window.ctDaybreakStrongholdRequests = function(){};
+  // a stronghold's board can open later than the stronghold itself (the storehouse opens at 097, its requests at 099)
+  function boardOpen(id){ const s = STRONG[id]; if (!s) return false; try { const st = window.daybreakStoryState ? window.daybreakStoryState() : null; if (st && st.legacy === 'all') return true; } catch (e) {} return !s.requestsFrom || read(s.requestsFrom); }
   function strongholdPanel(){
     const id = game.location, s = STRONG[id];
     if (!s || !window.daybreakStrongholdOpen(id)) return '';
@@ -158,7 +165,7 @@
     if (s.actions.indexOf('supplies') !== -1 && typeof POTION_CATALOG !== 'undefined') {
       h += '<div style="font-size:.78rem;opacity:.75;margin:10px 0 4px;">🎒 Supplies</div><div style="display:flex;flex-wrap:wrap;gap:6px;">' + SUPPLIES.map(function(pid){ const p = POTION_CATALOG.find(function(x){ return x.id === pid; }); return p ? '<button class="btn btn-small" onclick="ctDaybreakBuy(\'' + pid + '\')">' + p.icon + ' ' + esc(p.name) + ' · ' + p.price + 'g</button>' : ''; }).join('') + '</div>';
     }
-    if (s.actions.indexOf('requests') !== -1) h += '<div style="font-size:.78rem;opacity:.75;margin:10px 0 0;">📋 Request board</div>' + requestHtml(id);
+    if (s.actions.indexOf('requests') !== -1 && boardOpen(id)) h += '<div style="font-size:.78rem;opacity:.75;margin:10px 0 0;">📋 Request board</div>' + requestHtml(id);
     return h + '</div>';
   }
   // hand-ins at a place that is not itself a stronghold with a board (none today), kept for safety
@@ -170,24 +177,30 @@
     'The first lines say they were glad the two of them were safe. Then comes the answer to Joel’s question about breakfast, followed by a note that one of the mooring posts came loose after the last rain. Someone has drawn the crooked post in the margin.',
     'There is another line at the bottom, squeezed in sideways to fit: the twins have started setting a second spoon beside the first, even on mornings when nobody needs it. When asked what the extra one is for, they looked at each other and refused to say.'
   ];
+  const SECOND_REPLY = [
+    'The fold in the letter is still sharp. Fair Tide has received their reply.',
+    'At the bottom of the sheet are two spoons drawn in different hands. One is about the length of a thumb. The other curves up the margin and nearly reaches the fold.'
+  ];
   const SENT = ['We’re safe.', 'We’re thinking about them, and will write again as soon as we can.', 'Joel adds a question about the small thing one of the twins always insists on bringing to breakfast.'];
   const REPLIED = ['We got your letter.', 'San and Joel wrote it slowly over breakfast, so there was room for San to add her own lines.'];
   window.ctDaybreakLetter = function(which){
-    const t = which === 'reply' ? { title: '📨 The first reply', body: REPLY } : (which === 'sent' ? { title: '✉️ The first letter', body: SENT } : { title: '✉️ The second letter', body: REPLIED });
+    const t = which === 'third' ? { title: '📨 The second reply', body: SECOND_REPLY } : which === 'reply' ? { title: '📨 The first reply', body: REPLY } : (which === 'sent' ? { title: '✉️ The first letter', body: SENT } : { title: '✉️ The second letter', body: REPLIED });
     if (typeof showModal === 'function') showModal(t.title, t.body.map(function(p){ return '<p style="margin:0 0 8px;line-height:1.5;">' + esc(p) + '</p>'; }).join('') + '<div style="font-size:.76rem;opacity:.65;">Re-reading a letter changes nothing.</div>', [{ text: 'Close', action: function(){ closeModal(); } }]);
   };
   window.daybreakLetterState = function(){
-    return { posted: read(84), reply: read(88), second: read(90), stop: read(90) };
+    return { posted: read(84), reply: read(88), second: read(90), stop: read(90), third: read(98) };
   };
   function lettersPanel(){
     const L = window.daybreakLetterState();
     if (!L.posted) return '';
     let h = '<div class="panel" style="margin-top:10px;"><div class="panel-title">✉️ Letters to Fair Tide</div><div style="font-size:.84rem;line-height:1.5;">';
     h += L.reply ? 'Contact with Fair Tide is confirmed: the first reply has been read.' : 'The first letter is posted at Widow’s Watch. A reply will come when the story reaches it; waiting, Voyage and revisiting the Watch do not hurry it.';
+    if (L.third) h += ' The second reply from Fair Tide is in, collected from the drawer upstairs.';
     if (L.second) h += ' The crew have left the watch lit, with a dry drawer upstairs for any letter that comes for the Crimson Tide, and Widow’s Watch is a letter stop you can return to.';
     h += '</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;"><button class="btn btn-small" onclick="ctDaybreakLetter(\'sent\')">✉️ Re-read the first letter</button>';
     if (L.reply) h += '<button class="btn btn-small" onclick="ctDaybreakLetter(\'reply\')">📨 Re-read the reply</button>';
     if (L.second) h += '<button class="btn btn-small" onclick="ctDaybreakLetter(\'second\')">✉️ Re-read our second letter</button>';
+    if (L.third) h += '<button class="btn btn-small" onclick="ctDaybreakLetter(\'third\')">📨 Re-read the second reply</button>';
     return h + '</div></div>';
   }
 
