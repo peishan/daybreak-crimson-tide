@@ -260,7 +260,7 @@
   const REMATCH = [   // base boss lair, the journal chapter that is the first fight (for the gate text)
     ['db_boss_cursed_catacombs', 'db_cursed_catacombs'], ['db_boss_abyssal_depths', 'db_abyssal_depths'], ['db_boss_the_astral_maelstrom', 'db_the_astral_maelstrom'],
     ['db_boss_infernal_crucible', 'db_infernal_crucible'], ['db_boss_the_shattered_veil', 'db_the_shattered_veil'], ['db_boss_dragon_s_maw', 'db_dragon_s_maw'],
-    ['db_boss_gatehouse_stronghold', 'db_gatehouse_stronghold'], ['db_boss_ashfall_market', 'db_ashfall_market'], ['db_boss_the_drowned_ledger', 'db_the_drowned_ledger']
+    ['db_boss_gatehouse_stronghold', 'db_gatehouse_stronghold'], ['db_boss_ashfall_market', 'db_ashfall_market'], ['db_boss_the_drowned_ledger', 'db_the_drowned_ledger'], ['db_boss_the_stonecutters_terrace', 'db_the_stonecutters_terrace']
   ];
   function registerBosses(){
     if (typeof window.daybreakAddBoss !== 'function' || typeof window.getRaidById !== 'function') return;
