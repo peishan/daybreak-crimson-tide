@@ -65,7 +65,7 @@
 
     if (o.water && t - o.lastWater >= o.waterHours * 3600000) {
       o.lastWater = t; out.push('water');
-      say('💧', 'Time for a glass of water', o.waterHours === 1 ? 'It has been an hour. A few sips now.' : 'It has been ' + o.waterHours + ' hours. Take a break, drink a glass of water, stretch a little.', 'water');
+      say('💧', 'Time for a glass of water', (o.waterHours === 1 ? 'It has been an hour. A few sips now.' : 'It has been ' + o.waterHours + ' hours. Take a break, drink a glass of water, stretch a little.') + (typeof window.ctWaterLine === 'function' ? ' ' + window.ctWaterLine() : ''), 'water');
     }
     // the Calm Corner check-in: off unless turned on; goes out once an evening, and not at all on a day you already did a reset (scripts/calm-corner.js)
     if (o.calm) once('calm', function(){

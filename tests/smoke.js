@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -1606,6 +1606,46 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     return o;
   });
   check('Weekly check-in popup: Continue Voyage opens the calendar once the other popups are closed, Check in pays once, Later and Continue close it, and a claimed day shows nothing', !cip.ERROR && cip.loaded && cip.waits && cip.popup && cip.noAuto && cip.claimed && cip.closed && cip.again, JSON.stringify(cip));
+
+  // 3a66. Water tracker: tap a glass to log it, fill up to a tapped glass, the last full glass takes one back, goal and glass size, litres, seven days, new day starts empty, shown in the Tavern and the quest tracker, kept off the save
+  const wtr = await page.evaluate(async () => {
+    const o = {};
+    const keepLs = localStorage.getItem('ct_water_log');
+    const glassBtns = () => [...document.querySelectorAll('#ctWaterTavern .ctw-g')];
+    try {
+      localStorage.removeItem('ct_water_log');
+      o.empty = ctWaterState().glasses === 0 && ctWaterState().goal === 8 && ctWaterState().ml === 250;
+      const html = ctWaterPanelHTML(); o.eight = (html.match(/class="ctw-g/g) || []).length === 8 && /0 of 8 glasses/.test(html);
+      ctWaterTap(0); o.one = ctWaterState().glasses === 1;
+      ctWaterTap(3); o.fillTo = ctWaterState().glasses === 4;
+      ctWaterTap(1); o.middleIgnored = ctWaterState().glasses === 4;
+      ctWaterTap(3); o.undo = ctWaterState().glasses === 3;
+      o.litres = /0\.8 L/.test(ctWaterPanelHTML());   // 3 x 250 ml
+      ctWaterSetting('goal', 1); ctWaterSetting('ml', 50); o.settings = ctWaterState().goal === 9 && ctWaterState().ml === 300 && /0\.9 L/.test(ctWaterPanelHTML());
+      for (let i = 0; i < 40; i++) ctWaterSetting('goal', 1); o.cap = ctWaterState().goal === 12;
+      for (let i = 0; i < 40; i++) ctWaterSetting('goal', -1); o.floor = ctWaterState().goal === 4;
+      ctWaterSetting('goal', 4); ctWaterTap(8); o.over = ctWaterState().glasses === 9 && /goal reached/.test(ctWaterPanelHTML());
+      // a new day starts empty, yesterday stays in the history
+      const st = JSON.parse(localStorage.getItem('ct_water_log')); const keys = Object.keys(st.days); const y = new Date(); y.setDate(y.getDate() - 1); st.days[realDateKey(y)] = 5; delete st.days[realDateKey()]; localStorage.setItem('ct_water_log', JSON.stringify(st));
+      o.newDay = ctWaterState().glasses === 0 && /title="[0-9-]+: 5 glasses"/.test(ctWaterPanelHTML());
+      // shown in the Tavern and the quest tracker; a tap on the rendered glass works
+      goScreen('tavern'); await new Promise(r => setTimeout(r, 150));
+      o.tavern = glassBtns().length >= 4 && !!document.getElementById('ctWaterTavern');
+      glassBtns()[0].click(); o.click = ctWaterState().glasses === 1 && glassBtns()[0].classList.contains('on') && glassBtns()[0].getAttribute('aria-pressed') === 'true';
+      o.once = document.querySelectorAll('#ctWaterTavern').length === 1;
+      toggleQuestTracker(); await new Promise(r => setTimeout(r, 150));
+      o.tracker = /💧 Water/.test(document.getElementById('ctQuestTrackerContent').innerText);
+      toggleQuestTracker();
+      o.line = /1 of \d+ glasses so far today/.test(ctWaterLine());
+      o.notInSave = JSON.stringify(game).indexOf('ctw') < 0 && !('water' in game && game.water && game.water.days);
+      // junk in storage does not break it
+      localStorage.setItem('ct_water_log', '{not json'); o.junk = ctWaterState().glasses === 0 && ctWaterState().goal === 8;
+    } catch (er) { o.ERROR = er.message; }
+    if (keepLs === null) localStorage.removeItem('ct_water_log'); else localStorage.setItem('ct_water_log', keepLs);
+    try { closeModal(); goScreen('port'); } catch (e) {}
+    return o;
+  });
+  check('Water tracker: tap a glass to log it, fill up to a tapped glass, the last full one takes one back, goal and glass size, litres, seven days, a new day starts empty, in the Tavern and the quest tracker, kept off the save', !wtr.ERROR && wtr.empty && wtr.eight && wtr.one && wtr.fillTo && wtr.middleIgnored && wtr.undo && wtr.litres && wtr.settings && wtr.cap && wtr.floor && wtr.over && wtr.newDay && wtr.tavern && wtr.click && wtr.once && wtr.tracker && wtr.line && wtr.notInSave && wtr.junk, JSON.stringify(wtr));
 
   // 3a55. Arc LVI: sixteen-plus chapters (776 to 791); the riverside mill and market open at 784, the sail chain holds, no fights
   const a56 = await page.evaluate(() => {
