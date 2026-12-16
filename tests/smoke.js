@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -1349,6 +1349,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
           ok2 = ok2 && daybreakStoryState().read[id] === true;
         } else ok2 = (await readCh(id)) && ok2;
       }
+      o.clips6078 = /ch060\.mp4$/.test(clipSeen[60] || '') && /ch078\.mp4$/.test(clipSeen[78] || '') && !clipSeen[61] && !clipSeen[79];
       o.c31to50 = ok2 && ['db_gatehouse_stronghold', 'db_ashfall_market', 'db_rustbound_docks'].every(l => daybreakPlaceOpen(l) && isPortUnlocked(l)) && daybreakBossOpen('db_gatehouse_stronghold') && daybreakBossOpen('db_ashfall_market') && daybreakPlaceOpen('db_wayside_camp') && isPortUnlocked('db_wayside_camp') && daybreakPlaceOpen('db_infernal_crucible') && daybreakPlaceOpen('db_the_shattered_veil') && daybreakPlaceOpen('db_dragon_s_maw') && ['db_the_astral_maelstrom', 'db_infernal_crucible', 'db_the_shattered_veil', 'db_dragon_s_maw'].every(l => daybreakBossOpen(l));
       o.letters = (() => { const L = daybreakLetterState(); return L.posted && L.reply && L.second && L.stop; })() && daybreakPlaceOpen('db_the_widow_s_watch') && isPortUnlocked('db_the_widow_s_watch') && daybreakStrongholdOpen('db_rustbound_docks') && daybreakVoyageOpen() && daybreakStoryState().read[78] === true;
       o.noReward = (() => { const g = game.gold; ctDaybreakLetter('reply'); closeModal(); return game.gold === g; })();
@@ -1367,7 +1368,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     try { exitRaid(); closeModal(); goScreen('port'); } catch (e) {}
     return o;
   });
-  check('Daybreak chapters 001 to 090: read at Fair Tide, 002 is the crossing with a chosen party and begins the lock, each chapter charts the next place, 009 is the Bone Tyrant fight, and every scene reads cleanly for any cast', !dbs.ERROR && dbs.fresh && dbs.two && dbs.c1 && dbs.clip && dbs.clip2 && dbs.clip3 && dbs.clip9 && dbs.clip15 && dbs.clip22 && dbs.music && dbs.clipAgain && dbs.clipBtn && dbs.clipGone && dbs.c1text && dbs.c2 && dbs.crossed && dbs.party && dbs.c2text && dbs.lockedStory && dbs.c3 && dbs.c3cast && dbs.woods && dbs.c4 && dbs.catacombs && dbs.c5to8 && dbs.c8cast && dbs.fightBtn && dbs.fight && dbs.back && dbs.c9 && dbs.c10 && dbs.frost && dbs.c11to16 && dbs.c17to20 && dbs.c21 && dbs.f22 && dbs.fight22 && dbs.c22 && dbs.c23to27 && dbs.c28to30 && dbs.c31to50 && dbs.letters && dbs.noReward && dbs.c32text && dbs.comics && dbs.xp && dbs.journal && dbs.scenes && dbs.meta, JSON.stringify(dbs));
+  check('Daybreak chapters 001 to 090: read at Fair Tide, 002 is the crossing with a chosen party and begins the lock, each chapter charts the next place, 009 is the Bone Tyrant fight, and every scene reads cleanly for any cast', !dbs.ERROR && dbs.fresh && dbs.two && dbs.c1 && dbs.clip && dbs.clip2 && dbs.clip3 && dbs.clip9 && dbs.clip15 && dbs.clip22 && dbs.clips6078 && dbs.music && dbs.clipAgain && dbs.clipBtn && dbs.clipGone && dbs.c1text && dbs.c2 && dbs.crossed && dbs.party && dbs.c2text && dbs.lockedStory && dbs.c3 && dbs.c3cast && dbs.woods && dbs.c4 && dbs.catacombs && dbs.c5to8 && dbs.c8cast && dbs.fightBtn && dbs.fight && dbs.back && dbs.c9 && dbs.c10 && dbs.frost && dbs.c11to16 && dbs.c17to20 && dbs.c21 && dbs.f22 && dbs.fight22 && dbs.c22 && dbs.c23to27 && dbs.c28to30 && dbs.c31to50 && dbs.letters && dbs.noReward && dbs.c32text && dbs.comics && dbs.xp && dbs.journal && dbs.scenes && dbs.meta, JSON.stringify(dbs));
 
   // 3a59. Daybreak explore: three regional monsters per place in the Explore tab (counting for the bounty board only once crossed), a two-notice board (hunt and haul), one roadside event a day, optional bosses that open with the journal and Hardened rematches that open once a story boss is beaten
   const dbe = await page.evaluate(async () => {

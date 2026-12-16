@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V808 · Comic pages 072-082';
+window.__CT_BUILD__='V809 · Clips 060 and 078, pages 083-090';
