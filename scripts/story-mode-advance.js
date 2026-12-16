@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V807 · Locked boss slots';
+window.__CT_BUILD__='V808 · Comic pages 072-082';
