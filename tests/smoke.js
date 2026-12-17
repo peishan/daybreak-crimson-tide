@@ -1120,6 +1120,11 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       o.atGate = daybreakRaids().concat(daybreakAreaBosses()).every(r => r.unlockLevel === 455);
       game.xpTotal = xpForLevel(790); o.scaled = daybreakRaids().concat(daybreakAreaBosses()).every(r => r.unlockLevel >= 780 && r.unlockLevel <= 790) && daybreakAreaBosses().every(r => isRaidUnlocked(r) === (game.location === r.lair && daybreakBossOpen(r.lair)));
       game.xpTotal = xpForLevel(455);
+      // either order is open: with Arc XLI done and the Lodestar owned but the Bridge not crossed, both Daybreak and the Bridge are available; after Arc XLII, Daybreak still is
+      { const k = [game.arc41Complete, game.arc41BridgeComplete, game.arc42Complete]; game.arc41Complete = true; game.arc41BridgeComplete = false; game.arc42Complete = false;
+        o.beforeBridge = daybreakOpen() === true && typeof arc41BridgeObjectiveState === 'function' && arc41BridgeObjectiveState() !== null && !/Level 700/.test(String(window.daybreakChapterWhy ? daybreakChapterWhy(DAYBREAK_CHAPTERS[0]) : ''));
+        game.arc41BridgeComplete = true; game.arc42Complete = true; o.afterBridge = daybreakOpen() === true;
+        game.arc41Complete = k[0]; game.arc41BridgeComplete = k[1]; game.arc42Complete = k[2]; }
       goScreen('navigate'); await new Promise(r => setTimeout(r, 200));
       o.offSail = document.querySelectorAll('#navPortGrid .port-card[data-port^="db_"]').length === 0;
       goScreen('daybreak'); await new Promise(r => setTimeout(r, 100));
@@ -1140,7 +1145,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     game.xpTotal = keep.xp; game.horizonShipAcquired = keep.ship; game.shipTier = keep.tier; game.location = keep.loc; game.daybreakVisited = keep.vis; game.arc42Complete = keep.arc; game.daybreakStory = keep.story; try { closeModal(); goScreen('port'); } catch (e) {}
     return o;
   });
-  check('Daybreak crossover: needs the Lodestar and Level 455 only, 63 places are ports kept off the Sail screen, the tab shows five maps, travel and visits work, and the local goods trade in Daybreak Finds', !dbx.ERROR && dbx.data && dbx.scenes && dbx.noShip && dbx.lowLevel && dbx.open && dbx.atGate && dbx.scaled && dbx.offSail && dbx.tabs && dbx.navBtn && dbx.hidden && dbx.modal && dbx.visited && dbx.scene && dbx.market, JSON.stringify(dbx));
+  check('Daybreak crossover: needs the Lodestar and Level 455 only, 63 places are ports kept off the Sail screen, the tab shows five maps, travel and visits work, and the local goods trade in Daybreak Finds', !dbx.ERROR && dbx.data && dbx.scenes && dbx.noShip && dbx.lowLevel && dbx.open && dbx.beforeBridge && dbx.afterBridge && dbx.atGate && dbx.scaled && dbx.offSail && dbx.tabs && dbx.navBtn && dbx.hidden && dbx.modal && dbx.visited && dbx.scene && dbx.market, JSON.stringify(dbx));
 
   // 3a56. Daybreak raids and area bosses, and the travelling party: the ship's size picks the party, San, Joel, Aisyah, Soel (and a Helmsman) always go, Jade's group does not, the crew comes back when you sail home; six raids and 20 area bosses, fought from the Daybreak tab
   const dbb = await page.evaluate(async () => {

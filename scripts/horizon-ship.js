@@ -55,7 +55,7 @@
       if (vesselId === ID && game.shipTier >= idx() && before < idx()) {
         game.horizonShipAcquired = true;
         const msg = 'San and Joel commission The Lodestar. The compass at her helm does not point north: it swings, settles, and points at something far beyond the charts.';
-        if (typeof window.notify === 'function') window.notify({ icon: '🧭', title: 'The Lodestar is yours', text: 'Her compass points at another world. The Bridge to Arc XLII is open.', kind: 'info', duration: 6500 });
+        if (typeof window.notify === 'function') window.notify({ icon: '🧭', title: 'The Lodestar is yours', text: 'Her compass points at another world. The Bridge to Arc XLII is open, and so is the Daybreak crossing, which in the story comes first. Either is yours to start.', kind: 'info', duration: 6500 });
         if (typeof logEvent === 'function') logEvent('🧭 ' + msg, 'gold');
         if (typeof renderMainGoal === 'function') renderMainGoal();
         if (typeof window.playMilestoneSplashOnce === 'function') setTimeout(function(){ try { window.playMilestoneSplashOnce('lodestar'); } catch(e) {} }, 700);
@@ -96,7 +96,7 @@
         'Level ' + level() + ' / ' + v.minLevel + (lvOk ? ' ✓' : '') + ' · Gold ' + Math.round(game.gold || 0).toLocaleString() + ' / ' + v.cost.toLocaleString() + (goldOk ? ' ✓' : '');
       el.innerHTML = '<div class="ct-goal-kicker">Current Objective</div><div class="ct-goal-title">🎯 Commission the New Ship</div><div class="ct-goal-text">' + esc(text) + '</div>' +
         '<div style="margin-top:6px;"><button class="btn btn-small btn-magic" onclick="goScreen(\'shipyard\')">⚓ Go to the Shipyard</button></div>' +
-        '<div class="ct-goal-optional">Optional: trade, run bounties and raid for the gold. The Bridge to Arc XLII opens once she is yours.</div>';
+        '<div class="ct-goal-optional">Optional: trade, run bounties and raid for the gold. The Bridge to Arc XLII, and the Daybreak crossing, open once she is yours.</div>';
     } catch(e) {}
   };
 
