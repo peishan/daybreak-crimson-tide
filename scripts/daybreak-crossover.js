@@ -4,7 +4,8 @@
   //
   // It is NOT part of Crimson Horizon and not a story chapter. It opens on its own, with no chapter reading needed:
   //   * the Lodestar must be owned (scripts/horizon-ship.js), and
-  //   * the captain must be Level GATE_LEVEL (700) or higher.
+  //   * the captain must be Level GATE_LEVEL (455) or higher: the level the Lodestar itself needs (scripts/horizon-ship.js), so in practice owning her
+  //     is the gate. The crossing sits just before the Bridge to Arc XLII, ahead of Crimson Horizon, and its places and bosses are levelled to the group.
   // It is a what-if, like the Aethon Codex: here the travellers who reached Aethon were never Daybreak's San at all, but DCT's San and Joel, who crossed
   // into the past. So these places are visited by San and Joel and their crew; the Daybreak San never appears and is never replaced.
   // Jade's group is not needed; whoever is in the party travels.
@@ -13,7 +14,7 @@
   // regular standalone port (id db_...) you can sail to, trade at (its local goods are in the new Daybreak Finds category) and read a short what-if
   // scene about. Daybreak ports do not appear on the Sail screen; the Daybreak tab is where you pick them. State: game.daybreakVisited = { id: true }.
   // -------------------------------------------------------------------
-  const GATE_LEVEL = 700;
+  const GATE_LEVEL = 455;
   const REGIONS = window.DAYBREAK_REGIONS || [];
   const GOODS_DEF = window.DAYBREAK_GOODS || {};
   const REGION_ICON = { 'starting-lands': '🌲', 'arcane-ascent': '🔮', 'elemental-wars': '🔥', 'aftermath-roads': '🛤️', 'verdant-reach': '🌱' };
@@ -97,7 +98,7 @@
     const el = document.getElementById('daybreakContent'); if (!el) return;
     const splash = '<div style="border-radius:14px;overflow:hidden;border:2px solid rgba(232,197,71,.45);margin-bottom:10px;"><img src="assets/daybreak/splash.webp" alt="When Daybreak meets Crimson Tide: the crew resting on stone steps above a sunrise over Aethon" style="width:100%;display:block;" loading="lazy"></div>';
     const intro = splash + '<details class="panel" style="margin-bottom:10px;"><summary style="cursor:pointer;"><strong>🧭 What is this crossing?</strong></summary>' +
-      '<p style="font-size:.86rem;line-height:1.55;margin-top:8px;">The Lodestar’s compass does not only point at worlds. It points at years. This crossing carries San and Joel back to Aethon, the world of <em>Legends of Daybreak</em>, in a version where the travellers who reached it were never Daybreak’s San at all, but the San and Joel of the Crimson Tide, who crossed into the past. Like the Aethon Codex, it is a what-if. It is not part of Crimson Horizon, and it never meets or replaces the original San. The crossing begins with a chapter at Fair Tide (see the journal below), and from there the crew’s own version of Aethon unfolds, one chapter and one place at a time.</p></details>';
+      '<p style="font-size:.86rem;line-height:1.55;margin-top:8px;">The Lodestar’s compass does not only point at worlds. It points at years. This crossing carries San and Joel back to Aethon, the world of <em>Legends of Daybreak</em>, in a version where the travellers who reached it were never Daybreak’s San at all, but the San and Joel of the Crimson Tide, who crossed into the past. Like the Aethon Codex, it is a what-if. It is not part of Crimson Horizon, and it never meets or replaces the original San. The crossing begins with a chapter at Fair Tide (see the journal below), and from there the crew’s own version of Aethon unfolds, one chapter and one place at a time.</p><p style="font-size:.86rem;line-height:1.55;margin-top:8px;"><strong>Story order.</strong> In the story this crossing comes before the Bridge to Arc XLII, and Crimson Horizon follows it. Nothing forces that order: the Bridge and Crimson Horizon stay yours to start first whenever you are not in Aethon, and you can cross later.</p></details>';
     if (!window.daybreakOpen()) {
       let why = '';
       if (!lodestarOwned()) why = 'Commission the Lodestar at the Shipyard.';

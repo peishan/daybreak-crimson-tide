@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V812 · Daybreak 101-120, Road to the Breaking';
+window.__CT_BUILD__='V813 · Daybreak opens at the Lodestar';

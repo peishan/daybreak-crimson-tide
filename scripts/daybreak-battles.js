@@ -6,9 +6,9 @@
   // Both are ordinary Raid Mode entries (scripts/raid-mode.js), so combat, stage recovery, checkpoints, first-clear and repeat rewards, the threat
   // readout and the balance simulator all work unchanged:
   //   * RAIDS: six gauntlets of elite packs and bosses, one or two per region, from the raids of Legends of Daybreak. A region raid needs you to be in
-  //     Daybreak with three of that region's places visited, and a minimum Level (700 and up, 20 a step).
+  //     Daybreak with three of that region's places visited, and a minimum Level (the crossing's own gate, 455, and up, scaled to your group).
   //   * AREA BOSSES: a single boss that lives in one place. Sail there (and visit it) and the challenge appears in the Daybreak tab; it can be fought
-  //     again for a quarter of the reward. Level needed: 700 + 1.1 x the place's Daybreak level.
+  //     again for a quarter of the reward. Level needed: set from your own level and the place's Daybreak level (see liveLevel below), never below the crossing's gate.
   // They are listed in the Daybreak tab, not on the Archive's raid list. A first clear also brings home Daybreak goods (a repeat, a few).
   // Tune: RAID_DEFS (the stages and the boss stats), AREA_BOSSES, and the three formulas under "stats".
   // -------------------------------------------------------------------
@@ -158,8 +158,8 @@
     });
   });
   // Levels follow the group: a raid or boss is scaled to your level plus an offset that climbs through the story (see daybreak-story.js), never below
-  // 700, and never above your own level for the purpose of the scale (so it is always open to you at the gate).
-  function liveLevel(dlv){ let l = 700; try { const L = level(); l = Math.max(700, Math.min(L, L + (window.daybreakLevelOffset ? window.daybreakLevelOffset(dlv) : 0))); } catch (e) {} return l; }
+  // the crossing's gate (455), and never above your own level for the purpose of the scale (so it is always open to you at the gate).
+  function liveLevel(dlv){ const gate = Number(window.daybreakGateLevel) || 455; let l = gate; try { const L = level(); l = Math.max(gate, Math.min(L, L + (window.daybreakLevelOffset ? window.daybreakLevelOffset(dlv) : 0))); } catch (e) {} return l; }
   RAIDS.forEach(function(r){
     if (!r.daybreak || r.__lvl) return;
     const dlv = r.dlv; r.__lvl = true;

@@ -2,7 +2,7 @@
   // -------------------------------------------------------------------
   // WHEN DAYBREAK MEETS CRIMSON TIDE: the Daybreak journal for the DCT crew (chapters 001 onward).
   //
-  // The crossing is a story, not a button. Chapters 001-002 are read at Fair Tide once the crew own (or have outgrown) the Lodestar and reach Level 700;
+  // The crossing is a story, not a button. Chapters 001-002 are read at Fair Tide once the crew own (or have outgrown) the Lodestar and reach Level 455 (the Lodestar's own level);
   // chapter 002 is the crossing itself (the party is chosen first), and from then on the crew are in Aethon (scripts/aethon-lock.js). Every chapter opens
   // the next place on the map, so the Daybreak map is charted by reading, not all at once. A first defeat of the Bone Tyrant is the fight at the end of
   // chapter 009; after that it is a repeatable area boss (scripts/daybreak-battles.js).
@@ -2336,7 +2336,7 @@
   // ---- availability ----
   function why(ch){
     if (read(ch.id)) return '';
-    if (typeof window.daybreakOpen === 'function' && !window.daybreakOpen()) return 'The Daybreak crossing needs the Lodestar and Level 700.';
+    if (typeof window.daybreakOpen === 'function' && !window.daybreakOpen()) return 'The Daybreak crossing needs the Lodestar and Level 455.';
     if (ch.id > 1 && !read(ch.id - 1)) return 'Read chapter ' + String(ch.id - 1).padStart(3, '0') + ' first.';
     if (game.location !== ch.place) return 'Be at ' + placeName(ch.place) + ' to read this chapter.';
     return '';
