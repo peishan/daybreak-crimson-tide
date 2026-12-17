@@ -6787,7 +6787,7 @@
       "status": {
         "production": "in_production",
         "approval": "pending",
-        "note": "Clips 001 to 003 are uploaded and technically verified (series/media/ep032/001-003.mp4): 1280x720 H.264 with stereo audio, 10.03 s each (30.08 s against 30 s planned), every file decodes without errors, no black frames, no clip duplicates another. Clip 002 had its audio lowered by 5 dB (peak was -0.5 dB, about 10 dB louder than the others); the picture is untouched. Peaks are now -11.9, -5.6 and -7.2 dB. Clips 004 to 008 are not uploaded and stay pending, so the episode stays in production and is never marked watched: the player plays 001 to 003 and skips the rest. Content note, checked against sampled frames: the files were supplied as 001 to 003 in the order received, and what they show is closer to the plan for clips 002, 003 and 005 (the Arcane Trio sends a signal and lights answer; a small test object goes to the window and returns; three pulses on the table and lights on the far coast). Clip 001 as planned (the distant world changing between observations, with Soel watching) is not in the footage, and Soel does not appear in any of the three. Renn wears round spectacles in 002 and 003 but not in 001. The registry notes still describe the planned story, not these exact files. Not tested: authenticated playback from the private storage."
+        "note": "Clips 001 to 006 are uploaded and technically verified (series/media/ep032/001-006.mp4): 1280x720 H.264 with stereo audio, 10.03 s each (60.16 s against 60 s planned), every file decodes without errors, no black frames, no clip duplicates another. Redone on 17 Dec: the first upload’s files were misnumbered, so 001 to 004 are the corrected set (their versions are bumped to 2 so players fetch the new files), 005 is the file from the first upload (now confirmed as clip 005) and 006 is new. Audio is untouched except clips 003 and 006, which were lowered by 7 dB and 6 dB (they peaked at -0.5 dB and -0.8 dB and were about 8 to 10 dB louder than the rest); picture untouched. Peaks are -14.1, -11.9, -7.5, -13.9, -7.2 and -6.8 dB, so nothing clips. By sampled frames each clip matches its plan: 001 the distant world changes between observations (storm coast to dusk ruins) with Soel watching in his blue collar; 002 the Arcane Trio sends a signal and lights answer in an arc; 003 a small test object goes to the window, comes back altered and papers scatter, nobody crosses; 004 Mimi’s vision of a closed gate and a waiting figure; 005 three blue pulses on the table and lights appearing on the far coast (the fourth light is not clearly separate from the other three); 006 the distant gate opens on a chamber of boundary diagrams, then the crew at Fair Tide, with San, Joel, the Trio and an anchor sketch on the table. Renn wears round spectacles in every clip except 002. Clips 007 and 008 are not uploaded and stay pending, so the episode stays in production and is never marked watched: the player plays 001 to 006 and skips the rest. Not tested: authenticated playback from the private storage."
       },
       "ending": {
         "art": "",
@@ -6820,7 +6820,7 @@
           "estimate": 10,
           "platform": "Gemini",
           "chapter": 1,
-          "version": 1,
+          "version": 2,
           "note": "The distant world changes by itself between repeated observations: the weather shifts, unfamiliar birds appear, and Soel quietly watches the strange landscape. Chapters 001 to 004. The view is an observation window only."
         },
         {
@@ -6830,7 +6830,7 @@
           "estimate": 10,
           "platform": "Gemini",
           "chapter": 5,
-          "version": 1,
+          "version": 2,
           "note": "The Arcane Trio sends a small, controlled magical signal. The distant lights answer in a deliberate pattern. Chapters 005 to 007."
         },
         {
@@ -6840,7 +6840,7 @@
           "estimate": 10,
           "platform": "Gemini",
           "chapter": 8,
-          "version": 1,
+          "version": 2,
           "note": "A small non-living test object crosses the boundary and returns altered, bringing unfamiliar magical residue and minor disturbances into the workshop. Nobody crosses. Chapters 008 to 010."
         },
         {
@@ -6851,7 +6851,6 @@
           "platform": "Gemini",
           "chapter": 11,
           "version": 1,
-          "status": "pending",
           "note": "Mimi notices a distant silhouette near an ancient structure and has a spiritual vision of a closed gate and someone waiting. The silhouette is not identified. Chapters 011 to 013."
         },
         {
@@ -6862,7 +6861,6 @@
           "platform": "Gemini",
           "chapter": 14,
           "version": 1,
-          "status": "pending",
           "note": "Three signals are sent and three are returned. Then a fourth light appears unexpectedly, hinting at a deeper meaning. Chapters 014 and 015."
         },
         {
@@ -6873,7 +6871,6 @@
           "platform": "Gemini",
           "chapter": 16,
           "version": 1,
-          "status": "pending",
           "note": "The distant ancient gate opens, revealing a chamber of boundary diagrams. Back at Fair Tide the Arcane Trio begins designing a return-anchor concept, introduced but not completed. Chapters 016 to 018."
         },
         {
