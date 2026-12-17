@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -1102,7 +1102,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('Sequel portraits: Aisyah and Mezstorm (like San and Joel) switch to the new art once the sequel is open, and the Crimson Horizon crew panel uses it', !portr.ERROR && portr.before && portr.after && portr.panel, JSON.stringify(portr));
 
-  // 3a54. Daybreak crossover: opens with the Lodestar and Level 700 (no Crimson Horizon chapters needed), 63 places across five maps become ports that stay off the Sail screen, travel works, a visit unlocks the scene, and the local goods trade
+  // 3a54. Daybreak crossover: opens with the Lodestar and Level 455 (no Crimson Horizon chapters needed), 63 places across five maps become ports that stay off the Sail screen, travel works, a visit unlocks the scene, and the local goods trade
   const dbx = await page.evaluate(async () => {
     const o = {};
     const keep = { xp: game.xpTotal, ship: game.horizonShipAcquired, tier: game.shipTier, loc: game.location, vis: game.daybreakVisited, arc: game.arc42Complete, cargo: game.cargo, story: game.daybreakStory };
@@ -1112,10 +1112,14 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       o.scenes = DAYBREAK_REGIONS.every(r => r.locs.every(l => l.scene.length > 200 && l.goods.length === 2 && l.goods.every(g => DAYBREAK_GOODS[g])));
       game.arc42Complete = false; game.shipTier = 0; game.horizonShipAcquired = false; game.xpTotal = xpForLevel(750);
       o.noShip = daybreakOpen() === false && isPortUnlocked('db_whispering_woods') === false;
-      game.horizonShipAcquired = true; game.xpTotal = xpForLevel(699);
+      game.horizonShipAcquired = true; game.xpTotal = xpForLevel(454);
       o.lowLevel = daybreakOpen() === false && deliveryGoodAvailable('db_herbs') === false;
-      game.xpTotal = xpForLevel(700);
+      game.xpTotal = xpForLevel(455);
       o.open = daybreakOpen() === true && isPortUnlocked('db_whispering_woods') === true && deliveryGoodAvailable('db_herbs') === true && game.arc42Complete === false;
+      // the fights are levelled to the group: at the gate they all sit at 455, and at level 790 within ten levels of it
+      o.atGate = daybreakRaids().concat(daybreakAreaBosses()).every(r => r.unlockLevel === 455);
+      game.xpTotal = xpForLevel(790); o.scaled = daybreakRaids().concat(daybreakAreaBosses()).every(r => r.unlockLevel >= 780 && r.unlockLevel <= 790) && daybreakAreaBosses().every(r => isRaidUnlocked(r) === (game.location === r.lair && daybreakBossOpen(r.lair)));
+      game.xpTotal = xpForLevel(455);
       goScreen('navigate'); await new Promise(r => setTimeout(r, 200));
       o.offSail = document.querySelectorAll('#navPortGrid .port-card[data-port^="db_"]').length === 0;
       goScreen('daybreak'); await new Promise(r => setTimeout(r, 100));
@@ -1136,7 +1140,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     game.xpTotal = keep.xp; game.horizonShipAcquired = keep.ship; game.shipTier = keep.tier; game.location = keep.loc; game.daybreakVisited = keep.vis; game.arc42Complete = keep.arc; game.daybreakStory = keep.story; try { closeModal(); goScreen('port'); } catch (e) {}
     return o;
   });
-  check('Daybreak crossover: needs the Lodestar and Level 700 only, 63 places are ports kept off the Sail screen, the tab shows five maps, travel and visits work, and the local goods trade in Daybreak Finds', !dbx.ERROR && dbx.data && dbx.scenes && dbx.noShip && dbx.lowLevel && dbx.open && dbx.offSail && dbx.tabs && dbx.navBtn && dbx.hidden && dbx.modal && dbx.visited && dbx.scene && dbx.market, JSON.stringify(dbx));
+  check('Daybreak crossover: needs the Lodestar and Level 455 only, 63 places are ports kept off the Sail screen, the tab shows five maps, travel and visits work, and the local goods trade in Daybreak Finds', !dbx.ERROR && dbx.data && dbx.scenes && dbx.noShip && dbx.lowLevel && dbx.open && dbx.atGate && dbx.scaled && dbx.offSail && dbx.tabs && dbx.navBtn && dbx.hidden && dbx.modal && dbx.visited && dbx.scene && dbx.market, JSON.stringify(dbx));
 
   // 3a56. Daybreak raids and area bosses, and the travelling party: the ship's size picks the party, San, Joel, Aisyah, Soel (and a Helmsman) always go, Jade's group does not, the crew comes back when you sail home; six raids and 20 area bosses, fought from the Daybreak tab
   const dbb = await page.evaluate(async () => {

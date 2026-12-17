@@ -4,7 +4,8 @@
   //
   // It is NOT part of Crimson Horizon and not a story chapter. It opens on its own, with no chapter reading needed:
   //   * the Lodestar must be owned (scripts/horizon-ship.js), and
-  //   * the captain must be Level GATE_LEVEL (700) or higher.
+  //   * the captain must be Level GATE_LEVEL (455) or higher: the level the Lodestar itself needs (scripts/horizon-ship.js), so in practice owning her
+  //     is the gate. The crossing sits just before the Bridge to Arc XLII, ahead of Crimson Horizon, and its places and bosses are levelled to the group.
   // It is a what-if, like the Aethon Codex: here the travellers who reached Aethon were never Daybreak's San at all, but DCT's San and Joel, who crossed
   // into the past. So these places are visited by San and Joel and their crew; the Daybreak San never appears and is never replaced.
   // Jade's group is not needed; whoever is in the party travels.
@@ -13,7 +14,7 @@
   // regular standalone port (id db_...) you can sail to, trade at (its local goods are in the new Daybreak Finds category) and read a short what-if
   // scene about. Daybreak ports do not appear on the Sail screen; the Daybreak tab is where you pick them. State: game.daybreakVisited = { id: true }.
   // -------------------------------------------------------------------
-  const GATE_LEVEL = 700;
+  const GATE_LEVEL = 455;
   const REGIONS = window.DAYBREAK_REGIONS || [];
   const GOODS_DEF = window.DAYBREAK_GOODS || {};
   const REGION_ICON = { 'starting-lands': '🌲', 'arcane-ascent': '🔮', 'elemental-wars': '🔥', 'aftermath-roads': '🛤️', 'verdant-reach': '🌱' };
