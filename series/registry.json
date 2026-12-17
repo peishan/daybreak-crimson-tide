@@ -6607,18 +6607,328 @@
     {
       "number": 32,
       "arc": 11,
+      "arcTitle": "The World Beyond the Window",
       "title": "The World Beyond the Window",
+      "revision": 1,
+      "aspectRatio": "16:9",
+      "description": "Arc XI, the whole arc in one condensed episode. Fair Tide’s Horizon Engine holds a window onto another world, and the window begins to answer back: lights that reply, a small test object that returns changed, a gate that opens, a bronze plate that comes back with a second symbol. Nobody crosses. By the end the crew know where the road begins, and that finding the way home will be a journey of its own.",
+      "chapters": [
+        {
+          "arc": 11,
+          "chapter": 1,
+          "title": "The Image That Remained"
+        },
+        {
+          "arc": 11,
+          "chapter": 2,
+          "title": "Not Veyren"
+        },
+        {
+          "arc": 11,
+          "chapter": 3,
+          "title": "A Window, Not a Door"
+        },
+        {
+          "arc": 11,
+          "chapter": 4,
+          "title": "The First Watch"
+        },
+        {
+          "arc": 11,
+          "chapter": 5,
+          "title": "The Smallest Possible Experiment"
+        },
+        {
+          "arc": 11,
+          "chapter": 6,
+          "title": "Something Answered"
+        },
+        {
+          "arc": 11,
+          "chapter": 7,
+          "title": "The Rule of Distance"
+        },
+        {
+          "arc": 11,
+          "chapter": 8,
+          "title": "The Object Test"
+        },
+        {
+          "arc": 11,
+          "chapter": 9,
+          "title": "What Came Back"
+        },
+        {
+          "arc": 11,
+          "chapter": 10,
+          "title": "The Cost of Looking"
+        },
+        {
+          "arc": 11,
+          "chapter": 11,
+          "title": "A Shape in the Distance"
+        },
+        {
+          "arc": 11,
+          "chapter": 12,
+          "title": "The Question of Contact"
+        },
+        {
+          "arc": 11,
+          "chapter": 13,
+          "title": "Mimi's Unclear Answer"
+        },
+        {
+          "arc": 11,
+          "chapter": 14,
+          "title": "The Signal"
+        },
+        {
+          "arc": 11,
+          "chapter": 15,
+          "title": "The Fourth Light"
+        },
+        {
+          "arc": 11,
+          "chapter": 16,
+          "title": "The Door That Opened"
+        },
+        {
+          "arc": 11,
+          "chapter": 17,
+          "title": "A Return Route"
+        },
+        {
+          "arc": 11,
+          "chapter": 18,
+          "title": "The Anchor Problem"
+        },
+        {
+          "arc": 11,
+          "chapter": 19,
+          "title": "A Message in Matter"
+        },
+        {
+          "arc": 11,
+          "chapter": 20,
+          "title": "The Empty Return"
+        },
+        {
+          "arc": 11,
+          "chapter": 21,
+          "title": "The First Crossing Plan"
+        },
+        {
+          "arc": 11,
+          "chapter": 22,
+          "title": "Who Goes First"
+        },
+        {
+          "arc": 11,
+          "chapter": 23,
+          "title": "The Window Closes"
+        },
+        {
+          "arc": 11,
+          "chapter": 24,
+          "title": "The World Beyond the Window"
+        }
+      ],
+      "chapterMap": {
+        "1": "001",
+        "2": "001",
+        "3": "001",
+        "4": "001",
+        "5": "002",
+        "6": "002",
+        "7": "002",
+        "8": "003",
+        "9": "003",
+        "10": "003",
+        "11": "004",
+        "12": "004",
+        "13": "004",
+        "14": "005",
+        "15": "005",
+        "16": "006",
+        "17": "006",
+        "18": "006",
+        "19": "007",
+        "20": "007",
+        "21": "008",
+        "22": "008",
+        "23": "008",
+        "24": "008",
+        "note": "From the production brief, which maps all 24 playable chapters of Arc XI onto 8 clips. The Horizon Engine stays observation-only throughout."
+      },
+      "plannedClips": 8,
+      "expectedRuntime": 85,
+      "platformCounts": {
+        "Gemini": 7,
+        "Wizstar": 1
+      },
+      "previousEpisode": 31,
+      "nextEpisode": 33,
+      "opening": {
+        "lines": [
+          "They had opened a window into another world.",
+          "They had not considered",
+          "that someone might be looking back."
+        ],
+        "seconds": 7
+      },
+      "continuityNotes": [
+        "Arc XI in one episode, and the animated conclusion of Arc XI: a condensed cinematic adaptation of all 24 playable chapters (8 clips, 85 s, 7 Gemini and 1 Wizstar). It replaces nothing: the comic chapters, Story Mode, objectives, XP, research tasks, saves and unlock requirements are untouched. The End of Arc XI card appears only after every clip is present; animated progress stays separate from playable chapter completion. EP033 belongs to Arc XII and stays a pending placeholder.",
+        "Locks: the Horizon Engine is observation-capable only and nobody crosses in this episode: a small non-living test object crosses the boundary and returns altered, and a bronze plate does the same, but no person passes through. The distant watcher is not identified; the foreign language is not decoded (Mimi reads one meaning, Wait); the return-anchor concept is introduced but not completed; no new permanent party members and no new rewards or gameplay systems are tied to the episode.",
+        "Cast: the Arcane Trio is Renn, Erynn and Mimi. Mimi keeps her earlier purple-and-gold diviner look. Joel is clean-shaven with no spectacles. Soel keeps his established role and look. Nala keeps her existing Fair Tide status from earlier arcs.",
+        "Production approach: Gemini carries atmosphere, mystery, environments, magical observation and research beats (clips 001 to 007); Wizstar is kept for the final dialogue performance (clip 008). The footage is not uploaded yet: every clip is registered as pending and the player skips pending clips, so a partly filled or empty episode is never marked watched. Media is served from the private storage through the key-checked Worker; the manifest keeps provider-independent paths (ep032/001.mp4 to ep032/008.mp4). Verify the real filenames and durations with tests/verify-series-media.js once the files are uploaded, then remove each clip’s status: pending and set the episode to ready."
+      ],
+      "thumbnail": "assets/comics/arc11/arc11-cover-the-world-beyond-the-window.webp",
+      "status": {
+        "production": "in_production",
+        "approval": "pending",
+        "note": "Registered from the production brief. All 8 clips are registered in order and marked pending: none of the footage has been uploaded, verified or played yet, so no durations are measured (the 85 s total is the plan: seven 10 s Gemini clips and one 15 s Wizstar clip). Once the files are in storage, check them with tests/verify-series-media.js 32, remove the pending status from each clip and mark the episode ready."
+      },
+      "ending": {
+        "art": "",
+        "screen": {
+          "kind": "arc",
+          "kicker": "END OF EPISODE 032",
+          "title": "END OF ARC XI",
+          "subtitle": "THE WORLD BEYOND THE WINDOW",
+          "stanzas": [
+            [
+              "The road beyond their world was no longer a mystery."
+            ],
+            [
+              "But finding their way home",
+              "would be another journey."
+            ]
+          ],
+          "closing": [
+            "A BRIGHTER TOMORROW."
+          ],
+          "nextLabel": "COMING NEXT · ARC XII",
+          "next": "THE FIRST CROSSING"
+        }
+      },
+      "clips": [
+        {
+          "id": "032-01",
+          "title": "The Image That Remained",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "chapter": 1,
+          "version": 1,
+          "status": "pending",
+          "note": "The distant world changes by itself between repeated observations: the weather shifts, unfamiliar birds appear, and Soel quietly watches the strange landscape. Chapters 001 to 004. The view is an observation window only."
+        },
+        {
+          "id": "032-02",
+          "title": "Something Answered",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "chapter": 5,
+          "version": 1,
+          "status": "pending",
+          "note": "The Arcane Trio sends a small, controlled magical signal. The distant lights answer in a deliberate pattern. Chapters 005 to 007."
+        },
+        {
+          "id": "032-03",
+          "title": "What Came Back",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "chapter": 8,
+          "version": 1,
+          "status": "pending",
+          "note": "A small non-living test object crosses the boundary and returns altered, bringing unfamiliar magical residue and minor disturbances into the workshop. Nobody crosses. Chapters 008 to 010."
+        },
+        {
+          "id": "032-04",
+          "title": "A Shape in the Distance",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "chapter": 11,
+          "version": 1,
+          "status": "pending",
+          "note": "Mimi notices a distant silhouette near an ancient structure and has a spiritual vision of a closed gate and someone waiting. The silhouette is not identified. Chapters 011 to 013."
+        },
+        {
+          "id": "032-05",
+          "title": "The Fourth Light",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "chapter": 14,
+          "version": 1,
+          "status": "pending",
+          "note": "Three signals are sent and three are returned. Then a fourth light appears unexpectedly, hinting at a deeper meaning. Chapters 014 and 015."
+        },
+        {
+          "id": "032-06",
+          "title": "The Door That Opened",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "chapter": 16,
+          "version": 1,
+          "status": "pending",
+          "note": "The distant ancient gate opens, revealing a chamber of boundary diagrams. Back at Fair Tide the Arcane Trio begins designing a return-anchor concept, introduced but not completed. Chapters 016 to 018."
+        },
+        {
+          "id": "032-07",
+          "title": "A Message in Matter",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "chapter": 19,
+          "version": 1,
+          "status": "pending",
+          "note": "A bronze plate sent through the boundary returns bearing a second symbol. Mimi interprets its meaning as: Wait. Chapters 019 and 020. Optional text over the held final frame: “One meaning became clear.” then “Wait.”",
+          "card": {
+            "stanzas": [
+              [
+                "One meaning became clear."
+              ],
+              [
+                "Wait."
+              ]
+            ],
+            "seconds": 7
+          }
+        },
+        {
+          "id": "032-08",
+          "title": "The World Beyond the Window",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "chapter": 21,
+          "version": 1,
+          "status": "pending",
+          "note": "The fourth light reveals where the future destination anchor will be. The observation window closes, and San and Joel reflect on the road ahead. San: “We know where the road begins.” Joel: “Then we find out how to come home.” Chapters 021 to 024."
+        }
+      ]
+    },
+    {
+      "number": 33,
+      "arc": 12,
+      "title": "The First Crossing",
       "workingTitle": true,
       "revision": 1,
       "description": "Coming soon.",
       "chapters": [],
       "thumbnail": "",
-      "previousEpisode": 31,
+      "previousEpisode": 32,
       "status": {
         "production": "planned",
         "label": "coming soon",
         "approval": "pending",
-        "note": "Placeholder. Arc XI. The episode title and divisions are pending and provisional (the working title is the arc’s own name). Not playable: no clips, durations or media are set until its implementation and assets are ready."
+        "note": "Placeholder. Arc XII. The episode title and divisions are pending and provisional (the working title is the arc’s own name). Not playable: no clips, durations or media are set until its implementation and assets are ready."
       },
       "ending": {
         "art": ""
