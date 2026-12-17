@@ -6785,9 +6785,9 @@
       ],
       "thumbnail": "assets/comics/arc11/arc11-cover-the-world-beyond-the-window.webp",
       "status": {
-        "production": "in_production",
+        "production": "ready",
         "approval": "pending",
-        "note": "Clips 001 to 006 are uploaded and technically verified (series/media/ep032/001-006.mp4): 1280x720 H.264 with stereo audio, 10.03 s each (60.16 s against 60 s planned), every file decodes without errors, no black frames, no clip duplicates another. Redone on 17 Dec: the first upload’s files were misnumbered, so 001 to 004 are the corrected set (their versions are bumped to 2 so players fetch the new files), 005 is the file from the first upload (now confirmed as clip 005) and 006 is new. Audio is untouched except clips 003 and 006, which were lowered by 7 dB and 6 dB (they peaked at -0.5 dB and -0.8 dB and were about 8 to 10 dB louder than the rest); picture untouched. Peaks are -14.1, -11.9, -7.5, -13.9, -7.2 and -6.8 dB, so nothing clips. By sampled frames each clip matches its plan: 001 the distant world changes between observations (storm coast to dusk ruins) with Soel watching in his blue collar; 002 the Arcane Trio sends a signal and lights answer in an arc; 003 a small test object goes to the window, comes back altered and papers scatter, nobody crosses; 004 Mimi’s vision of a closed gate and a waiting figure; 005 three blue pulses on the table and lights appearing on the far coast (the fourth light is not clearly separate from the other three); 006 the distant gate opens on a chamber of boundary diagrams, then the crew at Fair Tide, with San, Joel, the Trio and an anchor sketch on the table. Renn wears round spectacles in every clip except 002. Clips 007 and 008 are not uploaded and stay pending, so the episode stays in production and is never marked watched: the player plays 001 to 006 and skips the rest. Not tested: authenticated playback from the private storage."
+        "note": "All 8 files uploaded and technically verified: 1280x720 H.264 with stereo audio; the seven Gemini clips are 10.03 s each and the Wizstar clip 008 is 15.08 s, 85.26 s in all against 85 s planned. Every file decodes without errors, no black frames, no clip duplicates another, no silent clip. Redone on 17 Dec: the first upload’s files were misnumbered, so 001 to 004 were replaced (versions bumped to 2), 005 is the file from the first upload (confirmed), and 006 to 008 are new. Audio is untouched except clips 003 and 006, lowered by 7 dB and 6 dB (they peaked at -0.5 dB and -0.8 dB, 8 to 10 dB louder than the rest); picture untouched. Peaks are -14.1, -11.9, -7.5, -13.9, -7.2, -6.8, -10.8 and -6.2 dB, so nothing clips. By sampled frames each clip matches its plan: 001 the distant world changes between observations (storm coast to dusk ruins) with Soel watching in his blue collar; 002 the Arcane Trio sends a signal and lights answer in an arc; 003 a small test object goes to the window, comes back altered and papers scatter, nobody crosses; 004 Mimi’s vision of a closed gate and a waiting figure; 005 three blue pulses on the table and lights appearing on the far coast (the fourth light is not clearly separate from the other three); 006 the distant gate opens on a chamber of boundary diagrams, then the crew at Fair Tide with an anchor sketch on the table; 007 a bronze plate comes back with a second symbol and Mimi reads it; 008 the window shows the future anchor site (a glowing circle on the far coast), the window closes, and San and Joel stand together at Fair Tide. Renn wears round spectacles in every clip except 002. Not verified: the spoken lines in 008 (San: “We know where the road begins.” Joel: “Then we find out how to come home.”) could not be checked here because no speech recognition is available, so listen to the clip once; the optional “One meaning became clear. / Wait.” card over clip 007 is shown by the player and was not played here either; authenticated playback from the private storage, and mobile playback of the real files, were not tested. Approval stays pending for the creator."
       },
       "ending": {
         "art": "",
@@ -6881,7 +6881,6 @@
           "platform": "Gemini",
           "chapter": 19,
           "version": 1,
-          "status": "pending",
           "note": "A bronze plate sent through the boundary returns bearing a second symbol. Mimi interprets its meaning as: Wait. Chapters 019 and 020. Optional text over the held final frame: “One meaning became clear.” then “Wait.”",
           "card": {
             "stanzas": [
@@ -6903,7 +6902,6 @@
           "platform": "Wizstar",
           "chapter": 21,
           "version": 1,
-          "status": "pending",
           "note": "The fourth light reveals where the future destination anchor will be. The observation window closes, and San and Joel reflect on the road ahead. San: “We know where the road begins.” Joel: “Then we find out how to come home.” Chapters 021 to 024."
         }
       ]
