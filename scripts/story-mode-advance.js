@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V813 · Daybreak opens at the Lodestar';
+window.__CT_BUILD__='V814 · Comic pages 103-118';
