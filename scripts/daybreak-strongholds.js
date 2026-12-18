@@ -28,7 +28,8 @@
     db_rustbound_docks:      { chapter: 76, name: 'Rustbound Docks Stronghold', icon: '⚓', actions: ['repair', 'supplies', 'trade', 'requests'], text: 'The first berth, with a shift sheet that has a closing time on it, a storekeeper with the riverside room open, and the Foreman on the bench outside.' },
     db_the_drowned_ledger:   { chapter: 97, requestsFrom: 99, name: 'Counting-House Storehouse', icon: '🏚️', actions: ['rest', 'supplies', 'requests'], text: 'A dry floor, two shelves and a bench long enough to sleep on, in the old storehouse above the flooded vaults. The dockworkers keep a lamp and a water jug by the door, a place to wait if the water comes up before you are across.' }
     ,
-    db_the_ridge_waystation: { chapter: 105, name: 'Ridge Waystation', icon: '🪨', actions: ['rest', 'supplies'], text: 'The keeper’s room, with old stone on the windowsill, spare blankets and supplies kept for travellers, and tea for anyone who sits down. A place to stop on the way along the ridge.' }
+    db_the_ridge_waystation: { chapter: 105, name: 'Ridge Waystation', icon: '🪨', actions: ['rest', 'supplies'], text: 'The keeper’s room, with old stone on the windowsill, spare blankets and supplies kept for travellers, and tea for anyone who sits down. A place to stop on the way along the ridge.' },
+    db_the_woodland_crossing: { chapter: 139, name: 'Woodland Rest Clearing', icon: '🏕️', actions: ['rest', 'supplies'], text: 'The rest clearing on the higher bank, with flat stones for sitting and a ring for a fire, marked on the chart as a place to come back to. The carriers who use the crossing keep a little water and bread here. The travellers you met are no longer here.' }
   };
   window.daybreakStrongholdOpen = function(id){
     const s = STRONG[id]; if (!s) return false;
@@ -183,6 +184,11 @@
     'The fold in the letter is still sharp. Fair Tide has received their reply.',
     'At the bottom of the sheet are two spoons drawn in different hands. One is about the length of a thumb. The other curves up the margin and nearly reaches the fold.'
   ];
+  const DEPOSITED = [
+    'San’s reply, written at a corner of Varel’s table, is in the upstairs drawer at Widow’s Watch. The dockworker moved the unused paper aside and said it would be kept dry.',
+    'Joel’s two spoons are still in the margin, one noticeably larger than the other.',
+    'No answer has come back yet. Leaving the letter is not the same as Fair Tide receiving it.'
+  ];
   const PREPARED = [
     'San writes a short reply to Fair Tide at a corner of Varel’s table. She tells the twins that she has seen a road above the sea and that Aisyah has found them a place to rest along it.',
     'Joel leans over her shoulder and draws two spoons in the margin, one noticeably larger than the other.',
@@ -191,11 +197,11 @@
   const SENT = ['We’re safe.', 'We’re thinking about them, and will write again as soon as we can.', 'Joel adds a question about the small thing one of the twins always insists on bringing to breakfast.'];
   const REPLIED = ['We got your letter.', 'San and Joel wrote it slowly over breakfast, so there was room for San to add her own lines.'];
   window.ctDaybreakLetter = function(which){
-    const t = which === 'pending' ? { title: '✉️ The prepared reply', body: PREPARED } : which === 'third' ? { title: '📨 The second reply', body: SECOND_REPLY } : which === 'reply' ? { title: '📨 The first reply', body: REPLY } : (which === 'sent' ? { title: '✉️ The first letter', body: SENT } : { title: '✉️ The second letter', body: REPLIED });
+    const t = which === 'deposited' ? { title: '✉️ The reply in the drawer', body: DEPOSITED } : which === 'pending' ? { title: '✉️ The prepared reply', body: PREPARED } : which === 'third' ? { title: '📨 The second reply', body: SECOND_REPLY } : which === 'reply' ? { title: '📨 The first reply', body: REPLY } : (which === 'sent' ? { title: '✉️ The first letter', body: SENT } : { title: '✉️ The second letter', body: REPLIED });
     if (typeof showModal === 'function') showModal(t.title, t.body.map(function(p){ return '<p style="margin:0 0 8px;line-height:1.5;">' + esc(p) + '</p>'; }).join('') + '<div style="font-size:.76rem;opacity:.65;">Re-reading a letter changes nothing.</div>', [{ text: 'Close', action: function(){ closeModal(); } }]);
   };
   window.daybreakLetterState = function(){
-    return { posted: read(84), reply: read(88), second: read(90), stop: read(90), third: read(98), pending: read(117) };
+    return { posted: read(84), reply: read(88), second: read(90), stop: read(90), third: read(98), pending: read(117) && !read(122), deposited: read(122) };
   };
   function lettersPanel(){
     const L = window.daybreakLetterState();
@@ -204,12 +210,14 @@
     h += L.reply ? 'Contact with Fair Tide is confirmed: the first reply has been read.' : 'The first letter is posted at Widow’s Watch. A reply will come when the story reaches it; waiting, Voyage and revisiting the Watch do not hurry it.';
     if (L.third) h += ' The second reply from Fair Tide is in, collected from the drawer upstairs.';
     if (L.pending) h += ' A reply is written and waiting in the outgoing packet for Widow’s Watch. It has not been posted yet.';
+    if (L.deposited) h += ' The reply is in the upstairs drawer at Widow’s Watch. No answer has come back yet.';
     if (L.second) h += ' The crew have left the watch lit, with a dry drawer upstairs for any letter that comes for the Crimson Tide, and Widow’s Watch is a letter stop you can return to.';
     h += '</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;"><button class="btn btn-small" onclick="ctDaybreakLetter(\'sent\')">✉️ Re-read the first letter</button>';
     if (L.reply) h += '<button class="btn btn-small" onclick="ctDaybreakLetter(\'reply\')">📨 Re-read the reply</button>';
     if (L.second) h += '<button class="btn btn-small" onclick="ctDaybreakLetter(\'second\')">✉️ Re-read our second letter</button>';
     if (L.third) h += '<button class="btn btn-small" onclick="ctDaybreakLetter(\'third\')">📨 Re-read the second reply</button>';
     if (L.pending) h += '<button class="btn btn-small" onclick="ctDaybreakLetter(\'pending\')">✉️ Re-read the prepared reply</button>';
+    if (L.deposited) h += '<button class="btn btn-small" onclick="ctDaybreakLetter(\'deposited\')">✉️ Re-read the reply in the drawer</button>';
     return h + '</div></div>';
   }
 

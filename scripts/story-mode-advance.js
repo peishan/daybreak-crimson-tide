@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V817 · Renn and Erynn always travel';
+window.__CT_BUILD__='V818 · Two Paths, One Aethon';

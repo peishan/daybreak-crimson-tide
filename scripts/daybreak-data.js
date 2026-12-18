@@ -267,6 +267,34 @@ window.DAYBREAK_REGIONS = [
     ],
     "blurb": "A staffed camp on the carriers’ road, below a sealed survey door.",
     "scene": "The camp is a few tents, a cookfire and a board of route notes, kept by people who have spent years watching the road for what it might bring down. A carrier makes room on a bench without asking where the crew came from. Joel reads the pinned notes the way he reads a chart. San looks at the hillside, where a door has been sealed for longer than the camp has stood, and thinks that somebody once copied a star above a tower onto it so that someone, one day, would ask."
+   },
+   {
+    "id": "db_the_woodland_trail",
+    "n": "The Woodland Trail",
+    "x": 19,
+    "y": 50,
+    "lv": 7,
+    "dg": 1,
+    "goods": [
+     "db_herbs",
+     "db_relics"
+    ],
+    "blurb": "A path that runs inland from a familiar road, recently cleared by local travellers.",
+    "scene": "The trail leaves the old road at a fork and runs between wet trunks, and the ground is soft underfoot from the rain. Someone has cut back the brush this season, and the first fence along it is mended with fresh cord. Neither the crew’s charts nor Varel’s notes cover its full length, so the way ahead is mostly a matter of walking it."
+   },
+   {
+    "id": "db_the_woodland_crossing",
+    "n": "The Woodland Crossing",
+    "x": 30,
+    "y": 57,
+    "lv": 9,
+    "dg": 2,
+    "goods": [
+     "db_herbs",
+     "db_seeds"
+    ],
+    "blurb": "An old river crossing used by woodcutters, pilgrims and people travelling between settlements.",
+    "scene": "Stepping stones and a broken span cross a river that is louder than it looks, with a clearing on the higher bank where woodcutters, pilgrims and carriers stop to rest. A fallen branch is wedged against what is left of the supports, and the water finds its way around it."
    }
   ]
  },

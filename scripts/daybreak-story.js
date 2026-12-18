@@ -19,9 +19,9 @@
   const XP = 3400;
 
   // place id -> the chapter whose reading opens it
-  const GATES = { db_silver_inlet: 2, db_whispering_woods: 3, db_cursed_catacombs: 4, db_frostspire_ruins: 10, db_abyssal_depths: 16, db_starlight_spire: 22, db_the_astral_maelstrom: 27, db_infernal_crucible: 32, db_the_shattered_veil: 38, db_dragon_s_maw: 43, db_wayside_camp: 50, db_gatehouse_stronghold: 55, db_ashfall_market: 61, db_rustbound_docks: 70, db_the_widow_s_watch: 79, db_the_drowned_ledger: 91, db_the_upper_landing: 100, db_the_ridge_waystation: 103, db_the_stonecutters_terrace: 104, db_the_boundary_watch: 110 };
+  const GATES = { db_silver_inlet: 2, db_whispering_woods: 3, db_cursed_catacombs: 4, db_frostspire_ruins: 10, db_abyssal_depths: 16, db_starlight_spire: 22, db_the_astral_maelstrom: 27, db_infernal_crucible: 32, db_the_shattered_veil: 38, db_dragon_s_maw: 43, db_wayside_camp: 50, db_gatehouse_stronghold: 55, db_ashfall_market: 61, db_rustbound_docks: 70, db_the_widow_s_watch: 79, db_the_drowned_ledger: 91, db_the_upper_landing: 100, db_the_ridge_waystation: 103, db_the_stonecutters_terrace: 104, db_the_boundary_watch: 110, db_the_woodland_trail: 125, db_the_woodland_crossing: 127 };
   // boss lair id -> the chapter that must be read before the area boss can be fought from the Daybreak tab
-  const BOSS_GATES = { db_whispering_woods: 4, db_cursed_catacombs: 9, db_abyssal_depths: 22, db_the_astral_maelstrom: 31, db_infernal_crucible: 37, db_the_shattered_veil: 43, db_dragon_s_maw: 48, db_gatehouse_stronghold: 59, db_ashfall_market: 67, db_the_drowned_ledger: 96, db_the_stonecutters_terrace: 107 };
+  const BOSS_GATES = { db_whispering_woods: 4, db_cursed_catacombs: 9, db_abyssal_depths: 22, db_the_astral_maelstrom: 31, db_infernal_crucible: 37, db_the_shattered_veil: 43, db_dragon_s_maw: 48, db_gatehouse_stronghold: 59, db_ashfall_market: 67, db_the_drowned_ledger: 96, db_the_stonecutters_terrace: 107, db_the_woodland_crossing: 134 };
 
   const CHAPTERS = [
     { id: 1, title: 'The Shield in the Hold', place: 'fair_tide', where: '⚓ Fair Tide · Aboard the Lodestar, in the hold',
@@ -2255,7 +2255,350 @@
       ],
       objective: 'Witness the Breaking and open the next crossover chapter.',
       noChoices: true,
-      result: 'The Breaking is told from the original Daybreak side. The Crimson Tide expedition does not witness it, and the next crossover chapter is open.' }
+      result: 'The Breaking is told from the original Daybreak side. The Crimson Tide expedition does not witness it, and the next crossover chapter is open.' },
+    { id: 121, title: 'A Reading Worth Keeping', place: 'db_the_boundary_watch', where: '🔭 The Boundary Watch · Varel’s desk',
+      focus: 'A second line lies farther east than the first, and Renn leaves the destination blank.',
+      scene: [
+        `Varel had left the last reading open on his desk. Beside the pale line he had drawn on the previous morning was a second line, farther east.`,
+        `Renn copied both into his notebook. He left the space for a destination empty.`,
+        `“Will you keep watching it?” San asked.`,
+        `“Until it gives me something I can use,” Varel said. He put a weight on the corner of the page before the wind could lift it again.`,
+        `Erynn lingered over the drawings. There were things he wanted to ask this man, but he could not be certain what Varel already knew. He settled for asking permission to copy the dates.`,
+        `Varel handed him the book. Joel helped Aisyah collect their belongings while San marked the station as a place to revisit.`
+      ],
+      objective: 'Finish documenting the boundary readings and register the return route.',
+      choices: [
+        ['✏️ Copy both lines into the notebook', 'Renn leaves the space for a destination empty. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['📖 Ask to copy the dates', 'Erynn asks permission, and Varel hands him the book. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['📍 Mark the station as a place to revisit', 'San marks it on the chart. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'The boundary readings are documented, and the Boundary Watch is registered as a place to return to.',
+      chronicle: ['Renn copies Varel’s two readings, Erynn copies the dates, and San marks the Boundary Watch as a place to return to.', '🔭'],
+      charts: 'The Boundary Watch is surveyed and registered as a place to return to.' },
+    { id: 122, title: 'The Letter Finds Its Way', place: 'db_the_widow_s_watch', where: '🏮 Widow’s Watch · The upstairs drawer',
+      focus: 'San leaves the reply from the Boundary Watch in the drawer at Widow’s Watch.',
+      scene: [
+        `The return down the ridge took them past the waystation. Aisyah stopped to thank its keeper before the crew took the known route back to Widow’s Watch.`,
+        `The dockworker recognized San’s folded packet. She unlocked the upstairs drawer and moved the unused paper aside.`,
+        `“Another one for home?”`,
+        `San nodded. “The children sent us two spoons last time. Their father decided to send two back.”`,
+        `Joel looked out of the window with an expression of complete innocence.`,
+        `The dockworker laughed. San put the packet in the agreed place and closed the drawer. There was no new reply waiting for them this time.`
+      ],
+      objective: 'Leave the Chapter 117 letter at the established Widow’s Watch correspondence point.',
+      choices: [
+        ['🪨 Thank the waystation keeper', 'Aisyah stops on the way down the ridge. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['✉️ Leave the packet in the agreed place', 'San closes the drawer. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🥄 Say nothing about the spoons', 'Joel looks out of the window with complete innocence. (+3 rope in the hold.)', { goods: { rope: 3 } }]
+      ],
+      result: 'The reply from the Boundary Watch is left in the upstairs drawer at Widow’s Watch. No answer has come back yet.',
+      chronicle: ['San leaves the Fair Tide reply in the drawer at Widow’s Watch. There is no new reply waiting this time.', '✉️'],
+      charts: 'The reply to Fair Tide is left in the Widow’s Watch drawer.' },
+    { id: 123, title: 'A Shield in the Woods', place: 'db_the_widow_s_watch', where: '📖 Interlude · The original Daybreak, after Journal Chapter 3',
+      focus: 'Reader-only: the original San and Joel leave the woods together.',
+      scene: [
+        `The path out of the Whispering Woods was wet from the previous rain. San had found Joel among the old stone walls, wearing armour neither of them would have expected to own in Brunei.`,
+        `He walked ahead where the undergrowth was thick, checking that the branches would not catch her robes. Soel followed between them, pausing whenever something moved in the grass.`,
+        `At a ruined arch, Joel stopped to wait for her.`,
+        `San looked at the shield on his arm. “That looks heavy.”`,
+        `“It is.”`,
+        `He took her hand with the one that was free. Together they followed the path beyond the arch.`
+      ],
+      objective: 'Witness the original San and Joel continuing together.',
+      noChoices: true,
+      result: 'A look at the original Daybreak side. The Crimson Tide expedition is not there, and nothing about your crew changes.' },
+    { id: 124, title: 'A Sister on the Road', place: 'db_the_widow_s_watch', where: '📖 Interlude · The original Daybreak, after Journal Chapter 4',
+      focus: 'Reader-only: the original Aisyah finds her sister.',
+      scene: [
+        `Aisyah had found them. She now sat on a fallen stone wall, cleaning the mud from one of her daggers while San tried to explain which direction they had come from.`,
+        `“You went through the woods twice?” Aisyah asked.`,
+        `“Once in each direction,” San said.`,
+        `“That's twice.”`,
+        `Joel looked away, smiling. Soel rubbed against Aisyah’s boot and she reached down to scratch his head.`,
+        `The three of them shared what food they had before setting out again. San was grateful to have her sister beside her. There were still people they had not found.`
+      ],
+      objective: 'Witness the reunion of the original Daybreak sisters.',
+      noChoices: true,
+      result: 'A look at the original Daybreak side. The Crimson Tide expedition is not there, and nothing about your crew changes.' },
+    { id: 125, title: 'Inland Again', place: 'db_silver_inlet', where: '⚓ The Silver Inlet · Aboard the Lodestar',
+      focus: 'Varel’s readings lie beside the old charts, and a woodland path runs inland from a familiar road.',
+      scene: [
+        `Back aboard the Lodestar at the established anchorage, San laid Varel’s copied observations beside the charts the crew had made on their first journey into Aethon.`,
+        `Renn pointed out a woodland path that ran inland from a familiar road. Neither set of notes covered its full length.`,
+        `“The ship can stay here,” Joel said. “We can look at it on foot.”`,
+        `Aisyah checked their provisions. Senedra went ahead as far as the first fork, where she found a trail recently cleared by local travellers.`,
+        `San folded the chart along the known road rather than the blank space beyond it.`,
+        `“Let's see where it takes us.”`
+      ],
+      objective: 'Chart the entrance to the inland woodland trail.',
+      choices: [
+        ['🗺️ Lay Varel’s readings beside the charts', 'Neither set of notes covers the path’s full length. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['🥾 Leave the ship and look at it on foot', 'The ship can stay at the anchorage. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🍞 Check the provisions', 'Aisyah counts what they have. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'The entrance to the inland woodland trail is charted.',
+      chronicle: ['Back at the inlet, San lays Varel’s readings beside the first charts, and Renn finds a woodland path inland that neither set of notes covers.', '🌲'],
+      charts: 'The woodland trail is charted.' },
+    { id: 126, title: 'More Than Three', place: 'db_the_woodland_trail', where: '📖 Interlude · The original Daybreak, after Journal Chapters 6 and 7',
+      focus: 'Reader-only: more cups around the original family’s fire.',
+      scene: [
+        `By the time San’s family next rested together, there were more cups around their fire. Eliz was with them now. A soft light lingered around her fingers as she checked a small scrape on Joel’s hand.`,
+        `Mezstorm sat a little farther from the flames. A spark escaped his sleeve when he reached for his tea.`,
+        `San moved the spare cup away from the edge of the stone.`,
+        `“You can put it here.”`,
+        `He did. Eliz finished tending Joel’s hand, and Aisyah passed a piece of bread across the fire. Soel settled between the two sisters.`,
+        `They still had a great deal to work out, but for this evening there was a place for each of them.`
+      ],
+      objective: 'Witness the growing original Daybreak party.',
+      noChoices: true,
+      result: 'A look at the original Daybreak side. The Crimson Tide expedition is not there, and nothing about your crew changes.' },
+    { id: 127, title: 'A Road Someone Uses', place: 'db_the_woodland_trail', where: '🌲 The Woodland Trail · The mended fence',
+      focus: 'A repaired fence, and a carrier who knows the old crossing.',
+      scene: [
+        `Senedra found a repaired fence at the edge of the trees. The fresh cord on its gate suggested that someone still cared whether the animals got through.`,
+        `A carrier was resting nearby with a basket at his feet. He told them the path led to an old crossing used by woodcutters, pilgrims and people travelling between settlements.`,
+        `“Anyone can use it?” Aisyah asked.`,
+        `“If the river lets you.”`,
+        `He showed her where a side path kept clear of the muddy bank. San asked whether there was somewhere they could refill their water before continuing.`,
+        `The carrier pointed towards the sound of a stream. Soel was already looking in that direction.`
+      ],
+      objective: 'Locate the woodland crossing and the safe approach to it.',
+      choices: [
+        ['🧵 Look at the repaired fence', 'Fresh cord on the gate. (+3 rope in the hold.)', { goods: { rope: 3 } }],
+        ['🧺 Ask the carrier about the path', 'Woodcutters, pilgrims and people between settlements. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['💧 Follow the sound of the stream', 'Soel is already looking that way. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'The woodland crossing and the safe approach to it are located.',
+      chronicle: ['A carrier tells the crew of an old crossing at the end of the trail, and shows Aisyah the side path that keeps clear of the muddy bank.', '🌲'],
+      charts: 'The woodland crossing is charted.' },
+    { id: 128, title: 'The Family on the Trail', place: 'db_the_woodland_trail', where: '📖 Interlude · The original Daybreak, after Journal Chapter 11',
+      focus: 'Reader-only: the original family travels together.',
+      scene: [
+        `Senedra returned from the trees and told the others where the trail narrowed. Zaki shifted the heaviest pack onto his shoulder before following her.`,
+        `They were both with the group now. Eliz walked near Aisyah, and Mezstorm paused to study a faint movement of magic in the air before catching up.`,
+        `Joel noticed that San had stopped beside a patch of silver grass.`,
+        `“Something wrong?”`,
+        `She shook her head. “I was just counting.”`,
+        `Ahead of them walked the people they had been searching for. At her feet, Soel was already impatient to move on.`
+      ],
+      objective: 'Witness the original family travelling together after its established reunions.',
+      noChoices: true,
+      result: 'A look at the original Daybreak side. The Crimson Tide expedition is not there, and nothing about your crew changes.' },
+    { id: 129, title: 'Two Cats at the Stream', place: 'db_the_woodland_crossing', where: '🌊 The Woodland Crossing · The stream',
+      focus: 'Two cats stop at the same moment on opposite banks.',
+      scene: [
+        `Soel stopped beside the stream. On the opposite bank, a grey-and-white cat with amber eyes had stopped at exactly the same moment.`,
+        `San crouched beside her familiar. The other cat watched them without moving.`,
+        `“That's unusual,” Renn said, closing his notebook.`,
+        `A woman in midnight-blue robes emerged from the trees and called to the cat across the stream.`,
+        `“Soel?”`,
+        `DCT San looked up. The woman did too. Behind her, a dark-haired man in plate armour stepped into view.`,
+        `Joel lowered the water flask he had been holding. For a moment nobody on either bank knew quite what to say.`
+      ],
+      objective: 'Approach the unfamiliar travellers at the stream.',
+      choices: [
+        ['🐈 Watch the other cat', 'It does not move. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['📓 Close the notebook', 'Renn: “That’s unusual.” (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🤝 Go to meet the travellers', 'Nobody on either bank knows quite what to say. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'The crew approach the unfamiliar travellers at the stream.',
+      chronicle: ['At the stream, a grey-and-white cat stops at the same moment as Soel, and a woman in midnight-blue robes calls it across the water.', '🐈'] },
+    { id: 130, title: 'The Same Names', place: 'db_the_woodland_crossing', where: '🌊 The Woodland Crossing · The stepping stones',
+      focus: 'The two Sans and the two Joels introduce themselves by the same names.',
+      scene: [
+        `The armoured man crossed first, using the broad stones near the bank. He kept his shield lowered. Joel stepped forward to meet him, leaving room for the others behind him.`,
+        `“Joel,” the man introduced himself.`,
+        `DCT Joel took a moment before answering. “So am I.”`,
+        `The two women looked at one another. Their robes were different, but their faces were familiar in a way neither could explain away.`,
+        `“San,” said the woman from the woods.`,
+        `“Yes,” the captain replied. “That's my name too.”`,
+        `Aisyah came up behind her sister, then stopped when a short-haired woman in dark green stepped out on the other bank.`
+      ],
+      objective: 'Introduce the two groups and confirm their shared names.',
+      choices: [
+        ['🛡️ Step forward to meet him', 'Joel leaves room for the others behind him. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🧭 Give her name too', '“That’s my name too.” (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['👭 Stand behind her sister', 'Aisyah stops when the other bank answers. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'The two groups are introduced, and their shared names are confirmed.',
+      chronicle: ['The armoured man crosses first and says his name is Joel. So does DCT’s first mate. The two Sans say the same of each other.', '🤝'] },
+    { id: 131, title: 'Sisters Twice Over', place: 'db_the_woodland_crossing', where: '🌊 The Woodland Crossing · The rest clearing',
+      focus: 'Two Aisyahs, sitting opposite each other, check the exits at the same time.',
+      scene: [
+        `Aisyah found herself sitting opposite a woman who introduced herself with her own name. The other Aisyah had short dark hair, two daggers and a familiar way of checking the exits before sitting down.`,
+        `“She's always doing that,” DCT San told Joel.`,
+        `Both Aisyahs turned towards her.`,
+        `“So are you,” they said almost together.`,
+        `The silence broke. One of them laughed first; the other followed a moment later.`,
+        c => { const who = [c.E ? 'Eliz' : '', 'Senedra', c.Z ? 'Zaki' : ''].filter(Boolean); const names = who.length === 1 ? who[0] : who.slice(0, -1).join(', ') + ' and ' + who[who.length - 1]; return names + (who.length === 1 ? ' made her introduction in her own time. ' : ' made their introductions in their own time. ') + `The original Daybreak party's male Mezstorm remained with his own group. None of the travellers mistook the gathering for a recruitment ceremony.`; }
+      ],
+      objective: 'Meet the counterpart family members without changing either party.',
+      choices: [
+        ['🗡️ Sit opposite the other Aisyah', 'Two daggers, and a familiar way of checking the exits. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['😄 Laugh first', 'The other follows a moment later. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🍵 Let the introductions take their time', 'Nobody mistakes it for a recruitment ceremony. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'The two groups meet, and neither party changes.',
+      chronicle: ['Two Aisyahs sit opposite each other in the clearing, and the others make their introductions in their own time.', '👭'] },
+    { id: 132, title: 'A Place We Both Remember', place: 'db_the_woodland_crossing', where: '🌊 The Woodland Crossing · The clearing',
+      focus: 'The two groups compare what they remember of home.',
+      scene: [
+        `The original San drew a simple outline of a road she remembered from Brunei. DCT San recognized the name she wrote beside it.`,
+        `Joel listened as his counterpart spoke of the life he had lived before arriving in Aethon. Some things sounded familiar. Other details did not fit the life DCT Joel and San had recovered from their memories.`,
+        `“Maybe we came from different versions of home,” the captain said.`,
+        `Renn wrote the suggestion down as a possibility, not a conclusion. Erynn asked whether the other group had ever heard of Veyren or Fair Tide.`,
+        `They had not.`,
+        `The two groups were standing in the same clearing, yet had taken very different roads to reach it.`
+      ],
+      objective: 'Compare the two groups\' memories and record the parallel-origin hypothesis.',
+      choices: [
+        ['🗺️ Look at the outline of a road', 'DCT San knows the name beside it. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['📝 Write it down as a possibility', 'Renn records it as a possibility, not a conclusion. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['❓ Ask about Veyren and Fair Tide', 'They have not heard of either. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'The two groups compare their memories, and the parallel-origin possibility is recorded.',
+      chronicle: ['The two groups compare memories of home, and Renn writes down that they may have come from different versions of it.', '📝'] },
+    { id: 133, title: 'The Crossing Beyond the Trees', place: 'db_the_woodland_crossing', where: '🌊 The Woodland Crossing · The approach',
+      focus: 'Part of the old crossing has collapsed, and something is moving beneath the broken stones.',
+      scene: [
+        `Senedra and her counterpart returned from the river with matching reports. Part of the old crossing had collapsed, and a fallen branch lay wedged against the remaining supports.`,
+        `A pair of local carriers waited on the path with supplies. They had been told not to go near the water because something had begun moving beneath the broken stones.`,
+        `Both groups went to look. Aisyah asked the carriers to stay on the higher bank while the crew assessed the route.`,
+        `Joel noticed a disturbance in the river. The armoured Joel had noticed it too.`,
+        `“Same problem?” the paladin asked.`,
+        `“Looks like it.”`
+      ],
+      objective: 'Survey the damaged woodland crossing and locate the threat.',
+      choices: [
+        ['🔍 Survey the collapsed supports', 'A fallen branch is wedged against what is left. (+3 rope in the hold.)', { goods: { rope: 3 } }],
+        ['🧺 Keep the carriers on the higher bank', 'Aisyah asks them to wait. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🌊 Watch the disturbance in the river', 'Both Joels have noticed it. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'The damaged crossing is surveyed, and the threat beneath it is located.',
+      chronicle: ['Both groups find the old crossing collapsed in part, and something moving beneath the broken stones. The carriers wait on the higher bank.', '🌉'] },
+    { id: 134, title: 'Two Shields, One Crossing', place: 'db_the_woodland_crossing', where: '🌊 The Woodland Crossing · The broken span',
+      focus: 'A river guardian rises beside the fallen support, and the two groups hold the crossing together.',
+      scene: [
+        `A river guardian rose beside the fallen support, sending water across the stones. One of the carriers stumbled backwards as the current broke against the bank.`,
+        `DCT Joel raised Shield Wall across the exposed approach. On the higher side, the original Joel braced behind his own shield, keeping the waiting travellers clear of the disturbance.`,
+        `The two Sans worked on opposite sides of the crossing. The captain drove the guardian away from the damaged support while the original sorceress held its attention with a burst of magic from the bank.`,
+        `Senedra called when the last carrier was safely out of reach. The DCT crew forced the guardian away from the crossing and onto the exposed shallows, where it finally stopped attacking.`,
+        `The other group stayed with the travellers until the water settled.`
+      ],
+      objective: 'Defeat the river guardian and protect the travellers at the crossing.',
+      fight: { raid: 'db_boss_the_woodland_crossing', label: '⚔️ Face the river guardian', text: 'The river guardian floods the crossing. The original San and Joel fight beside your party for this fight only: they do not join your crew or your roster, and they cannot be called on again.' },
+      result: 'The river guardian is driven off the crossing, and the travellers are safe.',
+      chronicle: ['Two Joels hold the crossing, two Sans work its banks, and the river guardian is forced onto the shallows. The travellers are safe.', '🛡️'] },
+    { id: 135, title: 'A Meal for More Than One Crew', place: 'db_the_woodland_crossing', where: '🌊 The Woodland Crossing · The rest clearing',
+      focus: 'Two crews share one meal, and two bowls are claimed at once.',
+      scene: [
+        `The carriers thanked them and offered what food they could spare. Aisyah combined it with supplies from the Lodestar, and the other Aisyah found enough flat stones for everyone to sit on.`,
+        `Joel placed two bowls beside the fire. His counterpart reached for one at the same time.`,
+        `“That's mine,” they both said.`,
+        `San covered her smile with her cup. The original San was laughing too.`,
+        `The two Soels had settled at opposite ends of a fallen log. Neither seemed particularly interested in explaining himself to the other. When Eliz set out food, however, both cats appeared at once.`,
+        `For a while, there were no questions about worlds or time.`
+      ],
+      objective: 'Share a meal with the original Daybreak family.',
+      choices: [
+        ['🍲 Combine the carriers’ food with the ship’s', 'Aisyah adds supplies from the ship. (+3 preserves in the hold.)', { goods: { preserves: 3 } }],
+        ['🥣 Take a bowl', '“That’s mine,” they both say. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🐈 Set out food for both cats', 'Both appear at once. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'The carriers are thanked, and the two crews share a meal.',
+      chronicle: ['The carriers thank the two groups and share what food they can spare. For a while there are no questions about worlds or time.', '🍲'] },
+    { id: 136, title: 'The Letter We Sent Home', place: 'db_the_woodland_crossing', where: '🌊 The Woodland Crossing · By the fire',
+      focus: 'San tells her counterpart about Fair Tide and the twins.',
+      scene: [
+        `The original San asked what Fair Tide was like. DCT San described the harbour, their house and the way the crew kept finding excuses to expand the workshop.`,
+        `Joel added that their twins, Vaeren and Joelle, would probably ask for a full account of the journey before breakfast.`,
+        `“Twins?” the other San asked.`,
+        `The captain smiled. She told them about the drawings the children had sent and the two spoons Joel had drawn in reply.`,
+        `The original Joel glanced at the woman beside him. Neither of them had a child together at this point in their own journey.`,
+        `“Sounds like a good reason to get home,” he said.`,
+        `“It is,” DCT Joel replied.`
+      ],
+      objective: 'Share the story of Fair Tide and the twins with the Daybreak counterparts.',
+      choices: [
+        ['🏠 Describe the harbour and the house', 'The workshop keeps getting bigger. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['👧 Tell them about the children’s drawings', 'Two spoons drawn in reply. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['💬 Say it is a good reason to get home', '“It is,” Joel says. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'The story of Fair Tide and the twins is shared with the Daybreak counterparts.',
+      chronicle: ['San tells her counterpart about Fair Tide, the twins and the two spoons, and the other Joel says it sounds like a good reason to get home.', '🥄'] },
+    { id: 137, title: 'What a Shield Carries', place: 'db_the_woodland_crossing', where: '🌊 The Woodland Crossing · The equipment',
+      focus: 'Two shields, set side by side. They are not the same shield.',
+      scene: [
+        `The original Joel had been looking at the round shield among the Crimson Tide equipment. DCT Joel took it out and set it where they could both examine it.`,
+        `Its crimson face carried the golden compass, the sailing ship and the words Daybreak and Crimson Tide.`,
+        `The paladin turned his own shield so the other man could see its heraldic face.`,
+        `“Not the same shield,” he said.`,
+        `“No. This one helped us find our way here.”`,
+        `Renn waited while they examined the two pieces, then recorded their differences. Nothing in the original paladin’s shield answered the old Crimson Tide crest.`,
+        `Both men picked up their own shields when they were finished.`
+      ],
+      objective: 'Document the distinct shields without transferring either artifact.',
+      choices: [
+        ['🛡️ Set the crimson shield where both can see', 'The golden compass, the ship and the old words. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['📝 Record the differences', 'Renn waits, then writes. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['🤝 Pick up their own shields again', 'Neither artifact changes hands. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'The two shields are documented, and neither artifact changes hands.',
+      chronicle: ['Two Joels compare their shields. They are not the same, and each takes his own back.', '🛡️'] },
+    { id: 138, title: 'The Life We Chose', place: 'db_the_woodland_crossing', where: '🌊 The Woodland Crossing · A little way from the others',
+      focus: 'The two couples walk a little way from the others, and talk about how they found each other.',
+      scene: [
+        `The two couples walked a little way from the others. The original San asked how the captain and her first mate had found one another in Veyren.`,
+        `“Neither of us remembered much at first,” DCT San said. “But we got to know each other again.”`,
+        `The original Joel listened quietly. His own San had known him when he found her in Aethon.`,
+        `“So you chose each other twice,” she said.`,
+        `DCT Joel smiled. “I suppose we did.”`,
+        `The captain did not tell her counterpart what her future ought to be. Their lives had already proved that the same people could arrive at different places by different roads.`
+      ],
+      objective: 'Learn how the two couples\' relationships developed differently.',
+      choices: [
+        ['🚶 Walk a little way from the others', 'The two couples talk alone. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['💬 “So you chose each other twice.”', 'Joel smiles. “I suppose we did.” (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🌅 Do not tell her what her future ought to be', 'The same people can arrive at different places. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'The two couples talk about how their lives went, and neither tells the other what to do.',
+      chronicle: ['The two couples walk a little way from the others, and the captain does not tell her counterpart what her future ought to be.', '🌅'] },
+    { id: 139, title: 'Roads We Can Leave Open', place: 'db_the_woodland_crossing', where: '🌊 The Woodland Crossing · The route exchange',
+      focus: 'Two sets of routes are exchanged, and the clearing is marked as a place to return to.',
+      scene: [
+        `Renn drew the crossing and the safe approaches onto two separate sheets. The original group had travelled farther along one of the inland paths than the Crimson Tide expedition had.`,
+        `Senedra and her counterpart compared what they had actually seen. Where neither could confirm a road, they left the paper blank.`,
+        `Aisyah passed one of the copies to the other Aisyah. “If you have to come back this way, at least you won't be starting from nothing.”`,
+        `Erynn kept Varel’s private observations separate from the route exchange. The original group had its own questions to answer, and he was not going to supply answers he could not place in time.`,
+        `San marked the clearing as a returnable stop on the DCT chart.`
+      ],
+      objective: 'Exchange verified local routes and register the shared clearing.',
+      choices: [
+        ['🗺️ Draw the crossing onto two sheets', 'Renn copies the safe approaches. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['📄 Leave unconfirmed roads blank', 'Where neither could confirm a road. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['📍 Mark the clearing as a returnable stop', 'On the Crimson Tide chart. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'Verified local routes are exchanged, and the clearing is a rest and resupply stop. An optional route test with the other party is open in the Daybreak tab until you part.',
+      chronicle: ['The two groups exchange the routes they have verified and leave the rest blank. San marks the clearing as a stop to return to.', '📍'],
+      charts: 'The woodland clearing is now a rest and resupply stop.' },
+    { id: 140, title: 'The Other Road', place: 'db_the_woodland_crossing', where: '🌊 The Woodland Crossing · The woodland fork',
+      focus: 'The two parties set out in different directions beneath the same sky.',
+      scene: [
+        `At the fork, the original party turned towards the road it had intended to follow before reaching the stream. The Crimson Tide expedition’s return path ran the other way, towards the familiar inlet.`,
+        `The original Aisyah waved to her counterpart. Zaki adjusted his pack, and Eliz called Soel away from a patch of grass. The two cats paused to watch one another before following their own families.`,
+        `The original Joel stood beside San in his dark armour. DCT Joel stood beside his captain, his crimson scarf moving in the wind.`,
+        `“Perhaps we'll meet again,” the original San said.`,
+        `“I'd like that,” the captain replied.`,
+        `The two parties set out in different directions beneath the same sky. San left the crossing on the chart. Their exploration of Aethon was not finished yet.`
+      ],
+      objective: 'Complete the encounter with the original Daybreak party and return towards the established inlet.',
+      choices: [
+        ['👋 Wave to the other Aisyah', 'Zaki adjusts his pack, and Eliz calls Soel away. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🐈 Watch the two cats part', 'They follow their own families. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🧭 Leave the crossing on the chart', 'The exploration of Aethon is not finished. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }]
+      ],
+      result: 'The original party goes its own way, and the Crimson Tide expedition turns back towards the inlet. The next crossover chapter is open.',
+      chronicle: ['At the woodland fork the two parties part, with a hope to meet again. San leaves the crossing on the chart.', '🌲'] }
   ];
   window.DAYBREAK_CHAPTERS = CHAPTERS;
   const byId = function(id){ return CHAPTERS.find(function(c){ return c.id === id; }); };
