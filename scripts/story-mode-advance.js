@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V815 · Comic pages 107, 111, 119, 120';
+window.__CT_BUILD__='V816 · Market sell price and buy-discount limit';

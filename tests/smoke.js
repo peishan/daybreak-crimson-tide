@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -1751,6 +1751,34 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     return o;
   });
   check('Road to the Breaking (101 to 120): the waystation, terrace and Boundary Watch open from the chapters read, the waystation is a rest and supplies stop, the terrace boss opens at 107, the prepared reply waits unsent from 117, and 120 is reader-only', !rtb.ERROR && rtb.chapters && rtb.places && rtb.closed && rtb.waystation && rtb.terrace && rtb.stop && rtb.bossBefore && rtb.bossOpens && rtb.watchShut && rtb.watch && rtb.pendingBefore && rtb.pending && rtb.letter && rtb.notDelivered && rtb.interlude && rtb.noChoices && rtb.read120 && rtb.untouched, JSON.stringify(rtb));
+
+  // 3a69. Market spread: buy discounts stack but never take more than 30% off, and the market shows what a good sells for
+  const msp = await page.evaluate(async () => {
+    const o = {};
+    const keep = { loc: game.location, md: game.marketDiscount, tb: JSON.stringify(game.fairTideBuildings || {}), ps: JSON.stringify(game.portStanding || {}), thr: window.fairTideThriving, sel: game.marketSelectedGood, row: JSON.stringify((game.marketPrices || {}).fair_tide || null), cargo: JSON.stringify(game.cargo || {}) };
+    try {
+      o.floor = window.ctBuyFloor === 0.7 && typeof haggleMultiplier === 'function';
+      game.location = 'fair_tide'; window.fairTideThriving = () => true; game.fairTideBuildings = Object.assign({}, game.fairTideBuildings, { trading_post: 10 });
+      game.marketDiscount = 0.1; game.portStanding = Object.assign({}, game.portStanding, { fair_tide: 800 });
+      o.stacked = ctUncappedHaggle() < 0.7 && haggleMultiplier() === 0.7;
+      game.marketPrices = game.marketPrices || {}; game.marketPrices.fair_tide = Object.assign({}, game.marketPrices.fair_tide, { pearls: 161 });
+      game.marketSelectedGood = 'pearls'; goScreen('port'); renderMarket(); await new Promise(r => setTimeout(r, 120));
+      const det = document.getElementById('marketDetail').innerText;
+      o.buy = /113g/.test(det);                                              // 161 x 0.70
+      o.sell = /Sell here:\s*161g each/.test(det) && /at their 30% limit/.test(det);
+      o.once = document.querySelectorAll('#marketDetail .ct-sell-line').length === 1;
+      renderMarket(); o.stillOnce = document.querySelectorAll('#marketDetail .ct-sell-line').length === 1;
+      // an ordinary port with no discounts: no limit note, price unchanged
+      game.marketDiscount = 0; game.fairTideBuildings.trading_post = 0; game.portStanding.fair_tide = 0;
+      renderMarket(); const d2 = document.getElementById('marketDetail').innerText; o.noNote = !/limit/.test(d2) && /Sell here:/.test(d2);
+      const i = ctSellPriceInfo('pearls'); o.info = !!i && i.raw === 161 && i.each >= 161;
+      o.small = (() => { game.marketDiscount = 0.05; const m = haggleMultiplier(); return m <= 1 && m >= 0.7; })();
+    } catch (er) { o.ERROR = er.message; }
+    game.location = keep.loc; game.marketDiscount = keep.md; game.fairTideBuildings = JSON.parse(keep.tb); game.portStanding = JSON.parse(keep.ps); window.fairTideThriving = keep.thr; game.marketSelectedGood = keep.sel; if (keep.row !== 'null') game.marketPrices.fair_tide = JSON.parse(keep.row);
+    try { closeModal(); goScreen('port'); } catch (e) {}
+    return o;
+  });
+  check('Market: buy discounts never take more than 30% off, and the market shows what a good sells for (with the limit noted when it applies)', !msp.ERROR && msp.floor && msp.stacked && msp.buy && msp.sell && msp.once && msp.stillOnce && msp.noNote && msp.info && msp.small, JSON.stringify(msp));
 
   // 3a55. Arc LVI: sixteen-plus chapters (776 to 791); the riverside mill and market open at 784, the sail chain holds, no fights
   const a56 = await page.evaluate(() => {
