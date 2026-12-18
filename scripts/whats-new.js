@@ -3,8 +3,9 @@
   // WHAT'S NEW -- the recent additions in one place, so they can be found. It opens once after an update (on the first visit to the Port screen) and
   // any time from the Log screen. Add an entry to NEWS and raise NEWS_VERSION to show it again. "Seen" is a per-device note (localStorage).
   // -------------------------------------------------------------------
-  const NEWS_VERSION = 48;
+  const NEWS_VERSION = 49;
   const NEWS = [
+    ['🏰', 'Ate Joy and Caelan keep the guild', 'While the crew are in Daybreak, Ate Joy and Caelan stay at Fair Tide and run the guild: the daily Muster and three Tide Titan attempts for each full day away (up to three days). When you are back, a popup and a card in the Titan and Group tabs show what was done. The twins and Sairen also stay at Fair Tide now (the twins write the letters), so they are no longer in the Daybreak party.'],
     ['🤝', 'Two Paths, One Aethon', 'Daybreak chapters 121 to 140: the reply is left in the drawer at Widow’s Watch, a woodland trail inland from the inlet, the first meeting with the original Daybreak party at the woodland crossing, and a parting at the fork. The river guardian at 134 is fought beside the original San and Joel, for that fight only, and a clearing at the crossing becomes a rest and resupply stop. Two new places, the Woodland Trail and the Woodland Crossing, and an optional route test with the other party.'],
     ['🧭', 'Renn and Erynn always cross', 'On the trip to Daybreak, Renn and Erynn now always come along, even if you have started Crimson Horizon, since they are part of the story. They take no party slot. Mezstorm and Mimi stay on the ship to guard it, so they are no longer in the Daybreak party list. Senedra, Eliz and Zaki are still the suggested picks.'],
     ['⚖️', 'Market: sell price and a limit on buy discounts', 'The market now shows what a good sells for under its buy price. Stacked buy discounts (Aisyah, the Trading Post, standing, talents and the rest) can no longer take more than 30% off, so buying low and selling high at one port can no longer be worth more than about 40% on the discounts alone.'],

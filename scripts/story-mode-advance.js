@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V818 · Two Paths, One Aethon';
+window.__CT_BUILD__='V819 · Ate Joy and Caelan keep the guild';

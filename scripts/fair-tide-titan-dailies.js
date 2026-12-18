@@ -336,5 +336,21 @@
     if (tab === 'guildhall' && sequel()) dailyBump('hall', 1);
   };
   window.titanIdleTick = idle;
+  // STEWARDS: while the crew are in Aethon, whoever keeps the Hall (scripts/guild-deputy.js: Ate Joy and Caelan) takes Titan attempts for them, up to three
+  // a day for each day away that is banked. Each is half of a full attempt (D), they never land the final blow (the bar stops at 1%), and the Hall Fund
+  // milestones still count. Returns what was done, for the report on the return, or null when there was nothing to do.
+  window.ctTitanSteward = function(days, who){
+    if (!sequel() || !(days > 0)) return null;
+    const t = titan();
+    if (t.hp <= 0) return null;
+    const attempts = Math.round(days * 3), room = Math.max(0, t.hp - Math.ceil(t.maxHp * 0.01));
+    const dmg = Math.min(room, Math.round(attempts * 0.5 * t.D));
+    if (dmg <= 0) return null;
+    t.hp -= dmg; t.stewardDmg = (t.stewardDmg || 0) + dmg;
+    logT(t, '🧰 ' + (who || 'The stewards') + ' took ' + attempts + ' attempts while you were away: ' + fmt(dmg) + ' damage.');
+    checkMilestones(t);
+    if (typeof saveGameQuiet === 'function') saveGameQuiet();
+    return { attempts: attempts, dmg: dmg, pct: Math.round(t.hp / t.maxHp * 100), name: nameFor(t.tier).name, icon: nameFor(t.tier).icon };
+  };
   setInterval(function(){ try { if (typeof gameSessionActive !== 'undefined' && gameSessionActive && sequel()) idle(); } catch (e) {} }, 60 * 1000);
 })();

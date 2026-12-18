@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -1153,7 +1153,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const keep = { xp: game.xpTotal, ship: game.horizonShipAcquired, tier: game.shipTier, loc: game.location, vis: game.daybreakVisited, arc: game.arc42Complete, fielded: (game.fieldedIds || []).slice(), found: Object.assign({}, game.foundCompanions), avatar: game.avatar, trip: game.daybreakTrip, cargo: JSON.stringify(game.cargo), used: game.cargoUsed, cleared: JSON.stringify(game.raidsCleared || {}), rand: Math.random, food: game.food, story: game.daybreakStory, cp: game.comicProgressCrimsonHorizon, seq: game.sequelCrewApplied, found: Object.assign({}, game.foundCompanions) };
     try {
       game.daybreakStory = { read: {}, seen: {}, choice: {}, checked: {}, fights: {}, crossed: true, legacy: 'all' }; game.horizonShipAcquired = true; game.arc42Complete = true; game.xpTotal = xpForLevel(790); game.shipTier = VESSELS.findIndex(v => v.id === 'horizon_junk');
-      ['jade', 'devon', 'sky', 'levi', 'sally', 'aisyah', 'mezstorm', 'senedra', 'zaki', 'eliz', 'joel', 'soel', 'renn', 'erynn', 'mimi', 'vaeren', 'joelle', 'sairen'].forEach(i => game.foundCompanions[i] = true);
+      ['jade', 'devon', 'sky', 'levi', 'sally', 'aisyah', 'mezstorm', 'senedra', 'zaki', 'eliz', 'joel', 'soel', 'renn', 'erynn', 'mimi', 'vaeren', 'joelle', 'sairen', 'ate_joy', 'caelan'].forEach(i => game.foundCompanions[i] = true);
       if (window.restoreLateRecruits) window.restoreLateRecruits();
       game.comicProgressCrimsonHorizon = Object.assign({}, keep.cp, { 1: true }); game.sequelCrewApplied = true;   // Crimson Horizon started: the Arcane Trio stay with the research team
       delete game.daybreakPartyPref; delete game.daybreakTrip;
@@ -1167,7 +1167,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       o.cap = getShipFieldCap() >= 12;
       delete game.daybreakPartyPref; sailTo('db_whispering_woods'); await new Promise(r => setTimeout(r, 100));
       const box = document.getElementById('dbPartyChoose');
-      o.chooser = !!box && /Helmsman|Kael/i.test(box.innerText) && box.querySelectorAll('.dbp-row[disabled]').length === 10 && ['vaeren', 'joelle', 'sairen'].every(i => { const b = box.querySelector('.dbp-row[data-id="' + i + '"]'); return b && b.disabled; }) && !box.querySelector('.dbp-row[data-id="levi"]') && !box.querySelector('.dbp-row[data-id="sally"]') && !box.querySelector('.dbp-row[data-id="sky"]') && box.querySelector('.dbp-row[data-id="jade"]').getAttribute('aria-pressed') !== 'true' && box.querySelector('.dbp-row[data-id="renn"]').getAttribute('aria-pressed') === 'true';
+      o.chooser = !!box && /Helmsman|Kael/i.test(box.innerText) && box.querySelectorAll('.dbp-row[disabled]').length === 7 && ['vaeren', 'joelle', 'sairen', 'ate_joy', 'caelan'].every(i => !box.querySelector('.dbp-row[data-id="' + i + '"]')) && /write the letters/.test(box.innerText) && !box.querySelector('.dbp-row[data-id="levi"]') && !box.querySelector('.dbp-row[data-id="sally"]') && !box.querySelector('.dbp-row[data-id="sky"]') && box.querySelector('.dbp-row[data-id="jade"]').getAttribute('aria-pressed') !== 'true' && box.querySelector('.dbp-row[data-id="renn"]').getAttribute('aria-pressed') === 'true';
       o.trio = ['renn', 'erynn'].every(i => { const b = box.querySelector('.dbp-row[data-id="' + i + '"]'); return b && b.disabled && /no slot/.test(b.innerText) && /always aboard/.test(b.innerText); }) && !box.querySelector('.dbp-row[data-id="mimi"]') && !box.querySelector('.dbp-row[data-id="mezstorm"]');
       const pick = box.querySelector('.dbp-row[data-id="senedra"]'); if (pick && pick.getAttribute('aria-pressed') !== 'true') pick.click();
       document.querySelectorAll('#dbPartyChoose .dbp-row:not([disabled])').forEach(b => { if (b.getAttribute('data-id') !== 'senedra' && b.getAttribute('aria-pressed') === 'true') b.click(); });
@@ -1177,7 +1177,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       doVoyage('db_whispering_woods', 1, 1); await new Promise(r => setTimeout(r, 2200));
       o.arrived = game.location === 'db_whispering_woods';
       const ids = getFieldedIds();
-      o.party = ['san', 'joel', 'aisyah', 'soel', 'helmsman', 'senedra', 'vaeren', 'joelle', 'sairen', 'renn', 'erynn'].every(i => ids.indexOf(i) !== -1) && ids.length === 11 && ['jade', 'devon', 'sky', 'levi', 'sally', 'zaki', 'eliz', 'mezstorm', 'mimi'].every(i => ids.indexOf(i) === -1);
+      o.party = ['san', 'joel', 'aisyah', 'soel', 'helmsman', 'senedra', 'renn', 'erynn'].every(i => ids.indexOf(i) !== -1) && ids.length === 8 && ['jade', 'devon', 'sky', 'levi', 'sally', 'zaki', 'eliz', 'mezstorm', 'mimi', 'vaeren', 'joelle', 'sairen', 'ate_joy', 'caelan'].every(i => ids.indexOf(i) === -1);
       let said = ''; const ot = window.toast; window.toast = function (m) { said = String(m); }; toggleFielded('zaki'); window.toast = ot;
       o.locked = /Daybreak party/.test(said) && getFieldedIds().indexOf('zaki') === -1;
       game.daybreakVisited = { db_whispering_woods: true, db_cursed_catacombs: true, db_crystal_caverns: true, db_ember_peak: true };
@@ -1519,21 +1519,22 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('Weekly check-in: a seven-day calendar, a different reward each day, paid only on the click and only once a day, Day 7 is the chest, then a new week', !wci.ERROR && wci.cal && wci.noAuto && wci.day1 && wci.once && wci.claimedUi && wci.distinct && wci.potions && wci.chest && wci.week2 && wci.today4, JSON.stringify(wci));
 
-  // 3a62. Guild deputy: the best-geared crew member left behind is named when the crew cross to Aethon, banks a half-rate Muster for each full day away (up to 3), pays once on the return, and nothing for a trip of less than a day
+  // 3a62. Guild stewards (the deputy): Ate Joy and Caelan, who stay at Fair Tide, are named when the crew cross to Aethon, banks a half-rate Muster for each full day away (up to 3), pays once on the return, and nothing for a trip of less than a day
   const gdp = await page.evaluate(async () => {
     const o = {};
-    const keep = { xp: game.xpTotal, ship: game.horizonShipAcquired, tier: game.shipTier, story: game.daybreakStory, loc: game.location, sequel: game.arc42Complete, dep: game.guildDeputy, trip: game.daybreakTrip, field: game.fieldedIds, giveRune: window.ctGiveRune, hallAdd: window.guildHallAdd, daysKeep: 0 };
+    const keep = { found: Object.assign({}, game.foundCompanions), titan: game.titan, rep: game.stewardReport, xp: game.xpTotal, ship: game.horizonShipAcquired, tier: game.shipTier, story: game.daybreakStory, loc: game.location, sequel: game.arc42Complete, dep: game.guildDeputy, trip: game.daybreakTrip, field: game.fieldedIds, giveRune: window.ctGiveRune, hallAdd: window.guildHallAdd, daysKeep: 0 };
     try {
-      game.arc42Complete = true; game.horizonShipAcquired = true; game.xpTotal = xpForLevel(790); game.shipTier = VESSELS.findIndex(v => v.id === 'horizon_junk'); game.daybreakStory = Object.assign({ read: {}, seen: {}, choice: {}, checked: {}, fights: {} }, { crossed: true }); delete game.guildDeputy; game.location = 'fair_tide';
+      game.arc42Complete = true; game.horizonShipAcquired = true; game.xpTotal = xpForLevel(790); game.shipTier = VESSELS.findIndex(v => v.id === 'horizon_junk'); game.daybreakStory = Object.assign({ read: {}, seen: {}, choice: {}, checked: {}, fights: {} }, { crossed: true }); delete game.guildDeputy; delete game.titan; delete game.stewardReport; game.foundCompanions.ate_joy = true; game.foundCompanions.caelan = true; game.location = 'fair_tide';
       let runes = 0, funds = 0; window.ctGiveRune = () => { runes++; }; window.guildHallAdd = n => { funds += n; };
       guildDeputyTick(); o.homeNone = !game.guildDeputy;
       game.location = 'db_silver_inlet'; guildDeputyTick();
       o.named = !!(game.guildDeputy && game.guildDeputy.id && game.guildDeputy.name) && game.guildDeputy.since === realDateKey();
+      o.stewards = game.guildDeputy.name === 'Ate Joy and Caelan';
       const who = game.guildDeputy.id; guildDeputyTick(); o.stable = game.guildDeputy.id === who;
       o.sameDay = guildDeputyDays() === 0;
       // the panel
       goScreen('daybreak'); await new Promise(r => setTimeout(r, 150));
-      o.panel = /The guild while you are away/.test(document.getElementById('daybreakContent').innerText);
+      o.panel = /The guild while you are away/.test(document.getElementById('daybreakContent').innerText) && /Ate Joy and Caelan/.test(document.getElementById('daybreakContent').innerText) && /Tide Titan/.test(document.getElementById('daybreakContent').innerText);
       // San, Joel, Aisyah and Soel are never the deputy and never listed as sent away
       o.notRecruitable = ['san', 'joel', 'aisyah', 'soel'].indexOf(game.guildDeputy.id) < 0 && !/sent away[^\n]*(San|Joel|Aisyah|Soel)/i.test(document.getElementById('daybreakContent').innerText) && !/off the Muster for now: [^\n]*(San|Joel|Aisyah|Soel)/.test(document.getElementById('daybreakContent').innerText);
       // a trip of less than a day pays nothing
@@ -1544,15 +1545,23 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       o.capped = guildDeputyDays() === 3;
       game.location = 'fair_tide'; guildDeputyTick();
       o.paid = runes === 3 && funds === 1350 && !game.guildDeputy;
+      // the Tide Titan was worked down (nine attempts, never the final blow) and the return says so
+      const rp = game.stewardReport;
+      o.titan = !!rp && rp.titan && rp.titan.attempts === 9 && rp.titan.dmg > 0 && game.titan.hp > 0 && game.titan.hp < game.titan.maxHp && rp.days === 3;
+      closeModal(); await new Promise(r => setTimeout(r, 3400));
+      o.popup = /While you were away/.test(document.getElementById('modalTitle').textContent) && /Ate Joy and Caelan/.test(document.getElementById('modalText').textContent) && /Guild Muster/.test(document.getElementById('modalText').textContent) && /Attempts|attempts/.test(document.getElementById('modalText').textContent) && rp.shown === true; closeModal();
+      game.fairTideActiveTab = 'titan'; goScreen('fairtide'); renderFairTideHub(); await new Promise(r => setTimeout(r, 300));
+      o.card = !!document.querySelector('#ft-tab-titan .ct-steward-card') && /Done while you were away/.test(document.querySelector('#ft-tab-titan .ct-steward-card').innerText);
+      game.fairTideActiveTab = 'buildings';
       guildDeputyTick(); o.once = runes === 3 && funds === 1350;
       // without the sequel nothing starts
       game.arc42Complete = false; game.location = 'db_silver_inlet'; guildDeputyTick(); o.gated = !game.guildDeputy;
     } catch (er) { o.ERROR = er.message; }
-    game.xpTotal = keep.xp; game.horizonShipAcquired = keep.ship; game.shipTier = keep.tier; game.daybreakStory = keep.story; game.location = keep.loc; game.arc42Complete = keep.sequel; game.guildDeputy = keep.dep; if (keep.dep === undefined) delete game.guildDeputy; window.ctGiveRune = keep.giveRune; window.guildHallAdd = keep.hallAdd;
+    game.xpTotal = keep.xp; game.horizonShipAcquired = keep.ship; game.shipTier = keep.tier; game.daybreakStory = keep.story; game.location = keep.loc; game.arc42Complete = keep.sequel; game.guildDeputy = keep.dep; if (keep.dep === undefined) delete game.guildDeputy; game.foundCompanions = keep.found; game.titan = keep.titan; if (keep.titan === undefined) delete game.titan; game.stewardReport = keep.rep; if (keep.rep === undefined) delete game.stewardReport; window.ctGiveRune = keep.giveRune; window.guildHallAdd = keep.hallAdd;
     try { closeModal(); goScreen('port'); } catch (e) {}
     return o;
   });
-  check('Guild deputy: named automatically when the crew cross to Aethon, banks a half-rate Muster for each full day away (up to three), pays once on the return and nothing for under a day', !gdp.ERROR && gdp.homeNone && gdp.named && gdp.stable && gdp.sameDay && gdp.panel && gdp.notRecruitable && gdp.shortNone && gdp.capped && gdp.paid && gdp.once && gdp.gated, JSON.stringify(gdp));
+  check('Guild stewards: Ate Joy and Caelan are named when the crew cross to Aethon, bank a half-rate Muster and three Tide Titan attempts for each full day away (up to three), pay once on the return with a popup and a card saying what was done, and nothing for under a day', !gdp.ERROR && gdp.homeNone && gdp.named && gdp.stewards && gdp.stable && gdp.sameDay && gdp.panel && gdp.notRecruitable && gdp.shortNone && gdp.capped && gdp.paid && gdp.titan && gdp.popup && gdp.card && gdp.once && gdp.gated, JSON.stringify(gdp));
 
   // 3a63. Update banner: a new version shows a banner with Refresh now and Later, one banner only, Later hides it, Refresh saves and reloads, and waits while a fight is on
   const upd = await page.evaluate(async () => {
