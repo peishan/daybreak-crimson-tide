@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -1158,7 +1158,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       game.comicProgressCrimsonHorizon = Object.assign({}, keep.cp, { 1: true }); game.sequelCrewApplied = true;   // Crimson Horizon started: the Arcane Trio stay with the research team
       delete game.daybreakPartyPref; delete game.daybreakTrip;
       ctDaybreakParty(); await new Promise(r => setTimeout(r, 100));
-      o.noTrio = !document.querySelector('#dbPartyChoose .dbp-row[data-id="renn"]') && !!document.querySelector('#dbPartyChoose .dbp-row[data-id="jade"]') && !!document.querySelector('#dbPartyChoose .dbp-row[data-id="devon"]'); document.getElementById('dbpCancel').click();
+      o.noTrio = !!document.querySelector('#dbPartyChoose .dbp-row[data-id="renn"][disabled]') && !!document.querySelector('#dbPartyChoose .dbp-row[data-id="erynn"][disabled]') && !document.querySelector('#dbPartyChoose .dbp-row[data-id="mimi"]') && !document.querySelector('#dbPartyChoose .dbp-row[data-id="mezstorm"]') && !!document.querySelector('#dbPartyChoose .dbp-row[data-id="jade"]') && !!document.querySelector('#dbPartyChoose .dbp-row[data-id="devon"]'); document.getElementById('dbpCancel').click();
       game.comicProgressCrimsonHorizon = {}; game.sequelCrewApplied = false;
       game.avatar = { gender: 'male', name: 'Kael' }; if (window.syncHelmsman) window.syncHelmsman();
       delete game.daybreakTrip; game.daybreakSailing = false; game.location = 'fair_tide';
@@ -1167,17 +1167,17 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       o.cap = getShipFieldCap() >= 12;
       delete game.daybreakPartyPref; sailTo('db_whispering_woods'); await new Promise(r => setTimeout(r, 100));
       const box = document.getElementById('dbPartyChoose');
-      o.chooser = !!box && /Helmsman|Kael/i.test(box.innerText) && box.querySelectorAll('.dbp-row[disabled]').length === 8 && ['vaeren', 'joelle', 'sairen'].every(i => { const b = box.querySelector('.dbp-row[data-id="' + i + '"]'); return b && b.disabled; }) && !box.querySelector('.dbp-row[data-id="levi"]') && !box.querySelector('.dbp-row[data-id="sally"]') && !box.querySelector('.dbp-row[data-id="sky"]') && box.querySelector('.dbp-row[data-id="jade"]').getAttribute('aria-pressed') !== 'true' && box.querySelector('.dbp-row[data-id="renn"]').getAttribute('aria-pressed') === 'true';
-      o.trio = ['renn', 'erynn', 'mimi'].every(i => { const b = box.querySelector('.dbp-row[data-id="' + i + '"]'); return !b || /no slot/.test(b.innerText); }) && !!box.querySelector('.dbp-row[data-id="renn"]');
-      const pick = box.querySelector('.dbp-row[data-id="mezstorm"]'); if (pick && pick.getAttribute('aria-pressed') !== 'true') pick.click();
-      document.querySelectorAll('#dbPartyChoose .dbp-row:not([disabled])').forEach(b => { if (b.getAttribute('data-id') !== 'mezstorm' && b.getAttribute('aria-pressed') === 'true') b.click(); });
+      o.chooser = !!box && /Helmsman|Kael/i.test(box.innerText) && box.querySelectorAll('.dbp-row[disabled]').length === 10 && ['vaeren', 'joelle', 'sairen'].every(i => { const b = box.querySelector('.dbp-row[data-id="' + i + '"]'); return b && b.disabled; }) && !box.querySelector('.dbp-row[data-id="levi"]') && !box.querySelector('.dbp-row[data-id="sally"]') && !box.querySelector('.dbp-row[data-id="sky"]') && box.querySelector('.dbp-row[data-id="jade"]').getAttribute('aria-pressed') !== 'true' && box.querySelector('.dbp-row[data-id="renn"]').getAttribute('aria-pressed') === 'true';
+      o.trio = ['renn', 'erynn'].every(i => { const b = box.querySelector('.dbp-row[data-id="' + i + '"]'); return b && b.disabled && /no slot/.test(b.innerText) && /always aboard/.test(b.innerText); }) && !box.querySelector('.dbp-row[data-id="mimi"]') && !box.querySelector('.dbp-row[data-id="mezstorm"]');
+      const pick = box.querySelector('.dbp-row[data-id="senedra"]'); if (pick && pick.getAttribute('aria-pressed') !== 'true') pick.click();
+      document.querySelectorAll('#dbPartyChoose .dbp-row:not([disabled])').forEach(b => { if (b.getAttribute('data-id') !== 'senedra' && b.getAttribute('aria-pressed') === 'true') b.click(); });
       document.getElementById('dbpOk').click(); await new Promise(r => setTimeout(r, 100));
       o.setSail = /Set Sail/.test(document.getElementById('modalButtons').textContent); closeModal();
       Math.random = () => 0.99; game.food = 999;
       doVoyage('db_whispering_woods', 1, 1); await new Promise(r => setTimeout(r, 2200));
       o.arrived = game.location === 'db_whispering_woods';
       const ids = getFieldedIds();
-      o.party = ['san', 'joel', 'aisyah', 'soel', 'helmsman', 'mezstorm', 'vaeren', 'joelle', 'sairen'].every(i => ids.indexOf(i) !== -1) && ids.length === 9 && ['jade', 'devon', 'sky', 'levi', 'sally', 'zaki', 'eliz', 'renn'].every(i => ids.indexOf(i) === -1);
+      o.party = ['san', 'joel', 'aisyah', 'soel', 'helmsman', 'senedra', 'vaeren', 'joelle', 'sairen', 'renn', 'erynn'].every(i => ids.indexOf(i) !== -1) && ids.length === 11 && ['jade', 'devon', 'sky', 'levi', 'sally', 'zaki', 'eliz', 'mezstorm', 'mimi'].every(i => ids.indexOf(i) === -1);
       let said = ''; const ot = window.toast; window.toast = function (m) { said = String(m); }; toggleFielded('zaki'); window.toast = ot;
       o.locked = /Daybreak party/.test(said) && getFieldedIds().indexOf('zaki') === -1;
       game.daybreakVisited = { db_whispering_woods: true, db_cursed_catacombs: true, db_crystal_caverns: true, db_ember_peak: true };
