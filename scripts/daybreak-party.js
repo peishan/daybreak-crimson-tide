@@ -5,8 +5,8 @@
   //   * The party size is the SHIP's: getShipFieldCap(), the same number that limits who is fielded on the Crew screen.
   //   * San, Joel, Aisyah and Soel are always aboard (they cannot be sent to Fair Tide), and so is the Helmsman if you sail as one. San, Joel, Soel and
   //     the Helmsman do not use a slot (as on the Crew screen); Aisyah does.
-  //   * Once Arc XLII is complete, the twins (Vaeren and Joelle) and Sairen are with the crew as well: they are always aboard if they have joined, and take no
-  //     slot (as on the Crew screen).
+  //   * Vaeren, Joelle and Sairen stay at Fair Tide (the twins write the letters home), and so do Ate Joy and Caelan, who keep the guild while the crew are away
+  //     (scripts/guild-deputy.js). None of them is in the Daybreak party or on the chooser.
   //   * Renn and Erynn are part of the story of the crossing, so they always go (whether or not Crimson Horizon has been started), take no slot and cannot be
   //     left behind. Mezstorm and Mimi stay on the ship to keep it safe: they are never in the party, never on a comic panel, and are not offered here
   //     (Mimi comes back in later chapters).
@@ -20,7 +20,7 @@
   // -------------------------------------------------------------------
   const ALWAYS = ['san', 'joel', 'aisyah', 'soel'];
   const NOT_THIS_CROSSING = ['sky', 'levi', 'sally'];
-  const ARC42_CREW = ['vaeren', 'joelle', 'sairen'];   // with the crew once Arc XLII is complete
+  const STAY_AT_FAIR_TIDE = ['vaeren', 'joelle', 'sairen', 'ate_joy', 'caelan'];   // the twins write the letters; Ate Joy and Caelan keep the guild
   const STORY_PAIR = ['renn', 'erynn'];                // always go, no slot
   const STAY_ON_SHIP = ['mezstorm', 'mimi'];           // guard the ship, never in the Daybreak party
   const OPTIONAL_PAIR = ['jade', 'devon'];             // may be taken along, never by default
@@ -30,13 +30,13 @@
   const helmsman = function(){ try { return typeof window.helmsmanActive === 'function' && window.helmsmanActive(); } catch (e) { return false; } };
   const cap = function(){ try { return window.getShipFieldCap(); } catch (e) { return 4; } };
   const nameOf = function(m){ const n = String(m.name || m.id); return n.charAt(0).toUpperCase() + n.slice(1).toLowerCase(); };
-  const locked = function(){ return ALWAYS.concat(helmsman() ? ['helmsman'] : [], game.arc42Complete ? ARC42_CREW : [], STORY_PAIR); };
+  const locked = function(){ return ALWAYS.concat(helmsman() ? ['helmsman'] : [], STORY_PAIR); };
 
   // Who can be chosen on top of the locked crew.
   function pool(){
     const have = {}; unlocked().forEach(function(m){ have[m.id] = m; });
     return unlocked().filter(function(m){
-      if (locked().indexOf(m.id) !== -1 || NOT_THIS_CROSSING.indexOf(m.id) !== -1 || STAY_ON_SHIP.indexOf(m.id) !== -1) return false;
+      if (locked().indexOf(m.id) !== -1 || NOT_THIS_CROSSING.indexOf(m.id) !== -1 || STAY_ON_SHIP.indexOf(m.id) !== -1 || STAY_AT_FAIR_TIDE.indexOf(m.id) !== -1) return false;
       if (typeof window.isTrainingLocked === 'function' && window.isTrainingLocked(m.id)) return false;
       return true;
     });
@@ -175,7 +175,7 @@
       const pick = pool().map(function(m){ return row(m, false, sel.indexOf(m.id) !== -1); }).join('') || '<div style="font-size:.84rem;opacity:.75;">Nobody else has joined the crew yet.</div>';
       o.innerHTML = '<div style="max-width:440px;width:100%;max-height:92vh;overflow:auto;background:#101826;border:1px solid #c9a24a;border-radius:12px;padding:16px;color:#f2ead7;">' +
         '<div style="font-size:1.1rem;font-weight:700;margin-bottom:4px;">' + (opts.title || '🌄 Daybreak party') + '</div>' +
-        '<p style="font-size:.82rem;opacity:.85;margin:0 0 10px;line-height:1.45;">Your ship takes <strong>' + max + '</strong> in the fielded party (' + ((typeof currentVessel === 'function' && currentVessel()) ? currentVessel().name : 'your ship') + '). San, Joel, Aisyah and Soel always go, and so does the Helmsman if you sail as one. The twins and Sairen come too once Arc XLII is done, and take no slot. Renn and Erynn always come along too (story), and take no slot. Mezstorm and Mimi stay on the ship to guard it. Jade and Devon are optional; Sky, Levi and Sally stay home. The Crew screen returns when you sail home.</p>' +
+        '<p style="font-size:.82rem;opacity:.85;margin:0 0 10px;line-height:1.45;">Your ship takes <strong>' + max + '</strong> in the fielded party (' + ((typeof currentVessel === 'function' && currentVessel()) ? currentVessel().name : 'your ship') + '). San, Joel, Aisyah and Soel always go, and so does the Helmsman if you sail as one. Renn and Erynn always come along too (story), and take no slot. Mezstorm and Mimi stay on the ship to guard it. Vaeren, Joelle and Sairen stay at Fair Tide (the twins write the letters), and so do Ate Joy and Caelan, who keep the guild. Jade and Devon are optional; Sky, Levi and Sally stay home. The Crew screen returns when you sail home.</p>' +
         (opts.crossing ? '<p style="font-size:.8rem;line-height:1.45;margin:0 0 10px;padding:8px;border-radius:8px;border:1px solid rgba(232,197,71,.5);">⚠️ <strong>Crossing into Aethon.</strong> While the crew are there, Fair Tide, every place of Veyren' + (game.daybreakDeparture ? '' : ', the main campaign and Crimson Horizon') + ' are out of reach' + (game.daybreakDeparture ? '' : ' until the crew find the way back (a chapter in the Daybreak tab)') + '. You return by sailing home to Fair Tide. Saving and loading in Aethon keeps you there.</p>' : '') +
         '<div style="font-size:.8rem;margin-bottom:6px;"><strong>Party slots: ' + used + ' / ' + max + '</strong></div>' +
         '<div style="font-size:.76rem;opacity:.75;margin:6px 0 4px;">Always aboard</div>' + lockRows +
