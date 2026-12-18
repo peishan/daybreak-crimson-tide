@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V816 · Market sell price and buy-discount limit';
+window.__CT_BUILD__='V817 · Renn and Erynn always travel';

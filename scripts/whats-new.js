@@ -3,8 +3,9 @@
   // WHAT'S NEW -- the recent additions in one place, so they can be found. It opens once after an update (on the first visit to the Port screen) and
   // any time from the Log screen. Add an entry to NEWS and raise NEWS_VERSION to show it again. "Seen" is a per-device note (localStorage).
   // -------------------------------------------------------------------
-  const NEWS_VERSION = 46;
+  const NEWS_VERSION = 47;
   const NEWS = [
+    ['🧭', 'Renn and Erynn always cross', 'On the trip to Daybreak, Renn and Erynn now always come along, even if you have started Crimson Horizon, since they are part of the story. They take no party slot. Mezstorm and Mimi stay on the ship to guard it, so they are no longer in the Daybreak party list. Senedra, Eliz and Zaki are still the suggested picks.'],
     ['⚖️', 'Market: sell price and a limit on buy discounts', 'The market now shows what a good sells for under its buy price. Stacked buy discounts (Aisyah, the Trading Post, standing, talents and the rest) can no longer take more than 30% off, so buying low and selling high at one port can no longer be worth more than about 40% on the discounts alone.'],
     ['🌄', 'Daybreak opens earlier', 'The Daybreak crossing now opens when you own the Lodestar (Level 455, just before the Bridge to Arc XLII) instead of Level 700, so it leads on into Crimson Horizon. Daybreak’s places, raids and bosses are levelled to your group. The old Level 700 floor is gone. In the story the crossing comes before the Bridge, but you can start the Bridge and Crimson Horizon first.'],
     ['🪨', 'Road to the Breaking', 'Daybreak chapters 101 to 120: the ridge road above the Upper Landing, a keeper’s waystation (a rest and resupply stop from 105), the Stonecutters’ Terrace and its guardian (an area boss), the Boundary Watch and young Varel, a reply to Fair Tide that waits to be posted at Widow’s Watch, and, in 120, a reader-only look at the original Daybreak side. Comic pages 099 to 102 are in.'],

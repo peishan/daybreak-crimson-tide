@@ -7,8 +7,9 @@
   //     the Helmsman do not use a slot (as on the Crew screen); Aisyah does.
   //   * Once Arc XLII is complete, the twins (Vaeren and Joelle) and Sairen are with the crew as well: they are always aboard if they have joined, and take no
   //     slot (as on the Crew screen).
-  //   * Renn, Erynn and Mimi (the Arcane Trio) take no slot. They go with the main-campaign crew, so they are offered, ticked by default, only if the player has
-  //     not started Crimson Horizon (once it has begun they stay with the research team at Fair Tide).
+  //   * Renn and Erynn are part of the story of the crossing, so they always go (whether or not Crimson Horizon has been started), take no slot and cannot be
+  //     left behind. Mezstorm and Mimi stay on the ship to keep it safe: they are never in the party, never on a comic panel, and are not offered here
+  //     (Mimi comes back in later chapters).
   //   * Jade and Devon are not needed, but can be taken along (they use a slot, and are not ticked by default). Sky, Levi and Sally are not part of this crossing.
   //   * Everyone else who has joined the crew can be picked, up to the ship's limit.
   //
@@ -20,23 +21,22 @@
   const ALWAYS = ['san', 'joel', 'aisyah', 'soel'];
   const NOT_THIS_CROSSING = ['sky', 'levi', 'sally'];
   const ARC42_CREW = ['vaeren', 'joelle', 'sairen'];   // with the crew once Arc XLII is complete
-  const ARCANE_TRIO = ['renn', 'erynn', 'mimi'];
+  const STORY_PAIR = ['renn', 'erynn'];                // always go, no slot
+  const STAY_ON_SHIP = ['mezstorm', 'mimi'];           // guard the ship, never in the Daybreak party
   const OPTIONAL_PAIR = ['jade', 'devon'];             // may be taken along, never by default
-  function crimsonHorizonStarted(){ try { return !!(game.sequelCrewApplied || (game.comicProgressCrimsonHorizon && game.comicProgressCrimsonHorizon[1])); } catch (e) { return false; } }
-  const isDb = function(id){ return typeof window.isDaybreakPort === 'function' && window.isDaybreakPort(id); };
-  const free = function(id){ return ARCANE_TRIO.indexOf(id) !== -1 || (typeof window.isFreeFieldId === 'function' && window.isFreeFieldId(id)); };
+    const isDb = function(id){ return typeof window.isDaybreakPort === 'function' && window.isDaybreakPort(id); };
+  const free = function(id){ return STORY_PAIR.indexOf(id) !== -1 || (typeof window.isFreeFieldId === 'function' && window.isFreeFieldId(id)); };
   const unlocked = function(){ try { return getActiveParty(); } catch (e) { return []; } };
   const helmsman = function(){ try { return typeof window.helmsmanActive === 'function' && window.helmsmanActive(); } catch (e) { return false; } };
   const cap = function(){ try { return window.getShipFieldCap(); } catch (e) { return 4; } };
   const nameOf = function(m){ const n = String(m.name || m.id); return n.charAt(0).toUpperCase() + n.slice(1).toLowerCase(); };
-  const locked = function(){ return ALWAYS.concat(helmsman() ? ['helmsman'] : [], game.arc42Complete ? ARC42_CREW : []); };
+  const locked = function(){ return ALWAYS.concat(helmsman() ? ['helmsman'] : [], game.arc42Complete ? ARC42_CREW : [], STORY_PAIR); };
 
   // Who can be chosen on top of the locked crew.
   function pool(){
     const have = {}; unlocked().forEach(function(m){ have[m.id] = m; });
     return unlocked().filter(function(m){
-      if (locked().indexOf(m.id) !== -1 || NOT_THIS_CROSSING.indexOf(m.id) !== -1) return false;
-      if (ARCANE_TRIO.indexOf(m.id) !== -1 && crimsonHorizonStarted()) return false;
+      if (locked().indexOf(m.id) !== -1 || NOT_THIS_CROSSING.indexOf(m.id) !== -1 || STAY_ON_SHIP.indexOf(m.id) !== -1) return false;
       if (typeof window.isTrainingLocked === 'function' && window.isTrainingLocked(m.id)) return false;
       return true;
     });
@@ -137,9 +137,9 @@
   };
   if (typeof doVoyage !== 'undefined') { try { doVoyage = window.doVoyage; } catch (e) {} }
 
-  // The suggested party is the one drawn in the comic pages (the cast sheet in the Daybreak tab): Senedra, Eliz, Zaki, Renn and Erynn, whoever of them has joined
-  // (Renn and Erynn only before Crimson Horizon, see above). It is only a default: tick or untick anyone.
-  const COMIC_PARTY = ['senedra', 'eliz', 'zaki', 'renn', 'erynn'];
+  // The suggested party is the one drawn in the comic pages (the cast sheet in the Daybreak tab): Senedra, Eliz and Zaki, whoever of them has joined
+  // (Renn and Erynn are always aboard, see above). It is only a default: tick or untick anyone.
+  const COMIC_PARTY = ['senedra', 'eliz', 'zaki'];
   function defaults(){
     const ok = pool().map(function(m){ return m.id; });
     return COMIC_PARTY.filter(function(i){ return ok.indexOf(i) !== -1; });
@@ -175,7 +175,7 @@
       const pick = pool().map(function(m){ return row(m, false, sel.indexOf(m.id) !== -1); }).join('') || '<div style="font-size:.84rem;opacity:.75;">Nobody else has joined the crew yet.</div>';
       o.innerHTML = '<div style="max-width:440px;width:100%;max-height:92vh;overflow:auto;background:#101826;border:1px solid #c9a24a;border-radius:12px;padding:16px;color:#f2ead7;">' +
         '<div style="font-size:1.1rem;font-weight:700;margin-bottom:4px;">' + (opts.title || '🌄 Daybreak party') + '</div>' +
-        '<p style="font-size:.82rem;opacity:.85;margin:0 0 10px;line-height:1.45;">Your ship takes <strong>' + max + '</strong> in the fielded party (' + ((typeof currentVessel === 'function' && currentVessel()) ? currentVessel().name : 'your ship') + '). San, Joel, Aisyah and Soel always go, and so does the Helmsman if you sail as one. The twins and Sairen come too once Arc XLII is done, and take no slot. Renn, Erynn and Mimi take no slot either, and come along if you have not started Crimson Horizon. Jade and Devon are optional; Sky, Levi and Sally stay home. The Crew screen returns when you sail home.</p>' +
+        '<p style="font-size:.82rem;opacity:.85;margin:0 0 10px;line-height:1.45;">Your ship takes <strong>' + max + '</strong> in the fielded party (' + ((typeof currentVessel === 'function' && currentVessel()) ? currentVessel().name : 'your ship') + '). San, Joel, Aisyah and Soel always go, and so does the Helmsman if you sail as one. The twins and Sairen come too once Arc XLII is done, and take no slot. Renn and Erynn always come along too (story), and take no slot. Mezstorm and Mimi stay on the ship to guard it. Jade and Devon are optional; Sky, Levi and Sally stay home. The Crew screen returns when you sail home.</p>' +
         (opts.crossing ? '<p style="font-size:.8rem;line-height:1.45;margin:0 0 10px;padding:8px;border-radius:8px;border:1px solid rgba(232,197,71,.5);">⚠️ <strong>Crossing into Aethon.</strong> While the crew are there, Fair Tide, every place of Veyren' + (game.daybreakDeparture ? '' : ', the main campaign and Crimson Horizon') + ' are out of reach' + (game.daybreakDeparture ? '' : ' until the crew find the way back (a chapter in the Daybreak tab)') + '. You return by sailing home to Fair Tide. Saving and loading in Aethon keeps you there.</p>' : '') +
         '<div style="font-size:.8rem;margin-bottom:6px;"><strong>Party slots: ' + used + ' / ' + max + '</strong></div>' +
         '<div style="font-size:.76rem;opacity:.75;margin:6px 0 4px;">Always aboard</div>' + lockRows +
