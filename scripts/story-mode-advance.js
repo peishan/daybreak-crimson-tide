@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V819 · Ate Joy and Caelan keep the guild';
+window.__CT_BUILD__='V820 · The Bearing Home';

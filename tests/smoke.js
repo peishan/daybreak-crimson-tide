@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -1802,9 +1802,9 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       game.daybreakStory = { read, seen: {}, choice: {}, checked: {}, fights: {}, crossed: true }; game.daybreakVisited = {}; delete game.daybreakRequests; delete game.daybreakAllies; game.raidsCleared = {};
       const TR = 'db_the_woodland_trail', CR = 'db_the_woodland_crossing', IN = 'db_silver_inlet', WW = 'db_the_widow_s_watch', BW = 'db_the_boundary_watch';
       const by = n => DAYBREAK_CHAPTERS.find(c => c.id === n);
-      o.chapters = DAYBREAK_CHAPTERS.length === 140 && DAYBREAK_CHAPTERS.every((c, i) => c.id === i + 1) && by(134).fight.raid === 'db_boss_the_woodland_crossing' && DAYBREAK_CHAPTERS.filter(c => c.id >= 121 && c.fight).length === 1;
+      o.chapters = DAYBREAK_CHAPTERS.length >= 140 && DAYBREAK_CHAPTERS.every((c, i) => c.id === i + 1) && by(134).fight.raid === 'db_boss_the_woodland_crossing' && DAYBREAK_CHAPTERS.filter(c => c.id >= 121 && c.id <= 140 && c.fight).length === 1;
       o.interludes = [123, 124, 126, 128].every(n => by(n).noChoices === true && !by(n).fight && !by(n).chronicle && !by(n).charts) && [121, 122, 125, 127, 129, 130, 131, 132, 133, 135, 136, 137, 138, 139, 140].every(n => by(n).choices && by(n).choices.length === 3 && by(n).chronicle);
-      o.places = DAYBREAK_CHAPTERS.filter(c => c.id >= 121).map(c => c.place).join() === [BW, WW, WW, WW, IN, TR, TR, TR].concat(Array(13).fill(CR)).slice(0, 8).concat(Array(12).fill(CR)).join();
+      o.places = DAYBREAK_CHAPTERS.filter(c => c.id >= 121 && c.id <= 140).map(c => c.place).join() === [BW, WW, WW, WW, IN, TR, TR, TR].concat(Array(13).fill(CR)).slice(0, 8).concat(Array(12).fill(CR)).join();
       o.closed = !daybreakPlaceOpen(TR) && !daybreakPlaceOpen(CR) && !daybreakBossOpen(CR) && !daybreakStrongholdOpen(CR);
       read[121] = read[122] = true; o.stillClosed = !daybreakPlaceOpen(TR);
       read[125] = true; o.trail = daybreakPlaceOpen(TR) && !daybreakPlaceOpen(CR) && !!PORTS.find(p => p.id === TR);
@@ -1890,6 +1890,65 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     return o;
   });
   check('Two Paths, One Aethon (121 to 140): the woodland places open from the chapters read, the reply is left in the Widow’s Watch drawer at 122 without being confirmed, reader interludes change nothing, 134 is the one fight and the original San and Joel stand with the crew for it only, the optional route test has all four allies until the parting, and the clearing is a rest and supplies stop', !two.ERROR && Object.keys(two).every(k => k === 'ERROR' || /^dbg/.test(k) || two[k] === true), JSON.stringify(two).slice(0, 1200));
+
+  // 3a71. The Bearing Home (141 to 150): the return runs inlet, waystation, boundary watch, inlet, and the homecoming is read at Fair Tide after Voyage, there is no fight and no new place, 150 completes the first expedition once (a replay grants nothing), Voyage and Aethon stay open, the Daybreak party stays restricted, and nothing about Crimson Horizon changes
+  const home = await page.evaluate(async () => {
+    const o = {};
+    const keep = { xp: game.xpTotal, ship: game.horizonShipAcquired, tier: game.shipTier, loc: game.location, vis: game.daybreakVisited, story: game.daybreakStory, fielded: JSON.stringify(game.fieldedIds || []), found: Object.assign({}, game.foundCompanions), cp: JSON.stringify(game.comicProgressCrimsonHorizon || {}), arc: game.arc42Complete, trip: game.daybreakTrip, dep: game.daybreakDeparture };
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const btn = re => [...document.querySelectorAll('#modalButtons button')].find(b => re.test(b.textContent));
+    const by = n => DAYBREAK_CHAPTERS.find(c => c.id === n);
+    async function readCh(id) {
+      closeModal(); ctDaybreakChapter(id); await wait(250);
+      if (/reached level/.test((document.getElementById('modalText') || {}).textContent || '')) { closeModal(); ctDaybreakChapter(id); await wait(250); }
+      const c = btn(/^Continue$/); if (!c) return false; c.click(); await wait(450);
+      const ch = by(id);
+      if (ch.choices) { document.querySelectorAll('#modalButtons button')[0].click(); await wait(150); }
+      const cb2 = btn(/^Continue$/); if (!cb2) return false; cb2.click(); await wait(250);
+      return !!game.daybreakStory.read[id];
+    }
+    try {
+      game.horizonShipAcquired = true; game.arc42Complete = true; game.xpTotal = xpForLevel(790); game.shipTier = VESSELS.findIndex(v => v.id === 'horizon_junk');
+      ['joel', 'aisyah', 'soel', 'senedra', 'renn', 'erynn', 'vaeren', 'joelle', 'sairen', 'ate_joy', 'caelan'].forEach(i => game.foundCompanions[i] = true);
+      await wait(500); closeModal(); await wait(100);
+      const read = {}; for (let n = 1; n <= 147; n++) read[n] = true;
+      game.daybreakStory = { read, seen: {}, choice: {}, checked: {}, fights: {}, crossed: true }; game.daybreakVisited = {}; delete game.daybreakTrip; game.daybreakDeparture = true;
+      const IN = 'db_silver_inlet', WP = 'db_the_ridge_waystation', BW = 'db_the_boundary_watch', FT = 'fair_tide';
+      o.chapters = DAYBREAK_CHAPTERS.length === 150 && DAYBREAK_CHAPTERS.every((c, i) => c.id === i + 1) && DAYBREAK_CHAPTERS.filter(c => c.id >= 141).map(c => c.place).join() === [IN, IN, IN, WP, BW, BW, IN, IN, FT, FT].join();
+      o.shape = DAYBREAK_CHAPTERS.filter(c => c.id >= 141).every(c => !c.fight && !c.noChoices && c.choices.length === 3 && c.chronicle && c.objective && c.scene.length >= 5) && !DAYBREAK_CHAPTERS.filter(c => c.id >= 141).some(c => /aboard the Crimson Tide|The Crimson Tide (lay|cleared|came)|overlooking the Crimson Tide|Crimson Tide’s hold/.test(c.scene.join(' ')));
+      o.noNewPlace = !DAYBREAK_CHAPTERS.some(c => c.id >= 141 && c.charts && /is charted/.test(c.charts)) && PORTS.filter(p => p.daybreak).length === 72;
+      // the homecoming is read at Fair Tide, so the crew sail home first
+      read[148] = true; game.location = IN;
+      o.hint = /Sail home to Fair Tide with Voyage/.test(daybreakChapterWhy(by(149))) && !!window.daybreakVoyageOpen();
+      game.location = FT; o.atHome = daybreakChapterWhy(by(149)) === '';
+      o.notDone = window.daybreakFirstExpeditionDone() === false;
+      const xp0 = game.xpTotal;
+      o.r149 = await readCh(149);
+      o.mid = window.daybreakFirstExpeditionDone() === false && game.xpTotal > xp0;
+      o.r150 = await readCh(150);
+      closeModal(); await wait(100);
+      const xp1 = game.xpTotal;
+      o.done = window.daybreakFirstExpeditionDone() === true && read[150] === true;
+      // a replay changes nothing
+      closeModal(); ctDaybreakChapter(150); await wait(250);
+      const c = btn(/^Continue$/); if (c) { c.click(); await wait(450); const cb = btn(/^Continue$/); if (cb) { cb.click(); await wait(250); } }
+      closeModal(); await wait(100);
+      o.replay = game.xpTotal === xp1 && window.daybreakFirstExpeditionDone() === true;
+      o.noResetCH = JSON.stringify(game.comicProgressCrimsonHorizon || {}) === keep.cp && game.arc42Complete === true;
+      // the journal says so, and Voyage and Aethon stay open
+      goScreen('daybreak'); await wait(200);
+      const txt = document.getElementById('daybreakContent').innerText;
+      o.journal = /first expedition is complete/.test(txt) && !/More are on the way/.test(txt);
+      o.voyage = !!window.daybreakVoyageOpen() && !!window.daybreakOpen() && daybreakPlaceOpen(IN) && daybreakPlaceOpen('db_the_woodland_crossing');
+      // the Daybreak party stays restricted after the homecoming
+      const full = window.daybreakPartyFull(['vaeren', 'joelle', 'sairen', 'ate_joy', 'caelan', 'mezstorm', 'mimi', 'senedra']);
+      o.party = ['vaeren', 'joelle', 'sairen', 'ate_joy', 'caelan', 'mezstorm', 'mimi'].every(i => full.indexOf(i) === -1) && ['renn', 'erynn', 'senedra'].every(i => full.indexOf(i) !== -1);
+    } catch (er) { o.ERROR = er.message + ' ' + (er.stack || '').split('\n')[1]; }
+    game.xpTotal = keep.xp; game.horizonShipAcquired = keep.ship; game.shipTier = keep.tier; game.location = keep.loc; game.daybreakVisited = keep.vis; game.daybreakStory = keep.story; game.fieldedIds = JSON.parse(keep.fielded); game.foundCompanions = keep.found; game.arc42Complete = keep.arc; game.daybreakTrip = keep.trip; game.daybreakDeparture = keep.dep;
+    try { closeModal(); goScreen('port'); } catch (e) {}
+    return o;
+  });
+  check('The Bearing Home (141 to 150): the return runs inlet, waystation, boundary watch, inlet and the homecoming is read at Fair Tide after Voyage, no fight and no new place, 150 completes the first expedition once and a replay grants nothing, Voyage and Aethon stay open, the Daybreak party stays restricted and Crimson Horizon is untouched', !home.ERROR && Object.keys(home).every(k => k === 'ERROR' || home[k] === true), JSON.stringify(home).slice(0, 900));
 
   // 3a55. Arc LVI: sixteen-plus chapters (776 to 791); the riverside mill and market open at 784, the sail chain holds, no fights
   const a56 = await page.evaluate(() => {
