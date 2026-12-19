@@ -2598,7 +2598,194 @@
         ['🧭 Leave the crossing on the chart', 'The exploration of Aethon is not finished. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }]
       ],
       result: 'The original party goes its own way, and the Crimson Tide expedition turns back towards the inlet. The next crossover chapter is open.',
-      chronicle: ['At the woodland fork the two parties part, with a hope to meet again. San leaves the crossing on the chart.', '🌲'] }
+      chronicle: ['At the woodland fork the two parties part, with a hope to meet again. San leaves the crossing on the chart.', '🌲'] },
+    { id: 141, title: 'Back to the Lodestar', place: 'db_silver_inlet', where: '⚓ The Silver Inlet · Aboard the Lodestar',
+      focus: 'The crew come back to the inlet and the ship with a route that leads farther inland than they have been.',
+      scene: [
+        `By the time the trees opened onto the inlet, the tide had turned. The Lodestar lay where they had left her, her red sails furled above the quiet water.`,
+        `Senedra went ahead to check the landing. Aisyah followed with the provisions ledger tucked beneath her arm. Joel carried the old shield aboard and set it down beside the chart table.`,
+        `San unfolded the route they had exchanged with the other family. There were two sets of familiar names in Renn's notes now, and a road leading farther inland than they had travelled.`,
+        `“Strange, isn't it?” Joel said. “Leaving ourselves behind.”`,
+        `San smiled. “They have their own road.”`,
+        `Soel made straight for his usual place aboard the ship. Renn began unloading the notebooks before the evening damp could reach them.`
+      ],
+      objective: 'Return to the Lodestar at the established inlet.',
+      choices: [
+        ['🛡️ Set the old shield beside the chart table', 'Joel carries it aboard. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['📜 Unfold the route exchanged with the other family', 'Two sets of familiar names in Renn’s notes. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['🐈 Let Soel take his usual place', 'He makes straight for it. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'The crew are back aboard at the inlet, and the exchanged route is on the chart table.',
+      chronicle: ['The crew return to the inlet and the ship. San unfolds the route exchanged with the other family, and Joel sets the old shield beside the chart table.', '⚓'] },
+    { id: 142, title: 'Everything We Learned', place: 'db_silver_inlet', where: '🧭 The Silver Inlet · The chart room',
+      focus: 'Renn and Erynn set out the evidence and name three questions that are still open.',
+      scene: [
+        `Renn spread the observations across the chart table. He set the rubbings from the Catacombs beside the terrace impressions and Varel's dated records. Erynn placed the accounts of the other family in a separate folder.`,
+        `“Three questions,” Renn said. “Where the objects came from, why the shield gave us a bearing, and how both families ended up in Aethon.”`,
+        `“And we haven't answered all three,” Erynn replied.`,
+        `San asked them to mark what they could prove. Aisyah began a second list for the places where they might find more evidence on another journey.`,
+        `Joel looked at the growing pile of paper. “The twins are going to ask what all this means.”`,
+        `“Then we'll have to explain it properly,” San said.`
+      ],
+      objective: 'Consolidate the expedition\'s research into verified findings and unresolved questions.',
+      choices: [
+        ['🗂️ Keep the other family’s accounts in a separate folder', 'Erynn’s folder. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['✅ Mark what can be proved', 'San asks them to. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['📝 Start a list of places with more to find', 'Aisyah’s second list. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'The expedition’s research is consolidated into verified findings and unresolved questions.',
+      chronicle: ['Renn and Erynn lay out the expedition’s research and mark what can be proved. Three questions are still open.', '📚'] },
+    { id: 143, title: 'The Mark We Followed', place: 'db_silver_inlet', where: '🧭 The Silver Inlet · The chart room',
+      focus: 'The shield and the pendants lie side by side, and the research stops where the evidence does.',
+      scene: [
+        `Joel laid the round shield on a folded cloth. San and Joel placed their matching blue pendants beside it, taking care not to scratch the stones against the metal.`,
+        `Renn compared the recurring mark on the old rubbings with the corresponding details in the terrace impressions. The familiar stroke and divided circle appeared in more than one record. Other parts of the designs differed.`,
+        `“Related work,” Renn said. “That is still as far as I would go.”`,
+        `San turned her pendant in the light. Neither stone responded to the shield.`,
+        `“Then we won't make it say more than it does.”`,
+        `Erynn suggested checking the old waystation record once more before they left the coast. San agreed to one final visit to the boundary station along their known route.`
+      ],
+      objective: 'Compare the matching pendants, shield and existing artifact records.',
+      choices: [
+        ['🔍 Compare the recurring mark', 'Related work, and no further. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['💎 Hold the pendant to the light', 'Neither stone responds to the shield. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🗺️ Plan one last visit along the known route', 'To the boundary station. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'The pendants, the shield and the artifact records are compared, and nothing is made to say more than it does.',
+      chronicle: ['Renn compares the recurring mark across the records. It is related work, and as far as he will go. Neither pendant answers the shield.', '🔍'] },
+    { id: 144, title: 'A Familiar Inscription', place: 'db_the_ridge_waystation', where: '🪨 The Ridge Waystation · The carved stone',
+      focus: 'A worn line beside the familiar mark is easier to see in the afternoon light.',
+      scene: [
+        `The waystation keeper recognized Aisyah when she returned. Erynn asked permission to examine the old carved stone they had passed on their earlier survey.`,
+        `In the angled afternoon light, a worn line beside the familiar mark was easier to see. Renn compared it with the earlier rubbing. It was not a full name, but the spacing and shape of the marks resembled part of the terrace record.`,
+        `“Someone here knew the same way of marking their work,” he said.`,
+        `“Can you tell who?” San asked.`,
+        `“Not from this.”`,
+        `He made a new rubbing and labelled its location. Erynn noted which portions were readable and which had been lost to weather. They thanked the keeper and continued up the ridge, leaving the stone where it belonged.`
+      ],
+      objective: 'Record the surviving inscription and add it to the artifact evidence.',
+      choices: [
+        ['🪨 Greet the keeper', 'She recognizes Aisyah. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🖋️ Take a new rubbing', 'Renn labels its location. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['📝 Note what the weather has taken', 'Erynn marks the readable portions. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'The surviving inscription is recorded and added to the artifact evidence. It names no maker.',
+      chronicle: ['At the waystation, Renn takes a rubbing of a worn line beside the familiar mark. It resembles part of the terrace record, and names no one.', '🪨'] },
+    { id: 145, title: 'The Watcher\'s Last Reading', place: 'db_the_boundary_watch', where: '🔭 The Boundary Watch · Varel’s desk',
+      focus: 'Varel opens a fresh page, and says to bring him a better question.',
+      scene: [
+        `Varel was at his desk when they reached the station. The wooden sighting frame still faced the distant horizon.`,
+        `He opened the observation book to a fresh page. There had been another brief displacement of the light since their last visit, but it had faded before he could establish a destination.`,
+        `Renn copied the reading. Erynn checked the date against the earlier entries and asked whether Varel intended to remain at the station.`,
+        `“For as long as the readings are worth keeping.”`,
+        `San told him they were preparing to return home.`,
+        `Varel closed the book. “Then bring me a better question when you come back.”`,
+        `Erynn smiled at that. He had more questions than he could safely ask, but there was no need to ask them all today.`
+      ],
+      objective: 'Collect Varel\'s latest observation and complete the first boundary survey.',
+      choices: [
+        ['📖 Copy the latest reading', 'Another brief displacement, gone before a destination. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['📅 Check the date against the earlier entries', 'Erynn does. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🤝 Tell him they are going home', '“Bring me a better question when you come back.” (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'Varel’s latest observation is collected, and the first boundary survey is complete.',
+      chronicle: ['Varel records one more brief displacement of the light, and asks San to bring him a better question when they come back.', '🔭'] },
+    { id: 146, title: 'The Unfinished Map', place: 'db_the_boundary_watch', where: '⛰️ The Boundary Watch · The ridge overlooking Aethon',
+      focus: 'The known roads are marked, and the rest of the map is left blank.',
+      scene: [
+        `Before descending, Senedra took one more look at the roads beyond the ridge. The route towards the woodland crossing was clear in places, but the hills beyond it disappeared into the distance.`,
+        `Renn spread the chart over a flat stone. Aisyah checked the list of settlements, rest stops and people who had helped them. Erynn kept the uncertain routes separate from the verified ones.`,
+        `Joel pointed at the blank portion beyond the inland trail. “We haven't been there.”`,
+        `“No,” San said. “Not yet.”`,
+        `She marked the known landing and left the rest of the paper untouched. The other family might have travelled much farther by the time they returned. They would discover that for themselves, when the time came.`,
+        `The crew took the familiar road back towards the inlet.`
+      ],
+      objective: 'Register verified return locations and preserve unexplored routes for a future expedition.',
+      choices: [
+        ['⛰️ Look at the roads beyond the ridge', 'Clear in places, then lost in the distance. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['✅ List the places and people who helped', 'Aisyah’s list. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['📍 Mark the known landing and leave the rest', '“No. Not yet.” (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'The verified return locations are registered, and the unexplored routes are kept for a future expedition.',
+      chronicle: ['From the ridge, San marks the known landing and leaves the rest of the map untouched. The crew take the familiar road back to the inlet.', '🗺️'] },
+    { id: 147, title: 'A Bearing Restored', place: 'db_silver_inlet', where: '⚓ The Silver Inlet · On deck',
+      focus: 'A thread of light finds the groove in the shield and settles on the way home.',
+      scene: [
+        `Joel brought the old shield onto the deck as Renn prepared the same bearing checks they had used before the first crossing. Erynn compared the readings with their departure records from Fair Tide.`,
+        `A fine thread of light appeared along the familiar groove. It slipped towards the edge as Joel turned the shield, then steadied.`,
+        `“Hold it there,” Renn said.`,
+        `San watched the reading settle. The bearing was consistent with their recorded homeward route, but Renn repeated the measurement before trusting it.`,
+        `“Fair Tide?” Joel asked.`,
+        `“That's the route we're testing,” Erynn answered.`,
+        `Aisyah secured the research cases while Senedra checked the water outside the inlet. San authorized the return preparations. The shield had given them a useful bearing again; it had not told them who made it.`
+      ],
+      objective: 'Confirm the homeward bearing and prepare the existing Horizon Engine return route.',
+      choices: [
+        ['🛡️ Hold the shield steady', 'The thread slips, then steadies. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['📏 Repeat the measurement', 'Renn does not trust it the first time. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['📦 Secure the research cases', 'Aisyah does. (+3 rope in the hold.)', { goods: { rope: 3 } }]
+      ],
+      result: 'The homeward bearing is confirmed, and the return is ready.',
+      chronicle: ['Joel holds the shield on deck, and a thread of light settles in the groove. Renn repeats the measurement before San authorizes the return.', '🧭'] },
+    { id: 148, title: 'Across the Horizon', place: 'db_silver_inlet', where: '🌊 The Silver Inlet · The crossing home',
+      focus: 'The Lodestar clears the inlet, and a familiar coastline appears beyond the bow.',
+      scene: [
+        `The Lodestar cleared the inlet before San gave the signal for the crossing. Renn watched the bearing while Erynn monitored the established Horizon Engine route. Joel kept the old shield steady until the passage was confirmed.`,
+        `For a moment, the sea ahead seemed to carry two different horizons. Then the wooded Aethon headlands slipped from view.`,
+        `A familiar coastline appeared beyond the bow. Senedra recognized the approach to Fair Tide and called the bearing from her lookout.`,
+        `Aisyah let out a long breath. Soel rose from his place on the deck and stretched.`,
+        `“Home,” Joel said.`,
+        `San took his hand. Behind them lay a road they now knew how to find again. Ahead lay the harbour they had built together.`
+      ],
+      objective: 'Complete the homeward crossing to Veyren and retain the verified Aethon voyage route.',
+      choices: [
+        ['🌊 Give the signal for the crossing', 'San does. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🛡️ Keep the shield steady', 'Joel holds it until the passage is confirmed. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🔭 Call the bearing from the lookout', 'Senedra recognizes the approach. (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'The crossing home is made, in the story. Sail home to Fair Tide with Voyage to read the homecoming. Aethon stays open to return to.',
+      chronicle: ['The Lodestar crosses home. Senedra recognizes the approach to Fair Tide, and Joel says: “Home.”', '🌅'],
+      charts: 'The way home is confirmed. Sail home with Voyage to read the homecoming at Fair Tide.' },
+    { id: 149, title: 'The Harbour Waiting', place: 'fair_tide', where: '⚓ Fair Tide · The quay',
+      focus: 'Joy, Vaeren and Joelle are waiting on the quay.',
+      scene: [
+        `The Lodestar came alongside the familiar quay. Joy was there with Vaeren and Joelle, waiting for the gangplank to be lowered safely.`,
+        `San barely had time to put down her bag before both children reached her. Joel crouched to greet them, laughing as they tried to ask their questions over one another.`,
+        `“Did you get our drawing?” one of them asked.`,
+        `“We did,” San said. “And your father sent you a drawing of his own.”`,
+        `Joel held up two fingers. “Two very good spoons.”`,
+        `Joy smiled as Soel trotted past them towards home. Aisyah began arranging the unloading while Renn and Erynn carried the research cases towards the workshop.`,
+        `For the moment, San and Joel stayed with their children.`
+      ],
+      objective: 'Reunite with the twins at Fair Tide and deliver the expedition\'s research to the workshop.',
+      choices: [
+        ['🤗 Greet the twins', 'They ask their questions over one another. (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🥄 Hold up two fingers', '“Two very good spoons.” (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['📦 Carry the research cases to the workshop', 'Renn and Erynn do. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }]
+      ],
+      result: 'San and Joel are home with the twins, and the research is on its way to the workshop.',
+      chronicle: ['The Lodestar comes alongside the quay. Joy waits with Vaeren and Joelle, and San and Joel stay with their children.', '🏠'] },
+    { id: 150, title: 'Until Daybreak Again', place: 'fair_tide', where: '🏠 Fair Tide · The workshop and the harbour',
+      focus: 'The research is filed, the shield is kept where it can be found, and San looks out over the harbour with Joel.',
+      scene: [
+        `The research had been filed by the time San and Joel returned to the workshop. Renn showed them the completed record of the first expedition, with the unanswered questions preserved alongside the findings.`,
+        `Erynn placed the Aethon chart with the other verified inter-world routes. The woodland crossing was marked, as was Varel's station. The rest of the inland map remained open.`,
+        `“Should we put it away?” Joel asked, looking at the old crimson shield.`,
+        `San shook her head. “Keep it somewhere we can find it.”`,
+        `Later, the two stood at the harbour overlooking the Lodestar. The twins were home, their crew was safe, and the road to Aethon had not been lost.`,
+        `Somewhere beyond that horizon, another San and Joel were following a journey of their own.`,
+        `San slipped her hand into Joel's.`,
+        `“Until next time.”`
+      ],
+      objective: 'Complete the first DMCT expedition and make the established Bridge continuation available.',
+      choices: [
+        ['📁 Read the record of the first expedition', 'The unanswered questions are kept beside the findings. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
+        ['🛡️ Keep the shield somewhere it can be found', '“Keep it somewhere we can find it.” (+3 Fair Tide Mood.)', { mood: 3 }],
+        ['🌅 Look out over the harbour', '“Until next time.” (+3 Fair Tide Mood.)', { mood: 3 }]
+      ],
+      result: 'The first expedition is complete. The Bridge and Crimson Horizon continue as they were, and Aethon stays open to return to.',
+      chronicle: ['San and Joel look out over the harbour. The twins are home, the crew is safe, and the road to Aethon has not been lost.', '🌅'],
+      charts: 'The first expedition is complete.' }
   ];
   window.DAYBREAK_CHAPTERS = CHAPTERS;
   const byId = function(id){ return CHAPTERS.find(function(c){ return c.id === id; }); };
@@ -2681,11 +2868,14 @@
     if (read(ch.id)) return '';
     if (typeof window.daybreakOpen === 'function' && !window.daybreakOpen()) return 'The Daybreak crossing needs the Lodestar and Level 455.';
     if (ch.id > 1 && !read(ch.id - 1)) return 'Read chapter ' + String(ch.id - 1).padStart(3, '0') + ' first.';
+    if (game.location !== ch.place && ch.place === 'fair_tide' && ch.id > 2) return 'Sail home to Fair Tide with Voyage (in the Daybreak tab) to read this chapter.';
     if (game.location !== ch.place) return 'Be at ' + placeName(ch.place) + ' to read this chapter.';
     return '';
   }
   function placeName(id){ try { const p = PORTS.find(function(x){ return x.id === id; }); return p ? p.name : id; } catch (e) { return id; } }
   window.daybreakChapterWhy = why;
+  // The first expedition is complete when chapter 150 is read. Derived from the chapters (nothing stored), so a replay or a reload cannot grant it twice.
+  window.daybreakFirstExpeditionDone = function(){ return read(150); };
 
   // ---- reading ----
   let ctx = null;   // { extras } for the chapter being read
@@ -2845,8 +3035,8 @@
     const readN = CHAPTERS.filter(function(c){ return read(c.id); }).length;
     const next = CHAPTERS.find(function(c){ return !read(c.id); });
     return '<div class="panel" style="margin-top:10px;"><div class="panel-title">📖 When Daybreak meets Crimson Tide <span style="font-size:.74rem;opacity:.7;font-weight:400;">· ' + readN + ' of ' + CHAPTERS.length + ' read</span></div>' +
-      '<div style="font-size:.76rem;opacity:.75;margin-bottom:6px;">The crew’s own version of Aethon. Each chapter charts the next place. More chapters are on the way.</div>' +
-      (next ? '<div style="font-size:.74rem;opacity:.75;margin-bottom:2px;">Next chapter</div>' + row(next) : '<div style="font-size:.84rem;margin-bottom:6px;">✓ Every chapter so far is read. More are on the way.</div>') +
+      '<div style="font-size:.76rem;opacity:.75;margin-bottom:6px;">The crew’s own version of Aethon. Each chapter charts the next place. ' + (read(150) ? 'The first expedition is complete, and Aethon stays open to return to.' : 'More chapters are on the way.') + '</div>' +
+      (next ? '<div style="font-size:.74rem;opacity:.75;margin-bottom:2px;">Next chapter</div>' + row(next) : '<div style="font-size:.84rem;margin-bottom:6px;">' + (read(150) ? '✓ The first expedition is complete. The Bridge and Crimson Horizon continue as they were, and Aethon stays open to return to.' : '✓ Every chapter so far is read. More are on the way.') + '</div>') +
       '<details style="margin-top:6px;"><summary style="cursor:pointer;font-size:.8rem;opacity:.85;">Who is in the comics</summary><img src="assets/daybreak/cast.webp" alt="Character reference: San, Joel, Aisyah, Eliz, Senedra, Renn, Erynn, Zaki and Soel" style="width:100%;border-radius:10px;margin-top:6px;display:block;" loading="lazy"><div style="font-size:.74rem;opacity:.75;margin-top:4px;">The comic pages draw this crew. In the game your own party sails; these are the suggested defaults.</div></details>' +
       '<details style="margin-top:6px;"><summary style="cursor:pointer;font-size:.8rem;opacity:.85;">All chapters</summary>' + CHAPTERS.map(row).join('') + '</details></div>';
   }
