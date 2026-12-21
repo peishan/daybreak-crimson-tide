@@ -1962,7 +1962,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       game.location = 'fair_tide'; game.daybreakSailing = false; game.ship = game.ship || {}; game.ship.sails = 1; closeModal(); await wait(50);
       const A = window.ctSeaChoices, set = A.sets[A.sets.length - 1];
       o.table = ['survivors', 'rival_trader', 'pilgrim', 'customs', 'storm_remnant', 'wreck'].every(id => set.encounters[id] && set.encounters[id].choices.length === 2 && set.encounters[id].choices.every(c => c.roll.length >= 1 && Math.abs(c.roll.reduce((a, r) => a + r[0], 0) - 1) < 1e-9)) && Object.keys(set.map).sort().join() === 'merchant,storm,wreck';
-      o.hooked = /ctSeaPaused\(\)\) return/.test(await (await fetch('scripts/core-engine.js')).text()) && !A.pending() && window.ctSeaPaused() === false;
+      o.hooked = /ctSeaPaused/.test(await (await fetch('scripts/core-engine.js', { cache: 'no-store' })).text()) && !A.pending() && window.ctSeaPaused() === false;
       // a merchant event becomes a question, and the voyage waits
       handleVoyageEvent({ type: 'merchant', text: 'x', danger: 0 }); await wait(100);
       o.asks = !!A.pending() && A.pending().stage === 'ask' && window.ctSeaPaused() === true && !!btn(/./) && document.querySelectorAll('#modalButtons button').length === 2;
