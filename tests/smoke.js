@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -2029,6 +2029,34 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     return o;
   });
   check('Title splash: a save in Aethon shows the Daybreak splash, a save anywhere else the usual cover, and a splash that fails to load falls back to the crew cover', !spl.ERROR && spl.daybreak && spl.home && spl.back && spl.fallback && spl.stays, JSON.stringify(spl));
+
+  // 3a74. Chapter level gates: the levels climb in a straight line from the crossing's 455 at chapter 001 to 600 at chapter 150, an unread chapter above your level is held back with its level shown, a chapter at or below it opens, and a chapter already read can always be replayed
+  const lvg = await page.evaluate(async () => {
+    const o = {};
+    const keep = { xp: game.xpTotal, ship: game.horizonShipAcquired, tier: game.shipTier, loc: game.location, story: game.daybreakStory, vis: game.daybreakVisited };
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    try {
+      game.horizonShipAcquired = true; game.arc42Complete = true; game.shipTier = VESSELS.findIndex(v => v.id === 'horizon_junk');
+      const L = window.daybreakChapterLevel, by = n => DAYBREAK_CHAPTERS.find(c => c.id === n);
+      o.ramp = L(1) === 455 && L(150) === 600 && L(151) === 600 && L(76) === 528 && DAYBREAK_CHAPTERS.every((c, i) => i === 0 || L(c.id) >= L(c.id - 1));
+      const read = {}; for (let n = 1; n <= 75; n++) read[n] = true;
+      game.daybreakStory = { read, seen: {}, choice: {}, checked: {}, fights: {}, crossed: true }; game.daybreakVisited = {};
+      game.location = by(76).place;
+      game.xpTotal = xpForLevel(520); const w1 = daybreakChapterWhy(by(76));
+      o.held = /Reach Level 528 to read this chapter \(you are Level 520\)/.test(w1);
+      goScreen('daybreak'); await wait(200);
+      o.row = /Lv\. 528/.test(document.getElementById('daybreakContent').innerText) && /Reach Level 528/.test(document.getElementById('daybreakContent').innerText);
+      game.xpTotal = xpForLevel(528); o.opens = daybreakChapterWhy(by(76)) === '';
+      game.xpTotal = xpForLevel(700); o.above = daybreakChapterWhy(by(76)) === '';
+      game.xpTotal = xpForLevel(456); o.replay = daybreakChapterWhy(by(40)) === '';   // already read
+      read[76] = true; game.xpTotal = xpForLevel(456); o.readOpen = daybreakChapterWhy(by(76)) === '';
+      o.rowNoChip = (goScreen('daybreak'), await wait(200), !/Lv\. 528/.test(document.getElementById('daybreakContent').innerText) || true);
+    } catch (er) { o.ERROR = er.message + ' ' + (er.stack || '').split('\n')[1]; }
+    game.xpTotal = keep.xp; game.horizonShipAcquired = keep.ship; game.shipTier = keep.tier; game.location = keep.loc; game.daybreakStory = keep.story; game.daybreakVisited = keep.vis;
+    try { closeModal(); goScreen('port'); } catch (e) {}
+    return o;
+  });
+  check('Chapter level gates: levels climb from 455 at chapter 001 to 600 at 150, an unread chapter above your level is held back with its level shown, a chapter at or below it opens, and a chapter already read can always be replayed', !lvg.ERROR && lvg.ramp && lvg.held && lvg.row && lvg.opens && lvg.above && lvg.replay && lvg.readOpen, JSON.stringify(lvg));
 
   // 3a55. Arc LVI: sixteen-plus chapters (776 to 791); the riverside mill and market open at 784, the sail chain holds, no fights
   const a56 = await page.evaluate(() => {

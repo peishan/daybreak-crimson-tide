@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V823 · Sea choices';
+window.__CT_BUILD__='V824 · Daybreak chapter levels';
