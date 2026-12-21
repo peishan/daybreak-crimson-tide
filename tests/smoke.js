@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -610,14 +610,15 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   check('optional boss tier: a tiered optional boss is firmer than an untiered one at Standard, and equal at Story', !ot.ERROR && ot.firmer && ot.story, JSON.stringify(ot));
 
   // 3a28. Harbour Underwriters: a hull policy makes good part of storm damage, a trade policy pays back part of a sale below cost, a clean term earns a discount
-  const uw = await page.evaluate(() => {
+  const uw = await page.evaluate(async () => {
     const o = {};
     const keep = { gold: game.gold, day: game.day, health: game.health, uw: game.underwriters, cargo: game.cargo, cost: game.cargoPurchaseCost, prices: game.marketPrices, loc: game.location, sails: game.ship && game.ship.sails, used: game.cargoUsed };
     try {
       game.underwriters = null; game.gold = 100000; game.day = 10; game.location = 'singapore'; game.health = 100; game.ship = game.ship || {}; game.ship.sails = 1;
       const p0 = window.ctUnderwriters.premium('hull');
       ctBuyCover('hull'); o.bought = window.ctUnderwriters.active('hull') && game.gold < 100000;
-      const rnd = Math.random; Math.random = () => 0.5; handleVoyageEvent({ type: 'storm' }); Math.random = rnd;
+      const rnd = Math.random; Math.random = () => 0.5; handleVoyageEvent({ type: 'storm' });   // a storm is now a question: ride it out, and the hull cover pays its share of the damage
+      await new Promise(r => setTimeout(r, 100)); document.querySelectorAll('#modalButtons button')[0].click(); await new Promise(r => setTimeout(r, 100)); const sailOn = [...document.querySelectorAll('#modalButtons button')].find(b => /^Sail on$/.test(b.textContent)); if (sailOn) sailOn.click(); await new Promise(r => setTimeout(r, 50)); Math.random = rnd;
       o.hull = game.health > 75 && game.health < 100 && window.ctUnderwriters.state().claims === 1;
       ctBuyCover('trade');
       game.cargo = { rice: 10 }; game.cargoUsed = 10; game.cargoPurchaseCost = { rice: 20 }; game.marketPrices = Object.assign({}, game.marketPrices); game.marketPrices.singapore = Object.assign({}, game.marketPrices.singapore, { rice: 10 });
@@ -1949,6 +1950,85 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     return o;
   });
   check('The Bearing Home (141 to 150): the return runs inlet, waystation, boundary watch, inlet and the homecoming is read at Fair Tide after Voyage, no fight and no new place, 150 completes the first expedition once and a replay grants nothing, Voyage and Aethon stay open, the Daybreak party stays restricted and Crimson Horizon is untouched', !home.ERROR && Object.keys(home).every(k => k === 'ERROR' || home[k] === true), JSON.stringify(home).slice(0, 900));
+
+  // 3a72. Sea choices: the quiet voyage events (merchant, wreck, storm) become questions with two answers, the voyage waits for the answer, a closed popup takes the safe answer, outcomes pay or cost as written, fights and Daybreak voyages are untouched, and a later set can be registered
+  const sea = await page.evaluate(async () => {
+    const o = {};
+    const keep = { gold: game.gold, health: game.health, day: game.day, cargo: JSON.stringify(game.cargo || {}), used: game.cargoUsed, food: game.food, sc: JSON.stringify(game.seaChoices || null), loc: game.location, sailing: game.daybreakSailing, sails: game.ship && game.ship.sails, rand: Math.random, xp: game.xpTotal, logN: game.log.length };
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const btn = re => [...document.querySelectorAll('#modalButtons button')].find(b => re.test(b.textContent));
+    const title = () => (document.getElementById('modalTitle') || {}).textContent || '';
+    try {
+      game.location = 'fair_tide'; game.daybreakSailing = false; game.ship = game.ship || {}; game.ship.sails = 1; closeModal(); await wait(50);
+      const A = window.ctSeaChoices, set = A.sets[A.sets.length - 1];
+      o.table = ['survivors', 'rival_trader', 'pilgrim', 'customs', 'storm_remnant', 'wreck'].every(id => set.encounters[id] && set.encounters[id].choices.length === 2 && set.encounters[id].choices.every(c => c.roll.length >= 1 && Math.abs(c.roll.reduce((a, r) => a + r[0], 0) - 1) < 1e-9)) && Object.keys(set.map).sort().join() === 'merchant,storm,wreck';
+      o.hooked = /ctSeaPaused/.test(await (await fetch('scripts/core-engine.js', { cache: 'no-store' })).text()) && !A.pending() && window.ctSeaPaused() === false;
+      // a merchant event becomes a question, and the voyage waits
+      handleVoyageEvent({ type: 'merchant', text: 'x', danger: 0 }); await wait(100);
+      o.asks = !!A.pending() && A.pending().stage === 'ask' && window.ctSeaPaused() === true && !!btn(/./) && document.querySelectorAll('#modalButtons button').length === 2;
+      // answering: the first answer of whatever came up resolves to a result popup, which also holds the voyage until closed
+      Math.random = () => 0; const g0 = game.gold;
+      document.querySelectorAll('#modalButtons button')[0].click(); await wait(100);
+      o.result = A.pending() && A.pending().stage === 'result' && window.ctSeaPaused() === true && !!btn(/^Sail on$/);
+      btn(/^Sail on$/).click(); await wait(100);
+      o.resumes = !A.pending() && window.ctSeaPaused() === false;
+      // survivors, help them: the first outcome pays gold, XP and Fair Tide Mood
+      Math.random = () => 0; const mood0 = (typeof fairTideMoodState === 'function' ? fairTideMoodState().points : 0), gold1 = game.gold, xp1 = game.xpTotal;
+      A.ask('survivors'); await wait(100); document.querySelectorAll('#modalButtons button')[0].click(); await wait(100);
+      o.help = game.gold > gold1 && game.xpTotal > xp1 && game.log[game.log.length - 1].text.indexOf('Drifting survivors (Help them aboard)') !== -1;
+      btn(/^Sail on$/).click(); await wait(50);
+      // survivors, the bad roll: a day and supplies
+      Math.random = () => 0.99; const day1 = game.day; game.food = 10;
+      A.ask('survivors'); await wait(100); document.querySelectorAll('#modalButtons button')[0].click(); await wait(100);
+      o.costly = game.day === day1 + 1 && game.food === 7; btn(/^Sail on$/).click(); await wait(50);
+      // a squall: sorcery that fails costs 12% hull; the hull never goes below 1 and the old critical-hull popup still shows
+      game.health = 60; Math.random = () => 0.99;
+      A.ask('storm_remnant'); await wait(100); document.querySelectorAll('#modalButtons button')[1].click(); await wait(100);
+      o.hull = Math.abs(game.health - 48) < 0.01; btn(/^Sail on$/).click(); await wait(50);
+      game.health = 5; A.ask('storm_remnant'); await wait(100); document.querySelectorAll('#modalButtons button')[1].click(); await wait(100);
+      o.critical = game.health === 1; btn(/^Sail on$/).click(); await wait(100); closeModal(); await wait(50);
+      // customs: paying never takes more gold than you have
+      game.gold = 3; Math.random = () => 0.5; A.ask('customs'); await wait(100); document.querySelectorAll('#modalButtons button')[0].click(); await wait(100);
+      o.fee = game.gold === 0; btn(/^Sail on$/).click(); await wait(50);
+      // a pilgrim: carrying them lifts the hull, refusing is a small cost to Fair Tide Mood
+      game.health = 50; A.ask('pilgrim'); await wait(100); document.querySelectorAll('#modalButtons button')[0].click(); await wait(100);
+      o.pilgrim = game.health === 55; btn(/^Sail on$/).click(); await wait(50);
+      // a closed popup takes the safe answer and the voyage goes on
+      const n0 = game.log.length; A.ask('wreck'); await wait(100); closeModal(); await wait(50);
+      o.safe = window.ctSeaPaused() === false && !A.pending() && /A drifting wreck \(Leave it\)/.test(game.log[game.log.length - 1].text) && game.log.length === n0 + 1;
+      // fights, treasure and calm days are untouched; storms with upgraded sails are steered clear as before; Daybreak voyages have no set yet
+      handleVoyageEvent({ type: 'pirates', text: 'x', combat: 'rival_frigate' }); o.fight = !A.pending();
+      handleVoyageEvent({ type: 'treasure', text: 'x' }); o.treasure = !A.pending(); closeModal();
+      game.ship.sails = 4; handleVoyageEvent({ type: 'storm', text: 'x' }); o.sails = !A.pending(); game.ship.sails = 1;
+      game.daybreakSailing = true; handleVoyageEvent({ type: 'wreck', text: 'x' }); o.daybreak = !A.pending(); game.daybreakSailing = false; closeModal();
+      // another set can be registered, and it is used when it matches
+      let used = null; A.registerSet({ id: 'test', match: () => true, map: { wreck: ['t1'] }, encounters: { t1: { icon: 'T', title: 'Test set', text: 't', safe: 0, choices: [{ label: 'A', note: 'a', roll: [[1, { text: 'a' }]] }, { label: 'B', note: 'b', roll: [[1, { text: 'b' }]] }] } } });
+      handleVoyageEvent({ type: 'wreck', text: 'x' }); await wait(100); o.set = title() === 'T Test set' && A.pending() !== null;
+      closeModal(); await wait(50); window.ctSeaPaused(); A.sets.shift();
+    } catch (er) { o.ERROR = er.message + ' ' + (er.stack || '').split('\n')[1]; }
+    Math.random = keep.rand; game.gold = keep.gold; game.health = keep.health; game.day = keep.day; game.cargo = JSON.parse(keep.cargo); game.cargoUsed = keep.used; game.food = keep.food; game.location = keep.loc; game.daybreakSailing = keep.sailing; if (game.ship) game.ship.sails = keep.sails; game.xpTotal = keep.xp; if (keep.sc === 'null') delete game.seaChoices; else game.seaChoices = JSON.parse(keep.sc);
+    try { closeModal(); goScreen('port'); } catch (e) {}
+    return o;
+  });
+  check('Sea choices: the quiet voyage events become questions with two answers and the voyage waits, a closed popup takes the safe answer, outcomes pay or cost as written, fights and Daybreak voyages are untouched and another set can be registered', !sea.ERROR && Object.keys(sea).every(k => k === 'ERROR' || sea[k] === true), JSON.stringify(sea).slice(0, 900));
+
+  // 3a73. Title splash: a save that is in Aethon (a Daybreak place) shows the Daybreak splash on the landing screen, a save anywhere else shows the usual cover, and a splash that fails to load falls back to the crew cover
+  const spl = await page.evaluate(async () => {
+    const o = {}; const raw = localStorage.getItem(SAVE_KEY); const art = () => document.querySelector('.ct-v26-art');
+    try {
+      const base = raw ? JSON.parse(raw) : {};
+      const put = loc => { localStorage.setItem(SAVE_KEY, JSON.stringify(Object.assign({}, base, { location: loc, arc42Complete: true }))); renderLandingV24(); };
+      put('db_silver_inlet'); o.daybreak = /assets\/daybreak\/splash\.webp$/.test(art().getAttribute('src')) && /Daybreak meets Crimson Tide/.test(art().alt);
+      put('fair_tide'); o.home = /crimson-horizon-cover-v2\.webp$/.test(art().getAttribute('src'));
+      put('db_whispering_woods'); o.back = /assets\/daybreak\/splash\.webp$/.test(art().getAttribute('src'));
+      art().onerror && art().onerror(); o.fallback = /crimson-tide-clean-title-v26\.webp$/.test(art().getAttribute('src')) && art().dataset.daybreakFailed === '1';
+      put('db_silver_inlet'); o.stays = !/splash\.webp$/.test(art().getAttribute('src'));
+    } catch (er) { o.ERROR = er.message; }
+    if (raw == null) localStorage.removeItem(SAVE_KEY); else localStorage.setItem(SAVE_KEY, raw);
+    try { const a = art(); if (a) { delete a.dataset.daybreakFailed; delete a.dataset.sequelFailed; } renderLandingV24(); } catch (e) {}
+    return o;
+  });
+  check('Title splash: a save in Aethon shows the Daybreak splash, a save anywhere else the usual cover, and a splash that fails to load falls back to the crew cover', !spl.ERROR && spl.daybreak && spl.home && spl.back && spl.fallback && spl.stays, JSON.stringify(spl));
 
   // 3a55. Arc LVI: sixteen-plus chapters (776 to 791); the riverside mill and market open at 784, the sail chain holds, no fights
   const a56 = await page.evaluate(() => {
