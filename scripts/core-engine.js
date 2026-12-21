@@ -2036,17 +2036,20 @@ function renderLandingV24(){
   const bar = document.getElementById('v24XPBar');
   if (bar) bar.style.width = pct + '%';
 
-  // Title art: once the main campaign is finished (Arc XLII complete, which opens Crimson Horizon) the title
-  // screen shows the sequel cover instead of the crew image. A cover that fails to load falls back to the crew image.
+  // Title art: a save that is in Aethon (the crew are at a Daybreak place) shows the Daybreak splash. Otherwise, once the main campaign is finished (Arc XLII
+  // complete, which opens Crimson Horizon) the title screen shows the sequel cover instead of the crew image. A cover that fails to load falls back to the
+  // next one down (Daybreak, then the sequel cover, then the crew image).
   const art = document.querySelector('.ct-v26-art');
   if (art) {
-    const CREW = 'crimson-tide-clean-title-v26.webp', SEQUEL = 'assets/title/crimson-horizon-cover-v2.webp';
+    const CREW = 'crimson-tide-clean-title-v26.webp', SEQUEL = 'assets/title/crimson-horizon-cover-v2.webp', DAYBREAK = 'assets/daybreak/splash.webp';
     const wantSequel = !!display.arc42Complete && !art.dataset.sequelFailed;
-    const want = wantSequel ? SEQUEL : CREW;
+    const wantDaybreak = !art.dataset.daybreakFailed && typeof window.isDaybreakPort === 'function' && !!display.location && window.isDaybreakPort(display.location);
+    const want = wantDaybreak ? DAYBREAK : (wantSequel ? SEQUEL : CREW);
     if (art.getAttribute('src') !== want) {
-      if (wantSequel) art.onerror = function(){ art.onerror = null; art.dataset.sequelFailed = '1'; art.src = CREW; art.alt = 'Daybreak Crimson Tide'; };
+      if (wantDaybreak) art.onerror = function(){ art.onerror = null; art.dataset.daybreakFailed = '1'; art.src = CREW; art.alt = 'Daybreak Crimson Tide'; };
+      else if (wantSequel) art.onerror = function(){ art.onerror = null; art.dataset.sequelFailed = '1'; art.src = CREW; art.alt = 'Daybreak Crimson Tide'; };
       art.src = want;
-      art.alt = wantSequel ? 'Crimson Horizon: Adventures of San and Jade' : 'Daybreak Crimson Tide';
+      art.alt = wantDaybreak ? 'When Daybreak meets Crimson Tide' : (wantSequel ? 'Crimson Horizon: Adventures of San and Jade' : 'Daybreak Crimson Tide');
     }
   }
 }
@@ -4224,6 +4227,7 @@ function doVoyage(portId, days, dangerLevel) {
   try { storySafe = typeof window.ctStorySail === 'function' && !!window.ctStorySail(portId); } catch (e) {}
   let currentDay = 0;
   const interval = setInterval(() => {
+    if (typeof window.ctSeaPaused === 'function' && window.ctSeaPaused()) return;   // a sea choice (scripts/sea-choices.js) is waiting for an answer
     currentDay++;
     document.getElementById('voyageProgress').style.width = (currentDay / days * 100) + '%';
     game.day++;
