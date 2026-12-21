@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V821 · Comic pages 121-140 (not 122, 138)';
+window.__CT_BUILD__='V822 · Comic pages 122, 138, 141, 142';
