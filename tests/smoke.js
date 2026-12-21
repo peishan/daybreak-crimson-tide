@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -1954,14 +1954,14 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   // 3a72. Sea choices: the quiet voyage events (merchant, wreck, storm) become questions with two answers, the voyage waits for the answer, a closed popup takes the safe answer, outcomes pay or cost as written, fights and Daybreak voyages are untouched, and a later set can be registered
   const sea = await page.evaluate(async () => {
     const o = {};
-    const keep = { gold: game.gold, health: game.health, day: game.day, cargo: JSON.stringify(game.cargo || {}), used: game.cargoUsed, food: game.food, sc: JSON.stringify(game.seaChoices || null), loc: game.location, sailing: game.daybreakSailing, sails: game.ship && game.ship.sails, rand: Math.random, xp: game.xpTotal, logN: game.log.length };
+    const keep = { gold: game.gold, health: game.health, day: game.day, cargo: JSON.stringify(game.cargo || {}), used: game.cargoUsed, food: game.food, rep: game.reputation, flags: JSON.stringify(game.seaEventFlags || null), sc: JSON.stringify(game.seaChoices || null), loc: game.location, sailing: game.daybreakSailing, sails: game.ship && game.ship.sails, rand: Math.random, xp: game.xpTotal, logN: game.log.length };
     const wait = ms => new Promise(r => setTimeout(r, ms));
     const btn = re => [...document.querySelectorAll('#modalButtons button')].find(b => re.test(b.textContent));
     const title = () => (document.getElementById('modalTitle') || {}).textContent || '';
     try {
       game.location = 'fair_tide'; game.daybreakSailing = false; game.ship = game.ship || {}; game.ship.sails = 1; closeModal(); await wait(50);
       const A = window.ctSeaChoices, set = A.sets[A.sets.length - 1];
-      o.table = ['survivors', 'rival_trader', 'pilgrim', 'customs', 'storm_remnant', 'wreck'].every(id => set.encounters[id] && set.encounters[id].choices.length === 2 && set.encounters[id].choices.every(c => c.roll.length >= 1 && Math.abs(c.roll.reduce((a, r) => a + r[0], 0) - 1) < 1e-9)) && Object.keys(set.map).sort().join() === 'merchant,storm,wreck';
+      o.table = ['survivors', 'rival_trader', 'pilgrim', 'customs', 'storm_remnant', 'wreck'].every(id => set.encounters[id] && set.encounters[id].choices.length === 2 && set.encounters[id].choices.every(c => c.check ? (c.win && c.miss) : (c.roll.length >= 1 && Math.abs(c.roll.reduce((a, r) => a + r[0], 0) - 1) < 1e-9))) && Object.keys(set.map).sort().join() === 'merchant,storm,wreck';
       o.hooked = /ctSeaPaused/.test(await (await fetch('scripts/core-engine.js', { cache: 'no-store' })).text()) && !A.pending() && window.ctSeaPaused() === false;
       // a merchant event becomes a question, and the voyage waits
       handleVoyageEvent({ type: 'merchant', text: 'x', danger: 0 }); await wait(100);
@@ -2001,12 +2001,44 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       handleVoyageEvent({ type: 'treasure', text: 'x' }); o.treasure = !A.pending(); closeModal();
       game.ship.sails = 4; handleVoyageEvent({ type: 'storm', text: 'x' }); o.sails = !A.pending(); game.ship.sails = 1;
       game.daybreakSailing = true; handleVoyageEvent({ type: 'wreck', text: 'x' }); o.daybreak = !A.pending(); game.daybreakSailing = false; closeModal();
+      const gx0 = window.gainXP; window.gainXP = () => {};   // no level-up popups over the v2 checks
+      // v2: the Set Sail popup shows the day's event chance from the same formula doVoyage rolls
+      const pct = Math.round(100 * (0.3 + 0.07 * 1) * (1 - 0.45 * voyageSafety()) * (window.seaVoyageMods ? window.seaVoyageMods('malacca').event : 1));
+      const line = window.seaRiskLine('malacca', 1); o.riskLine = /Chance of an event each day/.test(line) && line.indexOf('about ' + pct + '%') !== -1 && Math.abs(window.seaRiskPercent('kota_batu', 5) - (0.3 + 0.07 * 5) * (1 - 0.45 * voyageSafety()) * window.seaVoyageMods('kota_batu').event) < 1e-9;
+      const from = PORTS.find(p => !p.daybreak && p.distances), dest = from && PORTS.find(p => !p.daybreak && p.id !== from.id && from.distances[p.id] && isPortUnlocked(p.id));
+      if (dest) { game.location = from.id; sailTo(dest.id); await wait(100); o.riskPopup = /Chance of an event each day/.test(document.getElementById('modalText').textContent); closeModal(); } else o.riskPopup = true;
+      game.location = 'fair_tide';
+      // v2: never on a story voyage; weighted by the destination's danger
+      A.context({ portId: 'x', danger: 1, storySafe: true }); handleVoyageEvent({ type: 'wreck', text: 'x' }); o.storySafe = !A.pending();
+      A.context({ portId: 'x', danger: 5, storySafe: false }); let pil = 0, riv = 0; Math.random = keep.rand;
+      for (let i = 0; i < 600; i++) { handleVoyageEvent({ type: 'merchant', text: 'x' }); const t = title(); if (/pilgrim/i.test(t)) pil++; if (/rival/i.test(t)) riv++; closeModal(); window.ctSeaPaused(); }
+      o.weights = pil > 0 && riv > pil * 1.5;
+      A.context({ portId: 'x', danger: 1, storySafe: false });
+      // v2: helping earns reputation, refusing the pilgrim costs some, and the answers are remembered
+      Math.random = () => 0; const rp0 = game.reputation || 0; A.ask('pilgrim'); await wait(100); document.querySelectorAll('#modalButtons button')[0].click(); await wait(100); const rp1 = game.reputation || 0; btn(/^Sail on$/).click(); await wait(50);
+      A.ask('pilgrim'); await wait(100); document.querySelectorAll('#modalButtons button')[1].click(); await wait(100); const rp2 = game.reputation || 0; btn(/^Sail on$/).click(); await wait(50);
+      o.rep = rp1 === rp0 + 1 && rp2 === rp1 - 1 && game.seaEventFlags['pilgrim:0'] >= 1 && game.seaEventFlags['pilgrim:1'] >= 1;
+      // v2: a wreck hints at the next lost companion's port while Arc I runs; the bargain is a Charm check
+      const fc = Object.assign({}, game.foundCompanions); delete game.foundCompanions.joel;
+      Math.random = () => 0.1; A.ask('wreck'); await wait(100); document.querySelectorAll('#modalButtons button')[0].click(); await wait(100);
+      o.hint = /Malacca written on it/.test(document.getElementById('modalText').textContent); btn(/^Sail on$/).click(); await wait(50);
+      const part = Object.assign({}, fc); delete part.joel; game.foundCompanions = part; const some = A.hint(); const all = {}; ['joel', 'aisyah', 'eliz', 'mezstorm', 'senedra', 'zaki'].forEach(i => all[i] = true);
+      game.foundCompanions = all; const none = A.hint(); game.foundCompanions = fc;   // swapped and put back at once, so no other screen reacts in between
+      o.noHint = /Malacca/.test(some) && none === '';
+      A.ask('rival_trader'); await wait(100);
+      o.check = /Charm check, about \d+%/.test(document.getElementById('modalText').textContent); closeModal(); await wait(50); window.ctSeaPaused();
+      const g5 = game.gold; Math.random = () => 0; A.ask('rival_trader'); await wait(100); document.querySelectorAll('#modalButtons button')[0].click(); await wait(100);
+      o.bargainWin = /fair price/.test(document.getElementById('modalText').textContent); btn(/^Sail on$/).click(); await wait(50);
+      Math.random = () => 0.99; A.ask('rival_trader'); await wait(100); document.querySelectorAll('#modalButtons button')[0].click(); await wait(100);
+      o.bargainMiss = /overpay/.test(document.getElementById('modalText').textContent) && game.gold >= 0; btn(/^Sail on$/).click(); await wait(50);
+      Math.random = keep.rand;
+      window.gainXP = gx0;
       // another set can be registered, and it is used when it matches
       let used = null; A.registerSet({ id: 'test', match: () => true, map: { wreck: ['t1'] }, encounters: { t1: { icon: 'T', title: 'Test set', text: 't', safe: 0, choices: [{ label: 'A', note: 'a', roll: [[1, { text: 'a' }]] }, { label: 'B', note: 'b', roll: [[1, { text: 'b' }]] }] } } });
       handleVoyageEvent({ type: 'wreck', text: 'x' }); await wait(100); o.set = title() === 'T Test set' && A.pending() !== null;
       closeModal(); await wait(50); window.ctSeaPaused(); A.sets.shift();
     } catch (er) { o.ERROR = er.message + ' ' + (er.stack || '').split('\n')[1]; }
-    Math.random = keep.rand; game.gold = keep.gold; game.health = keep.health; game.day = keep.day; game.cargo = JSON.parse(keep.cargo); game.cargoUsed = keep.used; game.food = keep.food; game.location = keep.loc; game.daybreakSailing = keep.sailing; if (game.ship) game.ship.sails = keep.sails; game.xpTotal = keep.xp; if (keep.sc === 'null') delete game.seaChoices; else game.seaChoices = JSON.parse(keep.sc);
+    Math.random = keep.rand; game.gold = keep.gold; game.health = keep.health; game.day = keep.day; game.cargo = JSON.parse(keep.cargo); game.cargoUsed = keep.used; game.food = keep.food; game.location = keep.loc; game.daybreakSailing = keep.sailing; if (game.ship) game.ship.sails = keep.sails; game.xpTotal = keep.xp; game.reputation = keep.rep; if (keep.flags === 'null') delete game.seaEventFlags; else game.seaEventFlags = JSON.parse(keep.flags); if (keep.sc === 'null') delete game.seaChoices; else game.seaChoices = JSON.parse(keep.sc);
     try { closeModal(); goScreen('port'); } catch (e) {}
     return o;
   });

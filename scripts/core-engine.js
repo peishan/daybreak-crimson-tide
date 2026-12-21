@@ -4171,7 +4171,7 @@ function sailTo(portId) {
   let travelDays = Math.max(1, dist - (game.ship.sails >= 3 ? 1 : 0));
   if (typeof window.ctTalentDays === 'function') travelDays = window.ctTalentDays(travelDays);   // Captain's Talents (scripts/talents.js)
 
-  showModal('Set Sail?', 'Sail to ' + targetPort.name + '?<br><br>Distance: ' + dist + ' units<br>Travel time: ' + travelDays + ' day' + (travelDays > 1 ? 's' : '') + '<br>Danger level: ' + '⚔️'.repeat(targetPort.danger) + (typeof window.seaHostilityLabel === 'function' ? '<br>Raider activity today: ' + window.seaHostilityLabel(portId) + '<br>Weather: ' + window.seaWeatherLine() : '') + ((typeof window.ctStorySail === 'function' && window.ctStorySail(portId)) ? '<br>🛡️ Story voyage: pirates and sea monsters will not trouble this crossing.' : ''),
+  showModal('Set Sail?', 'Sail to ' + targetPort.name + '?<br><br>Distance: ' + dist + ' units<br>Travel time: ' + travelDays + ' day' + (travelDays > 1 ? 's' : '') + '<br>Danger level: ' + '⚔️'.repeat(targetPort.danger) + (typeof window.seaHostilityLabel === 'function' ? '<br>Raider activity today: ' + window.seaHostilityLabel(portId) + '<br>Weather: ' + window.seaWeatherLine() : '') + ((typeof window.ctStorySail === 'function' && window.ctStorySail(portId)) ? '<br>🛡️ Story voyage: pirates and sea monsters will not trouble this crossing.' : '') + (typeof window.seaRiskLine === 'function' ? window.seaRiskLine(portId, targetPort.danger) : ''),
     [{text: '⚓ Set Sail', action: () => { closeModal(); doVoyage(portId, travelDays, targetPort.danger); }},
      {text: 'Stay in Port', action: closeModal}]);
 }
