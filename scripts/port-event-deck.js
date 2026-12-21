@@ -83,6 +83,7 @@
   function dcFor(ev){ return ev[7] + (portDanger() >= 3 ? 1 : 0); }
   function chance(ev){ const need = dcFor(ev) - bonus(ev[6]); return Math.max(5, Math.min(95, Math.round((21 - need) / 20 * 100))); }
   window.portEventChance = function(){ return chance(pick()); };
+  window.ctSkillBonus = bonus;   // the crew's bonus for a skill (wits, might, grace, grit, charm); the sea choices (scripts/sea-choices.js) use it too
 
   function addGoods(portSpecs){
     const ids = (portSpecs || []).filter(function(g){ return typeof GOODS !== 'undefined' && GOODS[g] && (typeof goodShownInMarket !== 'function' || goodShownInMarket(g)); });
