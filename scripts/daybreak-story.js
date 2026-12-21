@@ -2864,10 +2864,22 @@
   const esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 
   // ---- availability ----
+  // LEVEL GATES: each chapter asks for a level that climbs from the crossing's own gate (455, chapter 001) to LEVEL_LAST at chapter LEVEL_CHAPTERS, in a
+  // straight line, so the journal keeps pace with the captain. Only chapters you have not read are held back: a read chapter can always be replayed, and a save
+  // that is already past a chapter's level never notices. Fights and bosses sit inside their chapters, so they follow the same ramp.
+  const LEVEL_LAST = 600, LEVEL_CHAPTERS = 150;
+  function chapterLevel(id){
+    const first = Number(window.daybreakGateLevel) || 455, t = Math.max(0, Math.min(1, (Number(id) - 1) / (LEVEL_CHAPTERS - 1)));
+    return Math.round(first + t * (LEVEL_LAST - first));
+  }
+  window.daybreakChapterLevel = chapterLevel;
+  function levelShort(ch){ try { return !read(ch.id) && level() < chapterLevel(ch.id); } catch (e) { return false; } }
+  function levelText(ch){ return 'Reach Level ' + chapterLevel(ch.id) + ' to read this chapter (you are Level ' + level() + ').'; }
   function why(ch){
     if (read(ch.id)) return '';
     if (typeof window.daybreakOpen === 'function' && !window.daybreakOpen()) return 'The Daybreak crossing needs the Lodestar and Level 455.';
     if (ch.id > 1 && !read(ch.id - 1)) return 'Read chapter ' + String(ch.id - 1).padStart(3, '0') + ' first.';
+    if (levelShort(ch)) return levelText(ch);
     if (game.location !== ch.place && ch.place === 'fair_tide' && ch.id > 2) return 'Sail home to Fair Tide with Voyage (in the Daybreak tab) to read this chapter.';
     if (game.location !== ch.place) return 'Be at ' + placeName(ch.place) + ' to read this chapter.';
     return '';
@@ -3027,9 +3039,10 @@
       if (done) act = '<button class="btn btn-small" onclick="ctDaybreakChapter(' + ch.id + ')">↺ Replay</button> <button class="btn btn-small" onclick="openComicImage(\'' + comicPath(ch.id) + '\')">🖼️ View comic</button>' + (CLIPS[ch.id] ? ' <button class="btn btn-small" onclick="ctDaybreakClip(' + ch.id + ')">▶ Watch clip</button>' : '');
       else if (!problem) act = '<button class="btn btn-small btn-success" onclick="ctDaybreakChapter(' + ch.id + ')">📖 Read Chapter</button>';
       else if (ch.id > 1 && !read(ch.id - 1)) act = '<span style="font-size:.72rem;opacity:.7;">🔒 Read the chapter before it first.</span>';
+      else if (levelShort(ch)) act = '<span style="font-size:.74rem;opacity:.75;">🔒 ' + esc(levelText(ch)) + '</span>';
       else if (game.location !== ch.place && isDb(ch.place) && placeOpen(ch.place)) act = '<button class="btn btn-small btn-magic" onclick="sailTo(\'' + ch.place + '\')">⛵ Sail to ' + esc(placeName(ch.place)) + '</button>';
       else act = '<span style="font-size:.74rem;opacity:.75;">' + esc(problem) + '</span>';
-      return '<article class="quest-item ' + (done ? 'completed' : (!problem ? 'active' : '')) + '"><strong>' + n + ' · ' + esc(ch.title) + '</strong><br><span style="font-size:.74rem;opacity:.7;">' + esc(ch.where) + '</span><br>' +
+      return '<article class="quest-item ' + (done ? 'completed' : (!problem ? 'active' : '')) + '"><strong>' + n + ' · ' + esc(ch.title) + '</strong>' + (done ? '' : ' <span class="story-chip">Lv. ' + chapterLevel(ch.id) + '</span>') + '<br><span style="font-size:.74rem;opacity:.7;">' + esc(ch.where) + '</span><br>' +
         '<span style="font-size:.82rem;opacity:.85;">' + esc(ch.focus) + '</span><div class="story-actions" style="margin-top:4px;">' + act + '</div></article>';
     }
     const readN = CHAPTERS.filter(function(c){ return read(c.id); }).length;
