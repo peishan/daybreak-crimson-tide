@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -2119,6 +2119,80 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     return o;
   });
   check('Known Worlds: the Daybreak places appear beside Lunareth once chapter 150 is read and not before, each with a tagline, supplies and three discoveries, and every trip is repeatable', !kw.ERROR && kw.table && kw.hidden && kw.shown && kw.repeat, JSON.stringify(kw));
+
+  // 3a76. Winter Solstice event: the GMT+8 window (22 to 28 December, redeem to 31 December, any later year by default), drops once per fight and per voyage with a sure first one each day and a daily cap, the two exchanges and their limits, the buff, expiry, save compatibility, the Fair Tide card (artwork only once the twins are known) and both campaign modes
+  const wsol = await page.evaluate(async () => {
+    const o = {};
+    const keep = { now: window.__ctNow, rand: Math.random, st: JSON.stringify(game.winterSolstice || null), gold: game.gold, day: game.day, cons: JSON.stringify(game.consumables || {}), mem: JSON.stringify(game.festivalMemories || []), loc: game.location, arc: game.arc42Complete, hp: JSON.stringify(game.partyHp || {}), twins: window.fairTideChildrenUnlocked, tab: game.fairTideActiveTab };
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const at = (y, m, d, h) => { window.__ctNow = () => new Date(Date.UTC(y, m - 1, d, h == null ? 3 : h, 0)); };
+    const S = () => winterSolsticeStatus(), Y = () => winterSolsticeState();
+    const fight = async () => { try { closeModal(); } catch (e) {} startCombat({ kind: 'sea', key: 'sea_serpent', enemy: scaledEnemyForExplore('sea_serpent', 'sea') }); await wait(60); game.combatEnemyHp = 0; handleVictory(); await wait(120); try { closeModal(); } catch (e) {} game.inCombat = false; game.combatResolved = true; };
+    try {
+      delete game.winterSolstice; closeModal();
+      // the window, read in GMT+8
+      at(2026, 12, 21); o.before = S().phase === 'off';
+      window.__ctNow = () => new Date(Date.UTC(2026, 11, 21, 17, 0)); o.tz = S().phase === 'earn' && S().day === '2026-12-22';
+      at(2026, 12, 22); const a = S().phase === 'earn'; at(2026, 12, 28); const b = S().phase === 'earn'; at(2026, 12, 29); const c = S().phase === 'redeem'; at(2026, 12, 31); const d = S().phase === 'redeem'; at(2027, 1, 1); const e = S().phase === 'off';
+      o.window = a && b && c && d && e; at(2027, 12, 23); o.nextYear = S().phase === 'earn' && S().window.start[1] === 22;
+      // combat drops: the first of the day is sure, later ones roll, a fight pays once, training never
+      at(2026, 12, 22); Math.random = () => 0.99; closeModal();
+      let t = Y().tang; await fight(); o.first = Y().tang >= t + 1 && Y().days['2026-12-22'].first === true;
+      t = Y().tang; await fight(); o.noRoll = Y().tang === t;
+      Math.random = () => 0; t = Y().tang; await fight(); o.roll = Y().tang >= t + 1 && Y().tang <= t + 2;
+      t = Y().tang; handleVictory(); handleVictory(); o.once = Y().tang === t;
+      t = Y().tang; startCombat({ kind: 'training', key: 'x', enemy: { name: 'Dummy', hp: 10, dmg: 1, xp: 1, gold: 1, kind: 'training' } }); await wait(60); game.combatEnemyHp = 0; handleVictory(); await wait(100); closeModal(); game.inCombat = false; game.combatResolved = true; o.training = Y().tang === t;
+      // a completed voyage pays once (a token is taken at sail and spent on arrival), and nothing else on arrival can pay again
+      at(2026, 12, 23); Math.random = () => 0.99; t = Y().tang;
+      doVoyage('singapore', 1, 1); await wait(3200);
+      o.voyage = Y().tang === t + 1 && Y().days['2026-12-23'].first === true;
+      t = Y().tang; triggerArrivalStory('singapore'); o.noRepeat = Y().tang === t;
+      closeModal(); try { goScreen('port'); } catch (e) {}
+      // the daily cap
+      at(2026, 12, 24); Math.random = () => 0; Y().days['2026-12-24'] = { drops: 11, first: false };
+      const q1 = winterSolsticeAward('combat'), q2 = winterSolsticeAward('combat'); o.cap = q1 === 1 && q2 === 0 && Y().days['2026-12-24'].drops === 12;
+      // both campaign modes: the same drop whichever the save is
+      Math.random = () => 0.99; game.arc42Complete = false; at(2026, 12, 25); t = Y().tang; await fight(); const m1 = Y().tang > t;
+      game.arc42Complete = true; at(2026, 12, 26); t = Y().tang; await fight(); o.modes = m1 && Y().tang > t; game.arc42Complete = keep.arc;
+      // exchanges
+      at(2026, 12, 27); const ys = Y(); ys.tang = 4; ys.supply = 0; ys.spent = 0;
+      o.short = winterSolsticeExchange('supply') === false && ys.tang === 4;
+      ys.tang = 5; game.partyHp = { san: 1 }; const pots = (game.consumables || {}).health_potion || 0;
+      o.supply = winterSolsticeExchange('supply') === true && ys.tang === 0 && ys.supply === 1 && game.consumables.health_potion === pots + 2 && (game.partyHp.san || 0) > 1;
+      ys.tang = 5; ys.supply = 6; o.limit = winterSolsticeExchange('supply') === false && ys.tang === 5; ys.supply = 1;
+      const g0 = game.gold, memN = (game.festivalMemories || []).length;
+      ys.tang = 14; o.feastShort = winterSolsticeExchange('feast') === false;
+      ys.tang = 15; game.day = 100; o.feast = winterSolsticeExchange('feast') === true && ys.tang === 0 && ys.feast === true && game.gold > g0 && (game.festivalMemories || []).length === memN + 1;
+      // the buff is measured against the same day with the feast switched off, so other day-based bonuses cannot blur it
+      const diff = (k) => { const on = getReputationBonus(k); ys.feast = false; const off = getReputationBonus(k); ys.feast = true; return on - off; };
+      o.buff = Math.abs(diff('xpBonus') - 0.10) < 1e-9 && Math.abs(diff('goldBonus') - 0.10) < 1e-9 && winterSolsticeFeastActive() === true;
+      game.day = 104; o.buffEnds = Math.abs(diff('xpBonus')) < 1e-9 && Math.abs(diff('goldBonus')) < 1e-9 && winterSolsticeFeastActive() === false; game.day = 100;
+      ys.tang = 15; o.feastOnce = winterSolsticeExchange('feast') === false && (game.festivalMemories || []).length === memN + 1;
+      // the card at Fair Tide, with the artwork only once the twins are known
+      ys.tang = 7; game.fairTideActiveTab = 'buildings';
+      window.fairTideChildrenUnlocked = () => false; goScreen('fairtide'); renderFairTideHub(); await wait(120);
+      const card = () => document.getElementById('winterSolsticeCard');
+      o.card = !!card() && /冬至快乐/.test(card().innerText) && /Even across worlds, some traditions find their way home/.test(card().innerText) && /Come on\. The tang yuan are getting cold/.test(card().innerText) && /7/.test(card().innerText) && /22–28 Dec 2026/.test(card().innerText) && card().querySelectorAll('button').length === 2 && card().querySelectorAll('img').length === 0;
+      window.fairTideChildrenUnlocked = () => true; renderFairTideHub(); await wait(120);
+      o.art = !!card().querySelector('img') && /winter-solstice-2026\.webp$/.test(card().querySelector('img').getAttribute('src')) && document.querySelectorAll('#winterSolsticeCard').length === 1;
+      // expiry: nothing drops, nothing exchanges, no card; the redeem days still exchange
+      at(2026, 12, 30); const tt = Y().tang; Y().tang = 5; o.redeem = S().phase === 'redeem' && winterSolsticeAward('combat') === 0 && winterSolsticeExchange('supply') === true; Y().tang = tt;
+      at(2027, 1, 2); Y().tang = 20; const feastBefore = Y().feast;
+      o.expired = S().phase === 'off' && winterSolsticeAward('combat') === 0 && winterSolsticeExchange('supply') === false && winterSolsticeCardHtml() === '';
+      renderFairTideHub(); await wait(80); o.noCard = !card();
+      // an older save has none of it, and a round trip through JSON keeps it
+      delete game.winterSolstice; at(2026, 12, 22); o.fresh = Y().tang === 0 && Object.keys(Y().days).length === 0;
+      Y().tang = 3; const copy = JSON.parse(JSON.stringify(game.winterSolstice)); game.winterSolstice = copy; o.saved = Y().tang === 3;
+      // a year is its own: a clock set back to another year cannot reuse this year's feast
+      Y().feast = true; at(2027, 12, 22); o.perYear = winterSolsticeState().feast === false;
+    } catch (er) { o.ERROR = er.message + ' ' + (er.stack || '').split('\n')[1]; }
+    window.__ctNow = keep.now; if (keep.now === undefined) delete window.__ctNow; Math.random = keep.rand; window.fairTideChildrenUnlocked = keep.twins;
+    game.winterSolstice = JSON.parse(keep.st) || undefined; if (keep.st === 'null') delete game.winterSolstice;
+    game.gold = keep.gold; game.day = keep.day; game.consumables = JSON.parse(keep.cons); game.festivalMemories = JSON.parse(keep.mem); game.location = keep.loc; game.arc42Complete = keep.arc; game.partyHp = JSON.parse(keep.hp); game.fairTideActiveTab = keep.tab; game.inCombat = false; game.combatResolved = true;
+    try { closeModal(); goScreen('port'); } catch (e) {}
+    return o;
+  });
+  check('Winter Solstice: the GMT+8 window and later years, drops once per fight and voyage with a sure first each day and a daily cap, both exchanges with their limits and the buff, expiry, older saves, per-year claims, the Fair Tide card (artwork only once the twins are known) and both campaign modes', !wsol.ERROR && Object.keys(wsol).every(k => k === 'ERROR' || wsol[k] === true), JSON.stringify(wsol).slice(0, 900));
 
   // 3a55. Arc LVI: sixteen-plus chapters (776 to 791); the riverside mill and market open at 784, the sail chain holds, no fights
   const a56 = await page.evaluate(() => {
