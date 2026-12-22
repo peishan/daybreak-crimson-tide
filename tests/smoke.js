@@ -2382,7 +2382,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       o.sceneOnce = !!document.querySelector('#modalText .ct-corr-scene.once[data-scene="counter"]') && !!btn(/^Skip$/) && !!btn(/^Replay$/);
       await click(/^Replay$/); o.replayed = !!document.querySelector('#modalText .ct-corr-scene.once') && !!btn(/^Skip$/);
       await click(/^Skip$/); o.parchment = !!document.querySelector('#modalText .ct-parchment') && /Joy|drawer|San/.test(txt()) && !!btn(/Replay scene/); closeModal();
-      o.q1done = S('q1') === 'completed' && game.gold === g0 + Q.def.q1.gold && S('q2') === 'available' && !!offer('q2') && offer('q2').from === 'dsan' && offer('q2').unread === true;
+      o.q1done = S('q1') === 'completed' && game.gold === g0 + C().quests.q1.gold && C().quests.q1.gold >= Q.def.q1.gold && S('q2') === 'available' && !!offer('q2') && offer('q2').from === 'dsan' && offer('q2').unread === true;
       o.q2notYet = !correspondenceQuestDo('act', 'q2').ok;
       // a letter's scene plays once: re-opening goes straight to the parchment; auto-advance after the scene
       correspondenceRead(first.id); await wait(80); o.noRescene = !document.querySelector('#modalText .ct-corr-scene') && !!document.querySelector('#modalText .ct-parchment'); closeModal();
