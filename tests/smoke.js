@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -1371,7 +1371,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       o.journal = /20 of 20 read/.test(document.getElementById('daybreakContent').innerText) || /read/.test(document.getElementById('daybreakContent').innerText);
       // every scene reads cleanly for any cast
       const casts = [{ S: 0, E: 0, Z: 0, R: 0 }, { S: 1, E: 1, Z: 1, R: 1 }, { S: 1, E: 0, Z: 0, R: 1 }, { S: 0, E: 1, Z: 1, R: 0 }];
-      o.scenes = DAYBREAK_CHAPTERS.every(ch => casts.every(c => { const t = ch.scene.map(p => typeof p === 'function' ? p(c) : p).join(' '); return t.length > 500 && !/undefined|NaN|\[object/.test(t) && !/Crimson Tide’s hold|aboard the Crimson Tide/.test(t); }));
+      o.scenes = DAYBREAK_CHAPTERS.every(ch => casts.every(c => { const t = ch.scene.map(p => typeof p === 'function' ? p(c) : p).join(' '); return t.length > 500 && !/undefined|NaN|\[object/.test(t) && !/Crimson Tide’s hold/.test(t); }));
       o.meta = DAYBREAK_CHAPTERS.every(ch => ch.objective && ch.focus && ch.where && ch.result && (ch.fight || ch.noChoices || (ch.choices && ch.choices.length === 3)));
     } catch (er) { o.ERROR = er.message; }
     game.xpTotal = keep.xp; game.horizonShipAcquired = keep.ship; game.shipTier = keep.tier; game.location = keep.loc; game.daybreakVisited = keep.vis; game.daybreakDeparture = keep.dep; game.daybreakTrip = keep.trip; game.fieldedIds = keep.fielded; game.daybreakStory = keep.story; game.foundCompanions = keep.found; game.cargo = JSON.parse(keep.cargo); game.cargoUsed = keep.used; game.raidsCleared = JSON.parse(keep.cleared); game.avatar = keep.avatar;
@@ -1916,7 +1916,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       game.daybreakStory = { read, seen: {}, choice: {}, checked: {}, fights: {}, crossed: true }; game.daybreakVisited = {}; delete game.daybreakTrip; game.daybreakDeparture = true;
       const IN = 'db_silver_inlet', WP = 'db_the_ridge_waystation', BW = 'db_the_boundary_watch', FT = 'fair_tide';
       o.chapters = DAYBREAK_CHAPTERS.length === 150 && DAYBREAK_CHAPTERS.every((c, i) => c.id === i + 1) && DAYBREAK_CHAPTERS.filter(c => c.id >= 141).map(c => c.place).join() === [IN, IN, IN, WP, BW, BW, IN, IN, FT, FT].join();
-      o.shape = DAYBREAK_CHAPTERS.filter(c => c.id >= 141).every(c => !c.fight && !c.noChoices && c.choices.length === 3 && c.chronicle && c.objective && c.scene.length >= 5) && !DAYBREAK_CHAPTERS.filter(c => c.id >= 141).some(c => /aboard the Crimson Tide|The Crimson Tide (lay|cleared|came)|overlooking the Crimson Tide|Crimson Tide’s hold/.test(c.scene.join(' ')));
+      o.shape = DAYBREAK_CHAPTERS.filter(c => c.id >= 141).every(c => !c.fight && !c.noChoices && c.choices.length === 3 && c.chronicle && c.objective && c.scene.length >= 5) && DAYBREAK_CHAPTERS.filter(c => c.id >= 141).some(c => /The Crimson Tide (lay|cleared|came)/.test(c.scene.join(' '))) && !DAYBREAK_CHAPTERS.filter(c => c.id >= 141).some(c => /Lodestar/.test(c.scene.join(' ') + c.title));
       o.noNewPlace = !DAYBREAK_CHAPTERS.some(c => c.id >= 141 && c.charts && /is charted/.test(c.charts)) && PORTS.filter(p => p.daybreak).length === 72;
       // the homecoming is read at Fair Tide, so the crew sail home first
       read[148] = true; game.location = IN;
@@ -2089,6 +2089,36 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     return o;
   });
   check('Chapter level gates: levels climb from 455 at chapter 001 to 600 at 150, an unread chapter above your level is held back with its level shown, a chapter at or below it opens, and a chapter already read can always be replayed', !lvg.ERROR && lvg.ramp && lvg.held && lvg.row && lvg.opens && lvg.above && lvg.replay && lvg.readOpen, JSON.stringify(lvg));
+
+  // 3a75. Known Worlds: the Daybreak places appear beside Lunareth once chapter 150 is read (not before), in the same shape (tagline, supplies, three discoveries), and each trip is repeatable
+  const kw = await page.evaluate(async () => {
+    const o = {};
+    const keep = { a12: game.arc12Complete, story: game.daybreakStory, disc: JSON.stringify(game.interworldDiscoveries || null), n: game.interworldExpeditionsCompleted, loc: game.location, pend: game.pendingInterworldExpedition };
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    try {
+      game.arc12Complete = true; game.location = 'fair_tide'; delete game.interworldDiscoveries;
+      const read = {}; for (let n = 1; n <= 149; n++) read[n] = true;
+      game.daybreakStory = { read, seen: {}, choice: {}, checked: {}, fights: {}, crossed: true };
+      const D = window.INTERWORLD_DESTINATIONS, ids = ['daybreak_silver_inlet', 'daybreak_ridge_waystation', 'daybreak_boundary_watch', 'daybreak_woodland_crossing'];
+      o.table = ids.every(id => { const d = D.find(x => x.id === id); return d && d.tagline.length > 40 && d.supplyCost.gold > 0 && d.supplyCost.food > 0 && d.discoveries.length === 3 && !d.enemies && /^Daybreak — /.test(d.name); });
+      goScreen('interworld'); await wait(150);
+      const txt = () => document.getElementById('interworldContent').innerText;
+      o.hidden = !/Daybreak — /.test(txt());
+      read[150] = true; goScreen('interworld'); await wait(150);
+      o.shown = ids.every(id => txt().indexOf(D.find(x => x.id === id).name) !== -1) && /Supplies needed: 100 gold, 20 food/.test(txt());
+      const dest = D.find(x => x.id === 'daybreak_woodland_crossing');
+      const trip = () => { game.pendingInterworldExpedition = dest.id; goScreen('interworld'); };
+      const n0 = game.interworldExpeditionsCompleted || 0;
+      trip(); await wait(700); closeModal(); trip(); await wait(700); closeModal();
+      const st = window.interworldDiscoveryState(), got = dest.discoveries.reduce((a, d) => a + (st[d.name] || 0), 0);
+      o.repeat = (game.interworldExpeditionsCompleted || 0) === n0 + 2 && got === 2;
+    } catch (er) { o.ERROR = er.message + ' ' + (er.stack || '').split('\n')[1]; }
+    game.arc12Complete = keep.a12; game.daybreakStory = keep.story; game.interworldExpeditionsCompleted = keep.n; game.location = keep.loc; game.pendingInterworldExpedition = keep.pend;
+    if (keep.disc === 'null') delete game.interworldDiscoveries; else game.interworldDiscoveries = JSON.parse(keep.disc);
+    try { closeModal(); goScreen('port'); } catch (e) {}
+    return o;
+  });
+  check('Known Worlds: the Daybreak places appear beside Lunareth once chapter 150 is read and not before, each with a tagline, supplies and three discoveries, and every trip is repeatable', !kw.ERROR && kw.table && kw.hidden && kw.shown && kw.repeat, JSON.stringify(kw));
 
   // 3a55. Arc LVI: sixteen-plus chapters (776 to 791); the riverside mill and market open at 784, the sail chain holds, no fights
   const a56 = await page.evaluate(() => {

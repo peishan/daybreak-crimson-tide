@@ -67,6 +67,58 @@
         {name: 'Lights Along the Coast Road', icon: '🕯️', flavor: 'Too evenly spaced to be natural, too far apart to be one settlement. Something connects them. Nobody\'s followed the road far enough yet to say what.'},
         {name: 'Fresh Tracks, No Owner', icon: '👣', flavor: 'Recent. Confident, unhurried -- whoever left them wasn\'t running from anything. Which means they live here, and the crew very much doesn\'t, yet.'}
       ]
+    },
+    // Daybreak (Aethon) -- the places the Crimson Tide's first expedition charted, as repeatable Known Worlds trips once the journal's chapter 150 has been
+    // read (window.daybreakFirstExpeditionDone, scripts/daybreak-story.js). Same shape as Lunareth's arrival shore: a tagline, a supply cost and three
+    // discoveries each, no enemies. They are research trips from Fair Tide; the Daybreak tab and Voyage still carry the crew there in person. Nothing here
+    // promises that the original Daybreak party is anywhere.
+    {
+      id: 'daybreak_silver_inlet',
+      name: 'Daybreak — The Silver Inlet',
+      tagline: 'The quiet inlet between wooded headlands where the Crimson Tide first dropped anchor in Aethon, and where she waited for the whole of the first expedition.',
+      supplyCost: {gold: 100, food: 20},
+      unlockCheck: function(){ return typeof window.daybreakFirstExpeditionDone === 'function' && window.daybreakFirstExpeditionDone(); },
+      discoveries: [
+        {name: 'Silver Grass at the Waterline', icon: '🌾', flavor: 'It runs down to the tide line and takes the last of the light, and the hills have long since lost it. It is the first thing anyone mentions about the inlet.'},
+        {name: 'A Landing Someone Has Kept Clear', icon: '⚓', flavor: 'The crew\'s own landing, still in use. Someone has been tidying the bank, and nobody on the crew has been here to do it.'},
+        {name: 'A Compass That Settles', icon: '🧭', flavor: 'Aboard, the old shield\'s groove brightens the moment the ship is back at the inlet, and then goes still. It has not said why.'}
+      ]
+    },
+    {
+      id: 'daybreak_ridge_waystation',
+      name: 'Daybreak — The Ridge Waystation',
+      tagline: 'A keeper\'s room on the ridge road, with old stone on the windowsill, spare blankets for travellers, and tea for anyone who sits down.',
+      supplyCost: {gold: 100, food: 20},
+      unlockCheck: function(){ return typeof window.daybreakFirstExpeditionDone === 'function' && window.daybreakFirstExpeditionDone(); },
+      discoveries: [
+        {name: 'A Fresh Rubbing of the Familiar Mark', icon: '🪨', flavor: 'The stroke and the divided circle again, and a worn line beside it. Related work, and no further than that.'},
+        {name: 'Stone with a Label', icon: '🏷️', flavor: 'A fragment from the windowsill, each with a scrap of paper recording where it was found. The keeper has more stone than chairs.'},
+        {name: 'The Keeper\'s Tea', icon: '🍵', flavor: 'Offered to anyone who sits down, with no questions about where they came from.'}
+      ]
+    },
+    {
+      id: 'daybreak_boundary_watch',
+      name: 'Daybreak — Varel\'s Boundary Watch',
+      tagline: 'A stone room, a covered table and an open platform facing the hills, where a watcher keeps a book of readings and a sighting frame pointed at a distant ridge.',
+      supplyCost: {gold: 100, food: 20},
+      unlockCheck: function(){ return typeof window.daybreakFirstExpeditionDone === 'function' && window.daybreakFirstExpeditionDone(); },
+      discoveries: [
+        {name: 'Another Reading, Farther East', icon: '🔭', flavor: 'A pale line beside the last one, drawn in the same hand. No destination written next to it.'},
+        {name: 'A Weighted Page', icon: '📖', flavor: 'The corner of the open page is pinned down so the wind cannot lift it, and the margin has a date and nothing else.'},
+        {name: 'A Better Question', icon: '❓', flavor: 'Left on the desk for the next visitor, in Varel\'s writing. It has not been answered yet.'}
+      ]
+    },
+    {
+      id: 'daybreak_woodland_crossing',
+      name: 'Daybreak — The Woodland Crossing',
+      tagline: 'An old river crossing used by woodcutters, pilgrims and people travelling between settlements, with a rest clearing on the higher bank.',
+      supplyCost: {gold: 120, food: 25},
+      unlockCheck: function(){ return typeof window.daybreakFirstExpeditionDone === 'function' && window.daybreakFirstExpeditionDone(); },
+      discoveries: [
+        {name: 'A Mended Fence, Fresh Cord', icon: '🧵', flavor: 'Someone still cares whether the animals get through. The cord on the gate is newer than anything else along the trail.'},
+        {name: 'Flat Stones Around a Fire Ring', icon: '🔥', flavor: 'Set out for more than one crew. The ring is cold, and the stones are arranged for people who were not expecting to be alone.'},
+        {name: 'Two Sets of Tracks at the Stream', icon: '🐾', flavor: 'Small, close together, on both banks. Whoever made them stopped at the same moment, and then went their separate ways.'}
+      ]
     }
   ];
   window.INTERWORLD_DESTINATIONS = INTERWORLD_DESTINATIONS;

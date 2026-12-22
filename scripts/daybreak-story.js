@@ -2320,10 +2320,10 @@
       objective: 'Witness the reunion of the original Daybreak sisters.',
       noChoices: true,
       result: 'A look at the original Daybreak side. The Crimson Tide expedition is not there, and nothing about your crew changes.' },
-    { id: 125, title: 'Inland Again', place: 'db_silver_inlet', where: '⚓ The Silver Inlet · Aboard the Lodestar',
+    { id: 125, title: 'Inland Again', place: 'db_silver_inlet', where: '⚓ The Silver Inlet · Aboard the Crimson Tide',
       focus: 'Varel’s readings lie beside the old charts, and a woodland path runs inland from a familiar road.',
       scene: [
-        `Back aboard the Lodestar at the established anchorage, San laid Varel’s copied observations beside the charts the crew had made on their first journey into Aethon.`,
+        `Back aboard the Crimson Tide at the established anchorage, San laid Varel’s copied observations beside the charts the crew had made on their first journey into Aethon.`,
         `Renn pointed out a woodland path that ran inland from a familiar road. Neither set of notes covered its full length.`,
         `“The ship can stay here,” Joel said. “We can look at it on foot.”`,
         `Aisyah checked their provisions. Senedra went ahead as far as the first fork, where she found a trail recently cleared by local travellers.`,
@@ -2492,7 +2492,7 @@
     { id: 135, title: 'A Meal for More Than One Crew', place: 'db_the_woodland_crossing', where: '🌊 The Woodland Crossing · The rest clearing',
       focus: 'Two crews share one meal, and two bowls are claimed at once.',
       scene: [
-        `The carriers thanked them and offered what food they could spare. Aisyah combined it with supplies from the Lodestar, and the other Aisyah found enough flat stones for everyone to sit on.`,
+        `The carriers thanked them and offered what food they could spare. Aisyah combined it with supplies from the Crimson Tide, and the other Aisyah found enough flat stones for everyone to sit on.`,
         `Joel placed two bowls beside the fire. His counterpart reached for one at the same time.`,
         `“That's mine,” they both said.`,
         `San covered her smile with her cup. The original San was laughing too.`,
@@ -2599,17 +2599,17 @@
       ],
       result: 'The original party goes its own way, and the Crimson Tide expedition turns back towards the inlet. The next crossover chapter is open.',
       chronicle: ['At the woodland fork the two parties part, with a hope to meet again. San leaves the crossing on the chart.', '🌲'] },
-    { id: 141, title: 'Back to the Lodestar', place: 'db_silver_inlet', where: '⚓ The Silver Inlet · Aboard the Lodestar',
+    { id: 141, title: 'Back to the Crimson Tide', place: 'db_silver_inlet', where: '⚓ The Silver Inlet · Aboard the Crimson Tide',
       focus: 'The crew come back to the inlet and the ship with a route that leads farther inland than they have been.',
       scene: [
-        `By the time the trees opened onto the inlet, the tide had turned. The Lodestar lay where they had left her, her red sails furled above the quiet water.`,
+        `By the time the trees opened onto the inlet, the tide had turned. The Crimson Tide lay where they had left her, her red sails furled above the quiet water.`,
         `Senedra went ahead to check the landing. Aisyah followed with the provisions ledger tucked beneath her arm. Joel carried the old shield aboard and set it down beside the chart table.`,
         `San unfolded the route they had exchanged with the other family. There were two sets of familiar names in Renn's notes now, and a road leading farther inland than they had travelled.`,
         `“Strange, isn't it?” Joel said. “Leaving ourselves behind.”`,
         `San smiled. “They have their own road.”`,
         `Soel made straight for his usual place aboard the ship. Renn began unloading the notebooks before the evening damp could reach them.`
       ],
-      objective: 'Return to the Lodestar at the established inlet.',
+      objective: 'Return to the Crimson Tide at the established inlet.',
       choices: [
         ['🛡️ Set the old shield beside the chart table', 'Joel carries it aboard. (+3 Fair Tide Mood.)', { mood: 3 }],
         ['📜 Unfold the route exchanged with the other family', 'Two sets of familiar names in Renn’s notes. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }],
@@ -2728,9 +2728,9 @@
       result: 'The homeward bearing is confirmed, and the return is ready.',
       chronicle: ['Joel holds the shield on deck, and a thread of light settles in the groove. Renn repeats the measurement before San authorizes the return.', '🧭'] },
     { id: 148, title: 'Across the Horizon', place: 'db_silver_inlet', where: '🌊 The Silver Inlet · The crossing home',
-      focus: 'The Lodestar clears the inlet, and a familiar coastline appears beyond the bow.',
+      focus: 'The Crimson Tide clears the inlet, and a familiar coastline appears beyond the bow.',
       scene: [
-        `The Lodestar cleared the inlet before San gave the signal for the crossing. Renn watched the bearing while Erynn monitored the established Horizon Engine route. Joel kept the old shield steady until the passage was confirmed.`,
+        `The Crimson Tide cleared the inlet before San gave the signal for the crossing. Renn watched the bearing while Erynn monitored the established Horizon Engine route. Joel kept the old shield steady until the passage was confirmed.`,
         `For a moment, the sea ahead seemed to carry two different horizons. Then the wooded Aethon headlands slipped from view.`,
         `A familiar coastline appeared beyond the bow. Senedra recognized the approach to Fair Tide and called the bearing from her lookout.`,
         `Aisyah let out a long breath. Soel rose from his place on the deck and stretched.`,
@@ -2744,12 +2744,12 @@
         ['🔭 Call the bearing from the lookout', 'Senedra recognizes the approach. (+3 Fair Tide Mood.)', { mood: 3 }]
       ],
       result: 'The crossing home is made, in the story. Sail home to Fair Tide with Voyage to read the homecoming. Aethon stays open to return to.',
-      chronicle: ['The Lodestar crosses home. Senedra recognizes the approach to Fair Tide, and Joel says: “Home.”', '🌅'],
+      chronicle: ['The Crimson Tide crosses home. Senedra recognizes the approach to Fair Tide, and Joel says: “Home.”', '🌅'],
       charts: 'The way home is confirmed. Sail home with Voyage to read the homecoming at Fair Tide.' },
     { id: 149, title: 'The Harbour Waiting', place: 'fair_tide', where: '⚓ Fair Tide · The quay',
       focus: 'Joy, Vaeren and Joelle are waiting on the quay.',
       scene: [
-        `The Lodestar came alongside the familiar quay. Joy was there with Vaeren and Joelle, waiting for the gangplank to be lowered safely.`,
+        `The Crimson Tide came alongside the familiar quay. Joy was there with Vaeren and Joelle, waiting for the gangplank to be lowered safely.`,
         `San barely had time to put down her bag before both children reached her. Joel crouched to greet them, laughing as they tried to ask their questions over one another.`,
         `“Did you get our drawing?” one of them asked.`,
         `“We did,” San said. “And your father sent you a drawing of his own.”`,
@@ -2764,7 +2764,7 @@
         ['📦 Carry the research cases to the workshop', 'Renn and Erynn do. (+3 handmade paper in the hold.)', { goods: { handmade_paper: 3 } }]
       ],
       result: 'San and Joel are home with the twins, and the research is on its way to the workshop.',
-      chronicle: ['The Lodestar comes alongside the quay. Joy waits with Vaeren and Joelle, and San and Joel stay with their children.', '🏠'] },
+      chronicle: ['The Crimson Tide comes alongside the quay. Joy waits with Vaeren and Joelle, and San and Joel stay with their children.', '🏠'] },
     { id: 150, title: 'Until Daybreak Again', place: 'fair_tide', where: '🏠 Fair Tide · The workshop and the harbour',
       focus: 'The research is filed, the shield is kept where it can be found, and San looks out over the harbour with Joel.',
       scene: [
@@ -2772,7 +2772,7 @@
         `Erynn placed the Aethon chart with the other verified inter-world routes. The woodland crossing was marked, as was Varel's station. The rest of the inland map remained open.`,
         `“Should we put it away?” Joel asked, looking at the old crimson shield.`,
         `San shook her head. “Keep it somewhere we can find it.”`,
-        `Later, the two stood at the harbour overlooking the Lodestar. The twins were home, their crew was safe, and the road to Aethon had not been lost.`,
+        `Later, the two stood at the harbour overlooking the Crimson Tide. The twins were home, their crew was safe, and the road to Aethon had not been lost.`,
         `Somewhere beyond that horizon, another San and Joel were following a journey of their own.`,
         `San slipped her hand into Joel's.`,
         `“Until next time.”`
