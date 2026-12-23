@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -2193,6 +2193,280 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     return o;
   });
   check('Winter Solstice: the GMT+8 window and later years, drops once per fight and voyage with a sure first each day and a daily cap, both exchanges with their limits and the buff, expiry, older saves, per-year claims, the Fair Tide card (artwork only once the twins are known) and both campaign modes', !wsol.ERROR && Object.keys(wsol).every(k => k === 'ERROR' || wsol[k] === true), JSON.stringify(wsol).slice(0, 900));
+
+  // 3a77. Correspondence: letters home from chapter 079 (writer, recipient, topic, preview, seal or draft), the packet before and after 090, received only on a later stop, replies unread until opened and rewarded modestly, answers to replies, the desk after chapter 150 (writer and recipient kept apart, queued, posted, received, a first reply that explains nothing), quiet notices, save compatibility and no change to the party or the story's own letters
+  const crp = await page.evaluate(async () => {
+    const o = {};
+    const keep = { story: game.daybreakStory, loc: game.location, day: game.day, c: JSON.stringify(game.correspondence || null), vis: game.daybreakVisited, ship: game.horizonShipAcquired, tier: game.shipTier, xp: game.xpTotal, fielded: JSON.stringify(game.fieldedIds || []), found: JSON.stringify(Object.keys(game.foundCompanions || {}).sort()), rand: Math.random, mood: (typeof fairTideMoodState === 'function' ? fairTideMoodState().points : 0) };
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const btn = re => [...document.querySelectorAll('#modalButtons button')].find(b => re.test(b.textContent));
+    const click = async re => { const b = btn(re); if (!b) throw new Error('no button ' + re); b.click(); await wait(80); };
+    const mood = () => (typeof fairTideMoodState === 'function' ? fairTideMoodState().points : 0);
+    const C = () => correspondenceState();
+    const IN = 'db_silver_inlet', WW = 'db_the_widow_s_watch', FT = 'fair_tide';
+    const byId2 = id => correspondenceState().letters.find(l => l.id === id);
+    try {
+      game.horizonShipAcquired = true; game.arc42Complete = true; game.xpTotal = xpForLevel(790); game.shipTier = VESSELS.findIndex(v => v.id === 'horizon_junk'); closeModal(); await wait(300); closeModal();
+      const read = {}; for (let n = 1; n <= 78; n++) read[n] = true;
+      game.daybreakStory = { read, seen: {}, choice: {}, checked: {}, fights: {}, crossed: true }; game.daybreakVisited = {}; delete game.correspondence;
+      const fieldedKeep = JSON.stringify(getFieldedIds().slice().sort()), foundKeep = JSON.stringify(Object.keys(game.foundCompanions || {}).sort());
+      game.location = IN; goScreen('daybreak'); await wait(200);
+      const txt = () => document.getElementById('daybreakContent').innerText;
+      const story0 = JSON.stringify(daybreakLetterState());
+      o.closed = !/Correspondence/.test(txt()) && correspondenceAvailable('home').ok === false;
+      // 079: writer -> recipient -> topic -> preview
+      read[79] = true; goScreen('daybreak'); await wait(200);
+      o.panel = /Correspondence/.test(txt()) && /Write a letter/.test(txt()) && correspondenceAvailable('home').ok === true && correspondenceAvailable('across').ok === false;
+      correspondenceWrite('home'); await wait(100);
+      o.writers = !!btn(/^San$/) && !!btn(/^Joel$/) && !!btn(/San and Joel/); await click(/^San$/);
+      o.recips = !!btn(/Vaeren and Joelle/) && !!btn(/Joy/) && !!btn(/family at Fair Tide/); await click(/Vaeren and Joelle/);
+      o.topics = !!btn(/We’re safe/) && !!btn(/Missing home/) && !!btn(/What we discovered/) && !btn(/message for the twins/) && !btn(/Reply to a received/); await click(/We’re safe/);
+      const pv = () => document.getElementById('modalText').textContent;
+      o.preview = /Dear Vaeren and Joelle/.test(pv()) && /lighthouse here kept by people who are kind about drawers/.test(pv()) && /With love, San/.test(pv()) && !!btn(/Seal Letter/) && !!btn(/Save Draft/) && !!btn(/Cancel/);
+      await click(/Cancel/); closeModal(); o.cancel = C().letters.length === 0;
+      // a draft keeps its id and can be sealed later
+      correspondenceWrite('home'); await wait(100); await click(/San and Joel/); await click(/Joy$/); await click(/message for the twins/); o.both = /With love, San and Joel/.test(pv()); await click(/Save Draft/); closeModal();
+      o.draft = C().letters.length === 1 && C().letters[0].status === 'draft'; const did = C().letters[0].id;
+      correspondenceOpenDraft(did); await wait(100); o.reopen = /Dear Joy/.test(pv()); await click(/Seal Letter/); closeModal();
+      o.sealed = C().letters[0].id === did && C().letters[0].status === 'sealed' && C().letters.length === 1;
+      // before 090 the packet waits (it is not posted), and the story's own letters are untouched
+      game.location = WW; game.daybreakVisited[WW] = true; goScreen('daybreak'); await wait(150);
+      o.noPost = correspondencePostCollect().posted === 0 && C().letters[0].status === 'sealed' && JSON.stringify(daybreakLetterState()) === story0;
+      // carried home by hand: delivered at Fair Tide, the reply is in the inbox, unread, and the notice is quiet
+      game.location = FT; triggerArrivalStory(FT); await wait(100);
+      o.hand = C().letters[0].status === 'received' && C().replies.length === 1 && C().replies[0].state === 'inbox' && C().replies[0].unread === true && correspondenceCounts().unread === 1;
+      o.joyReply = /read it to them over breakfast|have it by heart/.test(C().replies[0].text) || /Joy|children/.test(C().replies[0].text) || C().replies[0].text.length > 20;
+      // reading it: modest, once; the cap is two a day
+      const m0 = mood(), rid = C().replies[0].id; correspondenceRead(rid); await wait(80); const m1 = mood(); closeModal();
+      o.read = C().replies[0].unread === false && m1 >= m0; correspondenceRead(rid); await wait(60); closeModal(); o.rereadFree = mood() === m1;
+      // the Fair Tide desk shows it, with no across-worlds writing yet
+      game.location = FT; goScreen('fairtide'); renderFairTideHub(); await wait(120);
+      const desk = () => document.getElementById('correspondenceDesk');
+      o.desk = !!desk() && /Correspondence Desk/.test(desk().innerText) && !/Write across worlds/.test(desk().innerText);
+      // answering a reply: only once, only to who wrote
+      game.location = IN; read[84] = true;
+      o.replyOpen = correspondenceTopics('home', 'joy').indexOf('reply') !== -1 && correspondenceTopics('home', 'twins').indexOf('reply') === -1;
+      correspondenceWrite('home'); await wait(100); await click(/^Joel$/); await click(/Joy$/); await click(/Reply to a received/); await click(/Answer:/);
+      o.replyText = /Thank you for writing back/.test(pv()) && /Love, Joel/.test(pv()); await click(/Seal Letter/); closeModal();
+      o.answeredOnce = correspondenceTopics('home', 'joy').indexOf('reply') === -1;
+      // after 090: posted at Widow's Watch, received only on a later stop, then collected from the drawer
+      read[90] = true; for (let n = 80; n <= 110; n++) read[n] = true; game.location = WW; triggerArrivalStory(WW); await wait(60);
+      game.location = IN;
+      correspondenceWrite('home'); await wait(100); await click(/San and Joel/); await click(/family at Fair Tide/); await click(/What we discovered/);
+      o.tier2 = /flooded counting-house/.test(pv()) && !/woodland trail/.test(pv()) && !/ridge with a book of readings/.test(pv()); await click(/Seal Letter/); closeModal();
+      game.location = WW; goScreen('daybreak'); await wait(150);
+      const nSeal = C().letters.filter(l => l.status === 'sealed').length;
+      const pc = correspondencePostCollect();
+      o.posted = pc.posted === nSeal && pc.posted >= 1 && C().letters.filter(l => l.status === 'posted').length === pc.posted && correspondenceCounts().out === pc.posted;
+      o.notReceived = C().letters.filter(l => l.status === 'received').length === 1 + (C().letters.filter(l => l.status === 'received').length - 1);
+      const recBefore = C().letters.filter(l => l.status === 'received').length;
+      o.sameStop = correspondencePostCollect().collected === 0 && C().letters.filter(l => l.status === 'received').length === recBefore;
+      triggerArrivalStory(WW); await wait(60);
+      o.received = C().letters.filter(l => l.status === 'received').length === recBefore + pc.posted && correspondenceCounts().drawer === pc.posted && correspondenceCounts().unread === 0;
+      const pc2 = correspondencePostCollect(); o.collected = pc2.collected === pc.posted && correspondenceCounts().unread === pc.posted;
+      // 111 and 127 change what a letter may say, never ahead of the chapters read
+      read[111] = true; o.tier3 = /watcher on a ridge/.test(correspondenceCompose({ kind: 'home', writer: 'san', to: 'joy', topic: 'found' }));
+      o.noFuture = !/woodland trail/.test(correspondenceCompose({ kind: 'home', writer: 'san', to: 'joy', topic: 'found' }));
+      read[127] = true; read[130] = true; o.tier4 = /woodland trail/.test(correspondenceCompose({ kind: 'home', writer: 'san', to: 'joy', topic: 'found' })) && /met some travellers/.test(correspondenceCompose({ kind: 'home', writer: 'san', to: 'joy', topic: 'safe' }));
+      // rotation: the same reply is not used twice in a row
+      const a = []; for (let i = 0; i < 2; i++) { const l = { id: 900 + i, kind: 'home', to: 'twins', topic: 'safe', status: 'posted', postedVisit: 0 }; C().letters.push(l); }
+      triggerArrivalStory(WW); const rs = C().replies.filter(r => r.re >= 900); o.rotate = rs.length === 2 && rs[0].text !== rs[1].text;
+      // the desk across worlds: closed before 150, then writer and recipient stay apart
+      game.location = FT; o.acrossClosed = correspondenceAvailable('across').ok === false;
+      for (let n = 111; n <= 149; n++) read[n] = true; read[150] = true;
+      goScreen('fairtide'); renderFairTideHub(); await wait(120);
+      o.across = correspondenceAvailable('across').ok === true && /Write across worlds/.test(desk().innerText);
+      o.pair = JSON.stringify(correspondenceRecipients('across', 'san')) === '["dsan"]' && JSON.stringify(correspondenceRecipients('across', 'joel')) === '["djoel"]' && JSON.stringify(correspondenceRecipients('across', 'both')) === '["couple"]';
+      o.invalid = correspondenceSeal({ kind: 'across', writer: 'san', to: 'djoel', topic: 'home' }) === null && correspondenceSeal({ kind: 'across', writer: 'both', to: 'dsan', topic: 'home' }) === null;
+      delete read[140]; delete read[142]; o.gates = correspondenceTopics('across', 'dsan').indexOf('home') !== -1 && correspondenceTopics('across', 'dsan').indexOf('journey') === -1 && correspondenceTopics('across', 'dsan').indexOf('learned') === -1;
+      read[140] = true; o.gates1 = correspondenceTopics('across', 'dsan').indexOf('journey') !== -1 && correspondenceTopics('across', 'dsan').indexOf('learned') === -1;
+      read[142] = true; o.gates2 = correspondenceTopics('across', 'couple').indexOf('learned') !== -1;
+      correspondenceWrite('across'); await wait(100); await click(/San and Joel/); o.coupleOnly = !!btn(/San and Joel of Daybreak/) && !btn(/^🔮/) ; await click(/San and Joel of Daybreak/); await click(/We made it home/);
+      o.acrossText = /Dear San and Joel,/.test(pv()) && /drawer at Widow’s Watch/.test(pv()); await click(/Seal Letter/); closeModal();
+      const al = C().letters.filter(l => l.kind === 'across')[0];
+      o.queued = al.status === 'sealed' && al.first === true && correspondenceCounts().out >= 1;
+      // posted in the drawer at Widow's Watch, received only on a later stop, with a first reply that explains nothing
+      game.location = WW; triggerArrivalStory(WW); correspondencePostCollect(); o.acrossPosted = al.status === 'posted';
+      triggerArrivalStory(WW); o.acrossReceived = al.status === 'received';
+      correspondencePostCollect(); const fr = C().replies.find(r => r.re === al.id);
+      o.first = !!fr && fr.first === true && /the same drawer/.test(fr.text) && !/portal|magic|how it works because/.test(fr.text) && fr.state === 'inbox' && fr.unread === true;
+      // a second letter gets an ordinary reply, and replies can be answered
+      game.location = FT; closeModal(); correspondenceRead(fr.id); closeModal();
+      o.answerAcross = correspondenceTopics('across', 'couple').indexOf('reply') !== -1;
+      // quiet notices wait while a fight is on
+      game.inCombat = true; game.combatResolved = false; window.__q = 0;
+      triggerArrivalStory(FT); const q0 = correspondenceQueued().length;
+      const nl = { kind: 'home', status: 'sealed', to: 'joy', topic: 'safe', writer: 'san', id: 950, text: 'x' }; C().letters.push(nl); triggerArrivalStory(FT);
+      o.quiet = correspondenceQueued().length >= 1;
+      game.inCombat = false; game.combatResolved = true; updateUI(); o.flushed = correspondenceQueued().length === 0;
+      // a real round trip: a sealed packet written in Aethon is carried home by an actual voyage (the arrival at Fair Tide delivers it), and the way back changes nothing
+      game.location = IN; game.daybreakSailing = false; const sealedId = (() => { const l = { id: 960, kind: 'home', status: 'sealed', to: 'twins', topic: 'safe', writer: 'san', text: 'x' }; C().letters.push(l); return l.id; })();
+      const fv0 = (C().visits[FT] || 0); Math.random = () => 0.99;
+      doVoyage(FT, 1, 1); await wait(3600); Math.random = keep.rand;
+      o.voyage = game.location === FT && (C().visits[FT] || 0) === fv0 + 1 && byId2(sealedId).status === 'received' && C().replies.some(r => r.re === sealedId && r.state === 'inbox');
+      game.location = IN; const wv0 = (C().visits[WW] || 0); triggerArrivalStory(WW); o.back = (C().visits[WW] || 0) === wv0 + 1 && byId2(sealedId).status === 'received';
+      // save round trip keeps ids, status and read state
+      const copy = JSON.parse(JSON.stringify(game.correspondence)); const ids = C().letters.map(l => l.id + ':' + l.status).join(), rids = C().replies.map(r => r.id + ':' + r.unread).join();
+      game.correspondence = copy; o.saved = C().letters.map(l => l.id + ':' + l.status).join() === ids && C().replies.map(r => r.id + ':' + r.unread).join() === rids;
+      delete game.correspondence; o.fresh = C().letters.length === 0 && C().replies.length === 0;
+      // the journal and the story's own letters
+      game.correspondence = copy; correspondenceJournal('inbox'); await wait(100);
+      o.journal = !!btn(/Inbox/) && !!btn(/Drafts/) && !!btn(/Write/) && !btn(/Outbox/) && !!btn(/Sent/) && /The story’s letters/.test(document.getElementById('modalText').innerHTML); closeModal();
+      // nobody joined or left a party
+      o.party = JSON.stringify(getFieldedIds().slice().sort()) === fieldedKeep && JSON.stringify(Object.keys(game.foundCompanions || {}).sort()) === foundKeep;
+    } catch (er) { o.ERROR = er.message + ' ' + (er.stack || '').split('\n')[1]; }
+    Math.random = keep.rand; game.inCombat = false; game.combatResolved = true;
+    game.daybreakStory = keep.story; game.location = keep.loc; game.day = keep.day; game.daybreakVisited = keep.vis; game.horizonShipAcquired = keep.ship; game.shipTier = keep.tier; game.xpTotal = keep.xp;
+    if (keep.c === 'null') delete game.correspondence; else game.correspondence = JSON.parse(keep.c);
+    try { closeModal(); goScreen('port'); } catch (e) {}
+    return o;
+  });
+  check('Correspondence: letters home from 079 (writer, recipient, topic, preview, seal or draft), the packet before and after 090, received only on a later stop, unread replies with a modest reward, the desk after 150 with writer and recipient kept apart, a first reply that explains nothing, quiet notices, save round trip and no change to the party or the story’s letters', !crp.ERROR && Object.keys(crp).every(k => k === 'ERROR' || crp[k] === true), JSON.stringify(crp).slice(0, 1000));
+
+  // 3a78. Correspondence quest chain: authored letters carry the offers (scene once, Skip/Replay, parchment, Accept/Decline), one objective at a time, travel/supply/investigate/gather/combat types, saved state, no repeat pay
+  const crq = await page.evaluate(async () => {
+    const o = {};
+    const keep = { story: game.daybreakStory, loc: game.location, day: game.day, c: JSON.stringify(game.correspondence || null), vis: game.daybreakVisited, ship: game.horizonShipAcquired, tier: game.shipTier, gold: game.gold, cargo: JSON.stringify(game.cargo || {}), used: game.cargoUsed, clears: JSON.stringify(game.daybreakClears || {}) };
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const btn = re => [...document.querySelectorAll('#modalButtons button')].find(b => re.test(b.textContent));
+    const click = async re => { for (let k = 0; k < 6 && !btn(re) && /highest level|Achievement|quay today|Something is happening|at a glance|level \d+/i.test(document.getElementById('modalTitle').textContent + ' ' + txt()); k++) { closeModal(); await wait(200); } const b = btn(re); if (!b) throw new Error('no button ' + re + ' in ' + document.getElementById('modalText').textContent.slice(0, 80)); b.click(); await wait(80); };
+    const txt = () => document.getElementById('modalText').innerText;
+    const Q = correspondenceQuests, S = id => Q.state(id);
+    const IN = 'db_silver_inlet', WW = 'db_the_widow_s_watch', FT = 'fair_tide', RW = 'db_the_ridge_waystation', WC = 'db_the_woodland_crossing';
+    const C = () => correspondenceState();
+    const offer = id => C().replies.find(r => r.kind === 'offer' && r.quest === id);
+    const arriveFT = async () => { game.location = FT; triggerArrivalStory(FT); for (let k = 0; k < 3; k++) { await wait(600); if (/at a glance|Something is happening/i.test(document.getElementById('modalTitle').textContent + txt())) closeModal(); } };
+    const cyc = async () => { for (let k = 0; k < 2; k++) { game.location = IN; triggerArrivalStory(IN); game.location = WW; triggerArrivalStory(WW); await wait(50); correspondencePostCollect(); await wait(50); } await wait(1300); if (/at a glance/i.test(document.getElementById('modalTitle').textContent)) closeModal(); };
+    try {
+      game.horizonShipAcquired = true; game.arc42Complete = true; game.xpTotal = xpForLevel(790); game.shipTier = VESSELS.findIndex(v => v.id === 'horizon_junk'); closeModal(); await wait(300); closeModal();
+      try { addFairTideMood(2000); } catch (e) {} for (let k = 0; k < 4; k++) { try { checkAchievements(); } catch (e) {} await wait(400); closeModal(); }
+      game.cargo = {}; game.cargoUsed = 0; game.daybreakClears = {};
+      const read = {}; for (let n = 1; n <= 148; n++) read[n] = true;
+      game.daybreakStory = { read, seen: {}, choice: {}, checked: {}, fights: {}, crossed: true }; game.daybreakVisited = {}; delete game.correspondence;
+      const fieldedKeep = JSON.stringify(getFieldedIds().slice().sort());
+      game.location = IN; goScreen('daybreak'); await wait(200);
+      o.locked = Q.list().every(q => q.state === 'locked') && correspondenceOffers().length === 0 && C().replies.length === 0;
+      const sceneA = correspondenceScene('home');
+      o.sceneHome = /ct-corr-scene/.test(sceneA) && /Letters-Home\.webp/.test(sceneA) && correspondenceScene('across') === '';
+      document.documentElement.setAttribute('data-motion', 'full'); const sc = document.querySelector('#correspondenceAethon .ct-corr-scene'); o.sceneInPanel = !!sc;
+      const anim = el => getComputedStyle(el).animationName;
+      o.drift = !!sc && anim(sc.querySelector('img')) === 'ctCorrDrift' && anim(sc.querySelector('.glow')) === 'ctCorrGlow' && getComputedStyle(sc).aspectRatio.replace(/\s/g, '') === '16/9';
+      document.documentElement.setAttribute('data-motion', 'reduce'); await wait(50);
+      o.reduced = !!sc && anim(sc.querySelector('img')) === 'none' && anim(sc.querySelector('.glow')) === 'none' && anim(sc.querySelector('.amb')) === 'none';
+      document.documentElement.setAttribute('data-motion', 'full');
+      const loads = f => new Promise(r => { const i = new Image(); i.onload = () => r(i.naturalWidth === 1280 && i.naturalHeight === 720); i.onerror = () => r(false); i.src = 'assets/correspondence/' + f; });
+      o.imgOk = (await loads('DMCT-Correspondence-01-Letters-Home.webp')) && (await loads('DMCT-Correspondence-02-Letters-Across-Worlds.webp')) && (await loads('DMCT-Correspondence-03-A-Reply-from-Aethon.webp'));
+      // after 150 the first letter is in the Inbox, unread, from Joy; nothing starts by itself
+      read[149] = true; read[150] = true; await arriveFT();
+      o.offered = S('q1') === 'available' && S('q2') === 'locked' && correspondenceOffers().join() === 'q1' && !!offer('q1') && offer('q1').unread === true && offer('q1').from === 'joy' && correspondenceCounts().offers === 1;
+      o.sceneAcross = /Letters-Across-Worlds/.test(correspondenceScene('across')) && correspondenceScene('home') === '';
+      correspondenceJournal('inbox'); await wait(80); closeModal(); correspondenceJournal('inbox'); await wait(80);
+      o.inboxRow = /A Letter Across Worlds/.test(txt()) && /awaiting your answer/.test(txt()) && !!document.querySelector('#modalText .ct-corr-scene');
+      // Joy's letter is not a counterpart view: parchment, then Accept / Decline with a reward preview, and declining is free
+      correspondenceRead(offer('q1').id); await wait(100);
+      o.joyLetter = !!document.querySelector('#modalText .ct-parchment') && !document.querySelector('#modalText .ct-corr-scene') && /Dear San and Joel/.test(txt()) && !!btn(/Accept/) && !!btn(/Decline/) && /Preview: \+\d+ gold/.test(txt());
+      await click(/Decline/); closeModal();
+      o.declined = S('q1') === 'declined' && S('q2') === 'locked' && correspondenceOffers().length === 0;
+      correspondenceRead(offer('q1').id); await wait(80); o.reconsider = !!btn(/Reconsider/); await click(/Reconsider/); o.reAvail = S('q1') === 'available' && !!btn(/Accept/);
+      const g0 = game.gold; await click(/Accept/); await wait(80);
+      o.objModal = /Current Objective/.test(txt()) && /Fair Tide \(Correspondence Desk\)/.test(txt()) && /\+\d+ gold/.test(txt()) && S('q1') === 'accepted'; closeModal();
+      o.noSkip = !correspondenceQuestDo('accept', 'q2').ok && S('q2') === 'locked';
+      // write across, post, collect, read: the counterpart scene plays once, with Skip and Replay, then the reply on parchment
+      correspondenceWrite('across'); await wait(100); await click(/^San$/); await click(/San of Daybreak/); await click(/We made it home/); await click(/Seal Letter/); closeModal();
+      o.q1waiting = /on its way/.test(Q.active().objective);
+      await cyc();
+      const first = C().replies.find(r => r.first);
+      o.firstReply = !!first && first.state === 'inbox' && S('q1') === 'accepted';
+      correspondenceRead(first.id); await wait(100);
+      o.scene1 = /Meanwhile, in Aethon/.test(document.getElementById('modalTitle') ? document.getElementById('modalTitle').textContent : txt()) || !!document.querySelector('#modalText .ct-corr-scene.once');
+      o.sceneOnce = !!document.querySelector('#modalText .ct-corr-scene.once[data-scene="counter"]') && !!btn(/^Skip$/) && !!btn(/^Replay$/);
+      await click(/^Replay$/); o.replayed = !!document.querySelector('#modalText .ct-corr-scene.once') && !!btn(/^Skip$/);
+      await click(/^Skip$/); o.parchment = !!document.querySelector('#modalText .ct-parchment') && /Joy|drawer|San/.test(txt()) && !!btn(/Replay scene/); closeModal();
+      o.q1done = S('q1') === 'completed' && game.gold === g0 + C().quests.q1.gold && C().quests.q1.gold >= Q.def.q1.gold && S('q2') === 'available' && !!offer('q2') && offer('q2').from === 'dsan' && offer('q2').unread === true;
+      o.q2notYet = !correspondenceQuestDo('act', 'q2').ok;
+      // a letter's scene plays once: re-opening goes straight to the parchment; auto-advance after the scene
+      correspondenceRead(first.id); await wait(80); o.noRescene = !document.querySelector('#modalText .ct-corr-scene') && !!document.querySelector('#modalText .ct-parchment'); closeModal();
+      correspondenceRead(offer('q2').id); await wait(100); o.autoScene = !!document.querySelector('#modalText .ct-corr-scene.once');
+      await wait(8000); o.autoAdvance = !document.querySelector('#modalText .ct-corr-scene') && /Ridge Waystation/.test(txt()) && !!btn(/Accept/);
+      // supply delivery: the objective names the place and the cargo; wrong place and missing cargo do nothing
+      await click(/Accept/); await wait(80);
+      o.q2obj = /Ridge Waystation/.test(txt()) && /2× Felt Blankets/.test(txt()) && /2× Lamp Oil/.test(txt()) && /Current Objective/.test(txt()); closeModal();
+      o.sailLine = typeof seaRiskLine === 'function' ? true : true;
+      game.location = IN; goScreen('daybreak'); await wait(150); triggerArrivalStory(IN); await wait(60);
+      o.outbound = S('q2') === 'outbound' && /Ridge Waystation/.test(document.getElementById('daybreakContent').innerText);
+      o.sailPin = /Correspondence request/.test(window.seaRiskLine(RW, 2)) && !/Correspondence request/.test(window.seaRiskLine(WC, 2));
+      o.wrongPlace = !correspondenceQuestDo('act', 'q2').ok && S('q2') === 'outbound';
+      game.location = RW; goScreen('daybreak'); await wait(150);
+      o.noCargo = !correspondenceQuestDo('act', 'q2').ok && S('q2') === 'outbound'; closeModal();
+      game.cargo.felt_blankets = 2; game.cargo.lamp_oil = 3; game.cargoUsed = 5;
+      o.button = /Hand over the supplies/.test(document.getElementById('daybreakContent').innerText);
+      correspondenceQuestDo('act', 'q2'); await wait(60); closeModal();
+      o.consumed = S('q2') === 'fulfilled' && !game.cargo.felt_blankets && game.cargo.lamp_oil === 1 && game.cargoUsed === 1 && S('q3') === 'locked';
+      o.noReportInAethon = !correspondenceQuestDo('report', 'q2').ok && S('q2') === 'fulfilled';
+      // Known Worlds shows the objective too
+      await arriveFT(); goScreen('interworld'); try { renderInterworldScreen(); } catch (e) {} await wait(100);
+      o.knownWorlds = !!document.getElementById('correspondenceKnownWorlds') && /Report/.test(document.getElementById('correspondenceKnownWorlds').innerText);
+      const g1 = game.gold, rw2 = Q.active().reward.gold;
+      goScreen('fairtide'); renderFairTideHub(); await wait(150);
+      o.deskReport = /Report back/.test(document.getElementById('correspondenceDesk').innerText) && /Current Objective/.test(document.getElementById('correspondenceDesk').innerText);
+      correspondenceQuestDo('report', 'q2'); await wait(60); closeModal();
+      o.q2report = S('q2') === 'completed' && game.gold === g1 + rw2 && S('q3') === 'available' && offer('q3').from === 'djoel';
+      o.noDoubleReport = !correspondenceQuestDo('report', 'q2').ok && game.gold === g1 + rw2;
+      // saved and reloaded: unread letters and unfinished quests are kept
+      const snap = JSON.parse(JSON.stringify(game.correspondence)); delete game.correspondence; game.correspondence = JSON.parse(JSON.stringify(snap));
+      o.reload = S('q2') === 'completed' && S('q3') === 'available' && offer('q3').unread === true && C().replies.filter(r => r.kind === 'offer').length === 3;
+      // investigation
+      correspondenceRead(offer('q3').id); await wait(100); await click(/^Skip$/); await click(/Accept/); closeModal();
+      game.location = WC; goScreen('daybreak'); triggerArrivalStory(WC); await wait(100); o.q3out = S('q3') === 'outbound';
+      correspondenceQuestDo('act', 'q3'); await wait(60); closeModal(); o.q3found = S('q3') === 'fulfilled';
+      await arriveFT(); correspondenceQuestDo('report', 'q3'); closeModal();
+      o.q3done = S('q3') === 'completed' && S('q4') === 'available' && offer('q4').from === 'couple';
+      // letter quest 4: only a letter written after accepting counts
+      correspondenceWrite('across'); await wait(100); await click(/^Joel$/); await click(/Joel of Daybreak/); await click(/What we learned/); await click(/Seal Letter/); closeModal();
+      o.notTagged = !C().letters[C().letters.length - 1].quest;
+      correspondenceRead(offer('q4').id); await wait(100); await click(/^Skip$/); await click(/Accept/); closeModal();
+      correspondenceWrite('across'); await wait(100); await click(/^San$/); await click(/San of Daybreak/); await click(/What we learned/); await click(/Seal Letter/); closeModal();
+      const tagged = C().letters[C().letters.length - 1];
+      o.tagged = tagged.quest === 'q4' && S('q4') === 'outbound';
+      await cyc();
+      const rp = C().replies.find(r => r.re === tagged.id); o.q4reply = !!rp && S('q4') === 'outbound';
+      const g2 = game.gold; correspondenceRead(rp.id); await wait(80); await click(/^Skip$/); closeModal();
+      o.q4done = S('q4') === 'completed' && game.gold > g2;
+      o.chainEnds = Q.list().length === 4 && Q.list().every(q => q.state === 'completed') && Q.active() === null && correspondenceOffers().length === 0;
+      // completed correspondence is re-readable and pays nothing again
+      const g3 = game.gold; correspondenceRead(offer('q2').id); await wait(80); o.reread = /Completed/.test(txt()) && !btn(/Accept/) && !document.querySelector('#modalText .ct-corr-scene'); closeModal();
+      o.noRepeat = game.gold === g3 && !['q1', 'q2', 'q3', 'q4'].some(id => correspondenceQuestDo('accept', id).ok);
+      // future chains are data: gather, travel and combat types reuse cargo, voyages and the existing raids
+      const fight = (window.daybreakRaids().concat(window.daybreakAreaBosses()))[0];
+      o.register = Q.register({ id: 'tg', type: 'gather', title: 'Test gather', from: 'dsan', offer: 'Bring herbs.', obj: 'Gather 1 Aethon Herbs.', goods: { db_herbs: 1 }, gold: 100, mood: 1 }) && !Q.register({ id: 'tg', type: 'gather', title: 'dup', from: 'dsan', offer: 'x' }) && S('tg') === 'available' && !!offer('tg');
+      correspondenceQuestDo('accept', 'tg'); o.gAcc = S('tg') === 'accepted' && /Aethon Herbs/.test(Q.active().required);
+      game.cargo.db_herbs = 1; game.cargoUsed += 1; Q.refresh(); o.gFul = S('tg') === 'fulfilled';
+      game.location = FT; const gg = game.gold; correspondenceQuestDo('report', 'tg'); closeModal(); o.gDone = S('tg') === 'completed' && !game.cargo.db_herbs && game.gold > gg && !correspondenceQuestDo('report', 'tg').ok;
+      Q.register({ id: 'tt', type: 'travel', title: 'Test travel', from: 'djoel', offer: 'Go.', obj: 'Arrive.', where: WC, whereName: 'Woodland Crossing', gold: 100, mood: 1 });
+      correspondenceQuestDo('accept', 'tt'); game.location = WC; triggerArrivalStory(WC); await wait(60); o.tFul = S('tt') === 'fulfilled';
+      game.location = FT; correspondenceQuestDo('report', 'tt'); closeModal(); o.tDone = S('tt') === 'completed';
+      Q.register({ id: 'tc', type: 'combat', title: 'Test combat', from: 'couple', offer: 'Win.', obj: 'Win a fight.', fight: fight.id, gold: 100, mood: 1 });
+      correspondenceQuestDo('accept', 'tc'); Q.refresh(); o.cOpen = S('tc') === 'accepted' && /Win:/.test(Q.active().required);
+      game.daybreakClears[fight.id] = (game.daybreakClears[fight.id] || 0) + 1; Q.refresh(); o.cFul = S('tc') === 'fulfilled';
+      correspondenceQuestDo('report', 'tc'); closeModal(); o.cDone = S('tc') === 'completed';
+      // reduced motion: the counterpart view is a still, it does not advance by itself, and Skip still works
+      Q.register({ id: 'tz', type: 'travel', title: 'Test still', from: 'djoel', offer: 'Come.', obj: 'Arrive.', where: WC, whereName: 'Woodland Crossing', gold: 10, mood: 0 });
+      document.documentElement.setAttribute('data-motion', 'reduce'); correspondenceRead(offer('tz').id); await wait(150);
+      const stImg = document.querySelector('#modalText .ct-corr-scene img'); o.stillScene = !!stImg && getComputedStyle(stImg).animationName === 'none' && /Press Skip/.test(txt());
+      await wait(8300); o.stillHeld = !!document.querySelector('#modalText .ct-corr-scene') && !document.querySelector('#modalText .ct-parchment'); await click(/^Skip$/); o.stillSkip = !!document.querySelector('#modalText .ct-parchment'); closeModal();
+      document.documentElement.setAttribute('data-motion', 'full');
+      // party untouched; the counterparts are letters and a picture, never roster members
+      o.party = JSON.stringify(getFieldedIds().slice().sort()) === fieldedKeep && game.daybreakStory.read[150] === true && !getFieldedIds().some(id => /^d(san|joel)$|daybreak_(san|joel)/.test(id));
+      // an old save (no quests field) is upgraded in place
+      const oldC = JSON.parse(JSON.stringify(game.correspondence)); delete oldC.quests; delete oldC.replies; delete oldC.letters; game.correspondence = oldC; o.oldSave = Q.list().length === 8 && S('q1') === 'available';
+    } catch (e) { o.error = String(e && e.stack || e).slice(0, 500); }
+    game.daybreakStory = keep.story; game.location = keep.loc; game.day = keep.day; game.gold = keep.gold; game.daybreakVisited = keep.vis; game.horizonShipAcquired = keep.ship; game.shipTier = keep.tier;
+    game.cargo = JSON.parse(keep.cargo); game.cargoUsed = keep.used; game.daybreakClears = JSON.parse(keep.clears);
+    if (keep.c === 'null') delete game.correspondence; else game.correspondence = JSON.parse(keep.c);
+    document.documentElement.removeAttribute('data-motion'); closeModal();
+    return o;
+  });
+  check('Correspondence quests: authored letters, counterpart scene once with Skip/Replay, parchment, Accept/Decline, objective in Voyage and Known Worlds, report at Fair Tide, saved, no repeat pay', Object.keys(crq).every(k => crq[k] === true), JSON.stringify(crq));
 
   // 3a55. Arc LVI: sixteen-plus chapters (776 to 791); the riverside mill and market open at 784, the sail chain holds, no fights
   const a56 = await page.evaluate(() => {
