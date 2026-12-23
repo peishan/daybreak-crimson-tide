@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -2467,6 +2467,156 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     return o;
   });
   check('Correspondence quests: authored letters, counterpart scene once with Skip/Replay, parchment, Accept/Decline, objective in Voyage and Known Worlds, report at Fair Tide, saved, no repeat pay', Object.keys(crq).every(k => crq[k] === true), JSON.stringify(crq));
+
+  // 3a79. GitHub Gist backup: a large (truncated) backup is downloaded whole from its trusted raw URL, the whole save is validated before anything local changes, every failure has its own message, a restore keeps a snapshot and rolls back, and Push and Pull confirm with both sides' progress (all against a mocked GitHub, never the real Gist)
+  const gst = await (async () => {
+    const o = {}, TOKEN = 'ghp_FAKEtoken0000000000000000000000TEST', GID = 'abcdef0123456789abcdef0123456789', FILE = 'crimson-tide-save.json';
+    const seen = { api: [], raw: [], evil: [], patch: [] }, logs = [];
+    const onLog = m => logs.push(m.text()); page.on('console', onLog);
+    let mock = null;
+    const json = (status, obj, headers) => ({ status, contentType: 'application/json', headers: headers || {}, body: JSON.stringify(obj) });
+    await page.route('https://api.github.com/**', async route => {
+      const req = route.request(); seen.api.push({ method: req.method(), auth: req.headers()['authorization'] || '', url: req.url() });
+      if (req.method() === 'PATCH') { seen.patch.push(req.postData()); return route.fulfill(json(200, { id: GID })); }
+      if (!mock) return route.abort('failed');
+      return mock.api(route, req);
+    });
+    await page.route('https://gist.githubusercontent.com/**', async route => {
+      const req = route.request(); seen.raw.push({ auth: req.headers()['authorization'] || '', url: req.url() });
+      if (!mock || !mock.raw) return route.abort('failed');
+      return mock.raw(route, req);
+    });
+    await page.route('https://evil.example.com/**', async route => { seen.evil.push(route.request().url()); return route.abort('failed'); });
+    const setup = await page.evaluate(({ TOKEN, GID }) => {
+      closeModal();
+      const keep = { game: JSON.stringify(game), save: localStorage.getItem(SAVE_KEY), creds: localStorage.getItem('crimson-tide-gist-creds'), snap: localStorage.getItem('crimson-tide-pre-restore-snapshot') };
+      window.__gkeep = keep;
+      localStorage.setItem('crimson-tide-gist-creds', JSON.stringify({ token: TOKEN, gistId: GID, lastSync: null }));
+      localStorage.removeItem('crimson-tide-pre-restore-snapshot');
+      const mk = (day, lvl, pad) => { const g = JSON.parse(JSON.stringify(game)); g.day = day; g.xpTotal = xpForLevel(lvl); g.gold = 1234567; for (let i = 1; i <= 28; i++) g['arc' + i + 'Complete'] = true; g.shipName = 'Crimson Tide'; g.location = 'fair_tide'; if (pad) g.bigPad = Array.from({ length: pad * 2 }, (_, i) => 'padding-entry-' + i + '-' + 'x'.repeat(40)); return JSON.stringify(g, null, 2); };
+      window.__mk = mk;
+      return { day0: game.day, lvl0: level() };
+    }, { TOKEN, GID });
+    const mkText = (day, lvl, pad) => page.evaluate(a => window.__mk(a[0], a[1], a[2]), [day, lvl, pad]);
+    const utf8 = s => Buffer.byteLength(s, 'utf8');
+    const gistBody = (text, trunc) => ({ id: GID, updated_at: '2026-12-20T10:00:00Z', files: { [FILE]: trunc ? { filename: FILE, size: utf8(text), truncated: true, content: text.slice(0, 900000), raw_url: 'https://gist.githubusercontent.com/tester/' + GID + '/raw/abc123/' + FILE } : { filename: FILE, size: utf8(text), truncated: false, content: text, raw_url: 'https://gist.githubusercontent.com/tester/' + GID + '/raw/abc123/' + FILE } } });
+    const status = () => page.evaluate(() => document.getElementById('gistStatusMsg').textContent);
+    const state = () => page.evaluate(() => ({ day: game.day, save: (JSON.parse(localStorage.getItem(SAVE_KEY) || '{}')).day, snap: !!localStorage.getItem('crimson-tide-pre-restore-snapshot'), undo: (document.getElementById('gistUndoBtn') || {}).style && document.getElementById('gistUndoBtn').style.display !== 'none', creds: JSON.parse(localStorage.getItem('crimson-tide-gist-creds')) }));
+    const modalText = () => page.evaluate(() => document.getElementById('modalOverlay').classList.contains('active') ? document.getElementById('modalTitle').textContent + ' || ' + document.getElementById('modalText').innerText + ' || ' + [...document.querySelectorAll('#modalButtons button')].map(b => b.textContent).join('|') : '');
+    const clickBtn = async re => { await page.evaluate(src => { const b = [...document.querySelectorAll('#modalButtons button')].find(x => new RegExp(src).test(x.textContent)); if (b) b.click(); }, re.source); await page.waitForTimeout(150); };
+    // run a pull/push; stop at the confirmation (returns its text), then answer it
+    async function drive(fn, answer) {
+      await page.evaluate(f => { closeModal(); window.__done = false; window.__p = window[f]().then(() => { window.__done = true; }); }, fn);
+      let asked = '';
+      for (let i = 0; i < 60; i++) { await page.waitForTimeout(150); asked = await modalText(); if (asked || await page.evaluate(() => window.__done)) break; }
+      if (asked && answer) { await clickBtn(answer); }
+      await page.evaluate(() => window.__p); await page.waitForTimeout(200);
+      return { asked, status: await status() };
+    }
+    const reset = () => page.evaluate(() => { closeModal(); localStorage.removeItem('crimson-tide-pre-restore-snapshot'); });
+    try {
+      // A. a normal-size backup restores, and the confirmation shows both sides' progress first
+      const textA = await mkText(187, 612, 0); o.smallIsSmall = utf8(textA) < 900000;
+      mock = { api: r => r.fulfill(json(200, gistBody(textA, false))) };
+      const before = await state();
+      let r = await drive('pullFromGist', /^Restore backup$/);
+      o.askedProgress = /Day 187/.test(r.asked) && /Level 612/.test(r.asked) && /1,234,567 gold/.test(r.asked) && /28 arcs complete/.test(r.asked) && /This device/.test(r.asked) && /Backup/.test(r.asked);
+      let s = await state();
+      o.normalRestore = /Restored from Gist/.test(r.status) && s.day === 187 && s.save === 187;
+      o.snapshot = s.snap === true && s.undo === true;
+      o.credsKept = s.creds.token === TOKEN && s.creds.gistId === GID && typeof s.creds.lastSync === 'number';
+      // undo puts the earlier save back
+      for (let k = 0; k < 4; k++) { await page.evaluate(() => { game.storyModalQueue = []; closeModal(); }); await page.waitForTimeout(450); }
+      await page.evaluate(() => { window.__u = undoGistRestore(); }); await page.waitForTimeout(400);
+      const um = await modalText(); await clickBtn(/Put it back/); await page.evaluate(() => window.__u); await page.waitForTimeout(300);
+      s = await state(); o.undone = /Undo last restore/.test(um) && /Day 187/.test(um) && s.day === before.day && s.save === before.day && s.snap === false && s.undo === false;
+      // B. a large backup: GitHub truncates the content, the whole file comes from the trusted raw URL (no token sent there)
+      await reset();
+      const textB = await mkText(200, 650, 14000); o.bigIsBig = utf8(textB) > 1000000;
+      mock = { api: r => r.fulfill(json(200, gistBody(textB, true))), raw: r => r.fulfill({ status: 200, contentType: 'text/plain', body: textB }) };
+      seen.raw.length = 0;
+      r = await drive('pullFromGist', /^Restore backup$/); s = await state();
+      const big = await page.evaluate(() => (game.bigPad || []).length);
+      o.largeRestore = /Restored from Gist/.test(r.status) && s.day === 200 && big === 28000 && seen.raw.length === 1 && seen.raw[0].auth === '';
+      await page.evaluate(() => { delete game.bigPad; });
+      // failures: each its own message, nothing changed, no token in the message
+      const fails = [
+        ['bad token', { api: r => r.fulfill(json(401, { message: 'Bad credentials' })) }, /did not accept that token/],
+        ['rate limit', { api: r => r.fulfill(json(403, { message: 'API rate limit exceeded' }, { 'x-ratelimit-remaining': '0', 'access-control-allow-origin': '*', 'access-control-expose-headers': 'x-ratelimit-remaining' })) }, /limiting requests/],
+        ['forbidden scope', { api: r => r.fulfill(json(403, { message: 'Forbidden' })) }, /did not accept that token/],
+        ['missing gist', { api: r => r.fulfill(json(404, { message: 'Not Found' })) }, /could not find that Gist/],
+        ['missing file', { api: r => r.fulfill(json(200, { id: GID, files: { 'other.txt': { filename: 'other.txt', size: 3, content: 'abc' } } })) }, /no crimson-tide-save\.json/],
+        ['network down', { api: r => r.abort('failed') }, /Could not reach GitHub/],
+        ['server error', { api: r => r.fulfill(json(502, {})) }, /problem on its side/],
+        ['interrupted download', { api: r => r.fulfill(json(200, gistBody(textB, true))), raw: r => r.fulfill({ status: 200, contentType: 'text/plain', body: textB.slice(0, 400000) }) }, /could not be downloaded/],
+        ['download refused', { api: r => r.fulfill(json(200, gistBody(textB, true))), raw: r => r.fulfill({ status: 500, body: 'x' }) }, /could not be downloaded/],
+        ['untrusted address', { api: r => { const b = gistBody(textB, true); b.files[FILE].raw_url = 'https://evil.example.com/tester/' + GID + '/raw/abc/' + FILE; r.fulfill(json(200, b)); } }, /could not be downloaded/],
+        ['other gist address', { api: r => { const b = gistBody(textB, true); b.files[FILE].raw_url = 'https://gist.githubusercontent.com/tester/ffffffffffffffffffffffffffffffff/raw/abc/' + FILE; r.fulfill(json(200, b)); } }, /could not be downloaded/],
+        ['not json', { api: r => { const t = '{"day": 5, "gold": '; r.fulfill(json(200, gistBody(t, false))); } }, /not valid JSON/],
+        ['not a save', { api: r => r.fulfill(json(200, gistBody(JSON.stringify({ day: 'x', hello: 1 }), false))) }, /does not look like a complete Crimson Tide save/],
+        ['array', { api: r => r.fulfill(json(200, gistBody('[1,2,3]', false))) }, /does not look like a complete Crimson Tide save/],
+        ['damaged field', { api: r => { const g = JSON.parse(textA); g.cargo = 'oops'; r.fulfill(json(200, gistBody(JSON.stringify(g), false))); } }, /does not look like a complete Crimson Tide save/]
+      ];
+      for (const [name, m, re] of fails) {
+        await reset(); mock = m; seen.evil.length = 0;
+        const dayBefore = (await state()).day; const rr = await drive('pullFromGist', null); const st = await state();
+        o['fail:' + name] = re.test(rr.status) && !rr.asked && st.day === dayBefore && st.snap === false && !rr.status.includes(TOKEN) && st.creds.token === TOKEN && st.creds.gistId === GID;
+      }
+      o.evilNeverCalled = seen.evil.length === 0;
+      // an older small save (only the basic fields) still restores and keeps the new device's defaults
+      await reset();
+      mock = { api: r => r.fulfill(json(200, gistBody(JSON.stringify({ day: 12, gold: 999, location: 'singapore', cargo: {}, xpTotal: 78000 }), false))) };
+      r = await drive('pullFromGist', /Restore/); s = await state();
+      const keys = await page.evaluate(() => typeof game.characterXp === 'object' && Array.isArray(game.log) && typeof game.ship === 'object');
+      o.minimalSave = /Restored from Gist/.test(r.status) && s.day === 12 && keys;
+      // cancel changes nothing
+      await reset(); mock = { api: r => r.fulfill(json(200, gistBody(textA, false))) };
+      const d1 = (await state()).day; r = await drive('pullFromGist', /^Cancel$/); s = await state();
+      o.cancelled = /cancelled/.test(r.status) && s.day === d1 && s.snap === false && /Restore/.test(r.asked);
+      // a failing write rolls everything back to what the device had, and the snapshot stays
+      await reset();
+      await page.evaluate(() => { window.__orig = Storage.prototype.setItem; window.__failN = 0; const o = Storage.prototype.setItem; Storage.prototype.setItem = function(k){ if (k === SAVE_KEY && window.__failSave) { window.__failN++; throw new Error('QuotaExceededError'); } return o.apply(this, arguments); }; window.__failSave = true; });
+      const rawBefore = await page.evaluate(() => localStorage.getItem(SAVE_KEY)); const gb = await page.evaluate(() => JSON.stringify(game));
+      r = await drive('pullFromGist', /^Restore/);
+      await page.evaluate(() => { window.__failSave = false; });
+      const after = await page.evaluate(() => ({ raw: localStorage.getItem(SAVE_KEY), game: JSON.stringify(game), snap: !!localStorage.getItem('crimson-tide-pre-restore-snapshot') }));
+      o.rolledBack = /rolled back/.test(r.status) && after.raw === rawBefore && JSON.parse(after.game).day === JSON.parse(gb).day && after.snap === true;
+      o.noTokenInStatus = !r.status.includes(TOKEN);
+      // Push: a fresh Day 1 save would overwrite a progressed backup: strong warning, Cancel sends nothing
+      await reset();
+      await page.evaluate(() => { window.__g = JSON.stringify(game); game.day = 1; game.xpTotal = 0; for (let i = 1; i <= 40; i++) delete game['arc' + i + 'Complete']; });
+      mock = { api: r => r.fulfill(json(200, gistBody(textA, false))) };
+      seen.patch.length = 0;
+      r = await drive('pushToGist', /^Cancel$/);
+      o.pushWarns = /behind the backup/.test(r.asked) && /new game/.test(r.asked) && /Day 187/.test(r.asked) && /Overwrite backup anyway/.test(r.asked) && /Day 1 /.test(r.asked);
+      o.pushCancel = /cancelled/.test(r.status) && seen.patch.length === 0;
+      r = await drive('pushToGist', /Overwrite backup anyway/);
+      o.pushSends = /Backed up to Gist/.test(r.status) && seen.patch.length === 1 && JSON.parse(seen.patch[0]).files[FILE].content.length > 100 && seen.api.some(a => a.method === 'PATCH' && a.auth === 'token ' + TOKEN);
+      // pushing a more advanced save over a lower backup is the plain confirmation
+      await page.evaluate(() => { game.day = 300; game.xpTotal = xpForLevel(700); });
+      seen.patch.length = 0;
+      r = await drive('pushToGist', /^Back up now$/);
+      o.pushPlain = !/behind the backup/.test(r.asked) && /Back up this save/.test(r.asked) && seen.patch.length === 1;
+      // push with a bad token says so and does not send
+      mock = { api: r => r.fulfill(json(401, { message: 'Bad credentials' })) }; seen.patch.length = 0;
+      r = await drive('pushToGist', null);
+      o.pushBadToken = /did not accept that token/.test(r.status) && !r.status.includes(TOKEN) && seen.patch.length === 0;
+      // the token is never written to the console
+      o.noTokenInLogs = !logs.some(l => l.includes(TOKEN));
+    } catch (e) { o.error = String(e && e.stack || e).slice(0, 600); }
+    page.off('console', onLog);
+    await page.unroute('https://api.github.com/**'); await page.unroute('https://gist.githubusercontent.com/**'); await page.unroute('https://evil.example.com/**');
+    await page.evaluate(() => {
+      closeModal(); const k = window.__gkeep; if (Storage.prototype.setItem === undefined) return;
+      Object.keys(game).forEach(x => delete game[x]); Object.assign(game, JSON.parse(k.game));
+      if (k.save == null) localStorage.removeItem(SAVE_KEY); else localStorage.setItem(SAVE_KEY, k.save);
+      if (k.creds == null) localStorage.removeItem('crimson-tide-gist-creds'); else localStorage.setItem('crimson-tide-gist-creds', k.creds);
+      localStorage.removeItem('crimson-tide-pre-restore-snapshot');
+      goScreen('port');
+    });
+    return o;
+  })();
+  check('Gist backup: large (truncated) backups download whole from the trusted raw URL, the save is validated before anything changes, each failure has its own message, restore keeps a snapshot and rolls back, Push and Pull confirm with both sides’ progress', !gst.error && Object.keys(gst).every(k => gst[k] === true), JSON.stringify(gst).slice(0, 1200));
 
   // 3a55. Arc LVI: sixteen-plus chapters (776 to 791); the riverside mill and market open at 784, the sail chain holds, no fights
   const a56 = await page.evaluate(() => {
