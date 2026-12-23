@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V828 · Winter Solstice (冬至) event';
+window.__CT_BUILD__='V829 · Regenerated comic pages';
