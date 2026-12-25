@@ -69,14 +69,14 @@
 
   // ---- the replies (two of each, rotated) ----
   const REPLIES = {
-    // Vaeren and Joelle are toddlers: they cannot write. A letter to them is read aloud by Joy, and the answer is Joy's note about what they did,
-    // with their scribbles at the bottom ("Joy, for Vaeren and Joelle").
+    // Vaeren and Joelle are toddlers. They can read and understand San and Joel's letters, but they answer with DRAWINGS (as in the story chapters), and the
+    // game describes each drawing, with a word from Joy added.
     twins: {
-      safe: ['This is in Joy’s hand, and the scribbles at the bottom are theirs. Vaeren patted the page where your names were, and Joelle said “boat” until everyone agreed it was a very good boat.', 'They have been told you are safe. Joelle waved at the sea, and Vaeren waved at Joelle waving at the sea.'],
-      miss: ['They do not have the words for missing yet, but Joelle sat in your chair this morning and would not be moved, and Vaeren brought her a spoon.', 'Vaeren carried a blanket to the door and waited there for a while, then forgot why and started banging a pot instead.'],
-      found: ['Joy read it out loud. “Lighthouse” is not a word they have, so they said “boat” again, and then “cat”, which we hope was about Soel.', 'They liked the part about the silver grass. Joelle tried to eat the drawing of it.'],
-      twins: ['They heard their names read out twice and clapped both times. The big spoon is still in dispute.', 'Vaeren and Joelle say hello, which means Vaeren hid behind the chair and Joelle shouted.'],
-      reply: ['Another letter! Joelle wanted to hold it, and now it has a little soup on the corner.', 'Every letter goes on the low shelf where they can reach it, and most of them have teeth marks.']
+      safe: ['A drawing: a big blue boat with a great many sails, and two small figures waving from the quay. Underneath, in wobbly letters, “SAFE”.', 'A drawing of the sea, which is one long blue line, with a boat on it and a very large sun. Joelle has put a cat in the corner, just in case.'],
+      miss: ['A drawing: the two chairs by the door, with a blanket on each. Someone has drawn a tiny face on each blanket, so that neither will be lonely.', 'A drawing of a house with every window lit, and four stick figures at the door, two of them very small and one holding a spoon. Beside it, an arrow pointing out to sea.'],
+      found: ['A drawing of a lighthouse with a drawer in the middle, and a spoon inside the drawer. Joy has written underneath, “it is for letters, not spoons”. The spoon stays.', 'A drawing of tall silver grass, scribbled in grey, with two stick figures lost in it and one very large cat.'],
+      twins: ['A drawing of two spoons, one big and one small, side by side. Both have faces.', 'A drawing of two stick figures holding hands, one of them very pleased with itself.'],
+      reply: ['A drawing: a wall covered in papers, with an arrow to the newest one. In the corner, a thumbprint in what looks like jam.', 'A drawing of your letter, which is the best compliment a letter can get. It has a smile.']
     },
     joy: {
       safe: ['The harbour is well, and the children are fed, rested and very opinionated. Come home safe, and take the road slowly.', 'We are all well. The twins fight over one spoon at least once a day, which means everything is normal.'],
@@ -163,9 +163,9 @@
     let c = game.correspondence;
     if (!c || typeof c !== 'object') c = game.correspondence = { v: 1, n: 0, letters: [], replies: [], visits: {}, used: {}, mood: { day: -1, n: 0 }, quests: {} };
     if (!Array.isArray(c.letters)) c.letters = []; if (!Array.isArray(c.replies)) c.replies = []; if (!c.visits) c.visits = {}; if (!c.used) c.used = {}; if (!c.mood) c.mood = { day: -1, n: 0 }; if (!c.quests) c.quests = {};
-    if (!c.toddlers) {   // replies that were written as if from the twins are rewritten as Joy's notes about them
+    if (!c.toddlers) {   // replies that were written as if the toddlers had written them become drawings, with a word from Joy
       c.toddlers = 1;
-      try { c.replies.forEach(function(r){ const set = r.kind === 'home' && r.from === 'twins' && REPLIES.twins[r.topic]; if (set) r.text = set[r.id % set.length] + ' ' + KID_NEWS[r.id % KID_NEWS.length]; }); } catch (e) {}
+      try { c.replies.forEach(function(r){ const set = r.kind === 'home' && r.from === 'twins' && REPLIES.twins[r.topic]; if (set) r.text = set[r.id % set.length] + ' Joy adds: ' + KID_NEWS[r.id % KID_NEWS.length]; }); } catch (e) {}
     }
     return c;
   }
@@ -204,12 +204,12 @@
   window.correspondenceRecipients = recipients;
 
   // ---- composing ----
-  // A letter to the twins is short and plain, to be read aloud to them by Joy.
+  // A letter to the twins is short and plain: they can read and understand it, and they answer with a drawing.
   const TWIN_BODY = {
-    safe: 'We are safe! The ship is big, the sea is big, and there is a lighthouse here with a drawer for letters. Joy will read this to you.',
-    miss: 'We miss you! We miss the harbour, and the table, and the spoons. We are coming home. Joy will read this to you.',
-    found: 'We found a lighthouse with a drawer, and silver grass that goes on and on. Joel says it was very big. Joy will read this to you.',
-    reply: 'Thank you for the letter! We love it. We will write again. Joy will read this to you.'
+    safe: 'We are safe! The ship is big, the sea is big, and there is a lighthouse here with a drawer for letters. We are looking after each other.',
+    miss: 'We miss you! We miss the harbour, and the table, and the spoons. We are coming home, and we will tell you everything.',
+    found: 'We found a lighthouse with a drawer, and silver grass that goes on and on. Joel says it was very big. Perhaps you can draw it for us.',
+    reply: 'Thank you for the drawing! We love it, and we are keeping it. We will write again soon.'
   };
   function compose(l){
     const w = l.writer, whoName = WRITERS[w].name;
@@ -341,7 +341,7 @@
     const c = C(), key = l.to + ':' + l.topic, set = (REPLIES[l.to] || {})[l.topic] || ['A short note, folded small.'];
     c.used[key] = (c.used[key] || 0) + 1;
     let t = set[(c.used[key] - 1) % set.length];
-    if (l.kind === 'home') t += ' ' + newsFor(l.to);
+    if (l.kind === 'home') t += (l.to === 'twins' ? ' Joy adds: ' : ' ') + newsFor(l.to);
     return t;
   }
   function makeReply(l, state){
@@ -392,7 +392,7 @@
     if (m.n >= MOOD_CAP) return false;
     m.n++; if (typeof window.addFairTideMood === 'function') window.addFairTideMood(1); return true;
   }
-  const parchment = function(t){ try { injectCss(); } catch (e) {} return '<div class="ct-parchment" style="white-space:pre-line;">' + esc(t) + '</div>'; };
+  const parchment = function(t, drawing){ try { injectCss(); } catch (e) {} return '<div class="ct-parchment" style="white-space:pre-line;' + (drawing ? 'font-style:italic;' : '') + '">' + esc(t) + '</div>'; };
   const reduced = function(){ return document.documentElement.getAttribute('data-motion') === 'reduce'; };
   const fromCounterpart = function(r){ return !!ACROSS_TO[r.from] && read(150); };
   let sceneTok = 0;
@@ -415,7 +415,7 @@
     } else if (note) foot = '<div style="font-size:.76rem;opacity:.7;margin-top:8px;">' + note + '</div>';
     if (fromCounterpart(r)) btns.push({ text: 'Replay scene', action: function(){ sceneStep(r); } });
     btns.push({ text: 'Journal', action: function(){ closeModal(); journal('inbox'); } }, { text: 'Close', action: closeModal });
-    modal('✉️ From ' + p.name, parchment(r.text) + foot, btns);
+    modal(isDrawing(r) ? '✏️ A drawing from ' + p.name : '✉️ From ' + p.name, parchment(r.text, isDrawing(r)) + foot, btns);
   }
   window.correspondenceRead = function(id){
     const r = replyById(id); if (!r || r.state !== 'inbox') return false;
@@ -497,7 +497,8 @@
       obj: 'Write a letter across worlds about “What we learned”, then read the reply.', gold: 500, mood: 2 }
   ];
   const QBY = {}; QUESTS.forEach(function(q){ QBY[q.id] = q; });
-  const person = function(r){ if (r.from === 'twins' && r.kind === 'home') return { name: 'Joy, for Vaeren and Joelle', icon: '🌊' }; return HOME_TO[r.from] || ACROSS_TO[r.from] || { name: 'Someone', icon: '✉️' }; };
+  const isDrawing = function(r){ return r.from === 'twins' && r.kind === 'home'; };
+  const person = function(r){ return HOME_TO[r.from] || ACROSS_TO[r.from] || { name: 'Someone', icon: '✉️' }; };
   const qs = function(id){ const q = C().quests[id]; return (q && q.s) || 'locked'; };
   const qrec = function(id){ const c = C(); if (!c.quests[id]) c.quests[id] = {}; return c.quests[id]; };
   const qset = function(id, s){ qrec(id).s = s; };
@@ -683,7 +684,7 @@
     if (tab === 'inbox') {
       h += questBlock();
       const list = c.replies.filter(function(r){ return r.state === 'inbox'; }).sort(function(a, b){ return (b.unread - a.unread) || (b.id - a.id); });
-      h += list.length ? list.map(function(r){ const f = person(r), qq = r.kind === 'offer' ? QBY[r.quest] : null; return '<div style="' + row + '">' + (r.unread ? '🔵 ' : '') + '<strong>' + esc(f.name) + '</strong> · <span style="opacity:.8;">' + esc(qq ? qq.title + ' · ' + ({ available: 'awaiting your answer', declined: 'declined', accepted: 'accepted', outbound: 'accepted', fulfilled: 'report back', completed: 'completed' })[qs(qq.id)] : (r.kind === 'home' ? HOME_TOPICS : ACROSS_TOPICS)[r.topic]) + '</span> <button class="btn btn-small" onclick="correspondenceRead(' + r.id + ')">' + (r.unread ? 'Read' : 'Re-read') + '</button></div>'; }).join('') : '<p style="opacity:.75;margin:8px 0 0;">No replies yet.</p>';
+      h += list.length ? list.map(function(r){ const f = person(r), qq = r.kind === 'offer' ? QBY[r.quest] : null; return '<div style="' + row + '">' + (r.unread ? '🔵 ' : '') + '<strong>' + esc(f.name) + '</strong> · <span style="opacity:.8;">' + esc(qq ? qq.title + ' · ' + ({ available: 'awaiting your answer', declined: 'declined', accepted: 'accepted', outbound: 'accepted', fulfilled: 'report back', completed: 'completed' })[qs(qq.id)] : (r.kind === 'home' ? HOME_TOPICS : ACROSS_TOPICS)[r.topic]) + (isDrawing(r) ? ' · drawing' : '') + '</span> <button class="btn btn-small" onclick="correspondenceRead(' + r.id + ')">' + (r.unread ? 'Read' : 'Re-read') + '</button></div>'; }).join('') : '<p style="opacity:.75;margin:8px 0 0;">No replies yet.</p>';
       if (n.drawer) h += '<p style="font-size:.8rem;opacity:.8;margin:8px 0 0;">' + n.drawer + ' reply waiting in the drawer at Widow’s Watch.</p>';
     } else if (tab === 'write') {
       ['home', 'across'].forEach(function(k){
