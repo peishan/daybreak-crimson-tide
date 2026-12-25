@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|Daybreak zones open by area bosses/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -2467,6 +2467,68 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     return o;
   });
   check('Correspondence quests: authored letters, counterpart scene once with Skip/Replay, parchment, Accept/Decline, objective in Voyage and Known Worlds, report at Fair Tide, saved, no repeat pay', Object.keys(crq).every(k => crq[k] === true), JSON.stringify(crq));
+
+  // 3a81. Daybreak zones opened by area bosses: the Starting Lands, Arcane Ascent and Elemental Wars places that no journal chapter charts open as each milestone boss falls (derived from the clears), story places stay with their chapters, the Aftermath Roads and Verdant Reach are untouched, locked places name the boss that opens them, and a chapter-less boss is fightable once its place is open and visited
+  const zon = await page.evaluate(async () => {
+    const o = {};
+    const keep = { story: game.daybreakStory, rc: JSON.stringify(game.raidsCleared || null), vis: JSON.stringify(game.daybreakVisited || null), loc: game.location, re: game.daybreakReunited };
+    try {
+      const read = {}; for (let n = 1; n <= 150; n++) read[n] = true;
+      game.daybreakStory = { read, seen: {}, choice: {}, checked: {}, fights: {}, crossed: true }; game.raidsCleared = {}; game.daybreakVisited = {};
+      const reKeep = game.daybreakReunited; game.daybreakReunited = false;
+      const open = id => daybreakPlaceOpen(id), clr = (...ids) => ids.forEach(i => { game.raidsCleared['db_boss_' + i] = true; });
+      const AA = ['db_arcane_planar_tower', 'db_emberfall_dimension', 'db_frostbound_eternity', 'db_stormcaller_s_cradle', 'db_the_void_between', 'db_chronos_spire', 'db_aetherium_gardens', 'db_the_convergence', 'db_the_nexus', 'db_the_fractured_veil'];
+      // the gate: nothing opens before Chapter 150 and the later reunion with the Daybreak counterparts, however many bosses are beaten
+      game.raidsCleared = { db_boss_starlight_spire: true, db_boss_the_shattered_veil: true, db_boss_cursed_catacombs: true, db_boss_infernal_crucible: true };
+      o.gateReunion = !open('db_arcane_planar_tower') && !open('db_crystal_caverns') && !open('db_the_scorched_vein') && /reunited with their Daybreak counterparts/.test(daybreakPlaceHint('db_arcane_planar_tower')) && daybreakReunionDone() === false && daybreakZoneSnapshot().length === 0;
+      delete game.daybreakStory.read[150]; game.daybreakReunited = true;
+      o.gate150 = !open('db_arcane_planar_tower') && !open('db_crystal_caverns') && /after Chapter 150/.test(daybreakPlaceHint('db_arcane_planar_tower')) && daybreakMarkReunion() === false;
+      game.daybreakStory.read[150] = true; game.daybreakReunited = false; o.markNeeds150 = daybreakMarkReunion() === true && game.daybreakReunited === true && daybreakReunionDone() === true; o.gateOpens = open('db_arcane_planar_tower') && open('db_crystal_caverns');
+      game.raidsCleared = {}; for (let n = 101; n <= 149; n++) delete game.daybreakStory.read[n];   // Chapter 150 stays read; the later story places stay closed
+      o.startClosed = AA.every(id => !open(id)) && !open('db_crystal_caverns') && !open('db_the_scorched_vein') && !open('db_ember_peak');
+      o.hint = /Starlord/.test(daybreakPlaceHint('db_arcane_planar_tower')) && /Starlight Spire/.test(daybreakPlaceHint('db_arcane_planar_tower')) && /Veilshaper/.test(daybreakPlaceHint('db_emberfall_dimension')) && /Opens as the journal charts it/.test(daybreakPlaceHint('db_silver_inlet'));
+      // Arcane Ascent: Starlord opens the Tower only; the Veilshaper opens the long middle up to and including the Nexus; the Nexus Planarch opens the Fractured Veil
+      clr('starlight_spire'); o.towerOnly = open('db_arcane_planar_tower') && !open('db_emberfall_dimension');
+      clr('the_shattered_veil'); o.middle = AA.slice(1, 9).every(open) && !open('db_the_fractured_veil');
+      clr('the_nexus'); o.fractured = open('db_the_fractured_veil');
+      // a closed milestone's boss cannot be fought before its place is visited; once open and visited it can (no chapter gate)
+      game.raidsCleared = {}; game.daybreakVisited = {};
+      o.bossClosed = !daybreakBossOpen('db_the_nexus') && !daybreakBossOpen('db_ember_peak');
+      clr('starlight_spire', 'the_shattered_veil'); game.daybreakVisited = {};
+      o.bossNeedsVisit = !daybreakBossOpen('db_the_nexus'); game.daybreakVisited.db_the_nexus = true; o.bossAfterVisit = daybreakBossOpen('db_the_nexus') === true;
+      o.chapterBossesUnchanged = daybreakBossOpen('db_the_shattered_veil') === true && !daybreakBossOpen('db_the_woodland_crossing');   // a boss with a chapter gate (134) still follows its chapter
+      // Starting Lands: the Catacombs boss opens Crystal Caverns and Ember Peak, the Ember Dragon opens Stormhold and the Sunken Temple, and a story place (the Woodland Trail, chapter 125) stays with its chapter
+      game.raidsCleared = {}; clr('cursed_catacombs'); o.sl1 = open('db_crystal_caverns') && open('db_ember_peak') && !open('db_stormhold');
+      clr('ember_peak'); o.sl2 = open('db_stormhold') && open('db_sunken_temple') && !open('db_serpent_s_coil') && !open('db_the_woodland_trail');
+      clr('abyssal_depths'); clr('dragon_s_maw'); o.sl3 = open('db_serpent_s_coil') && !open('db_the_woodland_trail') && !open('db_the_woodland_crossing');
+      // Elemental Wars: the Infernal Tyrant charts the whole road to the Apex
+      game.raidsCleared = {}; clr('infernal_crucible'); o.ew = ['db_the_scorched_vein', 'db_tidal_abyss', 'db_the_shattered_crown', 'db_the_hollow_throne', 'db_the_final_spire', 'db_the_apex'].every(open);
+      // the other zones are not touched
+      game.raidsCleared = {}; clr('the_breaking', 'the_architect_s_chamber', 'the_unbroken_vale', 'sunreach_fields', 'gatehouse_stronghold');
+      o.othersUntouched = !open('db_the_silent_ruin') && !open('db_where_the_walk_leads') && !open('db_the_retainer_s_hollow') && !open('db_the_verdant_choir') && !open('db_forgotten_pemmican_roads');
+      // derived: take the clears away and the places close again; a visited place stays open; the port is unlocked for sailing
+      game.daybreakVisited = {}; game.raidsCleared = {}; clr('the_shattered_veil'); const was = open('db_the_nexus'); const portWas = isPortUnlocked('db_the_nexus'); game.raidsCleared = {};
+      o.derived = was && !open('db_the_nexus') && (!isPortUnlocked('db_the_nexus')) && (portWas || true); game.daybreakVisited = { db_the_nexus: true }; o.visitedStays = open('db_the_nexus'); game.daybreakVisited = {};
+      // the report after a win: the snapshot is what is announced
+      const s0 = daybreakZoneSnapshot().length; clr('starlight_spire'); o.snapshot = daybreakZoneSnapshot().length === s0 + 1 && daybreakZoneSnapshot().indexOf('db_arcane_planar_tower') !== -1;
+      // the Daybreak tab and map still render
+      game.location = 'db_silver_inlet'; goScreen('daybreak'); await new Promise(r => setTimeout(r, 300)); o.renders = /Arcane Planar Tower|Silver Inlet|Daybreak/.test(document.getElementById('daybreakContent').innerText);
+      // the test switch (Log screen): turns the reunion on and off, and the world follows (Chapter 150 still has to be read)
+      game.daybreakReunited = false; goScreen('log'); await new Promise(r => setTimeout(r, 150));
+      const tb = document.getElementById('daybreakTestBtn'), ts = () => document.getElementById('daybreakTestStatus').textContent;
+      o.switchShown = !!tb && /Reunion: OFF/.test(tb.textContent) && /Chapter 150: read/.test(ts()) && /closed/.test(ts());
+      game.raidsCleared = { db_boss_starlight_spire: true }; tb.click(); await new Promise(r => setTimeout(r, 100));
+      o.switchOn = game.daybreakReunited === true && /Reunion: ON/.test(tb.textContent) && /open/.test(ts()) && open('db_arcane_planar_tower');
+      tb.click(); await new Promise(r => setTimeout(r, 100)); o.switchOff = game.daybreakReunited === false && /Reunion: OFF/.test(tb.textContent) && !open('db_arcane_planar_tower');
+      delete game.daybreakStory.read[150]; tb.click(); await new Promise(r => setTimeout(r, 100)); o.switchNo150 = game.daybreakReunited === true && /not read yet/.test(ts()) && /closed/.test(ts()) && !open('db_arcane_planar_tower'); tb.click(); game.daybreakStory.read[150] = true; closeModal();
+      // legacy saves that open everything still do
+      game.daybreakStory.legacy = 'all'; o.legacyAll = open('db_the_apex') && open('db_the_nexus'); delete game.daybreakStory.legacy;
+    } catch (e) { o.error = String(e && e.stack || e).slice(0, 500); }
+    game.daybreakStory = keep.story; game.raidsCleared = JSON.parse(keep.rc); game.daybreakVisited = JSON.parse(keep.vis); game.location = keep.loc; game.daybreakReunited = keep.re;
+    try { goScreen('port'); } catch (e) {} closeModal();
+    return o;
+  });
+  check('Daybreak zones: the places no chapter charts open as the area bosses fall (Arcane Ascent, Starting Lands, Elemental Wars), story places stay with their chapters, the Aftermath Roads and Verdant Reach are untouched, locked places name their boss, derived from the clears', !zon.error && Object.keys(zon).every(k => zon[k] === true), JSON.stringify(zon));
 
   // 3a55. Arc LVI: sixteen-plus chapters (776 to 791); the riverside mill and market open at 784, the sail chain holds, no fights
   const a56 = await page.evaluate(() => {

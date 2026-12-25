@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V830 · Correspondence';
+window.__CT_BUILD__='V833 · Daybreak zones by area bosses';
