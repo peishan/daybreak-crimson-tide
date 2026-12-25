@@ -1953,6 +1953,12 @@ body{
         <button class="btn btn-small" onclick="document.getElementById('importFile').click()">📥 Import</button>
       </div>
     </div>
+    <div class="panel" id="daybreakTestPanel">
+      <div class="panel-title">🧪 Test switch: wider Daybreak world</div>
+      <p style="font-size:.78rem;opacity:.8;margin-bottom:8px;">For trying the wider Daybreak zones on your own save before the reunion chapter exists. It only marks the reunion with the Daybreak counterparts as done (or undone). It does not read Chapter 150 for you, and nothing else changes. Turn it off again any time.</p>
+      <div style="text-align:center;margin-bottom:6px;"><button class="btn btn-small" id="daybreakTestBtn" onclick="daybreakTestReunion()">Reunion: …</button></div>
+      <div id="daybreakTestStatus" style="font-size:.76rem;opacity:.75;text-align:center;min-height:1.2em;"></div>
+    </div>
     <div class="panel">
       <div class="panel-title">☁️ GitHub Gist Backup</div>
       <p style="font-size:.78rem;opacity:.8;margin-bottom:10px;">Extra offsite copy, just in case. Needs a <a href="https://github.com/settings/tokens/new" target="_blank" rel="noopener" style="color:var(--gold);">classic GitHub token</a> with only the <strong>gist</strong> scope checked — nothing else. Stored only on this device, sent only to GitHub's own servers.</p>
@@ -2902,8 +2908,10 @@ body{
 <script src="scripts/trade-views.js"></script>
 <script src="scripts/port-event-deck.js"></script>
 <script src="scripts/daybreak-explore.js"></script>
+<script src="scripts/daybreak-zones.js"></script>
 <script src="scripts/daybreak-allies.js"></script>
 <script src="scripts/correspondence.js"></script>
+<script src="scripts/aethon-roads.js"></script>
 <script src="scripts/talents.js"></script>
 <script src="scripts/market-spread.js"></script>
 <script src="scripts/rune-sockets.js"></script>

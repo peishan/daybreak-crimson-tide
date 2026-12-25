@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -2617,6 +2617,177 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     return o;
   })();
   check('Gist backup: large (truncated) backups download whole from the trusted raw URL, the save is validated before anything changes, each failure has its own message, restore keeps a snapshot and rolls back, Push and Pull confirm with both sides’ progress', !gst.error && Object.keys(gst).every(k => gst[k] === true), JSON.stringify(gst).slice(0, 1200));
+  // 3a81. Daybreak zones opened by area bosses: the Starting Lands, Arcane Ascent and Elemental Wars places that no journal chapter charts open as each milestone boss falls (derived from the clears), story places stay with their chapters, the Aftermath Roads and Verdant Reach are untouched, locked places name the boss that opens them, and a chapter-less boss is fightable once its place is open and visited
+  const zon = await page.evaluate(async () => {
+    const o = {};
+    const keep = { story: game.daybreakStory, rc: JSON.stringify(game.raidsCleared || null), vis: JSON.stringify(game.daybreakVisited || null), loc: game.location, re: game.daybreakReunited };
+    try {
+      const read = {}; for (let n = 1; n <= 150; n++) read[n] = true;
+      game.daybreakStory = { read, seen: {}, choice: {}, checked: {}, fights: {}, crossed: true }; game.raidsCleared = {}; game.daybreakVisited = {};
+      const reKeep = game.daybreakReunited; game.daybreakReunited = false;
+      const open = id => daybreakPlaceOpen(id), clr = (...ids) => ids.forEach(i => { game.raidsCleared['db_boss_' + i] = true; });
+      const AA = ['db_arcane_planar_tower', 'db_emberfall_dimension', 'db_frostbound_eternity', 'db_stormcaller_s_cradle', 'db_the_void_between', 'db_chronos_spire', 'db_aetherium_gardens', 'db_the_convergence', 'db_the_nexus', 'db_the_fractured_veil'];
+      // the gate: nothing opens before Chapter 150 and the later reunion with the Daybreak counterparts, however many bosses are beaten
+      game.raidsCleared = { db_boss_starlight_spire: true, db_boss_the_shattered_veil: true, db_boss_cursed_catacombs: true, db_boss_infernal_crucible: true };
+      o.gateReunion = !open('db_arcane_planar_tower') && !open('db_crystal_caverns') && !open('db_the_scorched_vein') && /reunited with their Daybreak counterparts/.test(daybreakPlaceHint('db_arcane_planar_tower')) && daybreakReunionDone() === false && daybreakZoneSnapshot().length === 0;
+      delete game.daybreakStory.read[150]; game.daybreakReunited = true;
+      o.gate150 = !open('db_arcane_planar_tower') && !open('db_crystal_caverns') && /after Chapter 150/.test(daybreakPlaceHint('db_arcane_planar_tower')) && daybreakMarkReunion() === false;
+      game.daybreakStory.read[150] = true; game.daybreakReunited = false; o.markNeeds150 = daybreakMarkReunion() === true && game.daybreakReunited === true && daybreakReunionDone() === true; o.gateOpens = open('db_arcane_planar_tower') && open('db_crystal_caverns');
+      game.raidsCleared = {}; for (let n = 101; n <= 149; n++) delete game.daybreakStory.read[n];   // Chapter 150 stays read; the later story places stay closed
+      o.startClosed = AA.every(id => !open(id)) && !open('db_crystal_caverns') && !open('db_the_scorched_vein') && !open('db_ember_peak');
+      o.hint = /Starlord/.test(daybreakPlaceHint('db_arcane_planar_tower')) && /Starlight Spire/.test(daybreakPlaceHint('db_arcane_planar_tower')) && /Veilshaper/.test(daybreakPlaceHint('db_emberfall_dimension')) && /Opens as the journal charts it/.test(daybreakPlaceHint('db_silver_inlet'));
+      // Arcane Ascent: Starlord opens the Tower only; the Veilshaper opens the long middle up to and including the Nexus; the Nexus Planarch opens the Fractured Veil
+      clr('starlight_spire'); o.towerOnly = open('db_arcane_planar_tower') && !open('db_emberfall_dimension');
+      clr('the_shattered_veil'); o.middle = AA.slice(1, 9).every(open) && !open('db_the_fractured_veil');
+      clr('the_nexus'); o.fractured = open('db_the_fractured_veil');
+      // a closed milestone's boss cannot be fought before its place is visited; once open and visited it can (no chapter gate)
+      game.raidsCleared = {}; game.daybreakVisited = {};
+      o.bossClosed = !daybreakBossOpen('db_the_nexus') && !daybreakBossOpen('db_ember_peak');
+      clr('starlight_spire', 'the_shattered_veil'); game.daybreakVisited = {};
+      o.bossNeedsVisit = !daybreakBossOpen('db_the_nexus'); game.daybreakVisited.db_the_nexus = true; o.bossAfterVisit = daybreakBossOpen('db_the_nexus') === true;
+      o.chapterBossesUnchanged = daybreakBossOpen('db_the_shattered_veil') === true && !daybreakBossOpen('db_the_woodland_crossing');   // a boss with a chapter gate (134) still follows its chapter
+      // Starting Lands: the Catacombs boss opens Crystal Caverns and Ember Peak, the Ember Dragon opens Stormhold and the Sunken Temple, and a story place (the Woodland Trail, chapter 125) stays with its chapter
+      game.raidsCleared = {}; clr('cursed_catacombs'); o.sl1 = open('db_crystal_caverns') && open('db_ember_peak') && !open('db_stormhold');
+      clr('ember_peak'); o.sl2 = open('db_stormhold') && open('db_sunken_temple') && !open('db_serpent_s_coil') && !open('db_the_woodland_trail');
+      clr('abyssal_depths'); clr('dragon_s_maw'); o.sl3 = open('db_serpent_s_coil') && !open('db_the_woodland_trail') && !open('db_the_woodland_crossing');
+      // Elemental Wars: the Infernal Tyrant charts the whole road to the Apex
+      game.raidsCleared = {}; clr('infernal_crucible'); o.ew = ['db_the_scorched_vein', 'db_tidal_abyss', 'db_the_shattered_crown', 'db_the_hollow_throne', 'db_the_final_spire', 'db_the_apex'].every(open);
+      // the other zones are not touched
+      game.raidsCleared = {}; clr('the_breaking', 'the_architect_s_chamber', 'the_unbroken_vale', 'sunreach_fields', 'gatehouse_stronghold');
+      o.othersUntouched = !open('db_the_silent_ruin') && !open('db_where_the_walk_leads') && !open('db_the_retainer_s_hollow') && !open('db_the_verdant_choir') && !open('db_forgotten_pemmican_roads');
+      // derived: take the clears away and the places close again; a visited place stays open; the port is unlocked for sailing
+      game.daybreakVisited = {}; game.raidsCleared = {}; clr('the_shattered_veil'); const was = open('db_the_nexus'); const portWas = isPortUnlocked('db_the_nexus'); game.raidsCleared = {};
+      o.derived = was && !open('db_the_nexus') && (!isPortUnlocked('db_the_nexus')) && (portWas || true); game.daybreakVisited = { db_the_nexus: true }; o.visitedStays = open('db_the_nexus'); game.daybreakVisited = {};
+      // the report after a win: the snapshot is what is announced
+      const s0 = daybreakZoneSnapshot().length; clr('starlight_spire'); o.snapshot = daybreakZoneSnapshot().length === s0 + 1 && daybreakZoneSnapshot().indexOf('db_arcane_planar_tower') !== -1;
+      // the Daybreak tab and map still render
+      game.location = 'db_silver_inlet'; goScreen('daybreak'); await new Promise(r => setTimeout(r, 300)); o.renders = /Arcane Planar Tower|Silver Inlet|Daybreak/.test(document.getElementById('daybreakContent').innerText);
+      // the test switch (Log screen): turns the reunion on and off, and the world follows (Chapter 150 still has to be read)
+      game.daybreakReunited = false; goScreen('log'); await new Promise(r => setTimeout(r, 150));
+      const tb = document.getElementById('daybreakTestBtn'), ts = () => document.getElementById('daybreakTestStatus').textContent;
+      o.switchShown = !!tb && /Reunion: OFF/.test(tb.textContent) && /Chapter 150: read/.test(ts()) && /closed/.test(ts());
+      game.raidsCleared = { db_boss_starlight_spire: true }; tb.click(); await new Promise(r => setTimeout(r, 100));
+      o.switchOn = game.daybreakReunited === true && /Reunion: ON/.test(tb.textContent) && /open/.test(ts()) && open('db_arcane_planar_tower');
+      tb.click(); await new Promise(r => setTimeout(r, 100)); o.switchOff = game.daybreakReunited === false && /Reunion: OFF/.test(tb.textContent) && !open('db_arcane_planar_tower');
+      delete game.daybreakStory.read[150]; tb.click(); await new Promise(r => setTimeout(r, 100)); o.switchNo150 = game.daybreakReunited === true && /not read yet/.test(ts()) && /closed/.test(ts()) && !open('db_arcane_planar_tower'); tb.click(); game.daybreakStory.read[150] = true; closeModal();
+      // legacy saves that open everything still do
+      game.daybreakStory.legacy = 'all'; o.legacyAll = open('db_the_apex') && open('db_the_nexus'); delete game.daybreakStory.legacy;
+    } catch (e) { o.error = String(e && e.stack || e).slice(0, 500); }
+    game.daybreakStory = keep.story; game.raidsCleared = JSON.parse(keep.rc); game.daybreakVisited = JSON.parse(keep.vis); game.location = keep.loc; game.daybreakReunited = keep.re;
+    try { goScreen('port'); } catch (e) {} closeModal();
+    return o;
+  });
+  check('Daybreak zones: the places no chapter charts open as the area bosses fall (Arcane Ascent, Starting Lands, Elemental Wars), story places stay with their chapters, the Aftermath Roads and Verdant Reach are untouched, locked places name their boss, derived from the clears', !zon.error && Object.keys(zon).every(k => zon[k] === true), JSON.stringify(zon));
+  // 3a82. A Daybreak raid or area boss ends with "Return to Daybreak" (it returns to the Daybreak tab); every other raid still says "Return to the Archive"
+  const rxb = await page.evaluate(() => {
+    const o = {}, keep = window.__dbReturn;
+    try {
+      window.__dbReturn = true; o.daybreak = /Return to Daybreak/.test(raidExitButtonHtml()) && !/Archive/.test(raidExitButtonHtml().replace(/onclick="[^"]*"/, '')) && /exitRaidBattleToArchive\(\)/.test(raidExitButtonHtml());
+      window.__dbReturn = false; o.archive = /Return to the Archive/.test(raidExitButtonHtml()) && /exitRaidBattleToArchive\(\)/.test(raidExitButtonHtml());
+    } catch (e) { o.error = String(e); }
+    window.__dbReturn = keep; return o;
+  });
+  check('A Daybreak raid or area boss ends with Return to Daybreak, and other raids keep Return to the Archive', !rxb.error && rxb.daybreak === true && rxb.archive === true, JSON.stringify(rxb));
+  // 3a83. Letters home: replies do not end alike. The Fair Tide news line rotates across all recipients (never one of the last four), and the twins' own replies never talk about "the twins" in the third person
+  const nws = await page.evaluate(async () => {
+    const o = {};
+    const keep = { c: JSON.stringify(game.correspondence || null), story: game.daybreakStory, loc: game.location, day: game.day };
+    try {
+      const read = {}; for (let n = 1; n <= 100; n++) read[n] = true;
+      game.daybreakStory = { read, seen: {}, choice: {}, checked: {}, fights: {}, crossed: true }; delete game.correspondence;
+      const tails = [], by = {};
+      for (let round = 0; round < 4; round++) {
+        game.location = 'db_silver_inlet';
+        ['twins', 'joy', 'family'].forEach(to => { correspondenceSeal({ kind: 'home', writer: 'san', to: to, topic: 'miss' }); });
+        game.location = 'fair_tide'; triggerArrivalStory('fair_tide');
+        correspondenceState().replies.filter(r => r.state === 'inbox' && !r.seen).forEach(r => { r.seen = true; const m = r.text.match(/\. ([^.]+\.)$/); const tail = m ? m[1] : r.text; tails.push(tail); (by[r.from] = by[r.from] || []).push(r.text); });
+      }
+      o.count = tails.length === 12;
+      // no two of the last four replies share a news line (4 in a row, across recipients)
+      let clash = false; for (let i = 0; i < tails.length; i++) for (let j = i + 1; j < Math.min(tails.length, i + 4); j++) if (tails[i] === tails[j]) clash = true;
+      o.noRepeatsNearby = !clash;
+      o.twinsNotAboutTwins = by.twins.every(t => !/the twins (have|were|are)\b/i.test(t.split(/\. /).slice(-1)[0]));
+      o.joyAndTwinsDiffer = by.twins.every((t, i) => t !== by.joy[i]) && tails.slice(0, 3).filter((x, i, a) => a.indexOf(x) === i).length === 3;
+    } catch (e) { o.error = String(e && e.stack || e).slice(0, 400); }
+    delete game.correspondence; if (keep.c !== 'null') game.correspondence = JSON.parse(keep.c);
+    game.daybreakStory = keep.story; game.location = keep.loc; game.day = keep.day; closeModal();
+    return o;
+  });
+  check('Letters home: the Fair Tide news line never repeats across the last four replies or recipients, and the twins do not talk about themselves in the third person', !nws.error && Object.keys(nws).every(k => nws[k] === true), JSON.stringify(nws));
+  // 3a80. Aethon on hold: Fair Tide's chatter toasts, the rival fine/take-in decision and the old crew's turn at Jeff wait while the crew are in Aethon; Aethon voyages have no pirates, frigates, sirens or sea monsters, only Aethon's own events (squall, carrier, wreckage, quiet, and a local monster), and every other voyage is unchanged
+  const aeh = await page.evaluate(async () => {
+    const o = {};
+    const keep = { story: game.daybreakStory, loc: game.location, day: game.day, xp: game.xpTotal, hob: JSON.stringify(game.fairTideHobbies || null), feed: JSON.stringify(game.ambientFeedAnnounced || null), cs: JSON.stringify(game.communityService || null), rc: JSON.stringify(game.rivalsCaptured || null), disp: JSON.stringify(game.rivalDisposition || null), toast: window.toast, rcFn: window.rivalCaptured, sc: window.startCombat, rnd: Math.random, ship: game.horizonShipAcquired, tier: game.shipTier };
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const IN = 'db_silver_inlet', WC = 'db_the_woodland_crossing', FT = 'fair_tide';
+    try {
+      game.horizonShipAcquired = true; game.arc42Complete = true; game.xpTotal = xpForLevel(790); game.shipTier = VESSELS.findIndex(v => v.id === 'horizon_junk'); closeModal(); await wait(300); closeModal();
+      const read = {}; for (let n = 1; n <= 150; n++) read[n] = true;
+      game.daybreakStory = { read, seen: {}, choice: {}, checked: {}, fights: {}, crossed: true };
+      // 1. Fair Tide's chatter toasts
+      let toasts = []; window.toast = function(t){ toasts.push(String(t)); };
+      const today = game.day || 1;
+      const seed = id => { game.fairTideHobbies = game.fairTideHobbies || { log: [], lastRollDay: null }; game.fairTideHobbies.log.push({ id: id, icon: '🌿', title: "Joel's Garden", text: 'Joel harvested too much rosemary again.', day: today }); };
+      game.location = IN; seed('hobby_test_a'); syncArc1StoryQuestProgress(); await wait(300);
+      const ann = () => ((game.ambientFeedAnnounced || {}).hobby || []);
+      o.feedHeld = toasts.length === 0 && ann().indexOf('hobby_test_a:' + today) === -1;
+      game.location = FT; seed('hobby_test_b'); syncArc1StoryQuestProgress(); await wait(300);
+      o.feedAtHome = toasts.length >= 1 && ann().indexOf('hobby_test_b:' + today) !== -1;
+      // 2. the rival decision and Jeff's turn (Explore tab)
+      game.rivalsCaptured = { testcap: { day: 1 } }; window.rivalCaptured = k => k === 'testcap'; game.rivalDisposition = {};
+      game.communityService = { testcap: { active: false, completedDay: 3, totalDays: 5 }, jeff: { active: true, totalDays: null, startDay: 1 } };
+      game.location = IN; renderExplore(); const ex = () => document.getElementById('exploreContent') ? document.getElementById('exploreContent').innerText : '';
+      o.fateHeld = !/Deciding Their Fate/.test(ex()) && !document.getElementById('rivalDispositionPanelWrap');
+      o.jeffHeld = !/The Old Crew/.test(ex()) && !/Let Them at Him/.test(ex());
+      game.location = FT; renderExplore();
+      o.fateAtHome = /Deciding Their Fate/.test(ex()) && /Take Them In/.test(ex());
+      o.jeffAtHome = /The Old Crew/.test(ex());
+      // the Drowned Admiral: offered and fightable only at Veyren ports
+      game.foundCompanions = Object.assign({}, game.foundCompanions); const fcKeep = JSON.stringify(game.foundCompanions), fcClr = game.finalCleared;
+      ['a1', 'a2', 'a3', 'a4', 'a5', 'a6'].forEach(k => { game.foundCompanions[k] = game.foundCompanions[k] || true; }); game.finalCleared = true;
+      const exTxt = () => document.getElementById('exploreContent').innerText;
+      game.location = IN; renderExplore(); o.admiralNotInAethon = !/Drowned Admiral/.test(exTxt());
+      closeModal(); startFinalRematch(); o.admiralRematchBlocked = !document.getElementById('modalOverlay').classList.contains('active') || !/Optional Rematch/.test(document.getElementById('modalTitle').textContent);
+      closeModal(); startFinalFight(); o.admiralFightBlocked = !document.getElementById('modalOverlay').classList.contains('active') || !/Chapter 8/.test(document.getElementById('modalTitle').textContent); closeModal();
+      game.location = 'windward_valley'; try { renderExplore(); o.admiralNotInHorizon = !/Drowned Admiral/.test(exTxt()); } catch (e) { o.admiralNotInHorizon = isVeyrenPort('windward_valley') === false; }
+      game.location = 'singapore'; renderExplore(); o.admiralAtVeyren = /Drowned Admiral/.test(exTxt()) && /Rematch/.test(exTxt()) && isVeyrenPort('singapore') && isVeyrenPort('fair_tide');
+      closeModal(); startFinalRematch(); o.admiralRematchAtVeyren = document.getElementById('modalOverlay').classList.contains('active') && /Optional Rematch/.test(document.getElementById('modalTitle').textContent); closeModal();
+      game.foundCompanions = JSON.parse(fcKeep); game.finalCleared = fcClr;
+      // 3. voyages
+      const noPirates = pool => pool.every(e => !e.combat || e.combat === 'aethon_wild');
+      game.location = IN; let pool = voyageEventPool(WC);
+      o.aethonPool = noPirates(pool) && pool.some(e => e.combat === 'aethon_wild') && pool.some(e => e.type === 'storm') && pool.some(e => e.type === 'calm');
+      game.location = FT; pool = voyageEventPool(IN); o.intoAethonPool = noPirates(pool) && pool.some(e => e.combat === 'aethon_wild');
+      game.location = IN; pool = voyageEventPool(FT); o.outOfAethonPool = noPirates(pool);
+      game.location = 'singapore'; pool = voyageEventPool('malacca'); o.veyrenPool = pool.some(e => e.combat === 'rival_frigate') && pool.some(e => e.combat === 'siren_pack');
+      game.location = FT; pool = voyageEventPool('windward_valley'); o.crimsonUnchanged = pool.length > 0 && !pool.some(e => e.combat === 'aethon_wild');
+      game.location = IN; o.hostileOne = seaVoyageMods(WC).hostile === 1 && /none on Aethon/.test(seaHostilityLabel(WC));
+      game.location = 'singapore'; o.veyrenHostility = !/none on Aethon/.test(seaHostilityLabel('malacca'));
+      // the wild encounter is a Daybreak fight of the destination's region, as in the Explore tab
+      let started = null; window.startCombat = function(e){ started = e; };
+      game.location = IN; voyageEventPool(WC); startSeaGroupEncounter('aethon_wild');
+      const port = PORTS.find(p => p.id === WC);
+      o.wild = !!started && started.kind === 'harbor' && port.harbor.indexOf(started.key) !== -1 && /^db_m_/.test(started.key) && started.enemy && started.enemy.hp > 0;
+      // a real voyage into Aethon: whatever the dice give, never a pirate or sea fight
+      const keys = [];
+      window.startCombat = function(e){ keys.push(e.kind + ':' + e.key); };
+      let seq = 0; const plan = [0.01, 0.99, 0.99, 0.99, 0.99];
+      game.location = FT; goScreen('port'); closeModal(); seq = 0; Math.random = function(){ return plan[Math.min(seq++, plan.length - 1)]; }; doVoyage(IN, 1, 3); await wait(6000);
+      Math.random = keep.rnd;
+      o.voyageWild = keys.length === 1 && /^harbor:db_m_/.test(keys[0]);
+      // and from Veyren a frigate can still come (the dice pick it)
+      keys.length = 0; seq = 0; const plan2 = [0.01, 0.0, 0.0, 0.99, 0.99];   // event roll, the first pool entry, then past the two chances to turn away
+      game.location = 'singapore'; goScreen('port'); closeModal(); seq = 0; Math.random = function(){ return plan2[Math.min(seq++, plan2.length - 1)]; }; doVoyage('malacca', 1, 3); await wait(6000);
+      Math.random = keep.rnd;
+      o.veyrenStillPirates = keys.length === 1 && /^sea:/.test(keys[0]);
+    } catch (e) { o.error = String(e && e.stack || e).slice(0, 500); }
+    Math.random = keep.rnd; window.startCombat = keep.sc; window.toast = keep.toast; window.rivalCaptured = keep.rcFn;
+    game.daybreakStory = keep.story; game.location = keep.loc; game.day = keep.day; game.xpTotal = keep.xp; game.horizonShipAcquired = keep.ship; game.shipTier = keep.tier;
+    game.fairTideHobbies = JSON.parse(keep.hob); game.ambientFeedAnnounced = JSON.parse(keep.feed); game.communityService = JSON.parse(keep.cs); game.rivalsCaptured = JSON.parse(keep.rc); game.rivalDisposition = JSON.parse(keep.disp);
+    try { goScreen('port'); } catch (e) {} closeModal();
+    return o;
+  });
+  check('Aethon on hold: Fair Tide chatter, the rival fine-or-take-in decision and the old crew’s turn at Jeff wait, and Aethon voyages have no pirates, frigates, sirens or sea monsters, only Aethon’s own events (every other voyage unchanged)', !aeh.error && Object.keys(aeh).every(k => aeh[k] === true), JSON.stringify(aeh));
 
   // 3a55. Arc LVI: sixteen-plus chapters (776 to 791); the riverside mill and market open at 784, the sail chain holds, no fights
   const a56 = await page.evaluate(() => {

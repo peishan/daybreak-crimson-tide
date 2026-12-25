@@ -263,6 +263,8 @@
     if (!container) return;
     const existing = document.getElementById('rivalDispositionPanelWrap');
     if (existing) existing.remove();
+    // On hold while the crew are in Aethon: what happens to a freed rival is Fair Tide's business, and waits there
+    try { if (window.daybreakInAethon && window.daybreakInAethon()) return; } catch (e) {}
     const panel = renderRivalDispositionPanel();
     if (!panel) return;
     container.insertAdjacentHTML('beforeend', '<div id="rivalDispositionPanelWrap">'+panel+'</div>');

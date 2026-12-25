@@ -1532,6 +1532,8 @@
     if (oldRenderExploreForJeffToss) oldRenderExploreForJeffToss();
     const container = document.getElementById('exploreContent');
     if (!container) return;
+    // On hold while the crew are in Aethon: the old crew's turn at Jeff waits for Fair Tide
+    try { if (window.daybreakInAethon && window.daybreakInAethon()) return; } catch (e) {}
     const cs = (typeof communityServiceState === 'function') ? communityServiceState().jeff : null;
     if (!cs || !cs.active) return; // Jeff isn't currently serving — nothing to show
     const canToss = window.canTossVegetablesAtJeff();

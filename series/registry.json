@@ -6778,7 +6778,7 @@
         "seconds": 7
       },
       "continuityNotes": [
-        "Arc XI in one episode, and the animated conclusion of Arc XI: a condensed cinematic adaptation of all 24 playable chapters (8 clips, 85 s, 7 Gemini and 1 Wizstar). It replaces nothing: the comic chapters, Story Mode, objectives, XP, research tasks, saves and unlock requirements are untouched. The End of Arc XI card appears only after every clip is present; animated progress stays separate from playable chapter completion. EP033 belongs to Arc XII and stays a pending placeholder.",
+        "Arc XI in one episode, and the animated conclusion of Arc XI: a condensed cinematic adaptation of all 24 playable chapters (8 clips, 85 s, 7 Gemini and 1 Wizstar). It replaces nothing: the comic chapters, Story Mode, objectives, XP, research tasks, saves and unlock requirements are untouched. The End of Arc XI card appears only after every clip is present; animated progress stays separate from playable chapter completion. EP033 belongs to Arc XII and is in production (clips pending).",
         "Locks: the Horizon Engine is observation-capable only and nobody crosses in this episode: a small non-living test object crosses the boundary and returns altered, and a bronze plate does the same, but no person passes through. The distant watcher is not identified; the foreign language is not decoded (Mimi reads one meaning, Wait); the return-anchor concept is introduced but not completed; no new permanent party members and no new rewards or gameplay systems are tied to the episode.",
         "Cast: the Arcane Trio is Renn, Erynn and Mimi. Mimi keeps her earlier purple-and-gold diviner look. Joel is clean-shaven with no spectacles. Soel keeps his established role and look. Nala keeps her existing Fair Tide status from earlier arcs.",
         "Production approach: Gemini carries atmosphere, mystery, environments, magical observation and research beats (clips 001 to 007); Wizstar is kept for the final dialogue performance (clip 008). The footage is not uploaded yet: every clip is registered as pending and the player skips pending clips, so a partly filled or empty episode is never marked watched. Media is served from the private storage through the key-checked Worker; the manifest keeps provider-independent paths (ep032/001.mp4 to ep032/008.mp4). Verify the real filenames and durations with tests/verify-series-media.js once the files are uploaded, then remove each clip’s status: pending and set the episode to ready."
@@ -6909,23 +6909,336 @@
     {
       "number": 33,
       "arc": 12,
+      "arcTitle": "The First Crossing",
       "title": "The First Crossing",
-      "workingTitle": true,
       "revision": 1,
-      "description": "Coming soon.",
-      "chapters": [],
-      "thumbnail": "",
+      "aspectRatio": "16:9",
+      "description": "Arc XII, the whole arc in one condensed episode, and the end of the Horizon Engine trilogy. The expedition steps through the stabilized doorway onto an unfamiliar coast and finds an abandoned harbour where someone once lived. Magic, time and tides do not behave as they should, and the way home is missing. An old harbour marker shows that this lost people understood moving boundaries, and with it Renn and Erynn recalibrate the return anchor. They come home to Fair Tide having learned how to leave one world, and how to find the way back.",
+      "chapters": [
+        {
+          "arc": 12,
+          "chapter": 1,
+          "title": "Beyond the Horizon"
+        },
+        {
+          "arc": 12,
+          "chapter": 2,
+          "title": "The First Crossing Protocol"
+        },
+        {
+          "arc": 12,
+          "chapter": 3,
+          "title": "What We Take With Us"
+        },
+        {
+          "arc": 12,
+          "chapter": 4,
+          "title": "The Door Opens"
+        },
+        {
+          "arc": 12,
+          "chapter": 5,
+          "title": "One Step"
+        },
+        {
+          "arc": 12,
+          "chapter": 6,
+          "title": "A Different Sea"
+        },
+        {
+          "arc": 12,
+          "chapter": 7,
+          "title": "The Empty Settlement"
+        },
+        {
+          "arc": 12,
+          "chapter": 8,
+          "title": "Someone Lived Here"
+        },
+        {
+          "arc": 12,
+          "chapter": 9,
+          "title": "The First Language Problem"
+        },
+        {
+          "arc": 12,
+          "chapter": 10,
+          "title": "Water"
+        },
+        {
+          "arc": 12,
+          "chapter": 11,
+          "title": "The Food Problem"
+        },
+        {
+          "arc": 12,
+          "chapter": 12,
+          "title": "Time Moves Differently"
+        },
+        {
+          "arc": 12,
+          "chapter": 13,
+          "title": "The Tide Doesn’t Match"
+        },
+        {
+          "arc": 12,
+          "chapter": 14,
+          "title": "The Boundary Is Moving"
+        },
+        {
+          "arc": 12,
+          "chapter": 15,
+          "title": "San’s Rule"
+        },
+        {
+          "arc": 12,
+          "chapter": 16,
+          "title": "The Thing Beneath the Harbour"
+        },
+        {
+          "arc": 12,
+          "chapter": 17,
+          "title": "Return Coordinates"
+        },
+        {
+          "arc": 12,
+          "chapter": 18,
+          "title": "Don’t Panic"
+        },
+        {
+          "arc": 12,
+          "chapter": 19,
+          "title": "The Harbour Marker"
+        },
+        {
+          "arc": 12,
+          "chapter": 20,
+          "title": "The Path Back"
+        },
+        {
+          "arc": 12,
+          "chapter": 21,
+          "title": "One World to Another"
+        },
+        {
+          "arc": 12,
+          "chapter": 22,
+          "title": "Back in Veyren"
+        },
+        {
+          "arc": 12,
+          "chapter": 23,
+          "title": "The First Report"
+        },
+        {
+          "arc": 12,
+          "chapter": 24,
+          "title": "The First Crossing"
+        }
+      ],
+      "acts": [
+        {
+          "act": "I",
+          "title": "The Crossing",
+          "clips": "001-003",
+          "seconds": 30
+        },
+        {
+          "act": "II",
+          "title": "A World With Different Rules",
+          "clips": "004-008",
+          "seconds": 65
+        },
+        {
+          "act": "III",
+          "title": "Home Again",
+          "clips": "009-010",
+          "seconds": 30
+        }
+      ],
+      "chapterMap": {
+        "1": "001",
+        "2": "001",
+        "3": "001",
+        "4": "002",
+        "5": "003",
+        "6": "003",
+        "7": "004",
+        "8": "004",
+        "9": "005",
+        "10": "005",
+        "11": "005",
+        "12": "005",
+        "13": "006",
+        "14": "006",
+        "15": "006",
+        "16": "006",
+        "17": "006",
+        "18": "006",
+        "19": "007",
+        "20": "008",
+        "21": "009",
+        "22": "009",
+        "23": "010",
+        "24": "010",
+        "note": "From the production brief, a condensed adaptation of the first inter-world crossing sequence, mapped by title and provisional. Chapter 016 (The Thing Beneath the Harbour) is not depicted: the foreign harbour is never shown as hostile in this episode."
+      },
+      "plannedClips": 10,
+      "expectedRuntime": 125,
+      "platformCounts": {
+        "Gemini": 5,
+        "Wizstar": 5
+      },
       "previousEpisode": 32,
+      "nextEpisode": 34,
+      "continuityNotes": [
+        "Arc XII in one episode (about 2 min 5 s, 10 clips): a condensed cinematic adaptation of the first inter-world crossing sequence, not a one-to-one gameplay reconstruction. It replaces nothing: the comic chapters, Story Mode, objectives, XP, research tasks, saves and unlock requirements are untouched. Calm, exploratory and cinematic; the emotional rhythm is wonder, mystery, concern, problem-solving, relief, hope. Not an action episode: no combat or disaster sequence, and the foreign harbour is never shown as hostile.",
+        "Locks: the first crossed location is unfamiliar, coastal, abandoned and historically inhabited. It is NOT the living Unknown Harbour, and no full civilization is revealed: that belongs to EP034. Magic, time and tides behave differently, the return point is missing, and ancient harbour-marker machinery shows the lost people understood moving boundaries; the science and magic are not over-explained.",
+        "Cast: the expedition party in the foreign world is San, Joel, Renn, Erynn and Soel. Mimi stays at Fair Tide and appears only in home-side scenes. No extra supporting cast unless already specified by a finished approved clip. San: long black hair, blue-violet eyes, navy-and-gold attire. Joel: dark wavy hair, crimson scarf, clean-shaven, no spectacles. Renn: youthful, energetic, teal-and-gold arcane styling, spectacles. Erynn: silver-white hair, sharper and more dignified scholar. Mimi: purple-and-gold diviner attire. Soel: grey-and-white cat, amber eyes, blue collar, compass pendant, never duplicated. Character counts stay consistent within each clip; the approved anime rendering style of recent episodes is kept.",
+        "Dialogue is sparse and purposeful: mostly clips 006 to 010; clips 001 to 005 rely on visual storytelling. Production approach (a plan, final platform use may differ after verification): Gemini for the atmosphere and environment clips 001 to 005, Wizstar prioritized for the dialogue-heavy and emotionally precise clips 006 to 010. Gemini clips may need extra review for duplicate characters or scene reconstruction. Pacing: let scenes breathe a little more than earlier plot-dense episodes.",
+        "Media: no footage is uploaded and no placeholder MP4s exist. Every clip is registered as pending, so the player skips it and a partly filled or empty episode is never marked watched. Reserved paths: ep033/001.mp4 to ep033/010.mp4. Clip durations and production status stay editable until approved assets exist; no clip is marked final until its approved footage is integrated.",
+        "Completion rule: mark EP033 ready only when (1) all ten clips are generated, or deliberately omitted with approved replacements, (2) every integrated clip is reviewed for continuity, (3) duplicate-character and merged-scene issues are resolved or trimmed out, and (4) the episode plays in sequence. Handoff: next is EP034, The Unknown Harbour (living civilization, a Chinese-inspired harbour, trade, language and cultural discovery, new clothing and maritime exploration)."
+      ],
+      "thumbnail": "assets/comics/arc12/arc12-cover-the-first-crossing.webp",
       "status": {
-        "production": "planned",
-        "label": "coming soon",
+        "production": "in_production",
         "approval": "pending",
-        "note": "Placeholder. Arc XII. The episode title and divisions are pending and provisional (the working title is the arc’s own name). Not playable: no clips, durations or media are set until its implementation and assets are ready."
+        "note": "Prompt-planned; asset generation in progress. All 10 clips are registered as pending (nothing uploaded). No footage is verified, no clip is final, and the episode is not complete. Gemini clips (001 to 005) may need extra review for duplicate characters or scene reconstruction; Wizstar (006 to 010) is planned for the dialogue-heavy beats. When files arrive: upload to series/media/ep033/NNN.mp4, run node tests/verify-series-media.js 33, then remove each clip’s status: pending."
       },
       "ending": {
-        "art": ""
+        "art": "",
+        "screen": {
+          "kind": "arc",
+          "kicker": "END OF EPISODE 033",
+          "title": "END OF ARC XII",
+          "subtitle": "THE FIRST CROSSING",
+          "stanzas": [
+            [
+              "They had learned how to leave one world."
+            ],
+            [
+              "And how to find their way home."
+            ]
+          ],
+          "closing": [
+            "A BRIGHTER TOMORROW."
+          ],
+          "nextLabel": "COMING NEXT",
+          "next": "THE UNKNOWN HARBOUR"
+        }
       },
-      "clips": []
+      "clips": [
+        {
+          "id": "033-01",
+          "title": "Together",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "chapter": 1,
+          "version": 1,
+          "status": "pending",
+          "note": "The expedition prepares around the Horizon Engine before the crossing. Act I, The Crossing. Chapters 001 to 003. Visual storytelling, no dialogue needed."
+        },
+        {
+          "id": "033-02",
+          "title": "The Door Opens",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "chapter": 4,
+          "version": 1,
+          "status": "pending",
+          "note": "The stabilized inter-world doorway opens for the first time. Act I, The Crossing. Chapter 004. Visual storytelling."
+        },
+        {
+          "id": "033-03",
+          "title": "One Step",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "chapter": 5,
+          "version": 1,
+          "status": "pending",
+          "note": "The expedition arrives on the unfamiliar coastline. Act I, The Crossing. Chapters 005 and 006."
+        },
+        {
+          "id": "033-04",
+          "title": "Someone Lived Here",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "chapter": 7,
+          "version": 1,
+          "status": "pending",
+          "note": "The expedition discovers the abandoned harbour and evidence of a vanished settlement. Act II, A World With Different Rules. Chapters 007 and 008. The place is coastal, abandoned and historically inhabited: not yet the living Unknown Harbour (EP034)."
+        },
+        {
+          "id": "033-05",
+          "title": "Nothing Works the Same",
+          "duration": null,
+          "estimate": 10,
+          "platform": "Gemini",
+          "chapter": 9,
+          "version": 1,
+          "status": "pending",
+          "note": "The world behaves differently: magic, time and tides are not fully reliable. Act II. Chapters 009 to 012. Do not over-explain the science or magic."
+        },
+        {
+          "id": "033-06",
+          "title": "We Don’t Know How to Come Home",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "chapter": 13,
+          "version": 1,
+          "status": "pending",
+          "note": "The return point is missing; San and Joel acknowledge the risk and stay composed. Act II. Chapters 013 to 018. Dialogue clip. Not an action or disaster sequence."
+        },
+        {
+          "id": "033-07",
+          "title": "The Harbour Marker",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "chapter": 19,
+          "version": 1,
+          "status": "pending",
+          "note": "Ancient harbour machinery reveals that this civilization understood moving boundaries. Act II. Chapter 019. Dialogue clip."
+        },
+        {
+          "id": "033-08",
+          "title": "The Path Back",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "chapter": 20,
+          "version": 1,
+          "status": "pending",
+          "note": "Renn and Erynn recalibrate the return anchor using the recovered knowledge. Act II. Chapter 020. Dialogue clip."
+        },
+        {
+          "id": "033-09",
+          "title": "One World to Another",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "chapter": 21,
+          "version": 1,
+          "status": "pending",
+          "note": "The return route opens and the expedition safely gets home. Act III, Home Again. Chapters 021 and 022. Mimi appears only in the Fair Tide / workshop scenes."
+        },
+        {
+          "id": "033-10",
+          "title": "The First Crossing",
+          "duration": null,
+          "estimate": 15,
+          "platform": "Wizstar",
+          "chapter": 23,
+          "version": 1,
+          "status": "pending",
+          "note": "Fair Tide records the achievement; San and Joel reflect on what they learned. Act III, Home Again. Chapters 023 and 024."
+        }
+      ]
     }
   ],
   "reserved": {
