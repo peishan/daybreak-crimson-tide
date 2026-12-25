@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|Daybreak zones open by area bosses/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|Aethon keeps its own company|Daybreak zones open by area bosses/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -2529,6 +2529,116 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     return o;
   });
   check('Daybreak zones: the places no chapter charts open as the area bosses fall (Arcane Ascent, Starting Lands, Elemental Wars), story places stay with their chapters, the Aftermath Roads and Verdant Reach are untouched, locked places name their boss, derived from the clears', !zon.error && Object.keys(zon).every(k => zon[k] === true), JSON.stringify(zon));
+  // 3a82. A Daybreak raid or area boss ends with "Return to Daybreak" (it returns to the Daybreak tab); every other raid still says "Return to the Archive"
+  const rxb = await page.evaluate(() => {
+    const o = {}, keep = window.__dbReturn;
+    try {
+      window.__dbReturn = true; o.daybreak = /Return to Daybreak/.test(raidExitButtonHtml()) && !/Archive/.test(raidExitButtonHtml().replace(/onclick="[^"]*"/, '')) && /exitRaidBattleToArchive\(\)/.test(raidExitButtonHtml());
+      window.__dbReturn = false; o.archive = /Return to the Archive/.test(raidExitButtonHtml()) && /exitRaidBattleToArchive\(\)/.test(raidExitButtonHtml());
+    } catch (e) { o.error = String(e); }
+    window.__dbReturn = keep; return o;
+  });
+  check('A Daybreak raid or area boss ends with Return to Daybreak, and other raids keep Return to the Archive', !rxb.error && rxb.daybreak === true && rxb.archive === true, JSON.stringify(rxb));
+  // 3a83. Letters home: replies do not end alike. The Fair Tide news line rotates across all recipients (never one of the last four), and the twins' own replies never talk about "the twins" in the third person
+  const nws = await page.evaluate(async () => {
+    const o = {};
+    const keep = { c: JSON.stringify(game.correspondence || null), story: game.daybreakStory, loc: game.location, day: game.day };
+    try {
+      const read = {}; for (let n = 1; n <= 100; n++) read[n] = true;
+      game.daybreakStory = { read, seen: {}, choice: {}, checked: {}, fights: {}, crossed: true }; delete game.correspondence;
+      const tails = [], by = {};
+      for (let round = 0; round < 4; round++) {
+        game.location = 'db_silver_inlet';
+        ['twins', 'joy', 'family'].forEach(to => { correspondenceSeal({ kind: 'home', writer: 'san', to: to, topic: 'miss' }); });
+        game.location = 'fair_tide'; triggerArrivalStory('fair_tide');
+        correspondenceState().replies.filter(r => r.state === 'inbox' && !r.seen).forEach(r => { r.seen = true; const m = r.text.match(/\. ([^.]+\.)$/); const tail = m ? m[1] : r.text; tails.push(tail); (by[r.from] = by[r.from] || []).push(r.text); });
+      }
+      o.count = tails.length === 12;
+      // no two of the last four replies share a news line (4 in a row, across recipients)
+      let clash = false; for (let i = 0; i < tails.length; i++) for (let j = i + 1; j < Math.min(tails.length, i + 4); j++) if (tails[i] === tails[j]) clash = true;
+      o.noRepeatsNearby = !clash;
+      o.twinsNotAboutTwins = by.twins.every(t => !/the twins (have|were|are)\b/i.test(t.split(/\. /).slice(-1)[0]));
+      o.joyAndTwinsDiffer = by.twins.every((t, i) => t !== by.joy[i]) && tails.slice(0, 3).filter((x, i, a) => a.indexOf(x) === i).length === 3;
+    } catch (e) { o.error = String(e && e.stack || e).slice(0, 400); }
+    delete game.correspondence; if (keep.c !== 'null') game.correspondence = JSON.parse(keep.c);
+    game.daybreakStory = keep.story; game.location = keep.loc; game.day = keep.day; closeModal();
+    return o;
+  });
+  check('Letters home: the Fair Tide news line never repeats across the last four replies or recipients, and the twins do not talk about themselves in the third person', !nws.error && Object.keys(nws).every(k => nws[k] === true), JSON.stringify(nws));
+  // 3a80. Aethon on hold: Fair Tide's chatter toasts, the rival fine/take-in decision and the old crew's turn at Jeff wait while the crew are in Aethon; Aethon voyages have no pirates, frigates, sirens or sea monsters, only Aethon's own events (squall, carrier, wreckage, quiet, and a local monster), and every other voyage is unchanged
+  const aeh = await page.evaluate(async () => {
+    const o = {};
+    const keep = { story: game.daybreakStory, loc: game.location, day: game.day, xp: game.xpTotal, hob: JSON.stringify(game.fairTideHobbies || null), feed: JSON.stringify(game.ambientFeedAnnounced || null), cs: JSON.stringify(game.communityService || null), rc: JSON.stringify(game.rivalsCaptured || null), disp: JSON.stringify(game.rivalDisposition || null), toast: window.toast, rcFn: window.rivalCaptured, sc: window.startCombat, rnd: Math.random, ship: game.horizonShipAcquired, tier: game.shipTier };
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const IN = 'db_silver_inlet', WC = 'db_the_woodland_crossing', FT = 'fair_tide';
+    try {
+      game.horizonShipAcquired = true; game.arc42Complete = true; game.xpTotal = xpForLevel(790); game.shipTier = VESSELS.findIndex(v => v.id === 'horizon_junk'); closeModal(); await wait(300); closeModal();
+      const read = {}; for (let n = 1; n <= 150; n++) read[n] = true;
+      game.daybreakStory = { read, seen: {}, choice: {}, checked: {}, fights: {}, crossed: true };
+      // 1. Fair Tide's chatter toasts
+      let toasts = []; window.toast = function(t){ toasts.push(String(t)); };
+      const today = game.day || 1;
+      const seed = id => { game.fairTideHobbies = game.fairTideHobbies || { log: [], lastRollDay: null }; game.fairTideHobbies.log.push({ id: id, icon: '🌿', title: "Joel's Garden", text: 'Joel harvested too much rosemary again.', day: today }); };
+      game.location = IN; seed('hobby_test_a'); syncArc1StoryQuestProgress(); await wait(300);
+      const ann = () => ((game.ambientFeedAnnounced || {}).hobby || []);
+      o.feedHeld = toasts.length === 0 && ann().indexOf('hobby_test_a:' + today) === -1;
+      game.location = FT; seed('hobby_test_b'); syncArc1StoryQuestProgress(); await wait(300);
+      o.feedAtHome = toasts.length >= 1 && ann().indexOf('hobby_test_b:' + today) !== -1;
+      // 2. the rival decision and Jeff's turn (Explore tab)
+      game.rivalsCaptured = { testcap: { day: 1 } }; window.rivalCaptured = k => k === 'testcap'; game.rivalDisposition = {};
+      game.communityService = { testcap: { active: false, completedDay: 3, totalDays: 5 }, jeff: { active: true, totalDays: null, startDay: 1 } };
+      game.location = IN; renderExplore(); const ex = () => document.getElementById('exploreContent') ? document.getElementById('exploreContent').innerText : '';
+      o.fateHeld = !/Deciding Their Fate/.test(ex()) && !document.getElementById('rivalDispositionPanelWrap');
+      o.jeffHeld = !/The Old Crew/.test(ex()) && !/Let Them at Him/.test(ex());
+      game.location = FT; renderExplore();
+      o.fateAtHome = /Deciding Their Fate/.test(ex()) && /Take Them In/.test(ex());
+      o.jeffAtHome = /The Old Crew/.test(ex());
+      // the Drowned Admiral: offered and fightable only at Veyren ports
+      game.foundCompanions = Object.assign({}, game.foundCompanions); const fcKeep = JSON.stringify(game.foundCompanions), fcClr = game.finalCleared;
+      ['a1', 'a2', 'a3', 'a4', 'a5', 'a6'].forEach(k => { game.foundCompanions[k] = game.foundCompanions[k] || true; }); game.finalCleared = true;
+      const exTxt = () => document.getElementById('exploreContent').innerText;
+      game.location = IN; renderExplore(); o.admiralNotInAethon = !/Drowned Admiral/.test(exTxt());
+      closeModal(); startFinalRematch(); o.admiralRematchBlocked = !document.getElementById('modalOverlay').classList.contains('active') || !/Optional Rematch/.test(document.getElementById('modalTitle').textContent);
+      closeModal(); startFinalFight(); o.admiralFightBlocked = !document.getElementById('modalOverlay').classList.contains('active') || !/Chapter 8/.test(document.getElementById('modalTitle').textContent); closeModal();
+      game.location = 'windward_valley'; try { renderExplore(); o.admiralNotInHorizon = !/Drowned Admiral/.test(exTxt()); } catch (e) { o.admiralNotInHorizon = isVeyrenPort('windward_valley') === false; }
+      game.location = 'singapore'; renderExplore(); o.admiralAtVeyren = /Drowned Admiral/.test(exTxt()) && /Rematch/.test(exTxt()) && isVeyrenPort('singapore') && isVeyrenPort('fair_tide');
+      closeModal(); startFinalRematch(); o.admiralRematchAtVeyren = document.getElementById('modalOverlay').classList.contains('active') && /Optional Rematch/.test(document.getElementById('modalTitle').textContent); closeModal();
+      game.foundCompanions = JSON.parse(fcKeep); game.finalCleared = fcClr;
+      // 3. voyages
+      const noPirates = pool => pool.every(e => !e.combat || e.combat === 'aethon_wild');
+      game.location = IN; let pool = voyageEventPool(WC);
+      o.aethonPool = noPirates(pool) && pool.some(e => e.combat === 'aethon_wild') && pool.some(e => e.type === 'storm') && pool.some(e => e.type === 'calm');
+      game.location = FT; pool = voyageEventPool(IN); o.intoAethonPool = noPirates(pool) && pool.some(e => e.combat === 'aethon_wild');
+      game.location = IN; pool = voyageEventPool(FT); o.outOfAethonPool = noPirates(pool);
+      game.location = 'singapore'; pool = voyageEventPool('malacca'); o.veyrenPool = pool.some(e => e.combat === 'rival_frigate') && pool.some(e => e.combat === 'siren_pack');
+      game.location = FT; pool = voyageEventPool('windward_valley'); o.crimsonUnchanged = pool.length > 0 && !pool.some(e => e.combat === 'aethon_wild');
+      game.location = IN; o.hostileOne = seaVoyageMods(WC).hostile === 1 && /none on Aethon/.test(seaHostilityLabel(WC));
+      game.location = 'singapore'; o.veyrenHostility = !/none on Aethon/.test(seaHostilityLabel('malacca'));
+      // the wild encounter is a Daybreak fight of the destination's region, as in the Explore tab
+      let started = null; window.startCombat = function(e){ started = e; };
+      game.location = IN; voyageEventPool(WC); startSeaGroupEncounter('aethon_wild');
+      const port = PORTS.find(p => p.id === WC);
+      o.wild = !!started && started.kind === 'harbor' && port.harbor.indexOf(started.key) !== -1 && /^db_m_/.test(started.key) && started.enemy && started.enemy.hp > 0;
+      // a real voyage into Aethon: whatever the dice give, never a pirate or sea fight
+      const keys = [];
+      window.startCombat = function(e){ keys.push(e.kind + ':' + e.key); };
+      let seq = 0; const plan = [0.01, 0.99, 0.99, 0.99, 0.99];
+      game.location = FT; goScreen('port'); closeModal(); seq = 0; Math.random = function(){ return plan[Math.min(seq++, plan.length - 1)]; }; doVoyage(IN, 1, 3); await wait(6000);
+      Math.random = keep.rnd;
+      o.voyageWild = keys.length === 1 && /^harbor:db_m_/.test(keys[0]);
+      // and from Veyren a frigate can still come (the dice pick it)
+      keys.length = 0; seq = 0; const plan2 = [0.01, 0.0, 0.0, 0.99, 0.99];   // event roll, the first pool entry, then past the two chances to turn away
+      game.location = 'singapore'; goScreen('port'); closeModal(); seq = 0; Math.random = function(){ return plan2[Math.min(seq++, plan2.length - 1)]; }; doVoyage('malacca', 1, 3); await wait(6000);
+      Math.random = keep.rnd;
+      o.veyrenStillPirates = keys.length === 1 && /^sea:/.test(keys[0]);
+    } catch (e) { o.error = String(e && e.stack || e).slice(0, 500); }
+    Math.random = keep.rnd; window.startCombat = keep.sc; window.toast = keep.toast; window.rivalCaptured = keep.rcFn;
+    game.daybreakStory = keep.story; game.location = keep.loc; game.day = keep.day; game.xpTotal = keep.xp; game.horizonShipAcquired = keep.ship; game.shipTier = keep.tier;
+    game.fairTideHobbies = JSON.parse(keep.hob); game.ambientFeedAnnounced = JSON.parse(keep.feed); game.communityService = JSON.parse(keep.cs); game.rivalsCaptured = JSON.parse(keep.rc); game.rivalDisposition = JSON.parse(keep.disp);
+    try { goScreen('port'); } catch (e) {} closeModal();
+    return o;
+  });
+  check('Aethon on hold: Fair Tide chatter, the rival fine-or-take-in decision and the old crew’s turn at Jeff wait, and Aethon voyages have no pirates, frigates, sirens or sea monsters, only Aethon’s own events (every other voyage unchanged)', !aeh.error && Object.keys(aeh).every(k => aeh[k] === true), JSON.stringify(aeh));
 
   // 3a55. Arc LVI: sixteen-plus chapters (776 to 791); the riverside mill and market open at 784, the sail chain holds, no fights
   const a56 = await page.evaluate(() => {
