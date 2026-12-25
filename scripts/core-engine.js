@@ -3517,11 +3517,13 @@ function renderExplore() {
     html += `<p style="font-size:0.85rem;opacity:0.6;margin-top:14px;">San's home port. No one left to find here — just the road ahead.</p>`;
   }
 
-  if (game.foundCompanions && Object.keys(game.foundCompanions).length >= 6 && !game.finalCleared) {
+  // The Drowned Admiral holds Veyren's last passage: he is only offered (and only fights) at a Veyren port, never in Aethon or in Crimson Horizon's waters
+  const admiralHere = window.isVeyrenPort ? window.isVeyrenPort(port.id) : true;
+  if (admiralHere && game.foundCompanions && Object.keys(game.foundCompanions).length >= 6 && !game.finalCleared) {
     const g = GUARDIANS.drowned_admiral;
     html += `<h3 style="font-family:Cinzel;color:var(--gold);margin:18px 0 8px;font-size:1rem;">🎯 Chapter 8 — The Drowned Passage</h3>`;
     html += `<article class="quest-item" style="border-left-color:var(--danger);"><div style="display:flex;gap:10px;align-items:center;"><div style="font-size:1.8rem;">${g.art}</div><div style="flex:1;"><strong>${g.name}</strong><br><span style="font-size:0.8rem;opacity:0.8;">${g.desc}</span><br><span style="font-size:0.8rem;">${g.hp} HP · final encounter</span></div><button class="btn btn-small btn-danger" onclick="startFinalFight()">Sail the Passage</button></div></article>`;
-  } else if (game.finalCleared) {
+  } else if (admiralHere && game.finalCleared) {
     const g = GUARDIANS.drowned_admiral;
     html += `<h3 style="font-family:Cinzel;color:var(--gold);margin:18px 0 8px;font-size:1rem;">🎯 Chapter 8 — The Drowned Passage</h3>`;
     html += `<article class="quest-item" style="border-left-color:#6fb57d;"><div style="display:flex;gap:10px;align-items:center;"><div style="font-size:1.8rem;">${g.art}</div><div style="flex:1;"><strong>${g.name}</strong><br><span style="font-size:0.8rem;opacity:0.8;">${g.desc}</span><br><span style="font-size:0.8rem;">Cleared · optional rematch available</span></div><button class="btn btn-small" onclick="startFinalRematch()">🔁 Rematch</button></div></article>`;
@@ -3650,12 +3652,14 @@ function startGuardianRematch(portId) {
 }
 function startFinalRematch() {
   if (!game.finalCleared) return;
+  if (window.isVeyrenPort && !window.isVeyrenPort(game.location)) { toast('The Drowned Admiral holds Veyren’s last passage. He cannot be challenged from here.', 3600); return; }
   const g = GUARDIANS.drowned_admiral;
   showModal('Optional Rematch', `${g.name} still holds the Drowned Passage, harder to put down a second time — a real test now, worth revisiting with the crew San has built since.`,
     [{text: '⚔️ Challenge', action: () => { closeModal(); startCombat({ kind: 'final_rematch', key: 'drowned_admiral', enemy: scaleCrimsonEnemy(GUARDIANS.drowned_admiral, 'guardian_rematch', level()) }); }},
      {text: 'Not Yet', action: closeModal}]);
 }
 function startFinalFight() {
+  if (window.isVeyrenPort && !window.isVeyrenPort(game.location)) { toast('The Drowned Admiral holds Veyren’s last passage. He cannot be challenged from here.', 3600); return; }
   const quest = ARC1_STORY_QUESTS.find(q=>q.id===8);
   if (quest && level() < quest.level) { toast(`Chapter 8 requires Level ${quest.level}. You are Level ${level()}.`); return; }
   if (Object.keys(game.foundCompanions||{}).length < 6) { toast('Recover the six scattered companions first.'); return; }

@@ -57,6 +57,8 @@
   };
 
   function checkLiveActivityFeed(){
+    // On hold while the crew are in Aethon: Fair Tide's chatter (the garden, the banter, the visitors) is not announced there
+    try { if (window.daybreakInAethon && window.daybreakInAethon()) return; } catch (e) {}
     const today = game.day || 0;
     const state = feedState();
     let fresh = [];
