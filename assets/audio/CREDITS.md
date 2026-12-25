@@ -30,3 +30,18 @@ Main game boss music (plays before and after the sequel begins):
 Held back (not in the game yet): "Secrets (30 sec edit, Dramatic Foreboding)" by Kaazoom is only 31 seconds and would loop too obviously.
 
 All Crimson Horizon slots are now filled.
+
+## Daybreak (Aethon) soundtrack
+
+Royalty-free tracks added by San for Aethon. Normalised to about -12 LUFS and re-encoded (MP3, 128 kbps); titles and artists are taken from the original file names (the artist of "Battle of the Dragons" is not in its file name), so please check each track's licence terms and credit line at its source before release. They play only inside Aethon (scripts/daybreak-music.js); every other place keeps its own music.
+
+| Game file | Plays | Original track |
+|---|---|---|
+| `db-keep.mp3` | Sailing in Aethon, a place's port screen, the tavern, strongholds | "The Forgotten Keep (Night Version, Full Version)" by Kaazoom |
+| `db-battle-upbeat.mp3` | Ordinary fights in Aethon (the three battle tracks take turns) | "Upbeat RPG Battle" by Vespidaze |
+| `db-battle-mountain.mp3` | Ordinary fights in Aethon | "The Mountain (Battle Music)" |
+| `db-battle-chiptune.mp3` | Ordinary fights in Aethon | "RPG Battle Chiptune Video Game Music" by HauntSync |
+| `db-boss-dragons.mp3` | An area boss that is a dragon | "Battle of the Dragons" |
+| `db-boss-abyss.mp3` | Every other area boss | "Battle of the Abyss" by Psychronic |
+| `db-boss-last-stand.mp3` | Optional bosses and Hardened rematches | "One Life Left to Live" by Psychronic |
+| `db-raid-siege.mp3` | The raids | "Under Siege" by Dummy Daniel |

@@ -2694,6 +2694,47 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('Aethon on hold: Fair Tide chatter, the rival fine-or-take-in decision and the old crew’s turn at Jeff wait, and Aethon voyages have no pirates, frigates, sirens or sea monsters, only Aethon’s own events (every other voyage unchanged)', !aeh.error && Object.keys(aeh).every(k => aeh[k] === true), JSON.stringify(aeh));
 
+  // 3a85. Daybreak music: inside Aethon the eight Daybreak tracks play by situation (the Forgotten Keep for sailing, ports and taverns; three battle tracks taking turns, one per fight; dragon, abyss and last-stand boss tracks; the siege track for raids) and win over the sequel's music; everywhere else the music is unchanged, and a missing file falls back
+  const dbm = await page.evaluate(async () => {
+    const o = {};
+    const keep = { loc: game.location, a42: game.arc42Complete, chp: game.comicProgressCrimsonHorizon, enc: window.__ctLastEncounter, raid: game.raid, avail: JSON.stringify(window.__dbMusicAvail || {}) };
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    try {
+      await wait(1500);
+      const names = ['db_keep', 'db_battle_upbeat', 'db_battle_mountain', 'db_battle_chiptune', 'db_boss_dragons', 'db_boss_abyss', 'db_boss_last_stand', 'db_raid_siege'];
+      o.allFound = names.every(n => window.__dbMusicAvail[n] === true);
+      o.registered = names.every(n => typeof CT_AUDIO_TRACKS[n] === 'string' && /^assets\/audio\/db-/.test(CT_AUDIO_TRACKS[n]));
+      game.arc42Complete = true; game.comicProgressCrimsonHorizon = Object.assign({}, game.comicProgressCrimsonHorizon, { 1: true });   // the sequel's music is on
+      const key = b => crimsonHorizonMusicKey(b).key;
+      game.location = 'db_silver_inlet';
+      o.calm = key('explore') === 'db_keep' && key('port') === 'db_keep' && key('tavern') === 'db_keep';
+      game.location = 'fair_tide'; o.homeUnchanged = !/^db_/.test(key('explore')) && !/^db_/.test(key('port')) && !/^db_/.test(key('tavern')) && !/^db_/.test(key('combat'));
+      game.location = 'singapore'; o.veyrenUnchanged = !/^db_/.test(key('explore')) && !/^db_/.test(key('port')) && !/^db_/.test(key('combat')) && window.daybreakMusicKey('explore') === null;
+      // ordinary fights in Aethon: one track per fight, the next fight the next track
+      game.location = 'db_silver_inlet'; game.raid = null;
+      const fights = [0, 1, 2, 3, 4, 5].map(i => ({ kind: 'harbor', key: 'db_m_test' + i }));
+      const seen = []; fights.forEach(f => { window.__ctLastEncounter = f; const a = key('combat'), b = key('combat'), c = key('combat'); seen.push(a); o['steady' + seen.length] = a === b && b === c; });
+      o.battleTurns = new Set(seen.slice(0, 3)).size === 3 && seen.every(k => /^db_battle_/.test(k)) && seen[0] === seen[3];
+      // bosses and raids
+      const raidKey = id => { game.raid = { active: true, raidId: id }; window.__ctLastEncounter = { kind: 'raid', key: id + '_1' }; return key('combat'); };
+      const ex = daybreakExtraBosses()[0], rd = daybreakRaids()[0];
+      o.dragons = raidKey('db_boss_ember_peak') === 'db_boss_dragons';
+      o.abyss = raidKey('db_boss_abyssal_depths') === 'db_boss_abyss';
+      o.lastStand = !!ex && raidKey(ex.id) === 'db_boss_last_stand';
+      o.siege = !!rd && raidKey(rd.id) === 'db_raid_siege';
+      game.raid = null;
+      // the real player picks it up
+      game.location = 'db_silver_inlet'; ctPlayMusic('explore'); o.playing = ctAudioKey === 'db_keep';
+      game.location = 'fair_tide'; ctPlayMusic('port'); o.playingHome = !/^db_/.test(String(ctAudioKey));
+      // a missing file falls back to what played before
+      game.location = 'db_silver_inlet'; window.__dbMusicAvail.db_keep = false; o.fallback = !/^db_/.test(key('explore')); window.__dbMusicAvail.db_keep = true;
+    } catch (e) { o.error = String(e && e.stack || e).slice(0, 400); }
+    game.location = keep.loc; game.arc42Complete = keep.a42; game.comicProgressCrimsonHorizon = keep.chp; window.__ctLastEncounter = keep.enc; game.raid = keep.raid;
+    try { ctStopMusic(); } catch (e) {}
+    return o;
+  });
+  check('Daybreak music: Aethon plays the Daybreak tracks by situation (keep, three battle tracks in turn, dragon/abyss/last-stand bosses, siege raids) and everywhere else is unchanged', !dbm.error && Object.keys(dbm).every(k => dbm[k] === true), JSON.stringify(dbm));
+
   // 3a55. Arc LVI: sixteen-plus chapters (776 to 791); the riverside mill and market open at 784, the sail chain holds, no fights
   const a56 = await page.evaluate(() => {
     const o = {};
