@@ -5272,6 +5272,13 @@ function exitClanSettlementBattleToDestination() {
 // from the Archive (not a port), the whole post-battle screen looked and
 // behaved like nothing worked. This mirrors every other destination's own
 // exit function exactly.
+// The button that ends a raid fight. A Daybreak raid or area boss is entered from the Daybreak tab and returns there (scripts/daybreak-battles.js wraps
+// exitRaidBattleToArchive), so it says so; every other raid still returns to the Archive.
+function raidExitButtonHtml() {
+  const back = !!window.__dbReturn;
+  return '<button class="btn btn-success" onclick="exitRaidBattleToArchive()">' + (back ? '🌅 Return to Daybreak' : '📜 Return to the Archive') + '</button>';
+}
+window.raidExitButtonHtml = raidExitButtonHtml;
 function exitRaidBattleToArchive() {
   try { if (typeof stopAutoBattle === 'function') stopAutoBattle(); } catch(e) {}
   try { if (typeof endCombat === 'function') endCombat(); } catch(e) {}
@@ -6362,7 +6369,7 @@ function handleVictory() {
     // reusing exitRaidBattleToArchive() as-is rather than writing a
     // second copy of the exact same cleanup.
     postBattleMessage = enemy.name + ' falls still. The Archive holds steady.';
-    postBattleButtonsHtml = '<button class="btn btn-success" onclick="exitRaidBattleToArchive()">📜 Return to the Archive</button>';
+    postBattleButtonsHtml = raidExitButtonHtml();
   } else if (enemy.kind === 'arc42_frontier') {
     // No dedicated Lunareth screen exists yet -- the expedition itself
     // runs through the existing Inter-World Expeditions UI, not a bespoke
@@ -6403,7 +6410,7 @@ function handleVictory() {
     // (raid-mode.js's own handleVictory wrap), so this only actually
     // stays on-screen long enough to matter after a raid's last stage.
     postBattleMessage = 'Victory! Battle complete.';
-    postBattleButtonsHtml = '<button class="btn btn-success" onclick="exitRaidBattleToArchive()">📜 Return to the Archive</button>';
+    postBattleButtonsHtml = raidExitButtonHtml();
   } else {
     postBattleMessage = 'Victory! Battle complete.';
     // "Challenge Again" (San's request): scoped strictly to this default

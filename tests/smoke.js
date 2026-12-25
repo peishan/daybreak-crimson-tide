@@ -2468,6 +2468,17 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('Correspondence quests: authored letters, counterpart scene once with Skip/Replay, parchment, Accept/Decline, objective in Voyage and Known Worlds, report at Fair Tide, saved, no repeat pay', Object.keys(crq).every(k => crq[k] === true), JSON.stringify(crq));
 
+  // 3a82. A Daybreak raid or area boss ends with "Return to Daybreak" (it returns to the Daybreak tab); every other raid still says "Return to the Archive"
+  const rxb = await page.evaluate(() => {
+    const o = {}, keep = window.__dbReturn;
+    try {
+      window.__dbReturn = true; o.daybreak = /Return to Daybreak/.test(raidExitButtonHtml()) && !/Archive/.test(raidExitButtonHtml()) && /exitRaidBattleToArchive\(\)/.test(raidExitButtonHtml());
+      window.__dbReturn = false; o.archive = /Return to the Archive/.test(raidExitButtonHtml()) && /exitRaidBattleToArchive\(\)/.test(raidExitButtonHtml());
+    } catch (e) { o.error = String(e); }
+    window.__dbReturn = keep; return o;
+  });
+  check('A Daybreak raid or area boss ends with Return to Daybreak, and other raids keep Return to the Archive', !rxb.error && rxb.daybreak === true && rxb.archive === true, JSON.stringify(rxb));
+
   // 3a55. Arc LVI: sixteen-plus chapters (776 to 791); the riverside mill and market open at 784, the sail chain holds, no fights
   const a56 = await page.evaluate(() => {
     const o = {};
