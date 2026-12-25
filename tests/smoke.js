@@ -2552,12 +2552,12 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       const keys = [];
       window.startCombat = function(e){ keys.push(e.kind + ':' + e.key); };
       let seq = 0; const plan = [0.01, 0.99, 0.99, 0.99, 0.99];
-      game.location = FT; goScreen('port'); closeModal(); seq = 0; Math.random = function(){ return plan[Math.min(seq++, plan.length - 1)]; }; doVoyage(IN, 1, 3); await wait(6000);
+      game.location = FT; goScreen('port'); closeModal(); seq = 0; Math.random = function(){ return plan[Math.min(seq++, plan.length - 1)]; }; doVoyage(IN, 1, 3); for (let w = 0; w < 40 && keys.length < 1; w++) await wait(500);
       Math.random = keep.rnd;
       o.voyageWild = keys.length === 1 && /^harbor:db_m_/.test(keys[0]);
       // and from Veyren a frigate can still come (the dice pick it)
       keys.length = 0; seq = 0; const plan2 = [0.01, 0.0, 0.0, 0.99, 0.99];   // event roll, the first pool entry, then past the two chances to turn away
-      game.location = 'singapore'; goScreen('port'); closeModal(); seq = 0; Math.random = function(){ return plan2[Math.min(seq++, plan2.length - 1)]; }; doVoyage('malacca', 1, 3); await wait(6000);
+      game.location = 'singapore'; goScreen('port'); closeModal(); seq = 0; Math.random = function(){ return plan2[Math.min(seq++, plan2.length - 1)]; }; doVoyage('malacca', 1, 3); for (let w = 0; w < 40 && keys.length < 1; w++) await wait(500);
       Math.random = keep.rnd;
       o.veyrenStillPirates = keys.length === 1 && /^sea:/.test(keys[0]);
     } catch (e) { o.error = String(e && e.stack || e).slice(0, 500); }
