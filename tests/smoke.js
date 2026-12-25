@@ -2472,7 +2472,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   const rxb = await page.evaluate(() => {
     const o = {}, keep = window.__dbReturn;
     try {
-      window.__dbReturn = true; o.daybreak = /Return to Daybreak/.test(raidExitButtonHtml()) && !/Archive/.test(raidExitButtonHtml()) && /exitRaidBattleToArchive\(\)/.test(raidExitButtonHtml());
+      window.__dbReturn = true; o.daybreak = /Return to Daybreak/.test(raidExitButtonHtml()) && !/Archive/.test(raidExitButtonHtml().replace(/onclick="[^"]*"/, '')) && /exitRaidBattleToArchive\(\)/.test(raidExitButtonHtml());
       window.__dbReturn = false; o.archive = /Return to the Archive/.test(raidExitButtonHtml()) && /exitRaidBattleToArchive\(\)/.test(raidExitButtonHtml());
     } catch (e) { o.error = String(e); }
     window.__dbReturn = keep; return o;
