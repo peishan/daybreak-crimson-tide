@@ -2828,12 +2828,16 @@
     if (st.legacy === 'all') return true;
     if (game.daybreakVisited && game.daybreakVisited[id]) return true;
     const g = GATES[id];
-    return !!g && read(g);
+    if (g) return read(g);
+    return !!(window.daybreakZoneOpen && window.daybreakZoneOpen(id));   // the original zones are charted by their area bosses (scripts/daybreak-zones.js)
   }
   window.daybreakPlaceOpen = placeOpen;
+  window.daybreakPlaceChapter = function(id){ return GATES[id] || 0; };
   window.daybreakPlaceHint = function(id){
     const g = GATES[id];
     if (g) { const c = byId(g - 1) || byId(g); return 'Opens as the journal charts it (chapter ' + String(g).padStart(3, '0') + ').'; }
+    const z = window.daybreakZoneHint ? window.daybreakZoneHint(id) : '';
+    if (z) return z;
     return 'Not yet charted. The journal has not reached it.';
   };
   window.daybreakBossOpen = function(lairId){
@@ -2841,7 +2845,8 @@
     const g = BOSS_GATES[lairId];
     if (st.fightOpen === lairId) return true;
     if (st.legacy === 'visited' && game.daybreakVisited && game.daybreakVisited[lairId] && !g) return true;
-    return !!g && read(g);
+    if (g) return read(g);
+    return !!(window.daybreakZoneBossOpen && window.daybreakZoneBossOpen(lairId) && game.daybreakVisited && game.daybreakVisited[lairId]);   // no chapter gate: open once its zone place is open and visited
   };
   const oldUnlocked = window.isPortUnlocked;
   window.isPortUnlocked = function(id){ const r = oldUnlocked.apply(this, arguments); return isDb(id) ? (r && placeOpen(id)) : r; };
