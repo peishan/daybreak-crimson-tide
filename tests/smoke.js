@@ -2222,7 +2222,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       o.recips = !!btn(/Vaeren and Joelle/) && !!btn(/Joy/) && !!btn(/family at Fair Tide/); await click(/Vaeren and Joelle/);
       o.topics = !!btn(/We’re safe/) && !!btn(/Missing home/) && !!btn(/What we discovered/) && !btn(/message for the twins/) && !btn(/Reply to a received/); await click(/We’re safe/);
       const pv = () => document.getElementById('modalText').textContent;
-      o.preview = /Dear Vaeren and Joelle/.test(pv()) && /lighthouse here kept by people who are kind about drawers/.test(pv()) && /With love, San/.test(pv()) && !!btn(/Seal Letter/) && !!btn(/Save Draft/) && !!btn(/Cancel/);
+      o.preview = /Dear Vaeren and Joelle/.test(pv()) && /lighthouse here with a drawer for letters/.test(pv()) && /With love, San/.test(pv()) && !!btn(/Seal Letter/) && !!btn(/Save Draft/) && !!btn(/Cancel/);
       await click(/Cancel/); closeModal(); o.cancel = C().letters.length === 0;
       // a draft keeps its id and can be sealed later
       correspondenceWrite('home'); await wait(100); await click(/San and Joel/); await click(/Joy$/); await click(/message for the twins/); o.both = /With love, San and Joel/.test(pv()); await click(/Save Draft/); closeModal();
@@ -2568,6 +2568,39 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     return o;
   });
   check('Aethon on hold: Fair Tide chatter, the rival fine-or-take-in decision and the old crew’s turn at Jeff wait, and Aethon voyages have no pirates, frigates, sirens or sea monsters, only Aethon’s own events (every other voyage unchanged)', !aeh.error && Object.keys(aeh).every(k => aeh[k] === true), JSON.stringify(aeh));
+
+  // 3a84. The twins are toddlers: a letter to them is short, to be read aloud by Joy, and the answer is Joy's note about what they did (never a letter in their own words); older saved replies written as from the twins are rewritten the same way
+  const tdl = await page.evaluate(async () => {
+    const o = {};
+    const keep = { c: JSON.stringify(game.correspondence || null), story: game.daybreakStory, loc: game.location };
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    try {
+      const read = {}; for (let n = 1; n <= 100; n++) read[n] = true;
+      game.daybreakStory = { read, seen: {}, choice: {}, checked: {}, fights: {}, crossed: true }; game.location = 'db_silver_inlet';
+      const t = correspondenceCompose({ kind: 'home', writer: 'san', to: 'twins', topic: 'safe' });
+      o.toTwins = /Dear Vaeren and Joelle/.test(t) && /Joy will read this to you/.test(t) && !/counting-house|woodland|ridge/.test(t);
+      o.toJoy = !/Joy will read this to you/.test(correspondenceCompose({ kind: 'home', writer: 'san', to: 'joy', topic: 'safe' }));
+      o.acrossTwins = /too little to ask/.test(correspondenceCompose({ kind: 'across', writer: 'both', to: 'couple', topic: 'twins' }));
+      // an older save: a reply written as if the toddlers had written it
+      game.correspondence = { v: 1, n: 1, letters: [], replies: [{ id: 1, kind: 'home', re: 0, from: 'twins', topic: 'found', state: 'inbox', unread: false, text: 'We told everyone at the harbour office, and wrote it on the big map ourselves, in case Renn’s notebooks did not get that far. It rained all week, and the twins were very pleased about it.' }], visits: {}, used: {}, mood: { day: -1, n: 0 } };
+      const st = correspondenceState();
+      o.migrated = !/harbour office|ourselves|the twins were very pleased/.test(st.replies[0].text) && /Joy|they|Joelle|Vaeren/i.test(st.replies[0].text) && st.toddlers === 1;
+      correspondenceRead(1); await wait(150);
+      o.fromJoy = /From Joy, for Vaeren and Joelle/.test(document.getElementById('modalTitle').textContent) && !/Journal/.test('') ; closeModal();
+      correspondenceJournal('inbox'); await wait(120); o.rowJoy = /Joy, for Vaeren and Joelle/.test(document.getElementById('modalText').innerText); closeModal();
+      // a new reply from the twins' side: Joy's note, toddler-sized, and not a copy of Joy's own reply
+      delete game.correspondence;
+      for (let k = 0; k < 6; k++) { correspondenceSeal({ kind: 'home', writer: 'san', to: ['twins', 'joy'][k % 2], topic: ['safe', 'miss', 'found'][k % 3] }); }
+      game.location = 'fair_tide'; triggerArrivalStory('fair_tide');
+      const reps = correspondenceState().replies.filter(r => r.from === 'twins');
+      o.twinsReplies = reps.length >= 2 && reps.every(r => !/\bwe (told|wrote|checked|kept|got)\b|tide table|told everyone|ourselves/i.test(r.text));
+      o.notJoys = reps.every(r => correspondenceState().replies.filter(x => x.from === 'joy').every(x => x.text !== r.text));
+    } catch (e) { o.error = String(e && e.stack || e).slice(0, 400); }
+    delete game.correspondence; if (keep.c !== 'null') game.correspondence = JSON.parse(keep.c);
+    game.daybreakStory = keep.story; game.location = keep.loc; closeModal();
+    return o;
+  });
+  check('The twins are toddlers: letters to them are read-aloud short, replies are Joy’s notes about them, older replies written as from the twins are rewritten', !tdl.error && Object.keys(tdl).every(k => tdl[k] === true), JSON.stringify(tdl));
 
   // 3a55. Arc LVI: sixteen-plus chapters (776 to 791); the riverside mill and market open at 784, the sail chain holds, no fights
   const a56 = await page.evaluate(() => {

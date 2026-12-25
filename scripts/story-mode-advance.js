@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V836 · Letters home news';
+window.__CT_BUILD__='V840 · Twins are toddlers';
