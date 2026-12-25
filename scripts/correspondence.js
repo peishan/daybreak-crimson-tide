@@ -121,7 +121,30 @@
     djoel: 'The packet was in the drawer. I do not know how, and have decided not to ask. It works, and I am glad of it.',
     couple: 'We found your packet in the drawer at Widow’s Watch. We do not know how it got there, only that the drawer is the same drawer. It works, and we will look whenever we pass. Thank you for writing.'
   };
-  const NEWS = ['The mooring post that came loose is mended, and the twins have decided it was never crooked.', 'The workshop has a new shelf, and somehow a new row of spoons.', 'The harbour office has pinned your last map to the wall.', 'It rained all week, and the twins were very pleased about it.', 'The blanket by the door is exactly where it was left.'];
+  // Fair Tide news, added to the end of a letter home. Each line is told by one voice, so a line that talks ABOUT the twins is never put in a reply FROM the twins,
+  // and no two recent replies end alike (see newsFor).
+  const NEWS = [
+    { t: 'The mooring post that came loose is mended, and the twins have decided it was never crooked.', about: 'twins' },
+    { t: 'The workshop has a new shelf, and somehow a new row of spoons.' },
+    { t: 'The harbour office has pinned your last map to the wall.' },
+    { t: 'It rained all week, and the twins were very pleased about it.', about: 'twins' },
+    { t: 'The blanket by the door is exactly where it was left.' },
+    { t: 'The lamp at the end of the quay was lit early twice this week, and nobody will say who did it.' },
+    { t: 'Someone left a basket of apples on the porch with a note that said only “for the crew”.' },
+    { t: 'A gull has taken to sitting on the harbour office roof every morning, and the clerk has stopped shooing it.' },
+    { t: 'The market had a second row of pears, and a third row of arguments about them.' },
+    { t: 'The washing line behind the workshop has gone up again, and so far it holds.' }
+  ];
+  function newsFor(to){
+    const c = C(), pool = NEWS.filter(function(n){ return !(to === 'twins' && n.about === 'twins'); });
+    const recent = Array.isArray(c.recentNews) ? c.recentNews : (c.recentNews = []);
+    const start = (c.used.newsN = (c.used.newsN || 0) + 1) - 1;
+    let pick = null;
+    for (let k = 0; k < pool.length && !pick; k++) { const n = pool[(start + k) % pool.length]; if (recent.indexOf(n.t) === -1) pick = n; }
+    if (!pick) pick = pool[start % pool.length];
+    recent.push(pick.t); while (recent.length > 4) recent.shift();
+    return pick.t;
+  }
   window.CORRESPONDENCE_DATA = { writers: WRITERS, homeTo: HOME_TO, acrossTo: ACROSS_TO, homeTopics: HOME_TOPICS, acrossTopics: ACROSS_TOPICS };
 
   // ---- state ----
@@ -296,7 +319,7 @@
     const c = C(), key = l.to + ':' + l.topic, set = (REPLIES[l.to] || {})[l.topic] || ['A short note, folded small.'];
     c.used[key] = (c.used[key] || 0) + 1;
     let t = set[(c.used[key] - 1) % set.length];
-    if (l.kind === 'home') { const k = 'news:' + l.to; c.used[k] = (c.used[k] || 0) + 1; t += ' ' + NEWS[(c.used[k] - 1 + l.id) % NEWS.length]; }
+    if (l.kind === 'home') t += ' ' + newsFor(l.to);
     return t;
   }
   function makeReply(l, state){

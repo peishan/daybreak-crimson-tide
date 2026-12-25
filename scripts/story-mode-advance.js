@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V832 · Aethon on hold';
+window.__CT_BUILD__='V836 · Letters home news';

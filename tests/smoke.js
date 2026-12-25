@@ -2468,6 +2468,32 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('Correspondence quests: authored letters, counterpart scene once with Skip/Replay, parchment, Accept/Decline, objective in Voyage and Known Worlds, report at Fair Tide, saved, no repeat pay', Object.keys(crq).every(k => crq[k] === true), JSON.stringify(crq));
 
+  // 3a83. Letters home: replies do not end alike. The Fair Tide news line rotates across all recipients (never one of the last four), and the twins' own replies never talk about "the twins" in the third person
+  const nws = await page.evaluate(async () => {
+    const o = {};
+    const keep = { c: JSON.stringify(game.correspondence || null), story: game.daybreakStory, loc: game.location, day: game.day };
+    try {
+      const read = {}; for (let n = 1; n <= 100; n++) read[n] = true;
+      game.daybreakStory = { read, seen: {}, choice: {}, checked: {}, fights: {}, crossed: true }; delete game.correspondence;
+      const tails = [], by = {};
+      for (let round = 0; round < 4; round++) {
+        game.location = 'db_silver_inlet';
+        ['twins', 'joy', 'family'].forEach(to => { correspondenceSeal({ kind: 'home', writer: 'san', to: to, topic: 'miss' }); });
+        game.location = 'fair_tide'; triggerArrivalStory('fair_tide');
+        correspondenceState().replies.filter(r => r.state === 'inbox' && !r.seen).forEach(r => { r.seen = true; const m = r.text.match(/\. ([^.]+\.)$/); const tail = m ? m[1] : r.text; tails.push(tail); (by[r.from] = by[r.from] || []).push(r.text); });
+      }
+      o.count = tails.length === 12;
+      // no two of the last four replies share a news line (4 in a row, across recipients)
+      let clash = false; for (let i = 0; i < tails.length; i++) for (let j = i + 1; j < Math.min(tails.length, i + 4); j++) if (tails[i] === tails[j]) clash = true;
+      o.noRepeatsNearby = !clash;
+      o.twinsNotAboutTwins = by.twins.every(t => !/the twins (have|were|are)\b/i.test(t.split(/\. /).slice(-1)[0]));
+      o.joyAndTwinsDiffer = by.twins.every((t, i) => t !== by.joy[i]) && tails.slice(0, 3).filter((x, i, a) => a.indexOf(x) === i).length === 3;
+    } catch (e) { o.error = String(e && e.stack || e).slice(0, 400); }
+    delete game.correspondence; if (keep.c !== 'null') game.correspondence = JSON.parse(keep.c);
+    game.daybreakStory = keep.story; game.location = keep.loc; game.day = keep.day; closeModal();
+    return o;
+  });
+  check('Letters home: the Fair Tide news line never repeats across the last four replies or recipients, and the twins do not talk about themselves in the third person', !nws.error && Object.keys(nws).every(k => nws[k] === true), JSON.stringify(nws));
   // 3a80. Aethon on hold: Fair Tide's chatter toasts, the rival fine/take-in decision and the old crew's turn at Jeff wait while the crew are in Aethon; Aethon voyages have no pirates, frigates, sirens or sea monsters, only Aethon's own events (squall, carrier, wreckage, quiet, and a local monster), and every other voyage is unchanged
   const aeh = await page.evaluate(async () => {
     const o = {};
