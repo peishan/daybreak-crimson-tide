@@ -2542,8 +2542,10 @@ function loadGame() {
   ctPlayMusic('port');
   const saveData = localStorage.getItem(SAVE_KEY);
   if (!saveData) { toast('No saved voyage found.'); return; }
+  let readOk = false;
   try {
     const loaded = JSON.parse(saveData);
+    readOk = true;
     game = Object.assign(game, loaded);
     migrateEquipmentState();
     seedCompleteStarterGear();
@@ -2588,7 +2590,18 @@ function loadGame() {
     logEvent('📂 Voyage resumed from Day ' + game.day, 'good');
     maybeLaunchPendingStory();
   } catch (e) {
-    toast('Could not read that save file.');
+    console.error('loadGame failed', e);
+    if (!readOk) { toast('Could not read that save file.'); return; }
+    // The save itself was read and is loaded: it was a screen that failed to draw. Say what failed (so it can be fixed), and still open the game.
+    toast('Your save was read, but one screen failed to draw: ' + String((e && e.message) || e).slice(0, 140) + '. Your progress is untouched.', 9000);
+    try {
+      gameSessionActive = true;
+      document.querySelectorAll('.screen').forEach(function(sc){ sc.classList.remove('active'); });
+      const ps = document.getElementById('portScreen'); if (ps) ps.classList.add('active');
+      try { updateUI(); } catch (e2) {}
+      try { renderMarket(); } catch (e2) {}
+      try { renderCargo(); } catch (e2) {}
+    } catch (e3) {}
   }
 }
 function exportSave() {

@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|Dailies count every sale|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|Dailies count every sale|Clearer load errors|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -2934,6 +2934,30 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     return o;
   });
   check('The daily “Sell 10 goods” counts sales at ordinary ports and the trading partners’ Sell All, and only once the sequel has begun', !dsl.error && dsl.port && dsl.partner && dsl.both && dsl.notBeforeSequel, JSON.stringify(dsl));
+
+  // 3a89. Loading a save: if a screen fails to draw after the save was read, the save stays loaded, the game opens, and the message names the failure; unreadable data still says it could not be read
+  const lde = await page.evaluate(async () => {
+    const o = {};
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const keepSave = localStorage.getItem(SAVE_KEY), keepRender = window.renderExplore, toasts = [], oldToast = window.toast, oldErr = console.error;
+    window.toast = function(m){ toasts.push(String(m)); return oldToast.apply(this, arguments); };
+    console.error = function(){};
+    try {
+      closeModal(); game.gold = 4321; game.xpTotal = xpForLevel(120); saveGameQuiet();
+      window.renderExplore = function(){ throw new Error('boom in explore'); }; renderExplore = window.renderExplore;
+      game.gold = 1; loadGame(); await wait(400);
+      o.named = toasts.some(t => /Your save was read, but one screen failed to draw: boom in explore/.test(t)) && !toasts.some(t => /Could not read that save file/.test(t));
+      o.loaded = game.gold === 4321 && document.getElementById('portScreen').classList.contains('active');
+      window.renderExplore = keepRender; renderExplore = keepRender;
+      toasts.length = 0; localStorage.setItem(SAVE_KEY, '{not json'); game.gold = 7; loadGame(); await wait(200);
+      o.unreadable = toasts.some(t => /Could not read that save file/.test(t)) && game.gold === 7;
+    } catch (e) { o.error = String(e && e.stack || e).slice(0, 300); }
+    window.renderExplore = keepRender; try { renderExplore = keepRender; } catch (e) {}
+    window.toast = oldToast; console.error = oldErr; if (keepSave !== null) localStorage.setItem(SAVE_KEY, keepSave); else localStorage.removeItem(SAVE_KEY);
+    closeModal();
+    return o;
+  });
+  check('A screen that fails to draw while loading no longer reports the save as unreadable: the save stays loaded, the game opens and the message names the failure; unreadable data still says so', !lde.error && lde.named && lde.loaded && lde.unreadable, JSON.stringify(lde));
 
   // 3a55. Arc LVI: sixteen-plus chapters (776 to 791); the riverside mill and market open at 784, the sail chain holds, no fights
   const a56 = await page.evaluate(() => {
