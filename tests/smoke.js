@@ -2491,6 +2491,8 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       closeModal();
       const keep = { game: JSON.stringify(game), save: localStorage.getItem(SAVE_KEY), creds: localStorage.getItem('crimson-tide-gist-creds'), snap: localStorage.getItem('crimson-tide-pre-restore-snapshot') };
       window.__gkeep = keep;
+      // a fresh Day 1 save on this side (the real test game is far ahead, which would turn the confirmations into the "older backup" warning); the test puts the real save back at the end
+      game.day = 1; game.xpTotal = 0; game.xp = 0; Object.keys(game).filter(k => /^arc\d+Complete$/.test(k)).forEach(k => delete game[k]);
       localStorage.setItem('crimson-tide-gist-creds', JSON.stringify({ token: TOKEN, gistId: GID, lastSync: null }));
       localStorage.removeItem('crimson-tide-pre-restore-snapshot');
       const mk = (day, lvl, pad) => { const g = JSON.parse(JSON.stringify(game)); g.day = day; g.xpTotal = xpForLevel(lvl); g.gold = 1234567; for (let i = 1; i <= 28; i++) g['arc' + i + 'Complete'] = true; g.shipName = 'Crimson Tide'; g.location = 'fair_tide'; if (pad) g.bigPad = Array.from({ length: pad * 2 }, (_, i) => 'padding-entry-' + i + '-' + 'x'.repeat(40)); return JSON.stringify(g, null, 2); };
@@ -2520,7 +2522,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       const textA = await mkText(187, 612, 0); o.smallIsSmall = utf8(textA) < 900000;
       mock = { api: r => r.fulfill(json(200, gistBody(textA, false))) };
       const before = await state();
-      let r = await drive('pullFromGist', /^Restore backup$/);
+      let r = await drive('pullFromGist', /^Restore (backup|anyway)$/);
       o.askedProgress = /Day 187/.test(r.asked) && /Level 612/.test(r.asked) && /1,234,567 gold/.test(r.asked) && /28 arcs complete/.test(r.asked) && /This device/.test(r.asked) && /Backup/.test(r.asked);
       let s = await state();
       o.normalRestore = /Restored from Gist/.test(r.status) && s.day === 187 && s.save === 187;
@@ -2536,7 +2538,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       const textB = await mkText(200, 650, 14000); o.bigIsBig = utf8(textB) > 1000000;
       mock = { api: r => r.fulfill(json(200, gistBody(textB, true))), raw: r => r.fulfill({ status: 200, contentType: 'text/plain', body: textB }) };
       seen.raw.length = 0;
-      r = await drive('pullFromGist', /^Restore backup$/); s = await state();
+      r = await drive('pullFromGist', /^Restore (backup|anyway)$/); s = await state();
       const big = await page.evaluate(() => (game.bigPad || []).length);
       o.largeRestore = /Restored from Gist/.test(r.status) && s.day === 200 && big === 28000 && seen.raw.length === 1 && seen.raw[0].auth === '';
       await page.evaluate(() => { delete game.bigPad; });
