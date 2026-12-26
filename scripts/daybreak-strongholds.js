@@ -29,6 +29,7 @@
     db_the_drowned_ledger:   { chapter: 97, requestsFrom: 99, name: 'Counting-House Storehouse', icon: '🏚️', actions: ['rest', 'supplies', 'requests'], text: 'A dry floor, two shelves and a bench long enough to sleep on, in the old storehouse above the flooded vaults. The dockworkers keep a lamp and a water jug by the door, a place to wait if the water comes up before you are across.' }
     ,
     db_the_ridge_waystation: { chapter: 105, name: 'Ridge Waystation', icon: '🪨', actions: ['rest', 'supplies'], text: 'The keeper’s room, with old stone on the windowsill, spare blankets and supplies kept for travellers, and tea for anyone who sits down. A place to stop on the way along the ridge.' },
+    db_the_unbroken_vale: { chapter: 162, name: 'Mended Sanctum', icon: '🌿', actions: ['rest', 'supplies'], text: 'The small sanctum the Daybreak party helped restore in the Mended Grove: a quiet place to rest, with supplies kept for people passing through and a corner where the children can be kept safe.' },
     db_the_woodland_crossing: { chapter: 139, name: 'Woodland Rest Clearing', icon: '🏕️', actions: ['rest', 'supplies'], text: 'The rest clearing on the higher bank, with flat stones for sitting and a ring for a fire, marked on the chart as a place to come back to. The carriers who use the crossing keep a little water and bread here. The travellers you met are no longer here.' }
   };
   window.daybreakStrongholdOpen = function(id){

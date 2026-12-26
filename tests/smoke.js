@@ -1164,7 +1164,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       game.avatar = { gender: 'male', name: 'Kael' }; if (window.syncHelmsman) window.syncHelmsman();
       delete game.daybreakTrip; game.daybreakSailing = false; game.location = 'fair_tide';
       game.fieldedIds = ['san', 'joel', 'aisyah', 'soel', 'zaki', 'eliz', 'jade', 'devon']; game.fieldingDecided = Object.keys(game.foundCompanions).concat(game.fieldedIds);
-      o.data = daybreakRaids().length === 6 && daybreakAreaBosses().length === 21 && daybreakRaids().concat(daybreakAreaBosses()).every(r => r.stages.every(s => s.hp > 0 && s.dmg > 0 && s.xp > 0));
+      o.data = daybreakRaids().length === 6 && daybreakAreaBosses().length === 23 && daybreakRaids().concat(daybreakAreaBosses()).every(r => r.stages.every(s => s.hp > 0 && s.dmg > 0 && s.xp > 0));
       o.cap = getShipFieldCap() >= 12;
       delete game.daybreakPartyPref; sailTo('db_whispering_woods'); await new Promise(r => setTimeout(r, 100));
       const box = document.getElementById('dbPartyChoose');
@@ -1415,7 +1415,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       o.event = game.gold > g2 && Object.keys(game.daybreakEvents.done).length === 1;
       const g3 = game.gold; ctDaybreakEvent('risk'); o.eventOnce = game.gold === g3;
       // bosses
-      o.extra = daybreakExtraBosses().length === 15 && daybreakAreaBosses().length === 21;
+      o.extra = daybreakExtraBosses().length === 15 && daybreakAreaBosses().length === 23;
       const lock = id => isRaidUnlocked(getRaidById(id));
       o.optLocked = lock('db_opt_toll_keeper') === false;
       game.daybreakStory.read[10] = true; o.optOpen = lock('db_opt_toll_keeper') === true && lock('db_opt_lamplighter') === false;
@@ -1424,10 +1424,10 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       game.raidsCleared = Object.assign({}, game.raidsCleared, { db_boss_cursed_catacombs: true }); o.hardOpen = lock('db_hard_cursed_catacombs') === true;
       goScreen('daybreak'); ctDaybreakRegion('starting-lands'); await wait(150);
       o.panel = /Optional bosses and rematches/.test(document.getElementById('daybreakContent').innerText) && /Hardened/.test(document.getElementById('daybreakContent').innerText);
-      // the Verdant Reach: two places have no area boss yet, shown as locked slots in level order
+      // the Verdant Reach: every place has its area boss now (Robin C. and Jeff filled the two locked slots), in level order
       ctDaybreakRegion('verdant-reach'); await wait(150);
       { const items = [...document.querySelectorAll('#daybreakContent .quest-item')].map(a => a.innerText); const idx = n => items.findIndex(t => t.indexOf(n) >= 0);
-        o.lockedSlots = document.querySelectorAll('#daybreakContent .ct-locked-slot').length === 2 && /Nothing waits in The Retainer’s Hollow yet/.test(document.getElementById('daybreakContent').textContent) && idx('The Unbroken Vale') < idx('The Retainer’s Hollow') && idx('The Retainer’s Hollow') < idx('Sunreach Fields') && idx('Sunreach Fields') < idx('The Treeline Detail') && idx('The Treeline Detail') < idx('The Rootbound Sanctuary') && daybreakAreaBosses().every(b => b.lair !== 'db_the_retainer_s_hollow' && b.lair !== 'db_the_treeline_detail');
+        o.lockedSlots = document.querySelectorAll('#daybreakContent .ct-locked-slot').length === 0 && /Robin C\./.test(document.getElementById('daybreakContent').textContent) && /Jeff, the SK\* Son-in-Law/.test(document.getElementById('daybreakContent').textContent) && idx('The Unbroken Vale') < idx('The Retainer’s Hollow') && idx('The Retainer’s Hollow') < idx('Sunreach Fields') && idx('Sunreach Fields') < idx('The Treeline Detail') && idx('The Treeline Detail') < idx('The Rootbound Sanctuary');
         ctDaybreakRegion('starting-lands'); await wait(100); o.noSlotElsewhere = document.querySelectorAll('#daybreakContent .ct-locked-slot').length === 0; }
       enterRaid('db_hard_cursed_catacombs'); await wait(200);
       o.fight = !!(game.raid && game.raid.active) && game.combatEnemy && /Hardened/.test(game.combatEnemy.name);
@@ -2639,6 +2639,56 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     return o;
   });
   check('Aethon on hold: Fair Tide chatter, the rival fine-or-take-in decision and the old crew’s turn at Jeff wait, and Aethon voyages have no pirates, frigates, sirens or sea monsters, only Aethon’s own events (every other voyage unchanged)', !aeh.error && Object.keys(aeh).every(k => aeh[k] === true), JSON.stringify(aeh));
+
+  // 3a86. Second-expedition places and bosses: the Static Fields, Unbroken Vale, Retainer's Hollow and Treeline Detail open with chapters 156, 161, 163 and 164; Robin C. and Jeff take the two locked boss slots; the Mended Sanctum stronghold opens at 162; the Dragon Hunt (Skarrowyn and Nyxathorne) opens at 166 and is entered from anywhere in Daybreak; the reunion opens at 153
+  const dhx = await page.evaluate(async () => {
+    const o = {};
+    const keep = { story: game.daybreakStory, rc: JSON.stringify(game.raidsCleared || null), loc: game.location, vis: JSON.stringify(game.daybreakVisited || null), re: game.daybreakReunited, xp: game.xpTotal, ship: game.horizonShipAcquired, tier: game.shipTier };
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    try {
+      game.horizonShipAcquired = true; game.arc42Complete = true; game.xpTotal = xpForLevel(790); game.shipTier = VESSELS.findIndex(v => v.id === 'horizon_junk'); closeModal(); await wait(300); closeModal();
+      const read = {}; for (let n = 1; n <= 150; n++) read[n] = true;
+      game.daybreakStory = { read, seen: {}, choice: {}, checked: {}, fights: {}, crossed: true }; game.raidsCleared = {}; game.daybreakVisited = {}; game.daybreakReunited = false;
+      const open = id => daybreakPlaceOpen(id), upto = n => { for (let i = 151; i <= n; i++) read[i] = true; };
+      // the two locked slots are filled
+      const names = daybreakAreaBosses().map(b => b.name);
+      o.slotsGone = DAYBREAK_LOCKED_SLOTS.length === 0 && names.indexOf('Robin C.') !== -1 && names.indexOf('Jeff, the SK* Son-in-Law') !== -1;
+      o.lairs = daybreakAreaBosses().find(b => b.name === 'Robin C.').lair === 'db_the_retainer_s_hollow' && daybreakAreaBosses().find(b => b.name.indexOf('Jeff') === 0).lair === 'db_the_treeline_detail';
+      // places open with their chapters
+      o.closed = ['db_the_static_fields', 'db_the_unbroken_vale', 'db_the_retainer_s_hollow', 'db_the_treeline_detail'].every(id => !open(id));
+      upto(155); o.staticClosed = !open('db_the_static_fields'); upto(156); o.static = open('db_the_static_fields') && !open('db_the_unbroken_vale');
+      upto(161); o.vale = open('db_the_unbroken_vale') && !open('db_the_retainer_s_hollow'); upto(163); o.hollow = open('db_the_retainer_s_hollow') && !open('db_the_treeline_detail'); upto(164); o.treeline = open('db_the_treeline_detail');
+      // bosses: Robin C. at 163, Jeff at 164, the Vale Warden only after 165
+      delete read[163]; delete read[164]; delete read[165];
+      o.bossClosed = !daybreakBossOpen('db_the_retainer_s_hollow') && !daybreakBossOpen('db_the_treeline_detail') && !daybreakBossOpen('db_the_unbroken_vale');
+      read[163] = true; o.robin = daybreakBossOpen('db_the_retainer_s_hollow') === true && !daybreakBossOpen('db_the_treeline_detail'); read[164] = true; o.jeff = daybreakBossOpen('db_the_treeline_detail') === true && !daybreakBossOpen('db_the_unbroken_vale'); read[165] = true; o.warden = daybreakBossOpen('db_the_unbroken_vale') === true;
+      // the stronghold
+      delete read[162]; o.strongClosed = daybreakStrongholdOpen('db_the_unbroken_vale') === false; read[162] = true; o.stronghold = daybreakStrongholdOpen('db_the_unbroken_vale') === true && daybreakStrongholds().indexOf('db_the_unbroken_vale') !== -1;
+      // the reunion opens with 153 (no switch needed), and not before
+      delete read[153]; o.reunionBefore = daybreakWorldOpen() === false && daybreakReunionDone() === false; read[153] = true; o.reunionAt153 = daybreakWorldOpen() === true && daybreakReunionDone() === true && game.daybreakReunited === false;
+      // the dragon hunt
+      const hunts = daybreakHunts();
+      o.hunts = hunts.length === 2 && hunts.map(h => h.name).join('|') === 'Skarrowyn, the Split Horizon|Nyxathorne, the Unmended Wound' && hunts.every(h => h.dragon && !h.areaBoss);
+      o.notListed = daybreakRaids().every(r => !r.hunt) && daybreakAreaBosses().every(r => !r.hunt) && daybreakExtraBosses().every(r => !r.hunt);
+      game.location = 'db_silver_inlet'; delete read[166];
+      goScreen('daybreak'); await wait(250); const txt = () => document.getElementById('daybreakContent').innerText;
+      o.panelHidden = !/Dragon Hunt/.test(txt()) && /journal has not reached it/.test(daybreakCardHtml(hunts[0]));
+      read[166] = true; goScreen('daybreak'); await wait(250);
+      o.panel = /Dragon Hunt/.test(txt()) && /Skarrowyn, the Split Horizon/.test(txt()) && /Nyxathorne, the Unmended Wound/.test(txt()) && /0 of 2 hunted/.test(txt());
+      const card = daybreakCardHtml(hunts[0]); o.enter = /enterRaid\('db_hunt_skarrowyn'\)/.test(card) && /Dragon hunt · gives the Horizon Splinter/.test(card);
+      o.anywhere = ['db_silver_inlet', 'db_the_woodland_crossing', 'db_infernal_crucible'].every(p => { game.location = p; return hunts[0].requires() === true; });
+      game.location = 'fair_tide'; o.notFromHome = hunts[0].requires() === false; game.location = 'db_silver_inlet';
+      // the two parts for Varel are derived from the clears: once each, nothing to duplicate
+      o.partsBefore = daybreakHorizonSplinter() === false && daybreakUnmendedThread() === false;
+      game.raidsCleared.db_hunt_skarrowyn = true; o.splinter = daybreakHorizonSplinter() === true && daybreakUnmendedThread() === false;
+      game.raidsCleared.db_hunt_nyxathorne = true; o.thread = daybreakUnmendedThread() === true;
+      goScreen('daybreak'); await wait(250); o.cleared = /2 of 2 hunted/.test(txt());
+    } catch (e) { o.error = String(e && e.stack || e).slice(0, 500); }
+    game.daybreakStory = keep.story; game.raidsCleared = JSON.parse(keep.rc); game.location = keep.loc; game.daybreakVisited = JSON.parse(keep.vis); game.daybreakReunited = keep.re; game.xpTotal = keep.xp; game.horizonShipAcquired = keep.ship; game.shipTier = keep.tier;
+    try { goScreen('port'); } catch (e) {} closeModal();
+    return o;
+  });
+  check('Second expedition: the Static Fields, Unbroken Vale, Retainer’s Hollow and Treeline Detail open with chapters 156, 161, 163 and 164, Robin C. and Jeff fill the locked boss slots, the Mended Sanctum opens at 162, the reunion at 153, and the Dragon Hunt (Skarrowyn, Nyxathorne) opens at 166 from anywhere in Daybreak', !dhx.error && Object.keys(dhx).every(k => dhx[k] === true), JSON.stringify(dhx));
 
   // 3a55. Arc LVI: sixteen-plus chapters (776 to 791); the riverside mill and market open at 784, the sail chain holds, no fights
   const a56 = await page.evaluate(() => {

@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V838 · Daybreak zones by area bosses';
+window.__CT_BUILD__='V842 · Second expedition places and Dragon Hunt';
