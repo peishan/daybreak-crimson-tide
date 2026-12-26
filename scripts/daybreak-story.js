@@ -19,9 +19,9 @@
   const XP = 3400;
 
   // place id -> the chapter whose reading opens it
-  const GATES = { db_silver_inlet: 2, db_whispering_woods: 3, db_cursed_catacombs: 4, db_frostspire_ruins: 10, db_abyssal_depths: 16, db_starlight_spire: 22, db_the_astral_maelstrom: 27, db_infernal_crucible: 32, db_the_shattered_veil: 38, db_dragon_s_maw: 43, db_wayside_camp: 50, db_gatehouse_stronghold: 55, db_ashfall_market: 61, db_rustbound_docks: 70, db_the_widow_s_watch: 79, db_the_drowned_ledger: 91, db_the_upper_landing: 100, db_the_ridge_waystation: 103, db_the_stonecutters_terrace: 104, db_the_boundary_watch: 110, db_the_woodland_trail: 125, db_the_woodland_crossing: 127 };
+  const GATES = { db_silver_inlet: 2, db_whispering_woods: 3, db_cursed_catacombs: 4, db_frostspire_ruins: 10, db_abyssal_depths: 16, db_starlight_spire: 22, db_the_astral_maelstrom: 27, db_infernal_crucible: 32, db_the_shattered_veil: 38, db_dragon_s_maw: 43, db_wayside_camp: 50, db_gatehouse_stronghold: 55, db_ashfall_market: 61, db_rustbound_docks: 70, db_the_widow_s_watch: 79, db_the_drowned_ledger: 91, db_the_upper_landing: 100, db_the_ridge_waystation: 103, db_the_stonecutters_terrace: 104, db_the_boundary_watch: 110, db_the_woodland_trail: 125, db_the_woodland_crossing: 127, db_the_static_fields: 156, db_the_unbroken_vale: 161, db_the_retainer_s_hollow: 163, db_the_treeline_detail: 164 };
   // boss lair id -> the chapter that must be read before the area boss can be fought from the Daybreak tab
-  const BOSS_GATES = { db_whispering_woods: 4, db_cursed_catacombs: 9, db_abyssal_depths: 22, db_the_astral_maelstrom: 31, db_infernal_crucible: 37, db_the_shattered_veil: 43, db_dragon_s_maw: 48, db_gatehouse_stronghold: 59, db_ashfall_market: 67, db_the_drowned_ledger: 96, db_the_stonecutters_terrace: 107, db_the_woodland_crossing: 134 };
+  const BOSS_GATES = { db_whispering_woods: 4, db_cursed_catacombs: 9, db_abyssal_depths: 22, db_the_astral_maelstrom: 31, db_infernal_crucible: 37, db_the_shattered_veil: 43, db_dragon_s_maw: 48, db_gatehouse_stronghold: 59, db_ashfall_market: 67, db_the_drowned_ledger: 96, db_the_stonecutters_terrace: 107, db_the_woodland_crossing: 134, db_the_retainer_s_hollow: 163, db_the_treeline_detail: 164, db_the_unbroken_vale: 165 };
 
   const CHAPTERS = [
     { id: 1, title: 'The Shield in the Hold', place: 'fair_tide', where: '⚓ Fair Tide · Aboard the Lodestar, in the hold',
@@ -2828,12 +2828,16 @@
     if (st.legacy === 'all') return true;
     if (game.daybreakVisited && game.daybreakVisited[id]) return true;
     const g = GATES[id];
-    return !!g && read(g);
+    if (g) return read(g);
+    return !!(window.daybreakZoneOpen && window.daybreakZoneOpen(id));   // the original zones are charted by their area bosses (scripts/daybreak-zones.js)
   }
   window.daybreakPlaceOpen = placeOpen;
+  window.daybreakPlaceChapter = function(id){ return GATES[id] || 0; };
   window.daybreakPlaceHint = function(id){
     const g = GATES[id];
     if (g) { const c = byId(g - 1) || byId(g); return 'Opens as the journal charts it (chapter ' + String(g).padStart(3, '0') + ').'; }
+    const z = window.daybreakZoneHint ? window.daybreakZoneHint(id) : '';
+    if (z) return z;
     return 'Not yet charted. The journal has not reached it.';
   };
   window.daybreakBossOpen = function(lairId){
@@ -2841,7 +2845,8 @@
     const g = BOSS_GATES[lairId];
     if (st.fightOpen === lairId) return true;
     if (st.legacy === 'visited' && game.daybreakVisited && game.daybreakVisited[lairId] && !g) return true;
-    return !!g && read(g);
+    if (g) return read(g);
+    return !!(window.daybreakZoneBossOpen && window.daybreakZoneBossOpen(lairId) && game.daybreakVisited && game.daybreakVisited[lairId]);   // no chapter gate: open once its zone place is open and visited
   };
   const oldUnlocked = window.isPortUnlocked;
   window.isPortUnlocked = function(id){ const r = oldUnlocked.apply(this, arguments); return isDb(id) ? (r && placeOpen(id)) : r; };

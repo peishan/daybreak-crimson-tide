@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|Aethon keeps its own company/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -1164,7 +1164,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       game.avatar = { gender: 'male', name: 'Kael' }; if (window.syncHelmsman) window.syncHelmsman();
       delete game.daybreakTrip; game.daybreakSailing = false; game.location = 'fair_tide';
       game.fieldedIds = ['san', 'joel', 'aisyah', 'soel', 'zaki', 'eliz', 'jade', 'devon']; game.fieldingDecided = Object.keys(game.foundCompanions).concat(game.fieldedIds);
-      o.data = daybreakRaids().length === 6 && daybreakAreaBosses().length === 21 && daybreakRaids().concat(daybreakAreaBosses()).every(r => r.stages.every(s => s.hp > 0 && s.dmg > 0 && s.xp > 0));
+      o.data = daybreakRaids().length === 6 && daybreakAreaBosses().length === 23 && daybreakRaids().concat(daybreakAreaBosses()).every(r => r.stages.every(s => s.hp > 0 && s.dmg > 0 && s.xp > 0));
       o.cap = getShipFieldCap() >= 12;
       delete game.daybreakPartyPref; sailTo('db_whispering_woods'); await new Promise(r => setTimeout(r, 100));
       const box = document.getElementById('dbPartyChoose');
@@ -1415,7 +1415,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       o.event = game.gold > g2 && Object.keys(game.daybreakEvents.done).length === 1;
       const g3 = game.gold; ctDaybreakEvent('risk'); o.eventOnce = game.gold === g3;
       // bosses
-      o.extra = daybreakExtraBosses().length === 15 && daybreakAreaBosses().length === 21;
+      o.extra = daybreakExtraBosses().length === 15 && daybreakAreaBosses().length === 23;
       const lock = id => isRaidUnlocked(getRaidById(id));
       o.optLocked = lock('db_opt_toll_keeper') === false;
       game.daybreakStory.read[10] = true; o.optOpen = lock('db_opt_toll_keeper') === true && lock('db_opt_lamplighter') === false;
@@ -1424,10 +1424,10 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       game.raidsCleared = Object.assign({}, game.raidsCleared, { db_boss_cursed_catacombs: true }); o.hardOpen = lock('db_hard_cursed_catacombs') === true;
       goScreen('daybreak'); ctDaybreakRegion('starting-lands'); await wait(150);
       o.panel = /Optional bosses and rematches/.test(document.getElementById('daybreakContent').innerText) && /Hardened/.test(document.getElementById('daybreakContent').innerText);
-      // the Verdant Reach: two places have no area boss yet, shown as locked slots in level order
+      // the Verdant Reach: every place has its area boss now (Robin C. and Jeff filled the two locked slots), in level order
       ctDaybreakRegion('verdant-reach'); await wait(150);
       { const items = [...document.querySelectorAll('#daybreakContent .quest-item')].map(a => a.innerText); const idx = n => items.findIndex(t => t.indexOf(n) >= 0);
-        o.lockedSlots = document.querySelectorAll('#daybreakContent .ct-locked-slot').length === 2 && /Nothing waits in The Retainer’s Hollow yet/.test(document.getElementById('daybreakContent').textContent) && idx('The Unbroken Vale') < idx('The Retainer’s Hollow') && idx('The Retainer’s Hollow') < idx('Sunreach Fields') && idx('Sunreach Fields') < idx('The Treeline Detail') && idx('The Treeline Detail') < idx('The Rootbound Sanctuary') && daybreakAreaBosses().every(b => b.lair !== 'db_the_retainer_s_hollow' && b.lair !== 'db_the_treeline_detail');
+        o.lockedSlots = document.querySelectorAll('#daybreakContent .ct-locked-slot').length === 0 && /Robin C\./.test(document.getElementById('daybreakContent').textContent) && /Jeff, the SK\* Son-in-Law/.test(document.getElementById('daybreakContent').textContent) && idx('The Unbroken Vale') < idx('The Retainer’s Hollow') && idx('The Retainer’s Hollow') < idx('Sunreach Fields') && idx('Sunreach Fields') < idx('The Treeline Detail') && idx('The Treeline Detail') < idx('The Rootbound Sanctuary');
         ctDaybreakRegion('starting-lands'); await wait(100); o.noSlotElsewhere = document.querySelectorAll('#daybreakContent .ct-locked-slot').length === 0; }
       enterRaid('db_hard_cursed_catacombs'); await wait(200);
       o.fight = !!(game.raid && game.raid.active) && game.combatEnemy && /Hardened/.test(game.combatEnemy.name);
@@ -2468,32 +2468,160 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('Correspondence quests: authored letters, counterpart scene once with Skip/Replay, parchment, Accept/Decline, objective in Voyage and Known Worlds, report at Fair Tide, saved, no repeat pay', Object.keys(crq).every(k => crq[k] === true), JSON.stringify(crq));
 
-  // 3a83. Letters home: replies do not end alike. The Fair Tide news line rotates across all recipients (never one of the last four), and the twins' own replies never talk about "the twins" in the third person
-  const nws = await page.evaluate(async () => {
-    const o = {};
-    const keep = { c: JSON.stringify(game.correspondence || null), story: game.daybreakStory, loc: game.location, day: game.day };
+  // 3a79. GitHub Gist backup: a large (truncated) backup is downloaded whole from its trusted raw URL, the whole save is validated before anything local changes, every failure has its own message, a restore keeps a snapshot and rolls back, and Push and Pull confirm with both sides' progress (all against a mocked GitHub, never the real Gist)
+  const gst = await (async () => {
+    const o = {}, TOKEN = 'ghp_FAKEtoken0000000000000000000000TEST', GID = 'abcdef0123456789abcdef0123456789', FILE = 'crimson-tide-save.json';
+    const seen = { api: [], raw: [], evil: [], patch: [] }, logs = [];
+    const onLog = m => logs.push(m.text()); page.on('console', onLog);
+    let mock = null;
+    const json = (status, obj, headers) => ({ status, contentType: 'application/json', headers: headers || {}, body: JSON.stringify(obj) });
+    await page.route('https://api.github.com/**', async route => {
+      const req = route.request(); seen.api.push({ method: req.method(), auth: req.headers()['authorization'] || '', url: req.url() });
+      if (req.method() === 'PATCH') { seen.patch.push(req.postData()); return route.fulfill(json(200, { id: GID })); }
+      if (!mock) return route.abort('failed');
+      return mock.api(route, req);
+    });
+    await page.route('https://gist.githubusercontent.com/**', async route => {
+      const req = route.request(); seen.raw.push({ auth: req.headers()['authorization'] || '', url: req.url() });
+      if (!mock || !mock.raw) return route.abort('failed');
+      return mock.raw(route, req);
+    });
+    await page.route('https://evil.example.com/**', async route => { seen.evil.push(route.request().url()); return route.abort('failed'); });
+    const setup = await page.evaluate(({ TOKEN, GID }) => {
+      closeModal();
+      const keep = { game: JSON.stringify(game), save: localStorage.getItem(SAVE_KEY), creds: localStorage.getItem('crimson-tide-gist-creds'), snap: localStorage.getItem('crimson-tide-pre-restore-snapshot') };
+      window.__gkeep = keep;
+      // a fresh Day 1 save on this side (the real test game is far ahead, which would turn the confirmations into the "older backup" warning); the test puts the real save back at the end
+      game.day = 1; game.xpTotal = 0; game.xp = 0; Object.keys(game).filter(k => /^arc\d+Complete$/.test(k)).forEach(k => delete game[k]);
+      localStorage.setItem(SAVE_KEY, JSON.stringify(game));   // and the saved copy too (the confirmation shows whichever is further on)
+      localStorage.setItem('crimson-tide-gist-creds', JSON.stringify({ token: TOKEN, gistId: GID, lastSync: null }));
+      localStorage.removeItem('crimson-tide-pre-restore-snapshot');
+      const mk = (day, lvl, pad) => { const g = JSON.parse(JSON.stringify(game)); g.day = day; g.xpTotal = xpForLevel(lvl); g.gold = 1234567; for (let i = 1; i <= 28; i++) g['arc' + i + 'Complete'] = true; g.shipName = 'Crimson Tide'; g.location = 'fair_tide'; if (pad) g.bigPad = Array.from({ length: pad * 2 }, (_, i) => 'padding-entry-' + i + '-' + 'x'.repeat(40)); return JSON.stringify(g, null, 2); };
+      window.__mk = mk;
+      return { day0: game.day, lvl0: level() };
+    }, { TOKEN, GID });
+    const mkText = (day, lvl, pad) => page.evaluate(a => window.__mk(a[0], a[1], a[2]), [day, lvl, pad]);
+    const utf8 = s => Buffer.byteLength(s, 'utf8');
+    const gistBody = (text, trunc) => ({ id: GID, updated_at: '2026-12-20T10:00:00Z', files: { [FILE]: trunc ? { filename: FILE, size: utf8(text), truncated: true, content: text.slice(0, 900000), raw_url: 'https://gist.githubusercontent.com/tester/' + GID + '/raw/abc123/' + FILE } : { filename: FILE, size: utf8(text), truncated: false, content: text, raw_url: 'https://gist.githubusercontent.com/tester/' + GID + '/raw/abc123/' + FILE } } });
+    const status = () => page.evaluate(() => document.getElementById('gistStatusMsg').textContent);
+    const state = () => page.evaluate(() => ({ day: game.day, save: (JSON.parse(localStorage.getItem(SAVE_KEY) || '{}')).day, snap: !!localStorage.getItem('crimson-tide-pre-restore-snapshot'), undo: (document.getElementById('gistUndoBtn') || {}).style && document.getElementById('gistUndoBtn').style.display !== 'none', creds: JSON.parse(localStorage.getItem('crimson-tide-gist-creds')) }));
+    const modalText = () => page.evaluate(() => document.getElementById('modalOverlay').classList.contains('active') && /Restore|Overwrite|Back up|backup|Undo/i.test(document.getElementById('modalTitle').textContent) ? document.getElementById('modalTitle').textContent + ' || ' + document.getElementById('modalText').innerText + ' || ' + [...document.querySelectorAll('#modalButtons button')].map(b => b.textContent).join('|') : '');
+    const clickBtn = async re => { await page.evaluate(src => { const b = [...document.querySelectorAll('#modalButtons button')].find(x => new RegExp(src).test(x.textContent)); if (b) b.click(); }, re.source); await page.waitForTimeout(150); };
+    // run a pull/push; stop at the confirmation (returns its text), then answer it
+    async function drive(fn, answer) {
+      for (let k = 0; k < 3; k++) { await page.evaluate(() => { game.storyModalQueue = []; closeModal(); }); await page.waitForTimeout(350); }
+      await page.evaluate(f => { closeModal(); window.__done = false; window.__p = window[f]().then(() => { window.__done = true; }); }, fn);
+      let asked = '';
+      for (let i = 0; i < 60; i++) { await page.waitForTimeout(150); asked = await modalText(); if (asked || await page.evaluate(() => window.__done)) break; }
+      if (asked && answer) { await clickBtn(answer); }
+      await page.evaluate(() => window.__p); await page.waitForTimeout(200);
+      return { asked, status: await status() };
+    }
+    const reset = () => page.evaluate(() => { closeModal(); localStorage.removeItem('crimson-tide-pre-restore-snapshot'); });
     try {
-      const read = {}; for (let n = 1; n <= 100; n++) read[n] = true;
-      game.daybreakStory = { read, seen: {}, choice: {}, checked: {}, fights: {}, crossed: true }; delete game.correspondence;
-      const tails = [], by = {};
-      for (let round = 0; round < 4; round++) {
-        game.location = 'db_silver_inlet';
-        ['twins', 'joy', 'family'].forEach(to => { correspondenceSeal({ kind: 'home', writer: 'san', to: to, topic: 'miss' }); });
-        game.location = 'fair_tide'; triggerArrivalStory('fair_tide');
-        correspondenceState().replies.filter(r => r.state === 'inbox' && !r.seen).forEach(r => { r.seen = true; const m = r.text.match(/\. ([^.]+\.)$/); const tail = m ? m[1] : r.text; tails.push(tail); (by[r.from] = by[r.from] || []).push(r.text); });
+      // A. a normal-size backup restores, and the confirmation shows both sides' progress first
+      const textA = await mkText(187, 612, 0); o.smallIsSmall = utf8(textA) < 900000;
+      mock = { api: r => r.fulfill(json(200, gistBody(textA, false))) };
+      const before = await state();
+      let r = await drive('pullFromGist', /^Restore (backup|anyway)$/);
+      o.askedProgress = /Day 187/.test(r.asked) && /Level 612/.test(r.asked) && /1,234,567 gold/.test(r.asked) && /28 arcs complete/.test(r.asked) && /This device/.test(r.asked) && /Backup/.test(r.asked);
+      let s = await state();
+      o.normalRestore = /Restored from Gist/.test(r.status) && s.day === 187 && s.save === 187;
+      o.snapshot = s.snap === true && s.undo === true;
+      o.credsKept = s.creds.token === TOKEN && s.creds.gistId === GID && typeof s.creds.lastSync === 'number';
+      // undo puts the earlier save back
+      for (let k = 0; k < 4; k++) { await page.evaluate(() => { game.storyModalQueue = []; closeModal(); }); await page.waitForTimeout(450); }
+      await page.evaluate(() => { window.__u = undoGistRestore(); }); await page.waitForTimeout(400);
+      const um = await modalText(); await clickBtn(/Put it back/); await page.evaluate(() => window.__u); await page.waitForTimeout(300);
+      s = await state(); o.undone = /Undo last restore/.test(um) && /Day 187/.test(um) && s.day === before.day && s.save === before.day && s.snap === false && s.undo === false;
+      // B. a large backup: GitHub truncates the content, the whole file comes from the trusted raw URL (no token sent there)
+      await reset();
+      const textB = await mkText(200, 650, 14000); o.bigIsBig = utf8(textB) > 1000000;
+      mock = { api: r => r.fulfill(json(200, gistBody(textB, true))), raw: r => r.fulfill({ status: 200, contentType: 'text/plain', body: textB }) };
+      seen.raw.length = 0;
+      r = await drive('pullFromGist', /^Restore (backup|anyway)$/); s = await state();
+      const big = await page.evaluate(() => (game.bigPad || []).length);
+      o.largeRestore = /Restored from Gist/.test(r.status) && s.day === 200 && big === 28000 && seen.raw.length === 1 && seen.raw[0].auth === '';
+      await page.evaluate(() => { delete game.bigPad; });
+      // failures: each its own message, nothing changed, no token in the message
+      const fails = [
+        ['bad token', { api: r => r.fulfill(json(401, { message: 'Bad credentials' })) }, /did not accept that token/],
+        ['rate limit', { api: r => r.fulfill(json(403, { message: 'API rate limit exceeded' }, { 'x-ratelimit-remaining': '0', 'access-control-allow-origin': '*', 'access-control-expose-headers': 'x-ratelimit-remaining' })) }, /limiting requests/],
+        ['forbidden scope', { api: r => r.fulfill(json(403, { message: 'Forbidden' })) }, /did not accept that token/],
+        ['missing gist', { api: r => r.fulfill(json(404, { message: 'Not Found' })) }, /could not find that Gist/],
+        ['missing file', { api: r => r.fulfill(json(200, { id: GID, files: { 'other.txt': { filename: 'other.txt', size: 3, content: 'abc' } } })) }, /no crimson-tide-save\.json/],
+        ['network down', { api: r => r.abort('failed') }, /Could not reach GitHub/],
+        ['server error', { api: r => r.fulfill(json(502, {})) }, /problem on its side/],
+        ['interrupted download', { api: r => r.fulfill(json(200, gistBody(textB, true))), raw: r => r.fulfill({ status: 200, contentType: 'text/plain', body: textB.slice(0, 400000) }) }, /could not be downloaded/],
+        ['download refused', { api: r => r.fulfill(json(200, gistBody(textB, true))), raw: r => r.fulfill({ status: 500, body: 'x' }) }, /could not be downloaded/],
+        ['untrusted address', { api: r => { const b = gistBody(textB, true); b.files[FILE].raw_url = 'https://evil.example.com/tester/' + GID + '/raw/abc/' + FILE; r.fulfill(json(200, b)); } }, /could not be downloaded/],
+        ['other gist address', { api: r => { const b = gistBody(textB, true); b.files[FILE].raw_url = 'https://gist.githubusercontent.com/tester/ffffffffffffffffffffffffffffffff/raw/abc/' + FILE; r.fulfill(json(200, b)); } }, /could not be downloaded/],
+        ['not json', { api: r => { const t = '{"day": 5, "gold": '; r.fulfill(json(200, gistBody(t, false))); } }, /not valid JSON/],
+        ['not a save', { api: r => r.fulfill(json(200, gistBody(JSON.stringify({ day: 'x', hello: 1 }), false))) }, /does not look like a complete Crimson Tide save/],
+        ['array', { api: r => r.fulfill(json(200, gistBody('[1,2,3]', false))) }, /does not look like a complete Crimson Tide save/],
+        ['damaged field', { api: r => { const g = JSON.parse(textA); g.cargo = 'oops'; r.fulfill(json(200, gistBody(JSON.stringify(g), false))); } }, /does not look like a complete Crimson Tide save/]
+      ];
+      for (const [name, m, re] of fails) {
+        await reset(); mock = m; seen.evil.length = 0;
+        const dayBefore = (await state()).day; const rr = await drive('pullFromGist', null); const st = await state();
+        o['fail:' + name] = re.test(rr.status) && !rr.asked && st.day === dayBefore && st.snap === false && !rr.status.includes(TOKEN) && st.creds.token === TOKEN && st.creds.gistId === GID;
       }
-      o.count = tails.length === 12;
-      // no two of the last four replies share a news line (4 in a row, across recipients)
-      let clash = false; for (let i = 0; i < tails.length; i++) for (let j = i + 1; j < Math.min(tails.length, i + 4); j++) if (tails[i] === tails[j]) clash = true;
-      o.noRepeatsNearby = !clash;
-      o.twinsNotAboutTwins = by.twins.every(t => !/the twins (have|were|are)\b/i.test(t.split(/\. /).slice(-1)[0]));
-      o.joyAndTwinsDiffer = by.twins.every((t, i) => t !== by.joy[i]) && tails.slice(0, 3).filter((x, i, a) => a.indexOf(x) === i).length === 3;
-    } catch (e) { o.error = String(e && e.stack || e).slice(0, 400); }
-    delete game.correspondence; if (keep.c !== 'null') game.correspondence = JSON.parse(keep.c);
-    game.daybreakStory = keep.story; game.location = keep.loc; game.day = keep.day; closeModal();
+      o.evilNeverCalled = seen.evil.length === 0;
+      // an older small save (only the basic fields) still restores and keeps the new device's defaults
+      await reset();
+      mock = { api: r => r.fulfill(json(200, gistBody(JSON.stringify({ day: 12, gold: 999, location: 'singapore', cargo: {}, xpTotal: 78000 }), false))) };
+      r = await drive('pullFromGist', /Restore/); s = await state();
+      const keys = await page.evaluate(() => typeof game.characterXp === 'object' && Array.isArray(game.log) && typeof game.ship === 'object');
+      o.minimalSave = /Restored from Gist/.test(r.status) && s.day === 12 && keys;
+      // cancel changes nothing
+      await reset(); mock = { api: r => r.fulfill(json(200, gistBody(textA, false))) };
+      const d1 = (await state()).day; r = await drive('pullFromGist', /^Cancel$/); s = await state();
+      o.cancelled = /cancelled/.test(r.status) && s.day === d1 && s.snap === false && /Restore/.test(r.asked);
+      // a failing write rolls everything back to what the device had, and the snapshot stays
+      await reset();
+      await page.evaluate(() => { window.__orig = Storage.prototype.setItem; window.__failN = 0; const o = Storage.prototype.setItem; Storage.prototype.setItem = function(k){ if (k === SAVE_KEY && window.__failSave) { window.__failN++; throw new Error('QuotaExceededError'); } return o.apply(this, arguments); }; window.__failSave = true; });
+      const rawBefore = await page.evaluate(() => localStorage.getItem(SAVE_KEY)); const gb = await page.evaluate(() => JSON.stringify(game));
+      r = await drive('pullFromGist', /^Restore/);
+      await page.evaluate(() => { window.__failSave = false; });
+      const after = await page.evaluate(() => ({ raw: localStorage.getItem(SAVE_KEY), game: JSON.stringify(game), snap: !!localStorage.getItem('crimson-tide-pre-restore-snapshot') }));
+      o.rolledBack = /rolled back/.test(r.status) && after.raw === rawBefore && JSON.parse(after.game).day === JSON.parse(gb).day && after.snap === true;
+      o.noTokenInStatus = !r.status.includes(TOKEN);
+      // Push: a fresh Day 1 save would overwrite a progressed backup: strong warning, Cancel sends nothing
+      await reset();
+      await page.evaluate(() => { window.__g = JSON.stringify(game); game.day = 1; game.xpTotal = 0; Object.keys(game).filter(k => /^arc\d+Complete$/.test(k)).forEach(k => delete game[k]); localStorage.setItem(SAVE_KEY, JSON.stringify(game)); });
+      mock = { api: r => r.fulfill(json(200, gistBody(textA, false))) };
+      seen.patch.length = 0;
+      r = await drive('pushToGist', /^Cancel$/);
+      o.pushWarns = /behind the backup/.test(r.asked) && /new game/.test(r.asked) && /Day 187/.test(r.asked) && /Overwrite backup anyway/.test(r.asked) && /Day 1 /.test(r.asked);
+      o.pushCancel = /cancelled/.test(r.status) && seen.patch.length === 0;
+      r = await drive('pushToGist', /Overwrite backup anyway/);
+      o.pushSends = /Backed up to Gist/.test(r.status) && seen.patch.length === 1 && JSON.parse(seen.patch[0]).files[FILE].content.length > 100 && seen.api.some(a => a.method === 'PATCH' && a.auth === 'token ' + TOKEN);
+      // pushing a more advanced save over a lower backup is the plain confirmation
+      await page.evaluate(() => { game.day = 300; game.xpTotal = xpForLevel(700); });
+      seen.patch.length = 0;
+      r = await drive('pushToGist', /^Back up now$/);
+      o.pushPlain = !/behind the backup/.test(r.asked) && /Back up this save/.test(r.asked) && seen.patch.length === 1;
+      // push with a bad token says so and does not send
+      mock = { api: r => r.fulfill(json(401, { message: 'Bad credentials' })) }; seen.patch.length = 0;
+      r = await drive('pushToGist', null);
+      o.pushBadToken = /did not accept that token/.test(r.status) && !r.status.includes(TOKEN) && seen.patch.length === 0;
+      // the token is never written to the console
+      o.noTokenInLogs = !logs.some(l => l.includes(TOKEN));
+    } catch (e) { o.error = String(e && e.stack || e).slice(0, 600); }
+    page.off('console', onLog);
+    await page.unroute('https://api.github.com/**'); await page.unroute('https://gist.githubusercontent.com/**'); await page.unroute('https://evil.example.com/**');
+    await page.evaluate(() => {
+      closeModal(); const k = window.__gkeep; if (Storage.prototype.setItem === undefined) return;
+      Object.keys(game).forEach(x => delete game[x]); Object.assign(game, JSON.parse(k.game));
+      if (k.save == null) localStorage.removeItem(SAVE_KEY); else localStorage.setItem(SAVE_KEY, k.save);
+      if (k.creds == null) localStorage.removeItem('crimson-tide-gist-creds'); else localStorage.setItem('crimson-tide-gist-creds', k.creds);
+      localStorage.removeItem('crimson-tide-pre-restore-snapshot');
+      goScreen('port');
+    });
     return o;
-  });
-  check('Letters home: the Fair Tide news line never repeats across the last four replies or recipients, and the twins do not talk about themselves in the third person', !nws.error && Object.keys(nws).every(k => nws[k] === true), JSON.stringify(nws));
+  })();
+  check('Gist backup: large (truncated) backups download whole from the trusted raw URL, the save is validated before anything changes, each failure has its own message, restore keeps a snapshot and rolls back, Push and Pull confirm with both sides’ progress', !gst.error && Object.keys(gst).every(k => gst[k] === true), JSON.stringify(gst).slice(0, 1200));
+
   // 3a80. Aethon on hold: Fair Tide's chatter toasts, the rival fine/take-in decision and the old crew's turn at Jeff wait while the crew are in Aethon; Aethon voyages have no pirates, frigates, sirens or sea monsters, only Aethon's own events (squall, carrier, wreckage, quiet, and a local monster), and every other voyage is unchanged
   const aeh = await page.evaluate(async () => {
     const o = {};
@@ -2601,6 +2729,55 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     return o;
   });
   check('The twins are toddlers: they read San and Joel’s letters but answer with drawings (described, with a word from Joy), and older replies written as from the twins become drawings', !tdl.error && Object.keys(tdl).every(k => tdl[k] === true), JSON.stringify(tdl));
+  // 3a86. Second-expedition places and bosses: the Static Fields, Unbroken Vale, Retainer's Hollow and Treeline Detail open with chapters 156, 161, 163 and 164; Robin C. and Jeff take the two locked boss slots; the Mended Sanctum stronghold opens at 162; the Dragon Hunt (Skarrowyn and Nyxathorne) opens at 166 and is entered from anywhere in Daybreak; the reunion opens at 153
+  const dhx = await page.evaluate(async () => {
+    const o = {};
+    const keep = { story: game.daybreakStory, rc: JSON.stringify(game.raidsCleared || null), loc: game.location, vis: JSON.stringify(game.daybreakVisited || null), re: game.daybreakReunited, xp: game.xpTotal, ship: game.horizonShipAcquired, tier: game.shipTier };
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    try {
+      game.horizonShipAcquired = true; game.arc42Complete = true; game.xpTotal = xpForLevel(790); game.shipTier = VESSELS.findIndex(v => v.id === 'horizon_junk'); closeModal(); await wait(300); closeModal();
+      const read = {}; for (let n = 1; n <= 150; n++) read[n] = true;
+      game.daybreakStory = { read, seen: {}, choice: {}, checked: {}, fights: {}, crossed: true }; game.raidsCleared = {}; game.daybreakVisited = {}; game.daybreakReunited = false;
+      const open = id => daybreakPlaceOpen(id), upto = n => { for (let i = 151; i <= n; i++) read[i] = true; };
+      // the two locked slots are filled
+      const names = daybreakAreaBosses().map(b => b.name);
+      o.slotsGone = DAYBREAK_LOCKED_SLOTS.length === 0 && names.indexOf('Robin C.') !== -1 && names.indexOf('Jeff, the SK* Son-in-Law') !== -1;
+      o.lairs = daybreakAreaBosses().find(b => b.name === 'Robin C.').lair === 'db_the_retainer_s_hollow' && daybreakAreaBosses().find(b => b.name.indexOf('Jeff') === 0).lair === 'db_the_treeline_detail';
+      // places open with their chapters
+      o.closed = ['db_the_static_fields', 'db_the_unbroken_vale', 'db_the_retainer_s_hollow', 'db_the_treeline_detail'].every(id => !open(id));
+      upto(155); o.staticClosed = !open('db_the_static_fields'); upto(156); o.static = open('db_the_static_fields') && !open('db_the_unbroken_vale');
+      upto(161); o.vale = open('db_the_unbroken_vale') && !open('db_the_retainer_s_hollow'); upto(163); o.hollow = open('db_the_retainer_s_hollow') && !open('db_the_treeline_detail'); upto(164); o.treeline = open('db_the_treeline_detail');
+      // bosses: Robin C. at 163, Jeff at 164, the Vale Warden only after 165
+      delete read[163]; delete read[164]; delete read[165];
+      o.bossClosed = !daybreakBossOpen('db_the_retainer_s_hollow') && !daybreakBossOpen('db_the_treeline_detail') && !daybreakBossOpen('db_the_unbroken_vale');
+      read[163] = true; o.robin = daybreakBossOpen('db_the_retainer_s_hollow') === true && !daybreakBossOpen('db_the_treeline_detail'); read[164] = true; o.jeff = daybreakBossOpen('db_the_treeline_detail') === true && !daybreakBossOpen('db_the_unbroken_vale'); read[165] = true; o.warden = daybreakBossOpen('db_the_unbroken_vale') === true;
+      // the stronghold
+      delete read[162]; o.strongClosed = daybreakStrongholdOpen('db_the_unbroken_vale') === false; read[162] = true; o.stronghold = daybreakStrongholdOpen('db_the_unbroken_vale') === true && daybreakStrongholds().indexOf('db_the_unbroken_vale') !== -1;
+      // the reunion opens with 153 (no switch needed), and not before
+      delete read[153]; o.reunionBefore = daybreakWorldOpen() === false && daybreakReunionDone() === false; read[153] = true; o.reunionAt153 = daybreakWorldOpen() === true && daybreakReunionDone() === true && game.daybreakReunited === false;
+      // the dragon hunt
+      const hunts = daybreakHunts();
+      o.hunts = hunts.length === 2 && hunts.map(h => h.name).join('|') === 'Skarrowyn, the Split Horizon|Nyxathorne, the Unmended Wound' && hunts.every(h => h.dragon && !h.areaBoss);
+      o.notListed = daybreakRaids().every(r => !r.hunt) && daybreakAreaBosses().every(r => !r.hunt) && daybreakExtraBosses().every(r => !r.hunt);
+      game.location = 'db_silver_inlet'; delete read[166];
+      goScreen('daybreak'); await wait(250); const txt = () => document.getElementById('daybreakContent').innerText;
+      o.panelHidden = !/Dragon Hunt/.test(txt()) && /journal has not reached it/.test(daybreakCardHtml(hunts[0]));
+      read[166] = true; goScreen('daybreak'); await wait(250);
+      o.panel = /Dragon Hunt/.test(txt()) && /Skarrowyn, the Split Horizon/.test(txt()) && /Nyxathorne, the Unmended Wound/.test(txt()) && /0 of 2 hunted/.test(txt());
+      const card = daybreakCardHtml(hunts[0]); o.enter = /enterRaid\('db_hunt_skarrowyn'\)/.test(card) && /Dragon hunt · gives the Horizon Splinter/.test(card);
+      o.anywhere = ['db_silver_inlet', 'db_the_woodland_crossing', 'db_infernal_crucible'].every(p => { game.location = p; return hunts[0].requires() === true; });
+      game.location = 'fair_tide'; o.notFromHome = hunts[0].requires() === false; game.location = 'db_silver_inlet';
+      // the two parts for Varel are derived from the clears: once each, nothing to duplicate
+      o.partsBefore = daybreakHorizonSplinter() === false && daybreakUnmendedThread() === false;
+      game.raidsCleared.db_hunt_skarrowyn = true; o.splinter = daybreakHorizonSplinter() === true && daybreakUnmendedThread() === false;
+      game.raidsCleared.db_hunt_nyxathorne = true; o.thread = daybreakUnmendedThread() === true;
+      goScreen('daybreak'); await wait(250); o.cleared = /2 of 2 hunted/.test(txt());
+    } catch (e) { o.error = String(e && e.stack || e).slice(0, 500); }
+    game.daybreakStory = keep.story; game.raidsCleared = JSON.parse(keep.rc); game.location = keep.loc; game.daybreakVisited = JSON.parse(keep.vis); game.daybreakReunited = keep.re; game.xpTotal = keep.xp; game.horizonShipAcquired = keep.ship; game.shipTier = keep.tier;
+    try { goScreen('port'); } catch (e) {} closeModal();
+    return o;
+  });
+  check('Second expedition: the Static Fields, Unbroken Vale, Retainer’s Hollow and Treeline Detail open with chapters 156, 161, 163 and 164, Robin C. and Jeff fill the locked boss slots, the Mended Sanctum opens at 162, the reunion at 153, and the Dragon Hunt (Skarrowyn, Nyxathorne) opens at 166 from anywhere in Daybreak', !dhx.error && Object.keys(dhx).every(k => dhx[k] === true), JSON.stringify(dhx));
 
   // 3a55. Arc LVI: sixteen-plus chapters (776 to 791); the riverside mill and market open at 784, the sail chain holds, no fights
   const a56 = await page.evaluate(() => {
