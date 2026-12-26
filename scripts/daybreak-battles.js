@@ -120,14 +120,25 @@
     ['db_the_woodland_crossing', 'The River Guardian', '🌊', 'It rises beside the fallen support and sends the river across the stones, and it does not mean to be talked out of it.'],
     ['db_the_unbroken_vale', 'The Vale Warden', '🌿', 'He keeps the vale unbroken. He does not distinguish between visitors and damage.'],
     ['db_sunreach_fields', 'The Sunreach Elder', '☀️', 'The fields are hers, and she has opinions about everything that crosses them.'],
-    ['db_the_rootbound_sanctuary', 'The Verdant Heart', '💚', 'The deepest place in the Reach, and it is awake.']
+    ['db_the_rootbound_sanctuary', 'The Verdant Heart', '💚', 'The deepest place in the Reach, and it is awake.'],
+    ['db_the_retainer_s_hollow', 'Robin C.', '💼', 'An office where no office belongs, and a man who talks about work, obligations and who is responsible when something goes wrong. (The second expedition, Chapter 163.)'],
+    ['db_the_treeline_detail', 'Jeff, the SK* Son-in-Law', '🪵', 'He remembers the employee who made the long shifts bearable, right up until that employee began to ask questions. (The second expedition, Chapter 164.)']
   ];
 
   // Places that are meant to have NO area boss yet. The Daybreak tab shows a locked slot for each, so it is clear it is deliberate. They stay locked until
   // Daybreak's own San and Joel arrive in the story (not planned yet): when that chapter is decided, add the bosses (AREA_BOSSES, or daybreakAddBoss) and
   // a boss registered at the same lair replaces the slot automatically. [place id, icon]
-  const LOCKED_SLOTS = [['db_the_retainer_s_hollow', '🌳'], ['db_the_treeline_detail', '🪵']];
+  const LOCKED_SLOTS = [];   // the Retainer's Hollow and the Treeline Detail were the two slots; their bosses (Robin C., Jeff) came with the second expedition
   window.DAYBREAK_LOCKED_SLOTS = LOCKED_SLOTS;
+
+  // ---- the Dragon Hunt ----
+  // Named dragons that are hunted, not found in a place (as in the original Daybreak): each opens when its chapter is read and is entered from anywhere in
+  // Daybreak, like a raid. [id, name, icon, desc, chapter that opens it, level in the journal's scale, the quest part it gives]
+  const HUNTS = [
+    ['db_hunt_skarrowyn', 'Skarrowyn, the Split Horizon', '🐲', 'Its divided scales hold two incompatible skies, and every turn of its head makes the difference harder to follow. Varel needs one splinter of its scale. (The second expedition, Chapter 167.)', 166, 85, 'Horizon Splinter'],
+    ['db_hunt_nyxathorne', 'Nyxathorne, the Unmended Wound', '🐉', 'The ground feels unfinished around it, as though a tear had been left open so long that the land learned to grow around the absence. Varel needs one thread of its magic. (The second expedition, Chapter 168.)', 166, 90, 'Unmended Thread']
+  ];
+  const huntChapterRead = function(n){ try { return !!(window.daybreakChapterRead && window.daybreakChapterRead(n)); } catch (e) { return false; } };
 
   // ---- register ----
   const DLV = { db_trial_of_fangs: 9, db_elemental_gauntlet: 22, db_dragons_reckoning: 29, db_fractured_passage: 36, db_the_shattered_now: 44, db_the_verdant_heart: 95 };
@@ -156,6 +167,18 @@
       requiresText: 'Be at ' + L.n,
       desc: b[3] + ' (Area boss of ' + L.n + '.)',
       stages: [{ id: 1, type: 'boss', key: id, name: b[1], art: b[2], desc: b[3], hp: bossHp(L.lv), dmg: bossDmg(L.lv), xp: bossXp(L.lv), gold: Math.round(bossXp(L.lv) * 0.55) }]
+    });
+  });
+  HUNTS.forEach(function(h){
+    if (RAIDS.some(function(r){ return r.id === h[0]; })) return;
+    SPECS[h[0]] = { region: 'dragon-hunt', good: 'db_scale', kind: 'boss', first: 4, repeat: 1 };
+    const lv = h[5];
+    RAIDS.push({
+      id: h[0], name: h[1], icon: h[2], dlv: lv, daybreak: true, hunt: true, dragon: true, region: 'dragon-hunt', part: h[6], openFn: function(){ return huntChapterRead(h[4]); },
+      requires: function(){ return isOpen() && here() && huntChapterRead(h[4]); },
+      requiresText: 'Be in Daybreak, once the journal has reached the hunt',
+      desc: h[3],
+      stages: [{ id: 1, type: 'boss', key: h[0], name: h[1], art: h[2], desc: h[3], hp: Math.round(bossHp(lv) * 1.15), dmg: Math.round(bossDmg(lv) * 1.1), xp: Math.round(bossXp(lv) * 1.1), gold: Math.round(bossXp(lv) * 0.6) }]
     });
   });
   // Levels follow the group: a raid or boss is scaled to your level plus an offset that climbs through the story (see daybreak-story.js), never below
@@ -188,7 +211,11 @@
     return !!(RAID_CH[r.id] && window.daybreakChapterRead && window.daybreakChapterRead(RAID_CH[r.id]));
   }
   const isDbRaid = function(r){ return !!(r && r.daybreak); };
-  window.daybreakRaids = function(){ return RAIDS.filter(function(r){ return isDbRaid(r) && !r.areaBoss; }); };
+  window.daybreakRaids = function(){ return RAIDS.filter(function(r){ return isDbRaid(r) && !r.areaBoss && !r.hunt; }); };
+  window.daybreakHunts = function(){ return RAIDS.filter(function(r){ return isDbRaid(r) && r.hunt; }); };
+  // The two parts Varel's Vision Machine needs: derived from the clears, so they are given once and never again
+  window.daybreakHorizonSplinter = function(){ return !!(game.raidsCleared && game.raidsCleared.db_hunt_skarrowyn); };
+  window.daybreakUnmendedThread = function(){ return !!(game.raidsCleared && game.raidsCleared.db_hunt_nyxathorne); };
   window.daybreakAreaBosses = function(){ return RAIDS.filter(function(r){ return isDbRaid(r) && r.areaBoss && !r.tier; }); };
   window.daybreakExtraBosses = function(){ return RAIDS.filter(function(r){ return isDbRaid(r) && r.areaBoss && !!r.tier; }); };
 
@@ -268,6 +295,7 @@
   function status(r){
     const L = level();
     if (L < r.unlockLevel) return { ok: false, text: '🔒 Level ' + r.unlockLevel };
+    if (r.hunt) { if (!r.openFn()) return { ok: false, text: '🔒 The journal has not reached it' }; if (!here()) return { ok: false, text: '📍 Be in Daybreak' }; return { ok: true, text: '' }; }
     if (r.areaBoss && (r.openFn ? !r.openFn() : (window.daybreakBossOpen && !window.daybreakBossOpen(r.lair)))) return { ok: false, text: r.tier === 'rematch' ? '🔒 Defeat it first' : '🔒 The journal has not reached it' };
     if (!r.areaBoss && !raidCharted(r)) return { ok: false, text: '🔒 Not yet charted' };
     if (r.areaBoss) { const v = (game.daybreakVisited || {})[r.lair]; if (!v) return { ok: false, text: '🔒 Visit ' + LOC[r.lair].n }; if (game.location !== r.lair) return { ok: false, text: '📍 Sail to ' + LOC[r.lair].n }; return { ok: true, text: '' }; }
@@ -286,7 +314,7 @@
     const s = status(r), cleared = !!(game.raidsCleared && game.raidsCleared[r.id]);
     return '<article class="quest-item" style="' + (s.ok ? '' : 'opacity:.62;') + '"><div style="display:flex;gap:10px;align-items:center;"><div style="font-size:1.4rem;">' + r.icon + '</div>' +
       '<div style="flex:1;min-width:0;"><strong>' + esc(r.name) + '</strong>' + (cleared ? ' <span class="story-chip">✓ Cleared</span>' : '') + '<br>' +
-      '<span style="font-size:.72rem;opacity:.65;">' + (r.areaBoss ? 'Area boss · ' + esc(LOC[r.lair].n) : r.stages.length + ' stages' + (window.raidCheckpoints && window.raidCheckpoints(r).length ? ' · checkpoint after stage ' + window.raidCheckpoints(r).join(' and ') : '')) + ' · Lv. ' + window.daybreakLevelOf(r.dlv) + '</span>' +
+      '<span style="font-size:.72rem;opacity:.65;">' + (r.hunt ? 'Dragon hunt · gives the ' + esc(r.part) : r.areaBoss ? 'Area boss · ' + esc(LOC[r.lair].n) : r.stages.length + ' stages' + (window.raidCheckpoints && window.raidCheckpoints(r).length ? ' · checkpoint after stage ' + window.raidCheckpoints(r).join(' and ') : '')) + ' · Lv. ' + window.daybreakLevelOf(r.dlv) + '</span>' +
       (s.ok ? threat(r) : '') + '</div>' +
       (s.ok ? '<button class="btn btn-small" onclick="enterRaid(\'' + r.id + '\')">' + (cleared ? '🔁 Again' : '⚔️ Enter') + '</button>' : '<div style="font-size:.72rem;opacity:.75;text-align:right;max-width:34%;">' + esc(s.text) + '</div>') + '</div>' +
       '<details style="margin-top:4px;"><summary style="font-size:.72rem;opacity:.7;cursor:pointer;">About</summary><div style="font-size:.78rem;opacity:.85;margin-top:4px;line-height:1.4;">' + esc(r.desc) + '</div></details></article>';
@@ -326,6 +354,12 @@
     const rb = bosses.filter(function(r){ return !R || r.region === R.id; });
     h += '<div class="panel" style="margin-top:10px;"><div class="panel-title">👑 Area bosses <span style="font-size:.74rem;opacity:.7;font-weight:400;">· ' + clearedB + ' of ' + bosses.length + ' defeated</span></div>' +
       '<div style="font-size:.76rem;opacity:.75;margin-bottom:6px;">One boss in each of these places of ' + esc(R ? R.name : 'Daybreak') + '. Sail to its lair, then challenge it from here. A repeat fight pays a quarter.</div>' + areaList(rb, R) + '</div>';
+    const hunts = window.daybreakHunts(), huntsOpen = hunts.some(function(r){ return r.openFn(); });
+    if (huntsOpen) {
+      const clearedH = hunts.filter(function(r){ return game.raidsCleared && game.raidsCleared[r.id]; }).length;
+      h += '<div class="panel" style="margin-top:10px;"><div class="panel-title">🐉 Dragon Hunt <span style="font-size:.74rem;opacity:.7;font-weight:400;">· ' + clearedH + ' of ' + hunts.length + ' hunted</span></div>' +
+        '<div style="font-size:.76rem;opacity:.75;margin-bottom:6px;">Named dragons, hunted rather than found. Take the hunt from any place in Daybreak. A repeat hunt pays a quarter, and the part it gives is given once.</div>' + hunts.map(card).join('') + '</div>';
+    }
     return h;
   }
   const oldRender = window.renderDaybreak;

@@ -22,8 +22,8 @@
   // writes it calls window.daybreakMarkReunion() (it sets game.daybreakReunited), and until then none of this opens. (Saves whose journal opens
   // everything, legacy 'all', are untouched: they never reach this file.)
   const read = function(n){ try { return !!(window.daybreakChapterRead && window.daybreakChapterRead(n)); } catch (e) { return false; } };
-  const worldOpen = function(){ return read(150) && game.daybreakReunited === true; };
-  window.daybreakReunionDone = function(){ return game.daybreakReunited === true; };
+  const worldOpen = function(){ return read(150) && (game.daybreakReunited === true || read(153)); };   // 153 is the reunion at the Daybreak camp (the second expedition)
+  window.daybreakReunionDone = function(){ return game.daybreakReunited === true || read(153); };
   window.daybreakMarkReunion = function(){ if (!read(150)) return false; game.daybreakReunited = true; try { if (typeof saveGameQuiet === 'function') saveGameQuiet(); } catch (e) {} return true; };
   window.daybreakWorldOpen = worldOpen;
   const isDb = function(id){ return typeof window.isDaybreakPort === 'function' && window.isDaybreakPort(id); };

@@ -42,6 +42,7 @@
     const e = window.__ctLastEncounter || {};
     if (e.kind === 'raid') {
       const r = raidOf();
+      if (r && r.hunt) return 'db_boss_dragons';   // the Dragon Hunt
       if (r && r.areaBoss) { if (r.tier) return 'db_boss_last_stand'; return /dragon/i.test(String(r.name)) ? 'db_boss_dragons' : 'db_boss_abyss'; }
       return 'db_raid_siege';
     }
