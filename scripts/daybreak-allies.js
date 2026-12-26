@@ -52,6 +52,14 @@
   // ---- where they fight (story-named fights only) ----
   const storyFight = function(lair){ try { const st = window.daybreakStoryState && window.daybreakStoryState(); return !!(st && st.fightOpen === lair); } catch (e) { return false; } };
   ENCOUNTERS.db_boss_the_woodland_crossing = { group: 'lod_original', members: ['lod_san', 'lod_joel'], when: function(){ return storyFight('db_the_woodland_crossing'); } };
+  // The second expedition (chapters 163, 164, 167, 168): the Daybreak San and Joel stand with the crew, for the chapter's own fight only. They are there only
+  // while that chapter's fight is running (the chapter id is set when it starts and cleared on a win, a loss or an exit), so a retry has the same allies and a
+  // later visit does not. The twins are never in these fights.
+  const chapterFight = function(n, lair){ return function(){ try { return window.__dbStoryChapter === n && !chapterRead(n) && (!lair || storyFight(lair)); } catch (e) { return false; } }; };
+  ENCOUNTERS.db_boss_the_retainer_s_hollow = { group: 'lod_original', members: ['lod_san', 'lod_joel'], when: chapterFight(163, 'db_the_retainer_s_hollow') };
+  ENCOUNTERS.db_boss_the_treeline_detail = { group: 'lod_original', members: ['lod_joel', 'lod_san'], when: chapterFight(164, 'db_the_treeline_detail') };
+  ENCOUNTERS.db_hunt_skarrowyn = { group: 'lod_original', members: ['lod_san', 'lod_joel'], when: chapterFight(167) };
+  ENCOUNTERS.db_hunt_nyxathorne = { group: 'lod_original', members: ['lod_san', 'lod_joel'], when: chapterFight(168) };
   ENCOUNTERS.db_opt_blank_stretch = { group: 'lod_original', members: ['lod_san', 'lod_joel', 'lod_aisyah', 'lod_soel'], when: function(){ return chapterRead(139) && !chapterRead(140); } };
 
   function state(){ return game.daybreakAllies = game.daybreakAllies || { uses: {}, fights: {} }; }

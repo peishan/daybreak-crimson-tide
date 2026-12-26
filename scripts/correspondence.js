@@ -175,9 +175,10 @@
   const replyById = function(id){ return C().replies.find(function(r){ return r.id === id; }); };
 
   // ---- who can write what, and when ----
+  const twinsAboard = function(){ try { return !!(window.daybreakTwinsAboard && window.daybreakTwinsAboard()); } catch (e) { return false; } };
   function writerOk(kind, w){ return !!WRITERS[w]; }
   function recipients(kind, writer){
-    if (kind === 'home') return Object.keys(HOME_TO);
+    if (kind === 'home') return Object.keys(HOME_TO).filter(function(k){ return !(k === 'twins' && twinsAboard()); });   // on the second expedition the twins are with the crew, not at Fair Tide
     return Object.keys(ACROSS_TO).filter(function(k){ return ACROSS_TO[k].writer === writer && read(ACROSS_READ[k]); });
   }
   function unanswered(kind, to){
@@ -187,7 +188,7 @@
     const gate = kind === 'home' ? HOME_GATE : ACROSS_GATE, labels = kind === 'home' ? HOME_TOPICS : ACROSS_TOPICS, out = [];
     Object.keys(labels).forEach(function(t){
       if (!read(gate[t])) return;
-      if (kind === 'home' && t === 'twins' && to === 'twins') return;                 // the twins are the recipient already
+      if (kind === 'home' && t === 'twins' && (to === 'twins' || twinsAboard())) return;                 // the twins are the recipient already
       if (kind === 'across' && t === 'journey' && !read(140)) return;                  // the road after the fork has to have been walked
       if (kind === 'across' && t === 'learned' && !read(142)) return;                  // the findings have to have been written
       if (t === 'reply' && !unanswered(kind, to).length) return;

@@ -19,7 +19,7 @@
   const XP = 3400;
 
   // place id -> the chapter whose reading opens it
-  const GATES = { db_silver_inlet: 2, db_whispering_woods: 3, db_cursed_catacombs: 4, db_frostspire_ruins: 10, db_abyssal_depths: 16, db_starlight_spire: 22, db_the_astral_maelstrom: 27, db_infernal_crucible: 32, db_the_shattered_veil: 38, db_dragon_s_maw: 43, db_wayside_camp: 50, db_gatehouse_stronghold: 55, db_ashfall_market: 61, db_rustbound_docks: 70, db_the_widow_s_watch: 79, db_the_drowned_ledger: 91, db_the_upper_landing: 100, db_the_ridge_waystation: 103, db_the_stonecutters_terrace: 104, db_the_boundary_watch: 110, db_the_woodland_trail: 125, db_the_woodland_crossing: 127, db_the_static_fields: 156, db_the_unbroken_vale: 161, db_the_retainer_s_hollow: 163, db_the_treeline_detail: 164 };
+  const GATES = { db_silver_inlet: 2, db_whispering_woods: 3, db_cursed_catacombs: 4, db_frostspire_ruins: 10, db_abyssal_depths: 16, db_starlight_spire: 22, db_the_astral_maelstrom: 27, db_infernal_crucible: 32, db_the_shattered_veil: 38, db_dragon_s_maw: 43, db_wayside_camp: 50, db_gatehouse_stronghold: 55, db_ashfall_market: 61, db_rustbound_docks: 70, db_the_widow_s_watch: 79, db_the_drowned_ledger: 91, db_the_upper_landing: 100, db_the_ridge_waystation: 103, db_the_stonecutters_terrace: 104, db_the_boundary_watch: 110, db_the_woodland_trail: 125, db_the_woodland_crossing: 127, db_the_static_fields: 156, db_the_unbroken_vale: 161, db_the_retainer_s_hollow: 162, db_the_treeline_detail: 163 };
   // boss lair id -> the chapter that must be read before the area boss can be fought from the Daybreak tab
   const BOSS_GATES = { db_whispering_woods: 4, db_cursed_catacombs: 9, db_abyssal_depths: 22, db_the_astral_maelstrom: 31, db_infernal_crucible: 37, db_the_shattered_veil: 43, db_dragon_s_maw: 48, db_gatehouse_stronghold: 59, db_ashfall_market: 67, db_the_drowned_ledger: 96, db_the_stonecutters_terrace: 107, db_the_woodland_crossing: 134, db_the_retainer_s_hollow: 163, db_the_treeline_detail: 164, db_the_unbroken_vale: 165 };
 
@@ -2785,7 +2785,381 @@
       ],
       result: 'The first expedition is complete. The Bridge and Crimson Horizon continue as they were, and Aethon stays open to return to.',
       chronicle: ['San and Joel look out over the harbour. The twins are home, the crew is safe, and the road to Aethon has not been lost.', '🌅'],
-      charts: 'The first expedition is complete.' }
+      charts: 'The first expedition is complete.' },
+
+    // ---- The second expedition, Part I: The Window Between Worlds (chapters 151 to 170). Text scenes only: no chapter art is needed (noArt). ----
+    { id: 151, title: 'The Smallest Passengers', place: 'fair_tide', where: '⚓ Fair Tide · Before departure',
+      noChoices: true, noArt: true,
+      focus: 'Two small travelling bags sit beside the chart of Aethon, and the crew settle who looks after the twins at every halt.',
+      scene: [
+        `The map of Aethon was back on the chart table. This time, there were also two small travelling bags beside it.`,
+        `Joel counted the supplies, then counted the bags again.`,
+        `“Are we certain they need all of this?”`,
+        `San watched Vaeren point at the bag as if he had a very important opinion about its contents. Joelle was far more interested in the rolled chart.`,
+        `“Yes,” she said. “And we're taking the extra blanket.”`,
+        `Joy brought over the things the children usually needed before bed. Aisyah checked their provisions. Mez, who had heard quite enough about the other version of their family without ever having met them, made certain there was a place for her own bag on board.`,
+        `Mimi joined Renn and Erynn at the research table. She had stayed aboard during their previous visit to Aethon; this time, there would be places she meant to see for herself.`,
+        `San gathered the crew before they left. The twins would be part of the voyage, but they would not be taken into dangerous ruins or battlefields. A safe place and a responsible adult had to be arranged before every inland excursion.`,
+        `Joel lifted Vaeren onto his hip. Joelle reached for San.`,
+        `“All right,” San said, looking down at the map. “Let's see how far our friends have travelled.”`
+      ],
+      objective: 'Prepare the second Aethon expedition, including the twins\' safety arrangements.',
+      onRead: 'second',
+      result: 'The second Aethon expedition is prepared. Vaeren and Joelle travel with their parents as supervised story companions: a safe place and a responsible adult are arranged before every inland excursion, and the children never go into a fight.',
+      chronicle: ['The second Aethon expedition is prepared. Vaeren and Joelle will travel with San and Joel, and a safe place and a responsible adult will be arranged before every inland excursion.', '🧳'] },
+    { id: 152, title: 'The Road We Kept', place: 'db_silver_inlet', where: '🌄 Aethon · The crossing and the Silver Inlet',
+      noChoices: true, noArt: true,
+      focus: 'The bearing is already recorded, so there is no need to find the way again.',
+      scene: [
+        `The Crimson Tide followed the bearing they had recorded on the first expedition. Joel held the old crimson shield while Renn confirmed the readings and Erynn monitored the return anchor. Mimi watched the boundary settle into the familiar pattern.`,
+        `There was no need to rediscover the way.`,
+        `The Aethon headlands appeared ahead. Aisyah recognized the anchorage, and Senedra checked the landing before anyone stepped onto the gangplank.`,
+        `Vaeren stared at the unfamiliar trees. Joelle noticed Soel had already gone to investigate the dock and promptly tried to follow.`,
+        `“Not without us,” Joel said, scooping her back.`,
+        `San smiled at the sight of the coast. The first time they had arrived, they had not known whether there would be a route home. Now their own harbour was a place they knew how to return to.`,
+        `They secured the ship, checked the known inland route and left word with the landing keeper that they were looking for the Daybreak family.`
+      ],
+      objective: 'Sail the established route to Aethon and restore the expedition checkpoint.',
+      onRead: 'checkpoint',
+      result: 'The established route is sailed and the Silver Inlet is the expedition’s checkpoint again. No second anchor is set and the old shield is not used up.',
+      chronicle: ['The Crimson Tide follows the recorded bearing back to the Aethon headlands. The landing keeper is told the crew are looking for the Daybreak family.', '🌄'] },
+    { id: 153, title: 'Two Families, Four Parents', place: 'db_the_woodland_crossing', where: '🌉 The Woodland Crossing · The Daybreak camp',
+      noChoices: true, noArt: true,
+      focus: 'The two families meet, and Vaeren and Joelle meet the other San and Joel.',
+      scene: [
+        `It was the armoured Joel who recognized them first. He waved from the road above the crossing, and the other San turned at the sound.`,
+        `The reunion was considerably less awkward than the first one.`,
+        `“Your captain came back,” Daybreak Joel told his counterpart.`,
+        `“Apparently, she brought the whole household this time,” DCT Joel answered.`,
+        `The two Daybreak travellers stopped when they saw the children.`,
+        `“This is Vaeren,” DCT San explained. “And this is Joelle.”`,
+        `Daybreak San smiled, then looked at her own Joel. They had discussed having children before, but had not built their lives around that possibility.`,
+        `Vaeren looked from one Joel to the other. Joelle hid her face against her mother, peeked out again and studied the other San very seriously.`,
+        `“That's going to take some explaining,” DCT Joel said.`,
+        `The Daybreak woman laughed. “I thought meeting another version of myself was strange enough.”`,
+        `The two Soels, meanwhile, had rediscovered each other and were inspecting the same pile of provisions with remarkably little interest in the adults' conversation.`
+      ],
+      objective: 'Reunite the two parties and introduce Vaeren and Joelle to the Daybreak family.',
+      onRead: 'reunion',
+      result: 'The two parties are reunited at the Daybreak camp, the twins are introduced, and the Daybreak party is registered as allies for the fights ahead.',
+      chronicle: ['The two parties reunite at the Daybreak camp. Vaeren and Joelle meet the other San and Joel, and the two Soels find each other first.', '🌅'] },
+    { id: 154, title: 'My Sister, Your Storm', place: 'db_the_woodland_crossing', where: '🌉 The Woodland Crossing · The Daybreak camp',
+      noChoices: true, noArt: true,
+      focus: 'Mez meets the male stormsinger who is her counterpart.',
+      scene: [
+        `Mez had listened patiently through the initial greetings. Then the male stormsinger came back from scouting with Eliz.`,
+        `San watched her sister recognize something about him before she recognized who he was.`,
+        `“That's me?”`,
+        `“More or less,” Mezstorm replied, after a moment. “Apparently.”`,
+        `Mez looked him over. “What happened to your hair? And the rest of you?”`,
+        `He laughed, to everyone's surprise.`,
+        `The conversation that followed was less dramatic than San had expected. Thunder magic was not the only thing that had changed between their lives. They remembered different versions of the same family arguments, and understood some of the same jokes without needing an explanation.`,
+        `Eliz joined them. The original stormsinger explained that his transformation belonged to his own journey through Aethon; it had not happened to Mez in Veyren.`,
+        `Mez tried one more question.`,
+        `“Do you still talk too much?”`,
+        `“Depends who's asking.”`,
+        `Aisyah, from the other side of the fire, said, “Both of you do.”`,
+        `For once, neither counterpart disagreed.`
+      ],
+      objective: 'Introduce DCT Mez to Daybreak Mezstorm and distinguish their personal histories.',
+      result: 'Mez and Mezstorm have met. Their histories are their own: his transformation belongs to his road through Aethon, and it did not happen to Mez in Veyren.',
+      chronicle: ['Mez meets Mezstorm, her Daybreak counterpart. Their lives differ, and some of the family arguments are the same.', '⚡'] },
+    { id: 155, title: 'The Other Woman in the Painting', place: 'db_the_woodland_crossing', where: '🌉 The Woodland Crossing · The Farseer records',
+      noChoices: true, noArt: true,
+      focus: 'Erynn’s portrait of a woman called Mimi, and the other Mimi who sat for it.',
+      scene: [
+        `Mimi had seen the two Sans already. Seeing another version of herself was different.`,
+        `The woman introduced herself simply as Mimi. She described dreams that sometimes showed her things beyond the place where she stood. In Veyren, such a gift would have been interpreted through the work of a Diviner; here her own path had made her a Dream Walker.`,
+        `Erynn took a familiar sketch from his notebook.`,
+        `“Years ago, I saw a painting in the Farseer archives. The woman was called Mimi. It was old enough that I could not understand why the person in front of me looked exactly like her.”`,
+        `He showed both women the copied face and the little detail at its edge: a pendant set to one side, where the painter had been asked to move it out of the way.`,
+        `Daybreak Mimi took the sketch. She remembered sitting for that likeness during an earlier stay in Aethon. She remembered moving the pendant herself and laughing when the painter included it anyway.`,
+        `DCT Mimi looked at Erynn. “So it wasn't me you recognized.”`,
+        `“Not precisely,” he said, looking at the other woman. “It was her.”`,
+        `They could account for the likeness now. They could not yet account for how an Aethon portrait had entered a Veyren archive with a record that appeared generations old. Erynn closed the notebook rather than forcing a date onto it.`,
+        `“Then you can stop looking at me as if I've forgotten an entire lifetime,” DCT Mimi said.`,
+        `He laughed, and for once the question did not follow him out of the room.`
+      ],
+      objective: 'Compare the Farseer portrait with Daybreak Mimi and resolve Erynn\'s recognition of DCT Mimi.',
+      result: 'Erynn’s recognition is explained: the portrait is of the Daybreak Mimi, who sat for it in an earlier stay in Aethon. How the likeness came to Veyren’s archive, and when, stays open.',
+      chronicle: ['Daybreak Mimi recognizes the Farseer portrait and its pendant. It was her Erynn recognized in DCT Mimi. How the portrait reached Veyren’s archive is still open.', '🖼️'] },
+    { id: 156, title: 'An Object From Before', place: 'db_the_woodland_crossing', where: '🌉 The Woodland Crossing · The road to The Static Fields',
+      noChoices: true, noArt: true,
+      focus: 'Daybreak San has brought a damaged cellphone from the old world, and the traders know a mechanic.',
+      scene: [
+        `Daybreak San had found something among the old-world wreckage. She took it out of her pack when the captain asked what they were carrying so carefully.`,
+        `A cellphone.`,
+        `DCT San recognized it straight away. Joel turned it over, keeping his fingers clear of the damaged screen.`,
+        `“We might actually be able to fix that,” he said.`,
+        `“Finding someone who understands what it is would be a good start,” Daybreak San replied.`,
+        `Renn was fascinated by the little object. Erynn reminded him that the device belonged to the other San; nothing should be opened or tested without her consent.`,
+        `Mezstorm studied the electrical residue in the surrounding ground.`,
+        `“There's power in this region. Getting the right amount of it into that thing is another question.”`,
+        `The local traders knew a mechanic who worked with recovered technology. Daybreak San put the phone away and asked them for directions.`
+      ],
+      objective: 'Investigate the recovered Daybreak cellphone and open the route into The Static Fields.',
+      result: 'Daybreak San’s recovered cellphone is looked at, with her consent, and the road into The Static Fields is open.',
+      chronicle: ['Daybreak San shows the crew a recovered cellphone. The traders know a mechanic who works with recovered technology, in The Static Fields.', '📱'],
+      charts: 'The Static Fields are charted.' },
+    { id: 157, title: 'Different World, Same Jorvin', place: 'db_the_static_fields', where: '🔧 The Static Fields · The workshop',
+      noChoices: true, noArt: true,
+      focus: 'Jorvin, Dudin and Wahyu, and a mechanic with a puzzle to take apart.',
+      scene: [
+        `The mechanic was halfway inside a piece of machinery when the group arrived.`,
+        `“Jorvin?”`,
+        `He emerged, wiped his hands and looked directly at Daybreak San.`,
+        `“Finally, someone I can be appropriately rude to.”`,
+        `Then he noticed the other San standing beside her.`,
+        `He looked at Joel. Then at the other Joel.`,
+        `“No. Absolutely not. I haven't had enough sleep for whatever this is.”`,
+        `DCT San laughed. “Different world, same Jorvin.”`,
+        `“I'm going to need someone to explain why there are two of you.”`,
+        `“Long story,” DCT Joel said.`,
+        `Jorvin glanced at the armoured Joel, the first mate, and the captain's coat. “I can see that.”`,
+        `Dudin and Wahyu came out from the back of the workshop. There were further greetings and much explaining, especially when Dudin noticed two Soels. Jorvin, however, became considerably less distracted as soon as Daybreak San set the phone on the workbench.`,
+        `“Now that's something I know how to start on.”`,
+        `Renn and Erynn offered to help if he needed them. Jorvin accepted a magnifying lens from Renn and got to work. He was no different where it mattered: give him a puzzle he could take apart, and the rest of the world could wait.`
+      ],
+      objective: 'Meet Daybreak Jorvin, Dudin and Wahyu and leave the cellphone for Jorvin\'s repair assessment.',
+      result: 'Jorvin has met both Sans and both Joels, and the phone is on his workbench for repair.',
+      chronicle: ['Jorvin, Dudin and Wahyu meet the second San and Joel. Jorvin takes the phone, and the rest of the world can wait.', '🔧'] },
+    { id: 158, title: 'Zul Knows a Way', place: 'db_the_static_fields', where: '🚐 The Static Fields · The transport stop',
+      noChoices: true, noArt: true,
+      focus: 'Zul runs the routes between regions, and says plainly what his help does not cover.',
+      scene: [
+        `While Jorvin worked, he sent them to find Zul.`,
+        `They found him overseeing a vehicle and a remarkably tidy collection of route records. The explanation about the two groups took considerably less time this time.`,
+        `“More passengers,” Zul concluded. “Same problem.”`,
+        `DCT San smiled at that. She remembered his talent for getting things where they needed to go, no matter how many steps were involved.`,
+        `Zul knew the routes between regions better than many people who had spent their whole lives in Aethon. He pointed out roads the parties had not been able to access before, as well as a few he would not take anyone down without checking the conditions first.`,
+        `“There are places you can reach with my help,” he explained. “But that doesn't mean you can ignore what's waiting there.”`,
+        `Senedra marked the safe staging points on the shared chart. Aisyah asked about the rates for a group of their size. Zul looked at the numbers, then at the two families.`,
+        `“I'm going to need a bigger manifest.”`
+      ],
+      objective: 'Register Zul\'s transport service and survey the onward routes without bypassing their story or safety gates.',
+      onRead: 'zul',
+      result: 'Zul’s transport is registered. He shows the roads the parties could not reach before, and the safe staging points, without bypassing any story or safety gate.',
+      chronicle: ['Zul takes the crew on as passengers. The routes and safe staging points are marked on the shared chart, and the dangers are not waved away.', '🚐'] },
+    { id: 159, title: 'A Charge Small Enough', place: 'db_the_static_fields', where: '🔧 The Static Fields · Jorvin’s workshop',
+      noChoices: true, noArt: true,
+      focus: 'The phone needs a very particular, very small charge.',
+      scene: [
+        `Jorvin returned the phone with its screen repaired and the damaged connections restored.`,
+        `“It needs power,” he said. “Not an impressive amount of it. A very particular amount of it.”`,
+        `Daybreak San could summon lightning, but the scale of a battle spell was quite different from the delicate requirement in front of her. Mezstorm offered to help her control the magical output. Renn and Erynn helped Jorvin examine the arcane isolation arrangement without replacing his work.`,
+        `The two Mimis watched from a little distance.`,
+        `“Ready?” Jorvin asked.`,
+        `Mezstorm steadied the magic. Daybreak San directed a carefully contained spark into the prepared charging device. Renn watched the reading, and Jorvin signalled when the phone had enough charge to attempt a start.`,
+        `The screen lit up.`,
+        `For a few seconds no one said anything.`,
+        `Then the familiar lock screen appeared.`,
+        `“It's working,” Daybreak Joel said.`,
+        `Jorvin let out his breath. “See? Still my job, even in another world.”`,
+        `DCT San grinned. “We never doubted it.”`
+      ],
+      objective: 'Complete Jorvin\'s repair and restore the recovered phone using the Daybreak party\'s controlled lightning magic.',
+      onRead: 'phone',
+      result: 'The phone is repaired and starts once. Daybreak San’s own lightning, held steady by Mezstorm, gave the charge.',
+      chronicle: ['Jorvin repairs the phone. Mezstorm steadies the magic, Daybreak San sends a contained spark, and the lock screen lights.', '⚡'] },
+    { id: 160, title: 'No Service, Still Something', place: 'db_the_static_fields', where: '🔧 The Static Fields · The workshop rest area',
+      noChoices: true, noArt: true,
+      focus: 'The phone works, but its network does not.',
+      scene: [
+        `The phone worked. Its network did not.`,
+        `Daybreak San looked at the empty signal indicator for a long time before opening her saved messages. Old photographs followed, and familiar faces frozen in moments that had seemed ordinary when they were taken.`,
+        `DCT San sat beside her, careful not to read more than her counterpart chose to show.`,
+        `A message from their other mother reminded Daybreak San that not everything she had wanted to give her family had been measured in money. Her old life had not ceased to matter just because she could carry none of its obligations here.`,
+        `DCT Joel watched his counterpart's face when a photograph of the Philippines appeared.`,
+        `“Some things are the same,” he said quietly.`,
+        `“Some,” Daybreak Joel agreed.`,
+        `But these were the other family's records. They could not establish what had happened to anyone in DCT's own Brunei.`,
+        `Vaeren and Joelle were fascinated by the softly illuminated screen when their parents later showed them how it worked, and equally puzzled when neither cat paid it much attention.`,
+        `The phone was carefully put away. It had recovered memories, not a road home.`
+      ],
+      objective: 'Review the recovered local cellphone records and record that the old-world network remains unreachable.',
+      onRead: 'phone2',
+      result: 'The phone shows its saved photographs and messages and nothing else: no signal, no calls, no way home. It belongs to Daybreak San, and it is put away.',
+      chronicle: ['The saved photographs and messages on Daybreak San’s phone are looked at. There is no signal. They are memories, not a road home.', '📷'] },
+    { id: 161, title: 'Same Firm, Another Shore', place: 'db_the_static_fields', where: '🌿 The Unbroken Vale · The staging point',
+      noChoices: true, noArt: true,
+      focus: 'Dr. AA is setting up in the Vale, and the traders’ accounts mention a name.',
+      scene: [
+        `Zul brought the groups as far as the next safe staging point. From there, the travelling adults went into the Vale while the children remained under agreed supervision at the safe camp.`,
+        `Daybreak San recognized the physician setting up his supplies. Dr. AA recognized her in return.`,
+        `His expression changed when he noticed the second San.`,
+        `“I thought one of you was enough to keep me busy.”`,
+        `DCT San knew the joke immediately. The Crimson Tide crew knew a version of the same physician, even though his life had taken a different route.`,
+        `The Daybreak doctor told them about the settlement beyond the Vale. A familiar name had appeared in the traders' accounts: Robin. The former employer had apparently found a new way to establish himself in the region.`,
+        `Daybreak San became quiet.`,
+        `DCT San understood without needing the whole story repeated.`,
+        `“We can find out what's actually there,” she said. “Together. We don't have to assume it is exactly the same.”`
+      ],
+      objective: 'Meet Daybreak Dr. AA in The Unbroken Vale and investigate the report about Robin.',
+      result: 'Dr. AA is met, and the report of Robin is followed up. The twins stay at the safe camp under agreed supervision.',
+      chronicle: ['Daybreak’s Dr. AA greets both Sans. The traders have mentioned Robin, and San says they will find out what is actually there.', '🩺'],
+      charts: 'The Unbroken Vale is charted.' },
+    { id: 162, title: 'The Sanctum That Stayed', place: 'db_the_unbroken_vale', where: '🌿 The Unbroken Vale · Mended Grove and the Mended Sanctum',
+      noChoices: true, noArt: true,
+      focus: 'The small sanctum the Daybreak party helped restore.',
+      scene: [
+        `Before taking the road farther into the Vale, the Daybreak party brought their visitors to the small sanctum they had helped restore.`,
+        `Ser Aldric greeted the Crimson Tide crew. Wren was there as well, arranging supplies for people passing through the grove.`,
+        `They explained that the Closed Eye had left more than dangerous creatures behind. It had left people struggling to decide what to do with the beliefs and duties that had once defined them. The Last Vigil and the restoration of the Sanctum belonged to the Daybreak party's road before this meeting.`,
+        `DCT San listened. Her crew had encountered related signs of the old conflicts during its first expedition, but this was no reason to claim the other party's experiences as their own.`,
+        `Wren offered a quiet place for the children and the travelling crew to rest. Aisyah accepted, with the understanding that they would remain safely away from the next encounters.`,
+        `Daybreak Joel sat beside the other first mate.`,
+        `“There are some old names we still have to face,” he said.`,
+        `“I know,” DCT Joel answered.`
+      ],
+      objective: 'Establish the Mended Sanctum as a safe staging point and learn the Daybreak party\'s intervening story.',
+      result: 'The Mended Sanctum is a safe place to rest. The children and travelling crew can stay there while the others face the next encounters.',
+      chronicle: ['Ser Aldric and Wren welcome the crew to the Mended Sanctum. It is a safe place to rest, away from the encounters ahead.', '🕯️'],
+      charts: 'The Retainer’s Hollow is charted.' },
+    { id: 163, title: 'The Retainer\'s Hollow', place: 'db_the_retainer_s_hollow', where: '💼 The Retainer’s Hollow · The office in the clearing',
+      noChoices: true, noArt: true,
+      focus: 'An office where no office belongs, and the person Daybreak San has to answer.',
+      scene: [
+        `The clearing contained an office where no office belonged. The familiar arrangement of its corridors was enough to make both Sans pause.`,
+        `Robin was there.`,
+        `He barely recognized the Daybreak San when she addressed him. He spoke instead about work, obligations and who was responsible when something went wrong.`,
+        `DCT San heard the familiar tone. She did not need to tell her counterpart how to answer.`,
+        `Daybreak San stepped forward. “I don't work for you.”`,
+        `Her Joel stayed beside her. The captain and first mate held the outer approach while the Daybreak party confronted the operation at its centre. When the Hollow's hostile magic and its enforcers rose against them, both parties moved together.`,
+        `The two Joels guarded opposite sides of the route. The two Sans directed their own allies. Nobody confused the other party's fight with a claim over it.`,
+        `When the encounter ended, Daybreak San spoke once more. She did not need Robin to recognize what the years had cost her for those years to be over.`,
+        `DCT San waited until her counterpart was ready to leave.`,
+        `“Come on,” she said. “There's a road outside this place.”`
+      ],
+      objective: 'Defeat the Retainer\'s Hollow encounter alongside the Daybreak party and open the next route.',
+      fight: { raid: 'db_boss_the_retainer_s_hollow', label: '⚔️ Face the Retainer’s Hollow', text: 'The Hollow’s enforcers rise against the two parties. The Daybreak San and Joel fight beside your party for this fight only: they do not join your crew or your roster, and they cannot be called on again. The twins are at the safe camp.' },
+      result: 'The Retainer’s Hollow is overcome, and the road out of it is open. Daybreak San said what she came to say.',
+      chronicle: ['At the Retainer’s Hollow, Daybreak San answers Robin and the two parties fight side by side. Then there is a road outside.', '💼'],
+      charts: 'The Treeline Detail is charted.' },
+    { id: 164, title: 'The Treeline Detail', place: 'db_the_treeline_detail', where: '🪵 The Treeline Detail · The loading area',
+      noChoices: true, noArt: true,
+      focus: 'A loading area that reminds both Joels of somewhere, and a man who remembers one of them.',
+      scene: [
+        `The loading area at the edge of the Vale reminded both Joels of a place they had once known.`,
+        `Jeff recognized Daybreak Joel readily enough. He remembered the employee who had made the long shifts bearable, right up until that employee became someone who would question him.`,
+        `The recognition was less comforting than Joel had hoped it would be.`,
+        `DCT Joel stayed close but allowed his counterpart to speak. He had no desire to turn the meeting into a competition over whose old life had been more difficult.`,
+        `When the Detail's enforcers attacked, the Crimson Tide crew entered the encounter alongside the Daybreak party. Daybreak Joel led his own defence. DCT Joel held Shield Wall against the pressure on the outer line while the allied group secured the workers' route out.`,
+        `Jeff's operation lost its hold on the clearing.`,
+        `Daybreak Joel had said what he had come to say. The first mate understood his relief without needing any additional explanation.`,
+        `“Ready?” DCT Joel asked.`,
+        `His counterpart nodded.`
+      ],
+      objective: 'Overcome the Treeline Detail encounter with the Daybreak party and register its resolution.',
+      fight: { raid: 'db_boss_the_treeline_detail', label: '⚔️ Face the Treeline Detail', text: 'The Detail’s enforcers attack. The Daybreak San and Joel fight beside your party for this fight only: they do not join your crew or your roster, and they cannot be called on again. The twins are at the safe camp.' },
+      result: 'The Treeline Detail is overcome, and the workers’ route out is secure. Daybreak Joel said what he had come to say.',
+      chronicle: ['At the Treeline Detail, Daybreak Joel speaks for himself while DCT Joel holds the outer line. The Detail loses its hold on the clearing.', '🪵'] },
+    { id: 165, title: 'Neither World Owns Us', place: 'db_the_unbroken_vale', where: '🌿 The Unbroken Vale · Return to the Mended Grove',
+      noChoices: true, noArt: true,
+      focus: 'The aftermath, a low wall, and the question Mimi wants to investigate.',
+      scene: [
+        `The groups returned to the grove without bringing Robin or Jeff with them.`,
+        `San found her counterpart sitting on a low wall, watching the road. The two women spoke about what it meant to meet someone familiar who had made many of the same choices in a different world.`,
+        `“Did it change anything for you?” Daybreak San asked.`,
+        `“It reminded me that I have a life that doesn't belong to them anymore,” the captain replied.`,
+        `Both Joels came looking for them, with almost identical timing.`,
+        `At the camp, Joelle reached for her mother and Vaeren presented Joel with a polished stone he had found while playing. That brought the conversation back to something wonderfully immediate.`,
+        `Daybreak San watched the family settle in together. She did not ask whether a similar future waited for her. She and Joel had their own decisions to make, and they were entitled to make them at their own pace.`,
+        `Mimi joined the researchers. There was something she wanted to investigate before the visitors went any farther inland: a way to see across the boundary without actually crossing it.`
+      ],
+      objective: 'Complete the Vale\'s shared aftermath and prepare the Farseer\'s next investigation.',
+      result: 'The Vale’s business is finished and the Farseer’s next investigation is ready: a way to see across the boundary without crossing it. Varel can be consulted.',
+      chronicle: ['The groups return to the grove. Both Sans talk it through, Vaeren gives Joel a polished stone, and Mimi has something she wants to investigate.', '🪨'] },
+    { id: 166, title: 'Two Gifts, One Window', place: 'db_the_unbroken_vale', where: '🔭 The Unbroken Vale · Varel’s work area',
+      noChoices: true, noArt: true,
+      focus: 'A fixed window to see across the boundary, and two things Varel needs for it.',
+      scene: [
+        `Varel received the travellers with the same calm curiosity the Crimson Tide researchers remembered.`,
+        `“Your notebook is considerably thicker,” he told Erynn.`,
+        `“Your questions haven't become any easier.”`,
+        `The two Mimis described their abilities. Daybreak Mimi's Dreamsight could reach beyond her immediate surroundings, but she had never been able to direct it reliably toward the people they had left behind. DCT Mimi recognized the feeling, even though her training as a Diviner and her experience with the Horizon Engine were different.`,
+        `Varel proposed a fixed visual aperture. Not a voyage, not an open passage: a means of observing a place across the boundary.`,
+        `Renn and Erynn recognized the contrast immediately. The Horizon Engine was designed to support travel and return. A Vision Machine would be designed not to permit crossing at all.`,
+        `The Farseer named the required materials: a splinter of scale from Skarrowyn, the Split Horizon, and a thread from Nyxathorne, the Unmended Wound.`,
+        `Daybreak Mimi would learn to hold her own sight steady. The Crimson Tide researchers could help with containment and safe observation, but the gift and the work of learning to direct it would remain hers.`
+      ],
+      objective: 'Accept Varel\'s Vision Machine research request and unlock the two required guardian encounters.',
+      result: 'Varel’s request is accepted: one Horizon Splinter and one Unmended Thread. Skarrowyn and Nyxathorne are open in the Dragon Hunt.',
+      chronicle: ['Varel proposes a Vision Machine: an aperture for seeing across the boundary, not for crossing it. It needs a splinter of Skarrowyn’s scale and a thread of Nyxathorne.', '🔭'],
+      charts: 'The Dragon Hunt is open: Skarrowyn and Nyxathorne.' },
+    { id: 167, title: 'The Split Horizon', place: 'db_the_unbroken_vale', where: '🐲 The Dragon Hunt · The Split Horizon',
+      noChoices: true, noArt: true,
+      focus: 'A dragon whose divided scales hold two incompatible skies.',
+      scene: [
+        `The travelling children stayed at the secure camp, well away from the guardian's domain.`,
+        `Skarrowyn's divided scales seemed to hold two incompatible skies. Each time the dragon turned, the distinction between the two became difficult to follow.`,
+        `Renn called the changes in the boundary readings. Erynn and DCT Mimi kept watch on the stability of the terrain from the agreed observation point.`,
+        `The two Sans exchanged a look and moved to their own positions. Daybreak Joel braced with his paladin's shield while the first mate caught the other side of the attack behind Shield Wall.`,
+        `The allied parties kept the fight away from the exposed route. When the dragon was finally overcome, Daybreak Mimi identified the stable fragment of scale Varel had described.`,
+        `Renn prepared a protected case. They recorded where the fragment had come from, what they had observed, and nothing more than that.`,
+        `It was only the first of the two things the window needed.`
+      ],
+      objective: 'Defeat Skarrowyn, the Split Horizon, and recover one Horizon Splinter for Varel.',
+      fight: { raid: 'db_hunt_skarrowyn', label: '⚔️ Hunt Skarrowyn', text: 'Skarrowyn’s divided scales hold two skies at once. The Daybreak San and Joel fight beside your party for this fight only: they do not join your crew or your roster, and they cannot be called on again. The twins are at the secure camp.' },
+      result: 'Skarrowyn is overcome, and one Horizon Splinter is recovered for Varel. It is the first of the two things the window needs.',
+      chronicle: ['Skarrowyn, the Split Horizon, is overcome and one stable splinter of its scale is recovered. The children stayed at the secure camp.', '🐲'] },
+    { id: 168, title: 'The Unmended Wound', place: 'db_the_unbroken_vale', where: '🐉 The Dragon Hunt · The Unmended Wound',
+      noChoices: true, noArt: true,
+      focus: 'A creature the land has learned to grow around.',
+      scene: [
+        `Nyxathorne's presence was different. The ground felt unfinished around it, as though a tear had been left open for so long that the land had learned to grow around the absence.`,
+        `The research team kept the recovered scale secured. DCT San signalled for the combat group to move, and Daybreak San followed with her own party.`,
+        `The creature's magic pulled at the boundary. DCT Mimi warned the researchers when the disturbance reached the edge of their agreed limits. Daybreak Mimi helped identify the line where the two parties could hold together.`,
+        `Neither group needed to sacrifice its own defensive position to support the other.`,
+        `When the threat subsided, a single strand remained where the creature's magic had been concentrated. Varel had described exactly that property: something that remembered the shape of what was absent.`,
+        `Erynn sealed the thread separately from the scale.`,
+        `“Let's take them back before either has an argument with the other.”`,
+        `Renn agreed, rather more quickly than usual.`
+      ],
+      objective: 'Defeat Nyxathorne, the Unmended Wound, and recover one Unmended Thread for Varel.',
+      fight: { raid: 'db_hunt_nyxathorne', label: '⚔️ Hunt Nyxathorne', text: 'Nyxathorne’s magic pulls at the boundary. The Daybreak San and Joel fight beside your party for this fight only: they do not join your crew or your roster, and they cannot be called on again. The twins are at the secure camp.' },
+      result: 'Nyxathorne is overcome, and one Unmended Thread is recovered and sealed apart from the scale.',
+      chronicle: ['Nyxathorne, the Unmended Wound, is overcome and one thread of its magic is recovered and sealed separately.', '🐉'] },
+    { id: 169, title: 'Their First Vision', place: 'db_the_unbroken_vale', where: '🔮 The Mended Grove · The Vision Machine',
+      noChoices: true, noArt: true,
+      focus: 'Varel places the two materials in the frame.',
+      scene: [
+        `Varel placed the two materials within the frame. Renn and Erynn confirmed that its stabilisation did not depend on any part of the Crimson Tide's return anchor. DCT Mimi watched for changes at the boundary while her counterpart learned to direct the sight.`,
+        `The opening was smaller than any of the Horizon Engine's passages. That was intentional.`,
+        `Daybreak Joel brought a letter for his mother. His San stood beside him, trying not to hope for too much.`,
+        `The frame gradually filled with a quiet, familiar place. Daybreak San’s mother was going about an ordinary task. Nothing dramatic happened; nobody on the other side knew they were being watched.`,
+        `Daybreak San's eyes filled. Aisyah stepped closer when invited. Daybreak Joel held his letter.`,
+        `For the first time, there was something to see where previously they had had only saved photographs and unanswered questions.`,
+        `Varel reminded them gently that a glimpse was not the same as a conversation, nor did it tell them everything about the person they saw.`,
+        `The window closed. Daybreak Mimi sat back, exhausted but pleased with what she had managed.`,
+        `DCT Mimi offered her a hand.`,
+        `“You did it.”`
+      ],
+      objective: 'Complete Varel\'s Vision Machine and witness the original Daybreak family\'s first successful vision.',
+      requires: function(){ return !!(window.daybreakHorizonSplinter && window.daybreakHorizonSplinter() && window.daybreakUnmendedThread && window.daybreakUnmendedThread()); }, requiresText: 'Varel needs both the Horizon Splinter (Skarrowyn) and the Unmended Thread (Nyxathorne) before the Vision Machine can be built.',
+      onRead: 'vision',
+      result: 'The Vision Machine is built, once: the Splinter and the Thread are used. Daybreak San’s family has its first glimpse of the home it left. The window is a view and nothing else.',
+      chronicle: ['The Vision Machine is built. The first vision shows Daybreak San’s mother going about an ordinary task, and nobody on the other side knows they were watched.', '🔮'] },
+    { id: 170, title: 'A Harbour in the Glass', place: 'db_the_unbroken_vale', where: '🔮 The Mended Grove · The Vision Machine',
+      noChoices: true, noArt: true,
+      focus: 'DCT’s test of the window, aimed at a harbour the crew knows well.',
+      scene: [
+        `When the frame was ready again, DCT San and Joel asked whether it could be directed toward a place the Crimson Tide crew knew very well.`,
+        `Renn suggested a controlled test first. If they chose Fair Tide, there was an established destination they could recognize from the expedition records.`,
+        `Varel agreed. DCT Mimi helped define the desired bearing through her familiar knowledge of Veyren, while Daybreak Mimi worked with him to direct the window. The device did not connect to the Horizon Engine. It opened its own brief view.`,
+        `The familiar harbour appeared: its stone quays, the workshop roof, people moving through the afternoon. Joelle pointed excitedly. Vaeren recognized the lighthouse and looked at his father.`,
+        `“Home,” Joel said.`,
+        `The children could see home without the ship being there. To them, the idea was magnificent.`,
+        `Afterwards, the adults considered a harder question: could the same machine show their own Earth, the one they remembered before the storm?`,
+        `For an instant San saw the familiar outline of an ordinary kitchen. She knew the shape of it, but the view was too brief and the resemblance between their origins too close for Varel to certify whose Earth it was. She could not call to anyone through it.`,
+        `DCT Joel took her hand.`,
+        `“We can come back when we know what to ask.”`,
+        `San nodded. This experiment had shown them a little of what Daybreak's machine could do, and reminded them why the two worlds' research was worth sharing.`,
+        `The window returned to its empty frame. The map on the table still had roads left to explore.`
+      ],
+      objective: 'Observe Fair Tide through the Vision Machine, record its limits, and complete the first joint Daybreak research phase.',
+      onRead: 'fairtide',
+      result: 'The window shows Fair Tide for a moment, and one brief, uncertain glimpse of a kitchen that could not be identified. It is a window only: no road, no message, no passage. The way home is the Voyage, as before.',
+      chronicle: ['Through the Vision Machine the crew see Fair Tide, and for an instant an ordinary kitchen that no one can name. It is a view, not a road. The map still has roads left to explore.', '🌅'] }
   ];
   window.DAYBREAK_CHAPTERS = CHAPTERS;
   const byId = function(id){ return CHAPTERS.find(function(c){ return c.id === id; }); };
@@ -2885,6 +3259,7 @@
     if (typeof window.daybreakOpen === 'function' && !window.daybreakOpen()) return 'The Daybreak crossing needs the Lodestar and Level 455.';
     if (ch.id > 1 && !read(ch.id - 1)) return 'Read chapter ' + String(ch.id - 1).padStart(3, '0') + ' first.';
     if (levelShort(ch)) return levelText(ch);
+    if (ch.requires && !ch.requires()) return ch.requiresText || 'Something is still missing.';
     if (game.location !== ch.place && ch.place === 'fair_tide' && ch.id > 2) return 'Sail home to Fair Tide with Voyage (in the Daybreak tab) to read this chapter.';
     if (game.location !== ch.place) return 'Be at ' + placeName(ch.place) + ' to read this chapter.';
     return '';
@@ -2893,6 +3268,46 @@
   window.daybreakChapterWhy = why;
   // The first expedition is complete when chapter 150 is read. Derived from the chapters (nothing stored), so a replay or a reload cannot grant it twice.
   window.daybreakFirstExpeditionDone = function(){ return read(150); };
+
+  // ---- The second expedition, Part I (chapters 151 to 170) ----
+  // Everything here is derived from the chapters read, or marked once when a chapter is first read (complete() never runs twice for a chapter), so a replay,
+  // a reload or a retried fight cannot grant it again. Nothing needs any art.
+  //   * Vaeren and Joelle travel as SUPERVISED STORY COMPANIONS (from 151): they are never fielded, never in a fight, never a recruit, and have no
+  //     class, skill or gear here. Mez (mezstorm) and Mimi are story companions too. The party chooser says so (daybreak-party.js).
+  //   * The phone (156 to 160) is Daybreak San's own recovered cellphone: one physical copy, never in the crew's inventory, and no service afterwards.
+  //   * The Vision Machine (169) is a window and nothing else: no travel, no messages. It is built once, using the Horizon Splinter and the Unmended
+  //     Thread (marked as used in game.daybreakVision), and shows two scripted views: Daybreak San's family (169) and Fair Tide (170).
+  window.daybreakSecondExpedition = function(){ return read(151); };
+  window.daybreakPartOneDone = function(){ return read(170); };
+  window.daybreakStoryCompanions = function(){
+    if (!read(151)) return [];
+    return [
+      { id: 'vaeren', name: 'Vaeren', note: 'with his parents, supervised at every halt, never in a fight' },
+      { id: 'joelle', name: 'Joelle', note: 'with her parents, supervised at every halt, never in a fight' },
+      { id: 'mezstorm', name: 'Mez', note: 'a story companion; she does not take a party slot' },
+      { id: 'mimi', name: 'Mimi', note: 'leaves the ship for the Daybreak meeting and the research' }
+    ];
+  };
+  // are the twins with the crew in Aethon right now (so a letter to them at Fair Tide would be addressed to the wrong place)?
+  window.daybreakTwinsAboard = function(){ try { return read(151) && typeof window.daybreakInAethon === 'function' && window.daybreakInAethon(); } catch (e) { return false; } };
+  window.daybreakPhoneState = function(){
+    if (read(160)) return 'nosignal';   // repaired, charged once, saved content looked at, still no service
+    if (read(159)) return 'charged';
+    if (read(157)) return 'repair';
+    if (read(156)) return 'found';
+    return 'none';
+  };
+  window.daybreakZulOpen = function(){ return read(158); };
+  window.daybreakVisionMachine = function(){
+    const v = game.daybreakVision || {};
+    return { built: read(169), consumed: !!(v.consumed && v.consumed.splinter && v.consumed.thread), views: { family: read(169), fairTide: read(170) } };
+  };
+  function onRead(kind, ch){
+    if (kind === 'checkpoint') { if (typeof window.daybreakSaveCheckpoint === 'function') window.daybreakSaveCheckpoint(); }
+    else if (kind === 'reunion') { if (typeof window.daybreakMarkReunion === 'function') window.daybreakMarkReunion(); }
+    else if (kind === 'vision') { const v = game.daybreakVision = game.daybreakVision || {}; v.consumed = { splinter: true, thread: true }; v.built = true; }
+    else if (kind === 'fairtide') { const v = game.daybreakVision = game.daybreakVision || {}; v.fairTide = true; }
+  }
 
   // ---- reading ----
   let ctx = null;   // { extras } for the chapter being read
@@ -2931,7 +3346,7 @@
   }
   function showScene(ch){
     const done = read(ch.id), st = S();
-    showModal(ch.title, '<div style="font-size:.78rem;opacity:.75;margin-bottom:8px;">' + esc(ch.where) + '</div>' + sceneHtml(ch, ctx && ctx.extras), [{ text: '🖼️ View comic', action: function(){ if (typeof openComicImage === 'function') openComicImage(comicPath(ch.id)); } }].concat(CLIPS[ch.id] && (!AFTER[ch.id] || done) ? [{ text: '▶ Watch clip', action: function(){ closeModal(); setTimeout(function(){ playClip(ch, function(){ showScene(ch); }); }, 150); } }] : []).concat([{ text: done ? 'Close' : 'Continue', action: function(){
+    showModal(ch.title, '<div style="font-size:.78rem;opacity:.75;margin-bottom:8px;">' + esc(ch.where) + '</div>' + sceneHtml(ch, ctx && ctx.extras), (ch.noArt ? [] : [{ text: '🖼️ View comic', action: function(){ if (typeof openComicImage === 'function') openComicImage(comicPath(ch.id)); } }]).concat(CLIPS[ch.id] && (!AFTER[ch.id] || done) ? [{ text: '▶ Watch clip', action: function(){ closeModal(); setTimeout(function(){ playClip(ch, function(){ showScene(ch); }); }, 150); } }] : []).concat([{ text: done ? 'Close' : 'Continue', action: function(){
       closeModal();
       if (!done) { st.seen[ch.id] = true; if (typeof saveGameQuiet === 'function') saveGameQuiet(); setTimeout(function(){ openObjectiveAfterClip(ch); }, 250); }
     } }]));
@@ -3008,6 +3423,7 @@
     try { gainStoryXP(XP); toast('📖 ' + ch.title + ' · +' + XP + ' Story XP', 3200); } catch (e) {}
     if (ch.chronicle && typeof window.recordChronicleEntry === 'function') window.recordChronicleEntry(ch.chronicle[0], ch.chronicle[1]);
     if (ch.after === 'cross') cross();
+    if (ch.onRead) { try { onRead(ch.onRead, ch); } catch (e) { console.error('daybreak onRead', e); } }
     if (ch.id === 10) {
       try { game.cargo = game.cargo || {}; [['db_herbs', 3], ['lamp_oil', 3]].forEach(function(p){ if (GOODS[p[0]]) { game.cargo[p[0]] = (game.cargo[p[0]] || 0) + p[1]; game.cargoUsed = (game.cargoUsed || 0) + p[1] * (GOODS[p[0]].weight || 1); } }); } catch (e) {}
     }
@@ -3041,7 +3457,7 @@
     function row(ch){
       const done = read(ch.id), problem = why(ch), n = String(ch.id).padStart(3, '0');
       let act;
-      if (done) act = '<button class="btn btn-small" onclick="ctDaybreakChapter(' + ch.id + ')">↺ Replay</button> <button class="btn btn-small" onclick="openComicImage(\'' + comicPath(ch.id) + '\')">🖼️ View comic</button>' + (CLIPS[ch.id] ? ' <button class="btn btn-small" onclick="ctDaybreakClip(' + ch.id + ')">▶ Watch clip</button>' : '');
+      if (done) act = '<button class="btn btn-small" onclick="ctDaybreakChapter(' + ch.id + ')">↺ Replay</button> ' + (ch.noArt ? '' : '<button class="btn btn-small" onclick="openComicImage(\'' + comicPath(ch.id) + '\')">🖼️ View comic</button>') + (CLIPS[ch.id] ? ' <button class="btn btn-small" onclick="ctDaybreakClip(' + ch.id + ')">▶ Watch clip</button>' : '');
       else if (!problem) act = '<button class="btn btn-small btn-success" onclick="ctDaybreakChapter(' + ch.id + ')">📖 Read Chapter</button>';
       else if (ch.id > 1 && !read(ch.id - 1)) act = '<span style="font-size:.72rem;opacity:.7;">🔒 Read the chapter before it first.</span>';
       else if (levelShort(ch)) act = '<span style="font-size:.74rem;opacity:.75;">🔒 ' + esc(levelText(ch)) + '</span>';
@@ -3050,11 +3466,25 @@
       return '<article class="quest-item ' + (done ? 'completed' : (!problem ? 'active' : '')) + '"><strong>' + n + ' · ' + esc(ch.title) + '</strong>' + (done ? '' : ' <span class="story-chip">Lv. ' + chapterLevel(ch.id) + '</span>') + '<br><span style="font-size:.74rem;opacity:.7;">' + esc(ch.where) + '</span><br>' +
         '<span style="font-size:.82rem;opacity:.85;">' + esc(ch.focus) + '</span><div class="story-actions" style="margin-top:4px;">' + act + '</div></article>';
     }
+    function secondNotes(){
+      if (!read(151)) return '';
+      const li = function(t){ return '<li style="margin:2px 0;">' + t + '</li>'; }, out = [];
+      window.daybreakStoryCompanions().forEach(function(c){ out.push(li('<strong>' + esc(c.name) + '</strong>: ' + esc(c.note) + '.')); });
+      const ph = window.daybreakPhoneState();
+      if (ph !== 'none') out.push(li('📱 <strong>Daybreak San’s recovered phone</strong>: ' + { found: 'found, not to be opened or tested without her consent', repair: 'with Jorvin for repair', charged: 'repaired and started once', nosignal: 'works on its own saved photographs and messages. No service, no calls, no messages from anywhere. It stays with her; it is not in the crew’s hold' }[ph] + '.'));
+      if (read(158)) out.push(li('🚐 <strong>Zul’s transport</strong>: registered. He knows the roads and the safe staging points, but he does not open a locked place or skip a danger. The places the journal has charted are open from where they were.'));
+      if (read(162)) out.push(li('🕯️ <strong>The Mended Sanctum</strong>: a safe place to rest in the Unbroken Vale.'));
+      if (read(166) && !read(168)) out.push(li('🐲 <strong>Varel’s request</strong>: a Horizon Splinter (Skarrowyn) and an Unmended Thread (Nyxathorne), from the Dragon Hunt. ' + (window.daybreakHorizonSplinter && window.daybreakHorizonSplinter() ? '✓ Splinter' : 'Splinter not yet') + ' · ' + (window.daybreakUnmendedThread && window.daybreakUnmendedThread() ? '✓ Thread' : 'Thread not yet') + '.'));
+      const vm = window.daybreakVisionMachine();
+      if (vm.built) out.push(li('🔮 <strong>The Vision Machine</strong> (Mended Grove): built once; the Splinter and the Thread are used. Two views are recorded: Daybreak San’s home' + (vm.views.fairTide ? ' and Fair Tide' : '') + '. It is a window only: no travel, no messages, no conversation. Further viewings are not part of the journal yet.'));
+      return '<details style="margin-top:6px;"><summary style="cursor:pointer;font-size:.8rem;opacity:.85;">The second expedition: companions and records</summary><ul style="font-size:.78rem;opacity:.9;margin:6px 0 0;padding-left:18px;line-height:1.45;">' + out.join('') + '</ul></details>';
+    }
     const readN = CHAPTERS.filter(function(c){ return read(c.id); }).length;
     const next = CHAPTERS.find(function(c){ return !read(c.id); });
     return '<div class="panel" style="margin-top:10px;"><div class="panel-title">📖 When Daybreak meets Crimson Tide <span style="font-size:.74rem;opacity:.7;font-weight:400;">· ' + readN + ' of ' + CHAPTERS.length + ' read</span></div>' +
       '<div style="font-size:.76rem;opacity:.75;margin-bottom:6px;">The crew’s own version of Aethon. Each chapter charts the next place. ' + (read(150) ? 'The first expedition is complete, and Aethon stays open to return to.' : 'More chapters are on the way.') + '</div>' +
-      (next ? '<div style="font-size:.74rem;opacity:.75;margin-bottom:2px;">Next chapter</div>' + row(next) : '<div style="font-size:.84rem;margin-bottom:6px;">' + (read(150) ? '✓ The first expedition is complete. The Bridge and Crimson Horizon continue as they were, and Aethon stays open to return to.' : '✓ Every chapter so far is read. More are on the way.') + '</div>') +
+      (next ? '<div style="font-size:.74rem;opacity:.75;margin-bottom:2px;">Next chapter</div>' + row(next) : '<div style="font-size:.84rem;margin-bottom:6px;">' + (read(170) ? '✓ Part I of the second expedition, The Window Between Worlds, is read. More is on the way, and Aethon stays open to return to.' : read(150) ? '✓ The first expedition is complete. The Bridge and Crimson Horizon continue as they were, and Aethon stays open to return to.' : '✓ Every chapter so far is read. More are on the way.') + '</div>') +
+      secondNotes() +
       '<details style="margin-top:6px;"><summary style="cursor:pointer;font-size:.8rem;opacity:.85;">Who is in the comics</summary><img src="assets/daybreak/cast.webp" alt="Character reference: San, Joel, Aisyah, Eliz, Senedra, Renn, Erynn, Zaki and Soel" style="width:100%;border-radius:10px;margin-top:6px;display:block;" loading="lazy"><div style="font-size:.74rem;opacity:.75;margin-top:4px;">The comic pages draw this crew. In the game your own party sails; these are the suggested defaults.</div></details>' +
       '<details style="margin-top:6px;"><summary style="cursor:pointer;font-size:.8rem;opacity:.85;">All chapters</summary>' + CHAPTERS.map(row).join('') + '</details></div>';
   }
