@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V846 · The Window Between Worlds';
+window.__CT_BUILD__='V847 · Dailies count every sale';

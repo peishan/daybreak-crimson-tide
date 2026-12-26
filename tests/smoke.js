@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|Dailies count every sale|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -2914,6 +2914,26 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     return o;
   });
   check('Second expedition Part I: chapters 151 to 170 are text-only and in order, read from the right places, the reunion and checkpoint are marked once, the phone, Zul and the Vision Machine states follow the chapters, the four fights have the Daybreak allies only while they run, 169 needs both materials, and the twins’ letters wait while they travel', !dm.error && Object.keys(dm).filter(k => !/d$/.test(k) || k === 'noComicBtn').every(k => dm[k] === true), JSON.stringify(dm));
+
+  // 3a88. The daily "Sell 10 goods" counts every sale: ordinary ports (sellGood) and the late-game trading partners' "Sell All" (sellAtUnknownLocation), which skips sellGood
+  const dsl = await page.evaluate(async () => {
+    const o = {};
+    const keep = { arc: game.arc42Complete, d: JSON.stringify(game.dailies || null), cargo: JSON.stringify(game.cargo || {}), used: game.cargoUsed, gold: game.gold, loc: game.location, mp: JSON.stringify(game.marketPrices || null) };
+    try {
+      game.arc42Complete = true; delete game.dailies; game.location = 'fair_tide'; generateMarketPrices();
+      const ids = Object.keys(GOODS).filter(g => Number.isFinite(game.marketPrices.fair_tide[g])).slice(0, 2);
+      game.cargo = {}; game.cargoUsed = 0; ids.forEach(g => { game.cargo[g] = 12; game.cargoUsed += GOODS[g].weight * 12; });
+      sellGood(ids[0], 4); o.port = game.dailies && game.dailies.p.sell === 4;
+      window.sellAtUnknownLocation(ids[1], 'market', 'noop'); o.partner = game.dailies.p.sell === 16 && !game.cargo[ids[1]];
+      o.capped = true; delete game.dailies; game.cargo[ids[0]] = 3; game.cargo[ids[1]] = 8; game.cargoUsed = 11 * 1;
+      window.sellAtUnknownLocation(ids[0], 'market', 'noop'); window.sellAtUnknownLocation(ids[1], 'market', 'noop'); o.both = game.dailies.p.sell === 11;
+      game.arc42Complete = false; delete game.dailies; game.cargo[ids[0]] = 2; window.sellAtUnknownLocation(ids[0], 'market', 'noop'); o.notBeforeSequel = !game.dailies || !game.dailies.p || !game.dailies.p.sell;
+    } catch (e) { o.error = String(e && e.stack || e).slice(0, 400); }
+    game.arc42Complete = keep.arc; game.dailies = JSON.parse(keep.d) || undefined; game.cargo = JSON.parse(keep.cargo); game.cargoUsed = keep.used; game.gold = keep.gold; game.location = keep.loc; game.marketPrices = JSON.parse(keep.mp) || game.marketPrices;
+    closeModal();
+    return o;
+  });
+  check('The daily “Sell 10 goods” counts sales at ordinary ports and the trading partners’ Sell All, and only once the sequel has begun', !dsl.error && dsl.port && dsl.partner && dsl.both && dsl.notBeforeSequel, JSON.stringify(dsl));
 
   // 3a55. Arc LVI: sixteen-plus chapters (776 to 791); the riverside mill and market open at 784, the sail chain holds, no fights
   const a56 = await page.evaluate(() => {
