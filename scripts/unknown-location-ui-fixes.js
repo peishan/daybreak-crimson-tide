@@ -103,6 +103,7 @@
     game.cargoUsed -= good.weight * available;
     delete game.cargo[goodId];
     if (game.cargoPurchaseCost) delete game.cargoPurchaseCost[goodId];
+    try { if (typeof window.dailyBump === 'function') window.dailyBump('sell', available); } catch (e) {}   // these sales skip sellGood, so the daily "Sell 10 goods" is counted here
     logEvent('💰 Sold ' + available + ' ' + good.name + ' for ' + total + 'g.', 'gold');
     toast('💰 Sold ' + available + ' ' + good.icon + ' ' + good.name + ' for ' + total + 'g.', 3200);
     if (typeof saveGameQuiet === 'function') saveGameQuiet();
