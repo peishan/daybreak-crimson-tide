@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V839 · Safer Gist restore';
+window.__CT_BUILD__='V843 · Safer Gist restore';

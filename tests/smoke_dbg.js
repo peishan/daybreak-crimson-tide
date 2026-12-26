@@ -2493,6 +2493,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       window.__gkeep = keep;
       // a fresh Day 1 save on this side (the real test game is far ahead, which would turn the confirmations into the "older backup" warning); the test puts the real save back at the end
       game.day = 1; game.xpTotal = 0; game.xp = 0; Object.keys(game).filter(k => /^arc\d+Complete$/.test(k)).forEach(k => delete game[k]);
+      localStorage.setItem(SAVE_KEY, JSON.stringify(game));   // and the saved copy too (the confirmation shows whichever is further on)
       localStorage.setItem('crimson-tide-gist-creds', JSON.stringify({ token: TOKEN, gistId: GID, lastSync: null }));
       localStorage.removeItem('crimson-tide-pre-restore-snapshot');
       const mk = (day, lvl, pad) => { const g = JSON.parse(JSON.stringify(game)); g.day = day; g.xpTotal = xpForLevel(lvl); g.gold = 1234567; for (let i = 1; i <= 28; i++) g['arc' + i + 'Complete'] = true; g.shipName = 'Crimson Tide'; g.location = 'fair_tide'; if (pad) g.bigPad = Array.from({ length: pad * 2 }, (_, i) => 'padding-entry-' + i + '-' + 'x'.repeat(40)); return JSON.stringify(g, null, 2); };
@@ -2587,7 +2588,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       o.noTokenInStatus = !r.status.includes(TOKEN);
       // Push: a fresh Day 1 save would overwrite a progressed backup: strong warning, Cancel sends nothing
       await reset();
-      await page.evaluate(() => { window.__g = JSON.stringify(game); game.day = 1; game.xpTotal = 0; for (let i = 1; i <= 40; i++) delete game['arc' + i + 'Complete']; });
+      await page.evaluate(() => { window.__g = JSON.stringify(game); game.day = 1; game.xpTotal = 0; Object.keys(game).filter(k => /^arc\d+Complete$/.test(k)).forEach(k => delete game[k]); localStorage.setItem(SAVE_KEY, JSON.stringify(game)); });
       mock = { api: r => r.fulfill(json(200, gistBody(textA, false))) };
       seen.patch.length = 0;
       r = await drive('pushToGist', /^Cancel$/);
