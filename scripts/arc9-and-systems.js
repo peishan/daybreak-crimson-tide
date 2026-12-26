@@ -2279,32 +2279,280 @@
     refreshGistIdDisplay();
   };
 
+  // -------------------------------------------------------------------
+  // PUSH / PULL (rewritten after a restore failed on a new phone).
+  //
+  // Why it failed: GitHub sends a file's `content` truncated (`truncated: true`, about 1 MB) when it is large, and pullFromGist() parsed that cut-off
+  // text, so JSON.parse failed and the only message was a generic "check your token". A grown save is pretty-printed JSON, so it passes 1 MB.
+  //
+  // Now:
+  //  - a truncated file is fetched whole from its `raw_url`, which is only trusted if it is https on gist.githubusercontent.com and names this
+  //    Gist's ID (no token is ever sent there), and its size is checked against the size GitHub reported;
+  //  - the whole backup is parsed and validated BEFORE anything on this device is touched;
+  //  - before Push or Pull a confirmation shows both sides' progress (day, level, gold, arcs), with a stronger warning when a fresh or behind
+  //    save would replace a more advanced one;
+  //  - a Pull first keeps a recoverable snapshot of this device's save (localStorage 'crimson-tide-pre-restore-snapshot', "Undo last restore"), and
+  //    rolls everything back if applying, migrating or writing the backup fails;
+  //  - every failure has its own plain message (token, missing Gist, missing file, network, truncated or interrupted download, invalid JSON,
+  //    invalid save, failed restore). Messages are written here, never taken from a response, and are scrubbed of anything token-shaped;
+  //  - the token and Gist ID keep their storage ('crimson-tide-gist-creds'); nothing is logged.
+  // -------------------------------------------------------------------
+  const SNAP_KEY = 'crimson-tide-pre-restore-snapshot';
+  const RAW_HOST = 'gist.githubusercontent.com';
+  const TIMEOUT_MS = 60000;
+
+  function GistError(code, message){ this.name = 'GistError'; this.code = code; this.message = message; }
+  GistError.prototype = Object.create(Error.prototype);
+  const MSG = {
+    AUTH: 'GitHub did not accept that token. It may be wrong, expired or revoked, or it may lack the "gist" scope. Make a new classic token with only the gist scope, Save Credentials, and try again. Nothing was changed.',
+    RATE: 'GitHub is limiting requests right now. Wait a few minutes and try again. Nothing was changed.',
+    NOT_FOUND: 'GitHub could not find that Gist. Check the Gist ID (the long code at the end of the Gist address). A secret Gist can only be read with a token from the account that owns it. Nothing was changed.',
+    NO_FILE: 'That Gist exists but has no crimson-tide-save.json file in it, so there is no save to restore. Nothing was changed.',
+    NETWORK: 'Could not reach GitHub. Check your connection and try again. Nothing was changed.',
+    SERVER: 'GitHub had a problem on its side. Try again in a little while. Nothing was changed.',
+    TRUNCATED: 'The backup is large and the full file could not be downloaded (GitHub cut it short or the download was interrupted). Try again on a steadier connection. Nothing was changed.',
+    BAD_JSON: 'The backup file could not be read as save data (it is not valid JSON). Nothing was changed.',
+    BAD_SAVE: 'The backup was read, but it does not look like a complete Crimson Tide save. Nothing was changed.',
+    RESTORE: 'Restoring the backup failed part-way, so it was rolled back. The progress this device had is back as it was.'
+  };
+  const fail = function(code, extra){ return new GistError(code, MSG[code] + (extra ? ' (' + extra + ')' : '')); };
+  // anything shaped like a GitHub token, or the stored token itself, never reaches a message
+  function scrub(text, creds){
+    let t = String(text == null ? '' : text);
+    if (creds && creds.token) t = t.split(creds.token).join('***');
+    return t.replace(/(gh[pousr]_[A-Za-z0-9]{16,}|github_pat_[A-Za-z0-9_]{20,})/g, '***');
+  }
+  function messageOf(e, creds){
+    if (e && e.name === 'GistError') return scrub(e.message, creds);
+    return scrub('Something unexpected went wrong. Nothing was changed.', creds);
+  }
+
+  async function net(url, opts, creds){
+    const ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    const timer = ctl ? setTimeout(function(){ ctl.abort(); }, TIMEOUT_MS) : null;
+    try {
+      return await fetch(url, Object.assign({}, opts || {}, ctl ? { signal: ctl.signal } : {}));
+    } catch (e) {
+      throw fail('NETWORK');
+    } finally { if (timer) clearTimeout(timer); }
+  }
+  function ghHeaders(creds, more){ return Object.assign({ 'Authorization': 'token ' + creds.token, 'Accept': 'application/vnd.github+json' }, more || {}); }
+  async function classify(res){
+    if (res.ok) return;
+    if (res.status === 401) throw fail('AUTH');
+    if (res.status === 403 || res.status === 429) {
+      // rate limiting is told apart from a refused token by its header, or its wording when the header is not readable
+      let left = null, said = '';
+      try { left = res.headers.get('x-ratelimit-remaining'); } catch (e) {}
+      try { said = String(await res.clone().text()).slice(0, 400); } catch (e) {}
+      throw fail(left === '0' || res.status === 429 || /rate limit|abuse|secondary/i.test(said) ? 'RATE' : 'AUTH');
+    }
+    if (res.status === 404 || res.status === 410) throw fail('NOT_FOUND');
+    if (res.status >= 500) throw fail('SERVER', 'status ' + res.status);
+    throw fail('SERVER', 'status ' + res.status);
+  }
+  async function readBody(res){
+    let text;
+    try { text = await res.text(); } catch (e) { throw fail('TRUNCATED'); }
+    return text;
+  }
+  const utf8len = function(s){ try { return new TextEncoder().encode(s).length; } catch (e) { return s.length; } };
+
+  async function fetchGist(creds){
+    const res = await net('https://api.github.com/gists/' + encodeURIComponent(creds.gistId), { headers: ghHeaders(creds), cache: 'no-store' }, creds);
+    await classify(res);
+    const body = await readBody(res);
+    let data; try { data = JSON.parse(body); } catch (e) { throw fail('TRUNCATED'); }
+    if (!data || typeof data !== 'object') throw fail('NOT_FOUND');
+    return data;
+  }
+  // the whole save text, from the API response when it is complete, otherwise from the file's trusted raw URL
+  async function readSaveText(data, creds){
+    const file = data.files && data.files[GIST_FILENAME];
+    if (!file) throw fail('NO_FILE');
+    let text;
+    if (file.truncated || typeof file.content !== 'string') {
+      let u; try { u = new URL(String(file.raw_url || '')); } catch (e) { u = null; }
+      if (!u || u.protocol !== 'https:' || u.hostname !== RAW_HOST || u.username || u.password || u.pathname.toLowerCase().indexOf('/' + String(creds.gistId).toLowerCase() + '/') === -1) throw fail('TRUNCATED', 'no trusted download address');
+      const res = await net(u.href, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' }, creds);
+      if (!res.ok) throw fail('TRUNCATED', 'download status ' + res.status);
+      text = await readBody(res);
+    } else text = file.content;
+    if (typeof file.size === 'number' && utf8len(text) < file.size) throw fail('TRUNCATED');
+    return text;
+  }
+
+  // ---- validation: the whole save, before any local progress is touched ----
+  const isObj = function(v){ return v && typeof v === 'object' && !Array.isArray(v); };
+  const finite = function(v){ return typeof v === 'number' && isFinite(v); };
+  function validateSave(text){
+    if (typeof text !== 'string' || !text.trim()) throw fail('BAD_JSON');
+    let p; try { p = JSON.parse(text); } catch (e) { throw fail('BAD_JSON'); }
+    const bad = function(why){ return fail('BAD_SAVE', why); };
+    if (!isObj(p)) throw bad('it is not a save object');
+    if (!finite(p.day) || p.day < 1) throw bad('no valid day');
+    if (!finite(p.gold)) throw bad('no valid gold');
+    if (typeof p.location !== 'string' || !p.location) throw bad('no location');
+    if (!isObj(p.cargo)) throw bad('no cargo');
+    if (!finite(p.xpTotal) && !finite(p.xp)) throw bad('no experience total');
+    ['log', 'inventory', 'bounties', 'activeQuests', 'completedQuestIds', 'equipmentInventory', 'storyModalQueue', 'rumors', 'discoveredAbilities'].forEach(function(k){ if (p[k] != null && !Array.isArray(p[k])) throw bad(k + ' is damaged'); });
+    ['foundCompanions', 'comicProgress', 'consumables', 'characterXp', 'equippedGear', 'ship', 'clearedGuardians', 'marketPrices'].forEach(function(k){ if (p[k] != null && !isObj(p[k])) throw bad(k + ' is damaged'); });
+    return p;
+  }
+  // a short, honest summary of progress for the confirmation
+  function summarize(g){
+    const xp = finite(Number(g.xpTotal)) && g.xpTotal != null ? Number(g.xpTotal) : Number(g.xp || 0);
+    let lv = 1; while (lv < 5000 && 50 * lv * (lv + 1) <= xp) lv++;
+    const arcs = Object.keys(g).filter(function(k){ return /^arc\d+Complete$/.test(k) && g[k] === true; }).length;
+    const chap = g.daybreakStory && isObj(g.daybreakStory.read) ? Object.keys(g.daybreakStory.read).length : 0;
+    return { day: Number(g.day) || 1, level: lv, gold: Math.round(Number(g.gold) || 0), arcs: arcs, chapters: chap, ship: g.shipName || '' };
+  }
+  function line(s){
+    return 'Day ' + s.day + ' · Level ' + s.level + ' · ' + s.gold.toLocaleString('en-US') + ' gold · ' + s.arcs + ' arc' + (s.arcs === 1 ? '' : 's') + ' complete' + (s.chapters ? ' · ' + s.chapters + ' Daybreak chapters read' : '');
+  }
+  const behind = function(a, b){ return a.level < b.level || a.day < b.day; };   // a is behind b
+  const isFresh = function(s){ return s.day <= 1 && s.level <= 1 && s.arcs === 0; };
+
+  // ---- the confirmation ----
+  const escH = function(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  function ask(title, html, okText, cancelText){
+    return new Promise(function(resolve){
+      if (typeof showModal !== 'function') { resolve(window.confirm(html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim())); return; }
+      let done = false, watch = null;
+      const end = function(v){ if (done) return; done = true; clearInterval(watch); try { closeModal(); } catch (e) {} resolve(v); };
+      showModal(title, html, [{ text: okText, action: function(){ end(true); } }, { text: cancelText || 'Cancel', action: function(){ end(false); } }]);
+      // if another popup replaces this one, treat it as Cancel rather than leaving the buttons stuck
+      watch = setInterval(function(){
+        const ov = document.getElementById('modalOverlay'), t = document.getElementById('modalTitle');
+        if (!done && (!ov || !ov.classList.contains('active') || !t || t.textContent !== title)) { done = true; clearInterval(watch); resolve(false); }
+      }, 700);
+    });
+  }
+  function compareHtml(label, remote, local, updated){
+    return '<div style="font-size:.84rem;line-height:1.5;">' +
+      '<div><strong>' + escH(label) + '</strong><br>' + escH(line(remote)) + (updated ? '<br><span style="opacity:.7;font-size:.76rem;">Backup last updated ' + escH(new Date(updated).toLocaleString()) + '</span>' : '') + '</div>' +
+      '<div style="margin-top:8px;"><strong>This device</strong><br>' + escH(line(local)) + '</div></div>';
+  }
+
+  // ---- the snapshot (recoverable) and the rollback ----
+  function replaceGame(raw){
+    const o = JSON.parse(raw);
+    Object.keys(game).forEach(function(k){ delete game[k]; });
+    Object.assign(game, o);
+  }
+  function refreshUndo(){
+    const b = document.getElementById('gistUndoBtn'); if (!b) return;
+    let has = false; try { has = !!localStorage.getItem(SNAP_KEY); } catch (e) {}
+    b.style.display = has ? '' : 'none';
+  }
+  window.undoGistRestore = async function(){
+    let snap = null; try { snap = JSON.parse(localStorage.getItem(SNAP_KEY) || 'null'); } catch (e) {}
+    if (!snap || typeof snap.raw !== 'string') { setGistStatus('There is no earlier save to put back.'); refreshUndo(); return; }
+    const was = summarize(JSON.parse(snap.raw)), now = deviceState().sum;
+    const ok = await ask('↩️ Undo last restore?', '<div style="font-size:.84rem;line-height:1.5;"><div><strong>Put back</strong><br>' + escH(line(was)) + '<br><span style="opacity:.7;font-size:.76rem;">Saved ' + escH(new Date(snap.ts).toLocaleString()) + '</span></div><div style="margin-top:8px;"><strong>Replacing</strong><br>' + escH(line(now)) + '</div></div>', 'Put it back', 'Keep current save');
+    if (!ok) return;
+    const current = JSON.stringify(game);
+    try {
+      localStorage.setItem(SAVE_KEY, snap.raw);
+      replaceGame(snap.raw);
+    } catch (e) {
+      try { localStorage.setItem(SAVE_KEY, current); replaceGame(current); } catch (e2) {}
+      setGistStatus('Could not put the earlier save back. The current save was kept.');
+      return;
+    }
+    try { localStorage.removeItem(SNAP_KEY); } catch (e) {}
+    setGistStatus('Earlier save put back.');
+    refreshUndo();
+    if (typeof loadGame === 'function') loadGame();
+  };
+
+  // What this device holds: the game in memory, or the saved copy in storage if that one is further on (a game opened but not yet continued is a blank
+  // Day 1 in memory while the real save sits in storage). Restoring replaces both, so the confirmation and the safety copy use the one that is further on.
+  function deviceState(){
+    const memJson = JSON.stringify(game), memS = summarize(game);
+    let raw = null, rawS = null;
+    try { raw = localStorage.getItem(SAVE_KEY); if (raw) rawS = summarize(JSON.parse(raw)); } catch (e) { raw = null; rawS = null; }
+    const ahead = !!rawS && (rawS.level > memS.level || (rawS.level === memS.level && rawS.day > memS.day));
+    return ahead ? { raw: raw, sum: rawS, prevRaw: raw, memJson: memJson } : { raw: memJson, sum: memS, prevRaw: raw, memJson: memJson };
+  }
+  function applyRestore(parsed, creds){
+    const dev = deviceState(), prevRaw = dev.prevRaw, prevGame = dev.memJson, rollbackRaw = dev.raw, local = dev.sum;
+    // 1. keep a recoverable copy of what this device has
+    try { localStorage.setItem(SNAP_KEY, JSON.stringify({ ts: Date.now(), raw: rollbackRaw })); }
+    catch (e) { if (!isFresh(local)) throw fail('RESTORE', 'there was no room to keep a safety copy first'); }
+    const rollback = function(){
+      try { replaceGame(prevGame); } catch (e) {}   // the game in memory goes back exactly as it was, and the stored save as it was
+      try { if (prevRaw == null) localStorage.removeItem(SAVE_KEY); else localStorage.setItem(SAVE_KEY, prevRaw); } catch (e) {}
+    };
+    // 2. apply: merge into the game object and run the same repairs a normal load runs, then write
+    try {
+      game = Object.assign(game, parsed);
+      try { if (typeof migrateEquipmentState === 'function') migrateEquipmentState(); } catch (e) { throw e; }
+      try { if (typeof seedCompleteStarterGear === 'function') seedCompleteStarterGear(); } catch (e) { throw e; }
+      const out = JSON.stringify(game);
+      localStorage.setItem(SAVE_KEY, out);
+      if (localStorage.getItem(SAVE_KEY) !== out) throw new Error('write check');
+    } catch (e) {
+      rollback();
+      throw fail('RESTORE');
+    }
+    // 3. the same load a normal Continue does; if it cannot even show the port, roll back
+    creds.lastSync = Date.now(); saveGistCreds(creds);
+    try { if (typeof loadGame === 'function') loadGame(); } catch (e) {}
+    const port = document.getElementById('portScreen');
+    if (port && !port.classList.contains('active')) {
+      rollback();
+      try { if (typeof loadGame === 'function') loadGame(); } catch (e) {}
+      throw fail('RESTORE');
+    }
+    refreshUndo();
+  }
+
   window.pushToGist = async function(){
     const creds = loadGistCreds();
     if (!creds.token) { setGistStatus('Add your GitHub token first, then Save Credentials.'); return; }
-    setGistBusy(true); setGistStatus('Working…');
+    setGistBusy(true); setGistStatus('Checking the current backup…');
     try {
+      const local = deviceState().sum;
+      let remote = null, remoteNote = '', updated = null;
+      if (creds.gistId) {
+        try {
+          const data = await fetchGist(creds); updated = data.updated_at;
+          remote = summarize(validateSave(await readSaveText(data, creds)));
+        } catch (e) {
+          // a token, Gist or network problem would fail the push as well, so say so now; an unreadable old backup can still be replaced
+          if (e && ['AUTH', 'RATE', 'NOT_FOUND', 'NETWORK', 'SERVER'].indexOf(e.code) !== -1) throw e;
+          remoteNote = messageOf(e, creds).replace(' Nothing was changed.', '');
+        }
+      }
+      let ok;
+      if (remote) {
+        const risky = behind(local, remote) || (isFresh(local) && !isFresh(remote));
+        const warn = risky ? '<div style="margin:0 0 8px;padding:8px;border:1px solid rgba(255,120,120,.6);border-radius:8px;font-size:.84rem;line-height:1.45;">⚠️ This device is behind the backup' + (isFresh(local) ? ' (it looks like a new game)' : '') + '. Pushing will replace the more advanced backup, and the backup cannot be undone from here. If you meant to restore your progress, choose Pull instead.</div>' : '';
+        ok = await ask(risky ? '⚠️ Overwrite your backup?' : '⬆️ Back up this save?', warn + compareHtml('Backup now (will be replaced)', remote, local, updated), risky ? 'Overwrite backup anyway' : 'Back up now', 'Cancel');
+      } else if (creds.gistId) {
+        ok = await ask('⬆️ Back up this save?', '<div style="font-size:.84rem;line-height:1.5;">The current backup could not be read (' + escH(remoteNote) + '). Pushing will replace it with this device’s save:<br><strong>' + escH(line(local)) + '</strong></div>', 'Replace backup', 'Cancel');
+      } else {
+        ok = await ask('⬆️ Create a backup?', '<div style="font-size:.84rem;line-height:1.5;">A new private Gist will be created from this device’s save:<br><strong>' + escH(line(local)) + '</strong></div>', 'Create backup', 'Cancel');
+      }
+      if (!ok) { setGistStatus('Push cancelled. Nothing was changed.'); setGistBusy(false); return; }
+      setGistStatus('Backing up…');
       const body = {
         description: 'Daybreak: Crimson Tide — save backup',
         public: false,
         files: { [GIST_FILENAME]: { content: JSON.stringify(game, null, 2) } },
       };
-      const url = creds.gistId ? `https://api.github.com/gists/${creds.gistId}` : 'https://api.github.com/gists';
-      const method = creds.gistId ? 'PATCH' : 'POST';
-      const res = await fetch(url, {
-        method,
-        headers: { 'Authorization': `token ${creds.token}`, 'Accept': 'application/vnd.github+json' },
-        body: JSON.stringify(body),
-      });
-      if (!res.ok) throw new Error('GitHub responded ' + res.status);
-      const data = await res.json();
-      creds.gistId = data.id;
+      const url = creds.gistId ? 'https://api.github.com/gists/' + encodeURIComponent(creds.gistId) : 'https://api.github.com/gists';
+      const res = await net(url, { method: creds.gistId ? 'PATCH' : 'POST', headers: ghHeaders(creds), body: JSON.stringify(body) }, creds);
+      await classify(res);
+      let data = null; try { data = JSON.parse(await readBody(res)); } catch (e) {}
+      if (data && data.id) creds.gistId = data.id;
       creds.lastSync = Date.now();
       saveGistCreds(creds);
       setGistStatus('Backed up to Gist! (' + new Date().toLocaleTimeString() + ')');
       refreshGistIdDisplay();
-    } catch(e) {
-      setGistStatus("Push failed — check your token has the 'gist' scope and you're online.");
+    } catch (e) {
+      setGistStatus('Push failed. ' + messageOf(e, creds));
     }
     setGistBusy(false);
   };
@@ -2312,49 +2560,27 @@
   window.pullFromGist = async function(){
     const creds = loadGistCreds();
     if (!creds.token || !creds.gistId) { setGistStatus('Need both a token and a Gist ID saved first.'); return; }
-    if (!confirm('This will overwrite your current save with the one from GitHub. Continue?')) return;
-    setGistBusy(true); setGistStatus('Working…');
+    setGistBusy(true); setGistStatus('Downloading the backup…');
     try {
-      const res = await fetch('https://api.github.com/gists/' + creds.gistId, {
-        headers: { 'Authorization': `token ${creds.token}`, 'Accept': 'application/vnd.github+json' },
-      });
-      if (!res.ok) throw new Error('GitHub responded ' + res.status);
-      const data = await res.json();
-      const file = data.files && data.files[GIST_FILENAME];
-      if (!file) throw new Error('No save file found in that Gist.');
-      const parsed = JSON.parse(file.content);
-      if (!parsed || typeof parsed !== 'object') throw new Error('bad shape');
-      // Mirrors loadGame()'s own restoration path — merge into the
-      // existing game object and re-run the same migration/repair steps
-      // a normal load already goes through, rather than a raw overwrite.
-      game = Object.assign(game, parsed);
-      try { if (typeof migrateEquipmentState === 'function') migrateEquipmentState(); } catch(e) {}
-      try { if (typeof seedCompleteStarterGear === 'function') seedCompleteStarterGear(); } catch(e) {}
-      localStorage.setItem(SAVE_KEY, JSON.stringify(game));
-      creds.lastSync = Date.now();
-      saveGistCreds(creds);
+      const data = await fetchGist(creds);
+      const text = await readSaveText(data, creds);
+      setGistStatus('Checking the backup…');
+      const parsed = validateSave(text);            // the whole save, before anything local changes
+      const remote = summarize(parsed), local = deviceState().sum;
+      const risky = behind(remote, local);
+      const warn = risky ? '<div style="margin:0 0 8px;padding:8px;border:1px solid rgba(255,120,120,.6);border-radius:8px;font-size:.84rem;line-height:1.45;">⚠️ The backup is behind this device. Restoring replaces the more advanced progress on this device (a copy is kept, and “Undo last restore” puts it back).</div>' : '';
+      const ok = await ask(risky ? '⚠️ Restore an older backup?' : '⬇️ Restore this backup?', warn + compareHtml('Backup (will be restored)', remote, local, data.updated_at), risky ? 'Restore anyway' : 'Restore backup', 'Cancel');
+      if (!ok) { setGistStatus('Restore cancelled. Nothing was changed.'); setGistBusy(false); return; }
+      setGistStatus('Restoring…');
+      applyRestore(parsed, creds);
       setGistStatus('Restored from Gist! (' + new Date().toLocaleTimeString() + ')');
-      // BUG FIX (San's report, twice now): a page reload here was
-      // unreliable — the first fix (a sessionStorage flag checked by a
-      // separate file on startup) still failed for San, most likely
-      // because that second file was served stale by the service worker
-      // (each script file is cached independently, so one file updating
-      // doesn't guarantee another did) — a real risk with any reload-
-      // based approach in a PWA like this. Removed the reload entirely:
-      // `game` is already correctly restored in memory at this point
-      // (see the Object.assign above), and the save was just written to
-      // localStorage, so calling loadGame() directly re-reads that same
-      // fresh data, runs its own migrations, and switches screens — all
-      // within this same already-running page, with zero dependency on
-      // any fetch, cache, or second file being up to date.
-      setGistBusy(false);
-      if (typeof loadGame === 'function') loadGame();
-      return;
-    } catch(e) {
-      setGistStatus('Pull failed — check your token, Gist ID, and connection.');
+    } catch (e) {
+      setGistStatus('Restore failed. ' + messageOf(e, creds));
     }
     setGistBusy(false);
   };
+  document.addEventListener('DOMContentLoaded', refreshUndo);
+  window.ctGistTest = { validateSave: validateSave, summarize: summarize, scrub: scrub };
 
   // Reflect saved Gist ID as a placeholder on load, so the field shows
   // what's already stored without the raw token ever being redisplayed.

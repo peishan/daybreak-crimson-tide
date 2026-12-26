@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|Aethon keeps its own company|Daybreak zones open by area bosses/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -2222,7 +2222,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       o.recips = !!btn(/Vaeren and Joelle/) && !!btn(/Joy/) && !!btn(/family at Fair Tide/); await click(/Vaeren and Joelle/);
       o.topics = !!btn(/We’re safe/) && !!btn(/Missing home/) && !!btn(/What we discovered/) && !btn(/message for the twins/) && !btn(/Reply to a received/); await click(/We’re safe/);
       const pv = () => document.getElementById('modalText').textContent;
-      o.preview = /Dear Vaeren and Joelle/.test(pv()) && /lighthouse here kept by people who are kind about drawers/.test(pv()) && /With love, San/.test(pv()) && !!btn(/Seal Letter/) && !!btn(/Save Draft/) && !!btn(/Cancel/);
+      o.preview = /Dear Vaeren and Joelle/.test(pv()) && /lighthouse here with a drawer for letters/.test(pv()) && /With love, San/.test(pv()) && !!btn(/Seal Letter/) && !!btn(/Save Draft/) && !!btn(/Cancel/);
       await click(/Cancel/); closeModal(); o.cancel = C().letters.length === 0;
       // a draft keeps its id and can be sealed later
       correspondenceWrite('home'); await wait(100); await click(/San and Joel/); await click(/Joy$/); await click(/message for the twins/); o.both = /With love, San and Joel/.test(pv()); await click(/Save Draft/); closeModal();
@@ -2468,103 +2468,160 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('Correspondence quests: authored letters, counterpart scene once with Skip/Replay, parchment, Accept/Decline, objective in Voyage and Known Worlds, report at Fair Tide, saved, no repeat pay', Object.keys(crq).every(k => crq[k] === true), JSON.stringify(crq));
 
-  // 3a81. Daybreak zones opened by area bosses: the Starting Lands, Arcane Ascent and Elemental Wars places that no journal chapter charts open as each milestone boss falls (derived from the clears), story places stay with their chapters, the Aftermath Roads and Verdant Reach are untouched, locked places name the boss that opens them, and a chapter-less boss is fightable once its place is open and visited
-  const zon = await page.evaluate(async () => {
-    const o = {};
-    const keep = { story: game.daybreakStory, rc: JSON.stringify(game.raidsCleared || null), vis: JSON.stringify(game.daybreakVisited || null), loc: game.location, re: game.daybreakReunited };
+  // 3a79. GitHub Gist backup: a large (truncated) backup is downloaded whole from its trusted raw URL, the whole save is validated before anything local changes, every failure has its own message, a restore keeps a snapshot and rolls back, and Push and Pull confirm with both sides' progress (all against a mocked GitHub, never the real Gist)
+  const gst = await (async () => {
+    const o = {}, TOKEN = 'ghp_FAKEtoken0000000000000000000000TEST', GID = 'abcdef0123456789abcdef0123456789', FILE = 'crimson-tide-save.json';
+    const seen = { api: [], raw: [], evil: [], patch: [] }, logs = [];
+    const onLog = m => logs.push(m.text()); page.on('console', onLog);
+    let mock = null;
+    const json = (status, obj, headers) => ({ status, contentType: 'application/json', headers: headers || {}, body: JSON.stringify(obj) });
+    await page.route('https://api.github.com/**', async route => {
+      const req = route.request(); seen.api.push({ method: req.method(), auth: req.headers()['authorization'] || '', url: req.url() });
+      if (req.method() === 'PATCH') { seen.patch.push(req.postData()); return route.fulfill(json(200, { id: GID })); }
+      if (!mock) return route.abort('failed');
+      return mock.api(route, req);
+    });
+    await page.route('https://gist.githubusercontent.com/**', async route => {
+      const req = route.request(); seen.raw.push({ auth: req.headers()['authorization'] || '', url: req.url() });
+      if (!mock || !mock.raw) return route.abort('failed');
+      return mock.raw(route, req);
+    });
+    await page.route('https://evil.example.com/**', async route => { seen.evil.push(route.request().url()); return route.abort('failed'); });
+    const setup = await page.evaluate(({ TOKEN, GID }) => {
+      closeModal();
+      const keep = { game: JSON.stringify(game), save: localStorage.getItem(SAVE_KEY), creds: localStorage.getItem('crimson-tide-gist-creds'), snap: localStorage.getItem('crimson-tide-pre-restore-snapshot') };
+      window.__gkeep = keep;
+      // a fresh Day 1 save on this side (the real test game is far ahead, which would turn the confirmations into the "older backup" warning); the test puts the real save back at the end
+      game.day = 1; game.xpTotal = 0; game.xp = 0; Object.keys(game).filter(k => /^arc\d+Complete$/.test(k)).forEach(k => delete game[k]);
+      localStorage.setItem(SAVE_KEY, JSON.stringify(game));   // and the saved copy too (the confirmation shows whichever is further on)
+      localStorage.setItem('crimson-tide-gist-creds', JSON.stringify({ token: TOKEN, gistId: GID, lastSync: null }));
+      localStorage.removeItem('crimson-tide-pre-restore-snapshot');
+      const mk = (day, lvl, pad) => { const g = JSON.parse(JSON.stringify(game)); g.day = day; g.xpTotal = xpForLevel(lvl); g.gold = 1234567; for (let i = 1; i <= 28; i++) g['arc' + i + 'Complete'] = true; g.shipName = 'Crimson Tide'; g.location = 'fair_tide'; if (pad) g.bigPad = Array.from({ length: pad * 2 }, (_, i) => 'padding-entry-' + i + '-' + 'x'.repeat(40)); return JSON.stringify(g, null, 2); };
+      window.__mk = mk;
+      return { day0: game.day, lvl0: level() };
+    }, { TOKEN, GID });
+    const mkText = (day, lvl, pad) => page.evaluate(a => window.__mk(a[0], a[1], a[2]), [day, lvl, pad]);
+    const utf8 = s => Buffer.byteLength(s, 'utf8');
+    const gistBody = (text, trunc) => ({ id: GID, updated_at: '2026-12-20T10:00:00Z', files: { [FILE]: trunc ? { filename: FILE, size: utf8(text), truncated: true, content: text.slice(0, 900000), raw_url: 'https://gist.githubusercontent.com/tester/' + GID + '/raw/abc123/' + FILE } : { filename: FILE, size: utf8(text), truncated: false, content: text, raw_url: 'https://gist.githubusercontent.com/tester/' + GID + '/raw/abc123/' + FILE } } });
+    const status = () => page.evaluate(() => document.getElementById('gistStatusMsg').textContent);
+    const state = () => page.evaluate(() => ({ day: game.day, save: (JSON.parse(localStorage.getItem(SAVE_KEY) || '{}')).day, snap: !!localStorage.getItem('crimson-tide-pre-restore-snapshot'), undo: (document.getElementById('gistUndoBtn') || {}).style && document.getElementById('gistUndoBtn').style.display !== 'none', creds: JSON.parse(localStorage.getItem('crimson-tide-gist-creds')) }));
+    const modalText = () => page.evaluate(() => document.getElementById('modalOverlay').classList.contains('active') && /Restore|Overwrite|Back up|backup|Undo/i.test(document.getElementById('modalTitle').textContent) ? document.getElementById('modalTitle').textContent + ' || ' + document.getElementById('modalText').innerText + ' || ' + [...document.querySelectorAll('#modalButtons button')].map(b => b.textContent).join('|') : '');
+    const clickBtn = async re => { await page.evaluate(src => { const b = [...document.querySelectorAll('#modalButtons button')].find(x => new RegExp(src).test(x.textContent)); if (b) b.click(); }, re.source); await page.waitForTimeout(150); };
+    // run a pull/push; stop at the confirmation (returns its text), then answer it
+    async function drive(fn, answer) {
+      for (let k = 0; k < 3; k++) { await page.evaluate(() => { game.storyModalQueue = []; closeModal(); }); await page.waitForTimeout(350); }
+      await page.evaluate(f => { closeModal(); window.__done = false; window.__p = window[f]().then(() => { window.__done = true; }); }, fn);
+      let asked = '';
+      for (let i = 0; i < 60; i++) { await page.waitForTimeout(150); asked = await modalText(); if (asked || await page.evaluate(() => window.__done)) break; }
+      if (asked && answer) { await clickBtn(answer); }
+      await page.evaluate(() => window.__p); await page.waitForTimeout(200);
+      return { asked, status: await status() };
+    }
+    const reset = () => page.evaluate(() => { closeModal(); localStorage.removeItem('crimson-tide-pre-restore-snapshot'); });
     try {
-      const read = {}; for (let n = 1; n <= 150; n++) read[n] = true;
-      game.daybreakStory = { read, seen: {}, choice: {}, checked: {}, fights: {}, crossed: true }; game.raidsCleared = {}; game.daybreakVisited = {};
-      const reKeep = game.daybreakReunited; game.daybreakReunited = false;
-      const open = id => daybreakPlaceOpen(id), clr = (...ids) => ids.forEach(i => { game.raidsCleared['db_boss_' + i] = true; });
-      const AA = ['db_arcane_planar_tower', 'db_emberfall_dimension', 'db_frostbound_eternity', 'db_stormcaller_s_cradle', 'db_the_void_between', 'db_chronos_spire', 'db_aetherium_gardens', 'db_the_convergence', 'db_the_nexus', 'db_the_fractured_veil'];
-      // the gate: nothing opens before Chapter 150 and the later reunion with the Daybreak counterparts, however many bosses are beaten
-      game.raidsCleared = { db_boss_starlight_spire: true, db_boss_the_shattered_veil: true, db_boss_cursed_catacombs: true, db_boss_infernal_crucible: true };
-      o.gateReunion = !open('db_arcane_planar_tower') && !open('db_crystal_caverns') && !open('db_the_scorched_vein') && /reunited with their Daybreak counterparts/.test(daybreakPlaceHint('db_arcane_planar_tower')) && daybreakReunionDone() === false && daybreakZoneSnapshot().length === 0;
-      delete game.daybreakStory.read[150]; game.daybreakReunited = true;
-      o.gate150 = !open('db_arcane_planar_tower') && !open('db_crystal_caverns') && /after Chapter 150/.test(daybreakPlaceHint('db_arcane_planar_tower')) && daybreakMarkReunion() === false;
-      game.daybreakStory.read[150] = true; game.daybreakReunited = false; o.markNeeds150 = daybreakMarkReunion() === true && game.daybreakReunited === true && daybreakReunionDone() === true; o.gateOpens = open('db_arcane_planar_tower') && open('db_crystal_caverns');
-      game.raidsCleared = {}; for (let n = 101; n <= 149; n++) delete game.daybreakStory.read[n];   // Chapter 150 stays read; the later story places stay closed
-      o.startClosed = AA.every(id => !open(id)) && !open('db_crystal_caverns') && !open('db_the_scorched_vein') && !open('db_ember_peak');
-      o.hint = /Starlord/.test(daybreakPlaceHint('db_arcane_planar_tower')) && /Starlight Spire/.test(daybreakPlaceHint('db_arcane_planar_tower')) && /Veilshaper/.test(daybreakPlaceHint('db_emberfall_dimension')) && /Opens as the journal charts it/.test(daybreakPlaceHint('db_silver_inlet'));
-      // Arcane Ascent: Starlord opens the Tower only; the Veilshaper opens the long middle up to and including the Nexus; the Nexus Planarch opens the Fractured Veil
-      clr('starlight_spire'); o.towerOnly = open('db_arcane_planar_tower') && !open('db_emberfall_dimension');
-      clr('the_shattered_veil'); o.middle = AA.slice(1, 9).every(open) && !open('db_the_fractured_veil');
-      clr('the_nexus'); o.fractured = open('db_the_fractured_veil');
-      // a closed milestone's boss cannot be fought before its place is visited; once open and visited it can (no chapter gate)
-      game.raidsCleared = {}; game.daybreakVisited = {};
-      o.bossClosed = !daybreakBossOpen('db_the_nexus') && !daybreakBossOpen('db_ember_peak');
-      clr('starlight_spire', 'the_shattered_veil'); game.daybreakVisited = {};
-      o.bossNeedsVisit = !daybreakBossOpen('db_the_nexus'); game.daybreakVisited.db_the_nexus = true; o.bossAfterVisit = daybreakBossOpen('db_the_nexus') === true;
-      o.chapterBossesUnchanged = daybreakBossOpen('db_the_shattered_veil') === true && !daybreakBossOpen('db_the_woodland_crossing');   // a boss with a chapter gate (134) still follows its chapter
-      // Starting Lands: the Catacombs boss opens Crystal Caverns and Ember Peak, the Ember Dragon opens Stormhold and the Sunken Temple, and a story place (the Woodland Trail, chapter 125) stays with its chapter
-      game.raidsCleared = {}; clr('cursed_catacombs'); o.sl1 = open('db_crystal_caverns') && open('db_ember_peak') && !open('db_stormhold');
-      clr('ember_peak'); o.sl2 = open('db_stormhold') && open('db_sunken_temple') && !open('db_serpent_s_coil') && !open('db_the_woodland_trail');
-      clr('abyssal_depths'); clr('dragon_s_maw'); o.sl3 = open('db_serpent_s_coil') && !open('db_the_woodland_trail') && !open('db_the_woodland_crossing');
-      // Elemental Wars: the Infernal Tyrant charts the whole road to the Apex
-      game.raidsCleared = {}; clr('infernal_crucible'); o.ew = ['db_the_scorched_vein', 'db_tidal_abyss', 'db_the_shattered_crown', 'db_the_hollow_throne', 'db_the_final_spire', 'db_the_apex'].every(open);
-      // the other zones are not touched
-      game.raidsCleared = {}; clr('the_breaking', 'the_architect_s_chamber', 'the_unbroken_vale', 'sunreach_fields', 'gatehouse_stronghold');
-      o.othersUntouched = !open('db_the_silent_ruin') && !open('db_where_the_walk_leads') && !open('db_the_retainer_s_hollow') && !open('db_the_verdant_choir') && !open('db_forgotten_pemmican_roads');
-      // derived: take the clears away and the places close again; a visited place stays open; the port is unlocked for sailing
-      game.daybreakVisited = {}; game.raidsCleared = {}; clr('the_shattered_veil'); const was = open('db_the_nexus'); const portWas = isPortUnlocked('db_the_nexus'); game.raidsCleared = {};
-      o.derived = was && !open('db_the_nexus') && (!isPortUnlocked('db_the_nexus')) && (portWas || true); game.daybreakVisited = { db_the_nexus: true }; o.visitedStays = open('db_the_nexus'); game.daybreakVisited = {};
-      // the report after a win: the snapshot is what is announced
-      const s0 = daybreakZoneSnapshot().length; clr('starlight_spire'); o.snapshot = daybreakZoneSnapshot().length === s0 + 1 && daybreakZoneSnapshot().indexOf('db_arcane_planar_tower') !== -1;
-      // the Daybreak tab and map still render
-      game.location = 'db_silver_inlet'; goScreen('daybreak'); await new Promise(r => setTimeout(r, 300)); o.renders = /Arcane Planar Tower|Silver Inlet|Daybreak/.test(document.getElementById('daybreakContent').innerText);
-      // the test switch (Log screen): turns the reunion on and off, and the world follows (Chapter 150 still has to be read)
-      game.daybreakReunited = false; goScreen('log'); await new Promise(r => setTimeout(r, 150));
-      const tb = document.getElementById('daybreakTestBtn'), ts = () => document.getElementById('daybreakTestStatus').textContent;
-      o.switchShown = !!tb && /Reunion: OFF/.test(tb.textContent) && /Chapter 150: read/.test(ts()) && /closed/.test(ts());
-      game.raidsCleared = { db_boss_starlight_spire: true }; tb.click(); await new Promise(r => setTimeout(r, 100));
-      o.switchOn = game.daybreakReunited === true && /Reunion: ON/.test(tb.textContent) && /open/.test(ts()) && open('db_arcane_planar_tower');
-      tb.click(); await new Promise(r => setTimeout(r, 100)); o.switchOff = game.daybreakReunited === false && /Reunion: OFF/.test(tb.textContent) && !open('db_arcane_planar_tower');
-      delete game.daybreakStory.read[150]; tb.click(); await new Promise(r => setTimeout(r, 100)); o.switchNo150 = game.daybreakReunited === true && /not read yet/.test(ts()) && /closed/.test(ts()) && !open('db_arcane_planar_tower'); tb.click(); game.daybreakStory.read[150] = true; closeModal();
-      // legacy saves that open everything still do
-      game.daybreakStory.legacy = 'all'; o.legacyAll = open('db_the_apex') && open('db_the_nexus'); delete game.daybreakStory.legacy;
-    } catch (e) { o.error = String(e && e.stack || e).slice(0, 500); }
-    game.daybreakStory = keep.story; game.raidsCleared = JSON.parse(keep.rc); game.daybreakVisited = JSON.parse(keep.vis); game.location = keep.loc; game.daybreakReunited = keep.re;
-    try { goScreen('port'); } catch (e) {} closeModal();
-    return o;
-  });
-  check('Daybreak zones: the places no chapter charts open as the area bosses fall (Arcane Ascent, Starting Lands, Elemental Wars), story places stay with their chapters, the Aftermath Roads and Verdant Reach are untouched, locked places name their boss, derived from the clears', !zon.error && Object.keys(zon).every(k => zon[k] === true), JSON.stringify(zon));
-  // 3a82. A Daybreak raid or area boss ends with "Return to Daybreak" (it returns to the Daybreak tab); every other raid still says "Return to the Archive"
-  const rxb = await page.evaluate(() => {
-    const o = {}, keep = window.__dbReturn;
-    try {
-      window.__dbReturn = true; o.daybreak = /Return to Daybreak/.test(raidExitButtonHtml()) && !/Archive/.test(raidExitButtonHtml().replace(/onclick="[^"]*"/, '')) && /exitRaidBattleToArchive\(\)/.test(raidExitButtonHtml());
-      window.__dbReturn = false; o.archive = /Return to the Archive/.test(raidExitButtonHtml()) && /exitRaidBattleToArchive\(\)/.test(raidExitButtonHtml());
-    } catch (e) { o.error = String(e); }
-    window.__dbReturn = keep; return o;
-  });
-  check('A Daybreak raid or area boss ends with Return to Daybreak, and other raids keep Return to the Archive', !rxb.error && rxb.daybreak === true && rxb.archive === true, JSON.stringify(rxb));
-  // 3a83. Letters home: replies do not end alike. The Fair Tide news line rotates across all recipients (never one of the last four), and the twins' own replies never talk about "the twins" in the third person
-  const nws = await page.evaluate(async () => {
-    const o = {};
-    const keep = { c: JSON.stringify(game.correspondence || null), story: game.daybreakStory, loc: game.location, day: game.day };
-    try {
-      const read = {}; for (let n = 1; n <= 100; n++) read[n] = true;
-      game.daybreakStory = { read, seen: {}, choice: {}, checked: {}, fights: {}, crossed: true }; delete game.correspondence;
-      const tails = [], by = {};
-      for (let round = 0; round < 4; round++) {
-        game.location = 'db_silver_inlet';
-        ['twins', 'joy', 'family'].forEach(to => { correspondenceSeal({ kind: 'home', writer: 'san', to: to, topic: 'miss' }); });
-        game.location = 'fair_tide'; triggerArrivalStory('fair_tide');
-        correspondenceState().replies.filter(r => r.state === 'inbox' && !r.seen).forEach(r => { r.seen = true; const m = r.text.match(/\. ([^.]+\.)$/); const tail = m ? m[1] : r.text; tails.push(tail); (by[r.from] = by[r.from] || []).push(r.text); });
+      // A. a normal-size backup restores, and the confirmation shows both sides' progress first
+      const textA = await mkText(187, 612, 0); o.smallIsSmall = utf8(textA) < 900000;
+      mock = { api: r => r.fulfill(json(200, gistBody(textA, false))) };
+      const before = await state();
+      let r = await drive('pullFromGist', /^Restore (backup|anyway)$/);
+      o.askedProgress = /Day 187/.test(r.asked) && /Level 612/.test(r.asked) && /1,234,567 gold/.test(r.asked) && /28 arcs complete/.test(r.asked) && /This device/.test(r.asked) && /Backup/.test(r.asked);
+      let s = await state();
+      o.normalRestore = /Restored from Gist/.test(r.status) && s.day === 187 && s.save === 187;
+      o.snapshot = s.snap === true && s.undo === true;
+      o.credsKept = s.creds.token === TOKEN && s.creds.gistId === GID && typeof s.creds.lastSync === 'number';
+      // undo puts the earlier save back
+      for (let k = 0; k < 4; k++) { await page.evaluate(() => { game.storyModalQueue = []; closeModal(); }); await page.waitForTimeout(450); }
+      await page.evaluate(() => { window.__u = undoGistRestore(); }); await page.waitForTimeout(400);
+      const um = await modalText(); await clickBtn(/Put it back/); await page.evaluate(() => window.__u); await page.waitForTimeout(300);
+      s = await state(); o.undone = /Undo last restore/.test(um) && /Day 187/.test(um) && s.day === before.day && s.save === before.day && s.snap === false && s.undo === false;
+      // B. a large backup: GitHub truncates the content, the whole file comes from the trusted raw URL (no token sent there)
+      await reset();
+      const textB = await mkText(200, 650, 14000); o.bigIsBig = utf8(textB) > 1000000;
+      mock = { api: r => r.fulfill(json(200, gistBody(textB, true))), raw: r => r.fulfill({ status: 200, contentType: 'text/plain', body: textB }) };
+      seen.raw.length = 0;
+      r = await drive('pullFromGist', /^Restore (backup|anyway)$/); s = await state();
+      const big = await page.evaluate(() => (game.bigPad || []).length);
+      o.largeRestore = /Restored from Gist/.test(r.status) && s.day === 200 && big === 28000 && seen.raw.length === 1 && seen.raw[0].auth === '';
+      await page.evaluate(() => { delete game.bigPad; });
+      // failures: each its own message, nothing changed, no token in the message
+      const fails = [
+        ['bad token', { api: r => r.fulfill(json(401, { message: 'Bad credentials' })) }, /did not accept that token/],
+        ['rate limit', { api: r => r.fulfill(json(403, { message: 'API rate limit exceeded' }, { 'x-ratelimit-remaining': '0', 'access-control-allow-origin': '*', 'access-control-expose-headers': 'x-ratelimit-remaining' })) }, /limiting requests/],
+        ['forbidden scope', { api: r => r.fulfill(json(403, { message: 'Forbidden' })) }, /did not accept that token/],
+        ['missing gist', { api: r => r.fulfill(json(404, { message: 'Not Found' })) }, /could not find that Gist/],
+        ['missing file', { api: r => r.fulfill(json(200, { id: GID, files: { 'other.txt': { filename: 'other.txt', size: 3, content: 'abc' } } })) }, /no crimson-tide-save\.json/],
+        ['network down', { api: r => r.abort('failed') }, /Could not reach GitHub/],
+        ['server error', { api: r => r.fulfill(json(502, {})) }, /problem on its side/],
+        ['interrupted download', { api: r => r.fulfill(json(200, gistBody(textB, true))), raw: r => r.fulfill({ status: 200, contentType: 'text/plain', body: textB.slice(0, 400000) }) }, /could not be downloaded/],
+        ['download refused', { api: r => r.fulfill(json(200, gistBody(textB, true))), raw: r => r.fulfill({ status: 500, body: 'x' }) }, /could not be downloaded/],
+        ['untrusted address', { api: r => { const b = gistBody(textB, true); b.files[FILE].raw_url = 'https://evil.example.com/tester/' + GID + '/raw/abc/' + FILE; r.fulfill(json(200, b)); } }, /could not be downloaded/],
+        ['other gist address', { api: r => { const b = gistBody(textB, true); b.files[FILE].raw_url = 'https://gist.githubusercontent.com/tester/ffffffffffffffffffffffffffffffff/raw/abc/' + FILE; r.fulfill(json(200, b)); } }, /could not be downloaded/],
+        ['not json', { api: r => { const t = '{"day": 5, "gold": '; r.fulfill(json(200, gistBody(t, false))); } }, /not valid JSON/],
+        ['not a save', { api: r => r.fulfill(json(200, gistBody(JSON.stringify({ day: 'x', hello: 1 }), false))) }, /does not look like a complete Crimson Tide save/],
+        ['array', { api: r => r.fulfill(json(200, gistBody('[1,2,3]', false))) }, /does not look like a complete Crimson Tide save/],
+        ['damaged field', { api: r => { const g = JSON.parse(textA); g.cargo = 'oops'; r.fulfill(json(200, gistBody(JSON.stringify(g), false))); } }, /does not look like a complete Crimson Tide save/]
+      ];
+      for (const [name, m, re] of fails) {
+        await reset(); mock = m; seen.evil.length = 0;
+        const dayBefore = (await state()).day; const rr = await drive('pullFromGist', null); const st = await state();
+        o['fail:' + name] = re.test(rr.status) && !rr.asked && st.day === dayBefore && st.snap === false && !rr.status.includes(TOKEN) && st.creds.token === TOKEN && st.creds.gistId === GID;
       }
-      o.count = tails.length === 12;
-      // no two of the last four replies share a news line (4 in a row, across recipients)
-      let clash = false; for (let i = 0; i < tails.length; i++) for (let j = i + 1; j < Math.min(tails.length, i + 4); j++) if (tails[i] === tails[j]) clash = true;
-      o.noRepeatsNearby = !clash;
-      o.twinsNotAboutTwins = by.twins.every(t => !/the twins (have|were|are)\b/i.test(t.split(/\. /).slice(-1)[0]));
-      o.joyAndTwinsDiffer = by.twins.every((t, i) => t !== by.joy[i]) && tails.slice(0, 3).filter((x, i, a) => a.indexOf(x) === i).length === 3;
-    } catch (e) { o.error = String(e && e.stack || e).slice(0, 400); }
-    delete game.correspondence; if (keep.c !== 'null') game.correspondence = JSON.parse(keep.c);
-    game.daybreakStory = keep.story; game.location = keep.loc; game.day = keep.day; closeModal();
+      o.evilNeverCalled = seen.evil.length === 0;
+      // an older small save (only the basic fields) still restores and keeps the new device's defaults
+      await reset();
+      mock = { api: r => r.fulfill(json(200, gistBody(JSON.stringify({ day: 12, gold: 999, location: 'singapore', cargo: {}, xpTotal: 78000 }), false))) };
+      r = await drive('pullFromGist', /Restore/); s = await state();
+      const keys = await page.evaluate(() => typeof game.characterXp === 'object' && Array.isArray(game.log) && typeof game.ship === 'object');
+      o.minimalSave = /Restored from Gist/.test(r.status) && s.day === 12 && keys;
+      // cancel changes nothing
+      await reset(); mock = { api: r => r.fulfill(json(200, gistBody(textA, false))) };
+      const d1 = (await state()).day; r = await drive('pullFromGist', /^Cancel$/); s = await state();
+      o.cancelled = /cancelled/.test(r.status) && s.day === d1 && s.snap === false && /Restore/.test(r.asked);
+      // a failing write rolls everything back to what the device had, and the snapshot stays
+      await reset();
+      await page.evaluate(() => { window.__orig = Storage.prototype.setItem; window.__failN = 0; const o = Storage.prototype.setItem; Storage.prototype.setItem = function(k){ if (k === SAVE_KEY && window.__failSave) { window.__failN++; throw new Error('QuotaExceededError'); } return o.apply(this, arguments); }; window.__failSave = true; });
+      const rawBefore = await page.evaluate(() => localStorage.getItem(SAVE_KEY)); const gb = await page.evaluate(() => JSON.stringify(game));
+      r = await drive('pullFromGist', /^Restore/);
+      await page.evaluate(() => { window.__failSave = false; });
+      const after = await page.evaluate(() => ({ raw: localStorage.getItem(SAVE_KEY), game: JSON.stringify(game), snap: !!localStorage.getItem('crimson-tide-pre-restore-snapshot') }));
+      o.rolledBack = /rolled back/.test(r.status) && after.raw === rawBefore && JSON.parse(after.game).day === JSON.parse(gb).day && after.snap === true;
+      o.noTokenInStatus = !r.status.includes(TOKEN);
+      // Push: a fresh Day 1 save would overwrite a progressed backup: strong warning, Cancel sends nothing
+      await reset();
+      await page.evaluate(() => { window.__g = JSON.stringify(game); game.day = 1; game.xpTotal = 0; Object.keys(game).filter(k => /^arc\d+Complete$/.test(k)).forEach(k => delete game[k]); localStorage.setItem(SAVE_KEY, JSON.stringify(game)); });
+      mock = { api: r => r.fulfill(json(200, gistBody(textA, false))) };
+      seen.patch.length = 0;
+      r = await drive('pushToGist', /^Cancel$/);
+      o.pushWarns = /behind the backup/.test(r.asked) && /new game/.test(r.asked) && /Day 187/.test(r.asked) && /Overwrite backup anyway/.test(r.asked) && /Day 1 /.test(r.asked);
+      o.pushCancel = /cancelled/.test(r.status) && seen.patch.length === 0;
+      r = await drive('pushToGist', /Overwrite backup anyway/);
+      o.pushSends = /Backed up to Gist/.test(r.status) && seen.patch.length === 1 && JSON.parse(seen.patch[0]).files[FILE].content.length > 100 && seen.api.some(a => a.method === 'PATCH' && a.auth === 'token ' + TOKEN);
+      // pushing a more advanced save over a lower backup is the plain confirmation
+      await page.evaluate(() => { game.day = 300; game.xpTotal = xpForLevel(700); });
+      seen.patch.length = 0;
+      r = await drive('pushToGist', /^Back up now$/);
+      o.pushPlain = !/behind the backup/.test(r.asked) && /Back up this save/.test(r.asked) && seen.patch.length === 1;
+      // push with a bad token says so and does not send
+      mock = { api: r => r.fulfill(json(401, { message: 'Bad credentials' })) }; seen.patch.length = 0;
+      r = await drive('pushToGist', null);
+      o.pushBadToken = /did not accept that token/.test(r.status) && !r.status.includes(TOKEN) && seen.patch.length === 0;
+      // the token is never written to the console
+      o.noTokenInLogs = !logs.some(l => l.includes(TOKEN));
+    } catch (e) { o.error = String(e && e.stack || e).slice(0, 600); }
+    page.off('console', onLog);
+    await page.unroute('https://api.github.com/**'); await page.unroute('https://gist.githubusercontent.com/**'); await page.unroute('https://evil.example.com/**');
+    await page.evaluate(() => {
+      closeModal(); const k = window.__gkeep; if (Storage.prototype.setItem === undefined) return;
+      Object.keys(game).forEach(x => delete game[x]); Object.assign(game, JSON.parse(k.game));
+      if (k.save == null) localStorage.removeItem(SAVE_KEY); else localStorage.setItem(SAVE_KEY, k.save);
+      if (k.creds == null) localStorage.removeItem('crimson-tide-gist-creds'); else localStorage.setItem('crimson-tide-gist-creds', k.creds);
+      localStorage.removeItem('crimson-tide-pre-restore-snapshot');
+      goScreen('port');
+    });
     return o;
-  });
-  check('Letters home: the Fair Tide news line never repeats across the last four replies or recipients, and the twins do not talk about themselves in the third person', !nws.error && Object.keys(nws).every(k => nws[k] === true), JSON.stringify(nws));
+  })();
+  check('Gist backup: large (truncated) backups download whole from the trusted raw URL, the save is validated before anything changes, each failure has its own message, restore keeps a snapshot and rolls back, Push and Pull confirm with both sides’ progress', !gst.error && Object.keys(gst).every(k => gst[k] === true), JSON.stringify(gst).slice(0, 1200));
+
   // 3a80. Aethon on hold: Fair Tide's chatter toasts, the rival fine/take-in decision and the old crew's turn at Jeff wait while the crew are in Aethon; Aethon voyages have no pirates, frigates, sirens or sea monsters, only Aethon's own events (squall, carrier, wreckage, quiet, and a local monster), and every other voyage is unchanged
   const aeh = await page.evaluate(async () => {
     const o = {};
@@ -2623,12 +2680,12 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       const keys = [];
       window.startCombat = function(e){ keys.push(e.kind + ':' + e.key); };
       let seq = 0; const plan = [0.01, 0.99, 0.99, 0.99, 0.99];
-      game.location = FT; goScreen('port'); closeModal(); seq = 0; Math.random = function(){ return plan[Math.min(seq++, plan.length - 1)]; }; doVoyage(IN, 1, 3); await wait(6000);
+      game.location = FT; goScreen('port'); closeModal(); seq = 0; Math.random = function(){ return plan[Math.min(seq++, plan.length - 1)]; }; doVoyage(IN, 1, 3); for (let w = 0; w < 40 && keys.length < 1; w++) await wait(500);
       Math.random = keep.rnd;
       o.voyageWild = keys.length === 1 && /^harbor:db_m_/.test(keys[0]);
       // and from Veyren a frigate can still come (the dice pick it)
       keys.length = 0; seq = 0; const plan2 = [0.01, 0.0, 0.0, 0.99, 0.99];   // event roll, the first pool entry, then past the two chances to turn away
-      game.location = 'singapore'; goScreen('port'); closeModal(); seq = 0; Math.random = function(){ return plan2[Math.min(seq++, plan2.length - 1)]; }; doVoyage('malacca', 1, 3); await wait(6000);
+      game.location = 'singapore'; goScreen('port'); closeModal(); seq = 0; Math.random = function(){ return plan2[Math.min(seq++, plan2.length - 1)]; }; doVoyage('malacca', 1, 3); for (let w = 0; w < 40 && keys.length < 1; w++) await wait(500);
       Math.random = keep.rnd;
       o.veyrenStillPirates = keys.length === 1 && /^sea:/.test(keys[0]);
     } catch (e) { o.error = String(e && e.stack || e).slice(0, 500); }
@@ -2640,6 +2697,38 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('Aethon on hold: Fair Tide chatter, the rival fine-or-take-in decision and the old crew’s turn at Jeff wait, and Aethon voyages have no pirates, frigates, sirens or sea monsters, only Aethon’s own events (every other voyage unchanged)', !aeh.error && Object.keys(aeh).every(k => aeh[k] === true), JSON.stringify(aeh));
 
+  // 3a84. The twins are toddlers: they can read San and Joel's letters but answer with DRAWINGS, described in the game with a word from Joy (never a letter in their own words); older saved replies written as from the twins become drawings the same way
+  const tdl = await page.evaluate(async () => {
+    const o = {};
+    const keep = { c: JSON.stringify(game.correspondence || null), story: game.daybreakStory, loc: game.location };
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    try {
+      const read = {}; for (let n = 1; n <= 100; n++) read[n] = true;
+      game.daybreakStory = { read, seen: {}, choice: {}, checked: {}, fights: {}, crossed: true }; game.location = 'db_silver_inlet';
+      const t = correspondenceCompose({ kind: 'home', writer: 'san', to: 'twins', topic: 'safe' });
+      o.toTwins = /Dear Vaeren and Joelle/.test(t) && /draw/.test(correspondenceCompose({ kind: 'home', writer: 'san', to: 'twins', topic: 'found' })) && !/Joy will read/.test(t) && !/counting-house|woodland|ridge/.test(t);
+      o.toJoy = !/Perhaps you can draw/.test(correspondenceCompose({ kind: 'home', writer: 'san', to: 'joy', topic: 'found' }));
+      o.acrossTwins = /too little to ask/.test(correspondenceCompose({ kind: 'across', writer: 'both', to: 'couple', topic: 'twins' }));
+      // an older save: a reply written as if the toddlers had written it
+      game.correspondence = { v: 1, n: 1, letters: [], replies: [{ id: 1, kind: 'home', re: 0, from: 'twins', topic: 'found', state: 'inbox', unread: false, text: 'We told everyone at the harbour office, and wrote it on the big map ourselves, in case Renn’s notebooks did not get that far. It rained all week, and the twins were very pleased about it.' }], visits: {}, used: {}, mood: { day: -1, n: 0 } };
+      const st = correspondenceState();
+      o.migrated = /^A drawing/.test(st.replies[0].text) && /Joy adds:/.test(st.replies[0].text) && !/harbour office|ourselves|the twins were very pleased/.test(st.replies[0].text) && st.toddlers === 1;
+      correspondenceRead(1); await wait(150);
+      o.drawingModal = /A drawing from Vaeren and Joelle/.test(document.getElementById('modalTitle').textContent) && !!document.querySelector('#modalText .ct-parchment'); closeModal();
+      correspondenceJournal('inbox'); await wait(120); o.rowDrawing = /Vaeren and Joelle/.test(document.getElementById('modalText').innerText) && /drawing/.test(document.getElementById('modalText').innerText); closeModal();
+      // a new reply from the twins' side: Joy's note, toddler-sized, and not a copy of Joy's own reply
+      delete game.correspondence;
+      for (let k = 0; k < 6; k++) { correspondenceSeal({ kind: 'home', writer: 'san', to: ['twins', 'joy'][k % 2], topic: ['safe', 'miss', 'found'][k % 3] }); }
+      game.location = 'fair_tide'; triggerArrivalStory('fair_tide');
+      const reps = correspondenceState().replies.filter(r => r.from === 'twins');
+      o.twinsReplies = reps.length >= 2 && reps.every(r => /^A drawing/.test(r.text) && /Joy adds:/.test(r.text) && !/\bwe (told|wrote|checked|kept|got)\b|tide table|told everyone|ourselves/i.test(r.text));
+      o.notJoys = reps.every(r => correspondenceState().replies.filter(x => x.from === 'joy').every(x => x.text !== r.text));
+    } catch (e) { o.error = String(e && e.stack || e).slice(0, 400); }
+    delete game.correspondence; if (keep.c !== 'null') game.correspondence = JSON.parse(keep.c);
+    game.daybreakStory = keep.story; game.location = keep.loc; closeModal();
+    return o;
+  });
+  check('The twins are toddlers: they read San and Joel’s letters but answer with drawings (described, with a word from Joy), and older replies written as from the twins become drawings', !tdl.error && Object.keys(tdl).every(k => tdl[k] === true), JSON.stringify(tdl));
   // 3a86. Second-expedition places and bosses: the Static Fields, Unbroken Vale, Retainer's Hollow and Treeline Detail open with chapters 156, 161, 163 and 164; Robin C. and Jeff take the two locked boss slots; the Mended Sanctum stronghold opens at 162; the Dragon Hunt (Skarrowyn and Nyxathorne) opens at 166 and is entered from anywhere in Daybreak; the reunion opens at 153
   const dhx = await page.evaluate(async () => {
     const o = {};

@@ -4,7 +4,7 @@
 // NOTE: this does NOT cover runtime-cached assets like portraits/comics/
 // audio (see below) — those now self-update via stale-while-revalidate,
 // so swapping a portrait file no longer requires a version bump at all.
-const CACHE_VERSION = 'crimson-tide-v620';
+const CACHE_VERSION = 'crimson-tide-v622';
 const PRECACHE = `${CACHE_VERSION}-precache`;
 // BUG FIX (San's report — "images loading very slowly with this
 // refresh"): RUNTIME used to be derived from CACHE_VERSION too
@@ -422,6 +422,10 @@ function isAppShellRequest(url) {
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
+
+  // GitHub backup traffic (the Gists API and its raw download host) is never touched here: a cached copy of a backup would be an old save, and a
+  // backup must not be stored in the cache. The request goes straight to the network.
+  if (/^(api\.github\.com|gist\.githubusercontent\.com)$/i.test(new URL(req.url).hostname)) return;
 
   // Cinematics (video) are never cached here: they are loaded only when played, and caching them breaks
   // range requests on iPhones and would eat storage. The browser handles them directly.

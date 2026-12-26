@@ -59,7 +59,7 @@
   const REPLY_ACK = { safe: 'We are glad all is as it should be at home.', miss: 'We were glad to be missed, and to miss you back.', found: 'We read what you wrote about the place twice.', twins: 'We were glad the message got through to the children.', reply: 'We are glad to be answered.' };
   const ACROSS_BODY = {
     home: 'We made it home. The ship came through safely, and the children were waiting on the quay with a drawing. The way we came back is a real one, and we have noted that we left a message about the drawer at Widow’s Watch, so you know where to look.',
-    twins: 'We have two children, Vaeren and Joelle, and they asked what you were like. We told them you were very like us, only in different robes.',
+    twins: 'We have two small children, Vaeren and Joelle. They are too little to ask about anyone yet, so we tell them about you anyway, and say you are very like us, only in different robes.',
     journey: 'We hope your road has been kind. We spoke of you on the way back, and wondered how far you went after the fork.',
     news: 'Some news from Fair Tide: the harbour is busy, the workshop has grown by another room, and somebody has started a second row of spoons.',
     learned: 'We wrote our findings down: the shield, the pendants and a mark on old stone. We do not know what any of it means, and we wrote that down too. If you have learned anything, we would like to hear it.',
@@ -69,25 +69,27 @@
 
   // ---- the replies (two of each, rotated) ----
   const REPLIES = {
+    // Vaeren and Joelle are toddlers. They can read and understand San and Joel's letters, but they answer with DRAWINGS (as in the story chapters), and the
+    // game describes each drawing, with a word from Joy added.
     twins: {
-      safe: ['We are glad you are safe. We checked the tide table every morning, and it was always the right way round.', 'Vaeren has marked every day on the wall, and I have crossed them out in red, because red means done.'],
-      miss: ['We miss you too. Joy says that is allowed, and that we are to say so out loud.', 'We kept your chairs exactly where they were. Joy says we should dust them, but we are not ready.'],
-      found: ['We told everyone at the harbour office, and wrote it on the big map ourselves, in case Renn’s notebooks did not get that far.', 'A lighthouse with a drawer! We want one. Joy says the workshop is full enough already.'],
-      twins: ['We got your message. The second spoon has been very popular, and the larger one is still being fought over.', 'We have decided to be good until you are back, which Joy says is the same as being quiet for a few minutes.'],
-      reply: ['It was nice to hear back. We will keep writing, and so should you.', 'Every letter goes on the wall, and the wall is getting crowded.']
+      safe: ['A drawing: a big blue boat with a great many sails, and two small figures waving from the quay. Underneath, in wobbly letters, “SAFE”.', 'A drawing of the sea, which is one long blue line, with a boat on it and a very large sun. Joelle has put a cat in the corner, just in case.'],
+      miss: ['A drawing: the two chairs by the door, with a blanket on each. Someone has drawn a tiny face on each blanket, so that neither will be lonely.', 'A drawing of a house with every window lit, and four stick figures at the door, two of them very small and one holding a spoon. Beside it, an arrow pointing out to sea.'],
+      found: ['A drawing of a lighthouse with a drawer in the middle, and a spoon inside the drawer. Joy has written underneath, “it is for letters, not spoons”. The spoon stays.', 'A drawing of tall silver grass, scribbled in grey, with two stick figures lost in it and one very large cat.'],
+      twins: ['A drawing of two spoons, one big and one small, side by side. Both have faces.', 'A drawing of two stick figures holding hands, one of them very pleased with itself.'],
+      reply: ['A drawing: a wall covered in papers, with an arrow to the newest one. In the corner, a thumbprint in what looks like jam.', 'A drawing of your letter, which is the best compliment a letter can get. It has a smile.']
     },
     joy: {
-      safe: ['The harbour is well, and the children are fed, rested and very opinionated. Come home safe, and take the road slowly.', 'We are all well. The twins argue about the mooring post at least once a day, which means everything is normal.'],
-      miss: ['Home will be here. The kettle is on whenever you are.', 'We miss you as well. The twins ask after you at breakfast, and I answer as truthfully as I can.'],
-      found: ['Thank you for telling us. I put your letter where the twins can see it, and read it out twice, with voices.', 'A great deal of silver grass, then. The twins want to know whether it can be eaten.'],
-      twins: ['I read it to them over breakfast. Vaeren nodded gravely. Joelle asked for it again.', 'They have it by heart, and are insisting on being quoted.'],
+      safe: ['The harbour is well, and the children are fed, rested and very opinionated. Come home safe, and take the road slowly.', 'We are all well. The twins fight over one spoon at least once a day, which means everything is normal.'],
+      miss: ['Home will be here. The kettle is on whenever you are.', 'We miss you as well. The twins point at your chairs at breakfast, and I answer as truthfully as I can.'],
+      found: ['Thank you for telling us. I put your letter where the twins can see it, and read it out twice, with voices.', 'A great deal of silver grass, then. Joelle has already tried to eat the picture of it.'],
+      twins: ['I read it to them over breakfast. Vaeren listened with great seriousness. Joelle clapped and wanted it again, in her own way.', 'They cannot say the words yet, but they know where your names are on the page, and they point.'],
       reply: ['Thank you. Keep writing, and do not worry about us.', 'I am keeping them all in order. You will have a stack to read when you are home.']
     },
     family: {
-      safe: ['The whole house read it at once. The twins say they were not worried, in a way that suggests otherwise.', 'Everyone here is glad. The kettle was on before the letter was finished.'],
+      safe: ['The whole house read it at once. The twins were not worried, as far as anyone can tell, because they were busy with a spoon.', 'Everyone here is glad. The kettle was on before the letter was finished.'],
       miss: ['We miss you too, all of us, and the harbour has been quieter for it.', 'Every one of us said it differently, and Joy wrote them all down.'],
-      found: ['We marked it on the map in the harbour office, and Joy added a drawing that the twins say is wrong.', 'We read it aloud. There were a great many questions, and Joy wrote them down for next time.'],
-      twins: ['The message has been passed on, and returned with commentary.', 'They have asked that the next one be longer.'],
+      found: ['We marked it on the map in the harbour office, and one of the twins has drawn on it since.', 'We read it aloud. There were a great many questions, and Joy wrote them down for next time.'],
+      twins: ['The message has been passed on, and returned with commentary.', 'The twins have eaten the corner of it, so please make the next one longer.'],
       reply: ['Thank you for writing back. We will keep the porch light on.', 'It was good to hear from you again. The table is set the same as ever.']
     },
     dsan: {
@@ -121,6 +123,15 @@
     djoel: 'The packet was in the drawer. I do not know how, and have decided not to ask. It works, and I am glad of it.',
     couple: 'We found your packet in the drawer at Widow’s Watch. We do not know how it got there, only that the drawer is the same drawer. It works, and we will look whenever we pass. Thank you for writing.'
   };
+  // The twins' own notes end with what the little ones did (told by Joy), not with harbour news.
+  const KID_NEWS = [
+    'They splashed in every puddle today, and one boot is still missing.',
+    'There is a new row of spoons in the workshop, and Joelle has counted them to three, over and over.',
+    'A gull sat on the harbour office roof all morning, and both of them waved at it.',
+    'Vaeren has learned a new word, which is “no”, and is using it on everything.',
+    'Joelle fell asleep on the porch in the sun with a spoon in each hand.',
+    'They each carried one apple to the quay, which took a long time.'
+  ];
   // Fair Tide news, added to the end of a letter home. Each line is told by one voice, so a line that talks ABOUT the twins is never put in a reply FROM the twins,
   // and no two recent replies end alike (see newsFor).
   const NEWS = [
@@ -136,7 +147,7 @@
     { t: 'The washing line behind the workshop has gone up again, and so far it holds.' }
   ];
   function newsFor(to){
-    const c = C(), pool = NEWS.filter(function(n){ return !(to === 'twins' && n.about === 'twins'); });
+    const c = C(), pool = to === 'twins' ? KID_NEWS.map(function(t){ return { t: t }; }) : NEWS.filter(function(n){ return !(to === 'twins' && n.about === 'twins'); });
     const recent = Array.isArray(c.recentNews) ? c.recentNews : (c.recentNews = []);
     const start = (c.used.newsN = (c.used.newsN || 0) + 1) - 1;
     let pick = null;
@@ -152,6 +163,10 @@
     let c = game.correspondence;
     if (!c || typeof c !== 'object') c = game.correspondence = { v: 1, n: 0, letters: [], replies: [], visits: {}, used: {}, mood: { day: -1, n: 0 }, quests: {} };
     if (!Array.isArray(c.letters)) c.letters = []; if (!Array.isArray(c.replies)) c.replies = []; if (!c.visits) c.visits = {}; if (!c.used) c.used = {}; if (!c.mood) c.mood = { day: -1, n: 0 }; if (!c.quests) c.quests = {};
+    if (!c.toddlers) {   // replies that were written as if the toddlers had written them become drawings, with a word from Joy
+      c.toddlers = 1;
+      try { c.replies.forEach(function(r){ const set = r.kind === 'home' && r.from === 'twins' && REPLIES.twins[r.topic]; if (set) r.text = set[r.id % set.length] + ' Joy adds: ' + KID_NEWS[r.id % KID_NEWS.length]; }); } catch (e) {}
+    }
     return c;
   }
   window.correspondenceState = C;
@@ -189,6 +204,13 @@
   window.correspondenceRecipients = recipients;
 
   // ---- composing ----
+  // A letter to the twins is short and plain: they can read and understand it, and they answer with a drawing.
+  const TWIN_BODY = {
+    safe: 'We are safe! The ship is big, the sea is big, and there is a lighthouse here with a drawer for letters. We are looking after each other.',
+    miss: 'We miss you! We miss the harbour, and the table, and the spoons. We are coming home, and we will tell you everything.',
+    found: 'We found a lighthouse with a drawer, and silver grass that goes on and on. Joel says it was very big. Perhaps you can draw it for us.',
+    reply: 'Thank you for the drawing! We love it, and we are keeping it. We will write again soon.'
+  };
   function compose(l){
     const w = l.writer, whoName = WRITERS[w].name;
     const toName = l.kind === 'home' ? HOME_TO[l.to].name : ACROSS_TO[l.to].name;
@@ -197,8 +219,8 @@
     let body;
     if (l.topic === 'reply') {
       const re = replyById(l.re), ack = re ? ((l.kind === 'home' ? REPLY_ACK : ACROSS_ACK)[re.topic] || '') : '';
-      body = l.kind === 'home' ? 'Thank you for writing back. ' + ack + ' We will write again as soon as we can.' : ACROSS_BODY.reply + ' ' + ack;
-    } else body = l.kind === 'home' ? tiered(HOME_BODY[l.topic]) : ACROSS_BODY[l.topic];
+      body = (l.kind === 'home' && l.to === 'twins') ? TWIN_BODY.reply : (l.kind === 'home' ? 'Thank you for writing back. ' + ack + ' We will write again as soon as we can.' : ACROSS_BODY.reply + ' ' + ack);
+    } else body = (l.kind === 'home' && l.to === 'twins' && TWIN_BODY[l.topic]) ? TWIN_BODY[l.topic] : (l.kind === 'home' ? tiered(HOME_BODY[l.topic]) : ACROSS_BODY[l.topic]);
     let sign;
     if (l.kind === 'home') sign = w === 'san' ? 'With love, San' : w === 'joel' ? 'Love, Joel (and Soel, who has stepped on this)' : 'With love, San and Joel (and Soel, who has stepped on this)';
     else sign = w === 'san' ? 'San' : w === 'joel' ? 'Joel' : 'San and Joel';
@@ -319,7 +341,7 @@
     const c = C(), key = l.to + ':' + l.topic, set = (REPLIES[l.to] || {})[l.topic] || ['A short note, folded small.'];
     c.used[key] = (c.used[key] || 0) + 1;
     let t = set[(c.used[key] - 1) % set.length];
-    if (l.kind === 'home') t += ' ' + newsFor(l.to);
+    if (l.kind === 'home') t += (l.to === 'twins' ? ' Joy adds: ' : ' ') + newsFor(l.to);
     return t;
   }
   function makeReply(l, state){
@@ -370,7 +392,7 @@
     if (m.n >= MOOD_CAP) return false;
     m.n++; if (typeof window.addFairTideMood === 'function') window.addFairTideMood(1); return true;
   }
-  const parchment = function(t){ try { injectCss(); } catch (e) {} return '<div class="ct-parchment" style="white-space:pre-line;">' + esc(t) + '</div>'; };
+  const parchment = function(t, drawing){ try { injectCss(); } catch (e) {} return '<div class="ct-parchment" style="white-space:pre-line;' + (drawing ? 'font-style:italic;' : '') + '">' + esc(t) + '</div>'; };
   const reduced = function(){ return document.documentElement.getAttribute('data-motion') === 'reduce'; };
   const fromCounterpart = function(r){ return !!ACROSS_TO[r.from] && read(150); };
   let sceneTok = 0;
@@ -393,7 +415,7 @@
     } else if (note) foot = '<div style="font-size:.76rem;opacity:.7;margin-top:8px;">' + note + '</div>';
     if (fromCounterpart(r)) btns.push({ text: 'Replay scene', action: function(){ sceneStep(r); } });
     btns.push({ text: 'Journal', action: function(){ closeModal(); journal('inbox'); } }, { text: 'Close', action: closeModal });
-    modal('✉️ From ' + p.name, parchment(r.text) + foot, btns);
+    modal(isDrawing(r) ? '✏️ A drawing from ' + p.name : '✉️ From ' + p.name, parchment(r.text, isDrawing(r)) + foot, btns);
   }
   window.correspondenceRead = function(id){
     const r = replyById(id); if (!r || r.state !== 'inbox') return false;
@@ -475,6 +497,7 @@
       obj: 'Write a letter across worlds about “What we learned”, then read the reply.', gold: 500, mood: 2 }
   ];
   const QBY = {}; QUESTS.forEach(function(q){ QBY[q.id] = q; });
+  const isDrawing = function(r){ return r.from === 'twins' && r.kind === 'home'; };
   const person = function(r){ return HOME_TO[r.from] || ACROSS_TO[r.from] || { name: 'Someone', icon: '✉️' }; };
   const qs = function(id){ const q = C().quests[id]; return (q && q.s) || 'locked'; };
   const qrec = function(id){ const c = C(); if (!c.quests[id]) c.quests[id] = {}; return c.quests[id]; };
@@ -661,7 +684,7 @@
     if (tab === 'inbox') {
       h += questBlock();
       const list = c.replies.filter(function(r){ return r.state === 'inbox'; }).sort(function(a, b){ return (b.unread - a.unread) || (b.id - a.id); });
-      h += list.length ? list.map(function(r){ const f = person(r), qq = r.kind === 'offer' ? QBY[r.quest] : null; return '<div style="' + row + '">' + (r.unread ? '🔵 ' : '') + '<strong>' + esc(f.name) + '</strong> · <span style="opacity:.8;">' + esc(qq ? qq.title + ' · ' + ({ available: 'awaiting your answer', declined: 'declined', accepted: 'accepted', outbound: 'accepted', fulfilled: 'report back', completed: 'completed' })[qs(qq.id)] : (r.kind === 'home' ? HOME_TOPICS : ACROSS_TOPICS)[r.topic]) + '</span> <button class="btn btn-small" onclick="correspondenceRead(' + r.id + ')">' + (r.unread ? 'Read' : 'Re-read') + '</button></div>'; }).join('') : '<p style="opacity:.75;margin:8px 0 0;">No replies yet.</p>';
+      h += list.length ? list.map(function(r){ const f = person(r), qq = r.kind === 'offer' ? QBY[r.quest] : null; return '<div style="' + row + '">' + (r.unread ? '🔵 ' : '') + '<strong>' + esc(f.name) + '</strong> · <span style="opacity:.8;">' + esc(qq ? qq.title + ' · ' + ({ available: 'awaiting your answer', declined: 'declined', accepted: 'accepted', outbound: 'accepted', fulfilled: 'report back', completed: 'completed' })[qs(qq.id)] : (r.kind === 'home' ? HOME_TOPICS : ACROSS_TOPICS)[r.topic]) + (isDrawing(r) ? ' · drawing' : '') + '</span> <button class="btn btn-small" onclick="correspondenceRead(' + r.id + ')">' + (r.unread ? 'Read' : 'Re-read') + '</button></div>'; }).join('') : '<p style="opacity:.75;margin:8px 0 0;">No replies yet.</p>';
       if (n.drawer) h += '<p style="font-size:.8rem;opacity:.8;margin:8px 0 0;">' + n.drawer + ' reply waiting in the drawer at Widow’s Watch.</p>';
     } else if (tab === 'write') {
       ['home', 'across'].forEach(function(k){
