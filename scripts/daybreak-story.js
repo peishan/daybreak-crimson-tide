@@ -3031,7 +3031,7 @@
         `“Come on,” she said. “There's a road outside this place.”`
       ],
       objective: 'Defeat the Retainer\'s Hollow encounter alongside the Daybreak party and open the next route.',
-      fight: { raid: 'db_boss_the_retainer_s_hollow', label: '⚔️ Face the Retainer’s Hollow', text: 'The Hollow’s enforcers rise against the two parties. The Daybreak San and Joel fight beside your party for this fight only: they do not join your crew or your roster, and they cannot be called on again. The twins are at the safe camp.' },
+      fight: { raid: 'db_boss_the_retainer_s_hollow', label: '⚔️ Face the Retainer’s Hollow', text: 'The Hollow’s enforcers rise against the two parties. The Daybreak San, Joel, Aisyah and Soel fight beside your party for this fight only: they do not join your crew or your roster, and they cannot be called on again. The twins are at the safe camp.' },
       result: 'The Retainer’s Hollow is overcome, and the road out of it is open. Daybreak San said what she came to say.',
       chronicle: ['At the Retainer’s Hollow, Daybreak San answers Robin and the two parties fight side by side. Then there is a road outside.', '💼'],
       charts: 'The Treeline Detail is charted.' },
@@ -3050,7 +3050,7 @@
         `His counterpart nodded.`
       ],
       objective: 'Overcome the Treeline Detail encounter with the Daybreak party and register its resolution.',
-      fight: { raid: 'db_boss_the_treeline_detail', label: '⚔️ Face the Treeline Detail', text: 'The Detail’s enforcers attack. The Daybreak San and Joel fight beside your party for this fight only: they do not join your crew or your roster, and they cannot be called on again. The twins are at the safe camp.' },
+      fight: { raid: 'db_boss_the_treeline_detail', label: '⚔️ Face the Treeline Detail', text: 'The Detail’s enforcers attack. The Daybreak San, Joel, Aisyah and Soel fight beside your party for this fight only: they do not join your crew or your roster, and they cannot be called on again. The twins are at the safe camp.' },
       result: 'The Treeline Detail is overcome, and the workers’ route out is secure. Daybreak Joel said what he had come to say.',
       chronicle: ['At the Treeline Detail, Daybreak Joel speaks for himself while DCT Joel holds the outer line. The Detail loses its hold on the clearing.', '🪵'] },
     { id: 165, title: 'Neither World Owns Us', place: 'db_the_unbroken_vale', where: '🌿 The Unbroken Vale · Return to the Mended Grove',
@@ -3099,7 +3099,7 @@
         `It was only the first of the two things the window needed.`
       ],
       objective: 'Defeat Skarrowyn, the Split Horizon, and recover one Horizon Splinter for Varel.',
-      fight: { raid: 'db_hunt_skarrowyn', label: '⚔️ Hunt Skarrowyn', text: 'Skarrowyn’s divided scales hold two skies at once. The Daybreak San and Joel fight beside your party for this fight only: they do not join your crew or your roster, and they cannot be called on again. The twins are at the secure camp.' },
+      fight: { raid: 'db_hunt_skarrowyn', label: '⚔️ Hunt Skarrowyn', text: 'Skarrowyn’s divided scales hold two skies at once. The Daybreak San, Joel, Aisyah and Soel fight beside your party for this fight only: they do not join your crew or your roster, and they cannot be called on again. The twins are at the secure camp.' },
       result: 'Skarrowyn is overcome, and one Horizon Splinter is recovered for Varel. It is the first of the two things the window needs.',
       chronicle: ['Skarrowyn, the Split Horizon, is overcome and one stable splinter of its scale is recovered. The children stayed at the secure camp.', '🐲'] },
     { id: 168, title: 'The Unmended Wound', place: 'db_the_unbroken_vale', where: '🐉 The Dragon Hunt · The Unmended Wound',
@@ -3116,7 +3116,7 @@
         `Renn agreed, rather more quickly than usual.`
       ],
       objective: 'Defeat Nyxathorne, the Unmended Wound, and recover one Unmended Thread for Varel.',
-      fight: { raid: 'db_hunt_nyxathorne', label: '⚔️ Hunt Nyxathorne', text: 'Nyxathorne’s magic pulls at the boundary. The Daybreak San and Joel fight beside your party for this fight only: they do not join your crew or your roster, and they cannot be called on again. The twins are at the secure camp.' },
+      fight: { raid: 'db_hunt_nyxathorne', label: '⚔️ Hunt Nyxathorne', text: 'Nyxathorne’s magic pulls at the boundary. The Daybreak San, Joel, Aisyah and Soel fight beside your party for this fight only: they do not join your crew or your roster, and they cannot be called on again. The twins are at the secure camp.' },
       result: 'Nyxathorne is overcome, and one Unmended Thread is recovered and sealed apart from the scale.',
       chronicle: ['Nyxathorne, the Unmended Wound, is overcome and one thread of its magic is recovered and sealed separately.', '🐉'] },
     { id: 169, title: 'Their First Vision', place: 'db_the_unbroken_vale', where: '🔮 The Mended Grove · The Vision Machine',
