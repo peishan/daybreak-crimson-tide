@@ -2448,7 +2448,7 @@
   window.undoGistRestore = async function(){
     let snap = null; try { snap = JSON.parse(localStorage.getItem(SNAP_KEY) || 'null'); } catch (e) {}
     if (!snap || typeof snap.raw !== 'string') { setGistStatus('There is no earlier save to put back.'); refreshUndo(); return; }
-    const was = summarize(JSON.parse(snap.raw)), now = summarize(game);
+    const was = summarize(JSON.parse(snap.raw)), now = deviceState().sum;
     const ok = await ask('↩️ Undo last restore?', '<div style="font-size:.84rem;line-height:1.5;"><div><strong>Put back</strong><br>' + escH(line(was)) + '<br><span style="opacity:.7;font-size:.76rem;">Saved ' + escH(new Date(snap.ts).toLocaleString()) + '</span></div><div style="margin-top:8px;"><strong>Replacing</strong><br>' + escH(line(now)) + '</div></div>', 'Put it back', 'Keep current save');
     if (!ok) return;
     const current = JSON.stringify(game);
@@ -2466,14 +2466,22 @@
     if (typeof loadGame === 'function') loadGame();
   };
 
+  // What this device holds: the game in memory, or the saved copy in storage if that one is further on (a game opened but not yet continued is a blank
+  // Day 1 in memory while the real save sits in storage). Restoring replaces both, so the confirmation and the safety copy use the one that is further on.
+  function deviceState(){
+    const memJson = JSON.stringify(game), memS = summarize(game);
+    let raw = null, rawS = null;
+    try { raw = localStorage.getItem(SAVE_KEY); if (raw) rawS = summarize(JSON.parse(raw)); } catch (e) { raw = null; rawS = null; }
+    const ahead = !!rawS && (rawS.level > memS.level || (rawS.level === memS.level && rawS.day > memS.day));
+    return ahead ? { raw: raw, sum: rawS, prevRaw: raw, memJson: memJson } : { raw: memJson, sum: memS, prevRaw: raw, memJson: memJson };
+  }
   function applyRestore(parsed, creds){
-    const prevRaw = (function(){ try { return localStorage.getItem(SAVE_KEY); } catch (e) { return null; } })();
-    const prevGame = JSON.stringify(game), rollbackRaw = prevRaw || prevGame, local = summarize(game);
+    const dev = deviceState(), prevRaw = dev.prevRaw, prevGame = dev.memJson, rollbackRaw = dev.raw, local = dev.sum;
     // 1. keep a recoverable copy of what this device has
     try { localStorage.setItem(SNAP_KEY, JSON.stringify({ ts: Date.now(), raw: rollbackRaw })); }
     catch (e) { if (!isFresh(local)) throw fail('RESTORE', 'there was no room to keep a safety copy first'); }
     const rollback = function(){
-      try { replaceGame(rollbackRaw); } catch (e) {}
+      try { replaceGame(prevGame); } catch (e) {}   // the game in memory goes back exactly as it was, and the stored save as it was
       try { if (prevRaw == null) localStorage.removeItem(SAVE_KEY); else localStorage.setItem(SAVE_KEY, prevRaw); } catch (e) {}
     };
     // 2. apply: merge into the game object and run the same repairs a normal load runs, then write
@@ -2505,7 +2513,7 @@
     if (!creds.token) { setGistStatus('Add your GitHub token first, then Save Credentials.'); return; }
     setGistBusy(true); setGistStatus('Checking the current backup…');
     try {
-      const local = summarize(game);
+      const local = deviceState().sum;
       let remote = null, remoteNote = '', updated = null;
       if (creds.gistId) {
         try {
@@ -2558,7 +2566,7 @@
       const text = await readSaveText(data, creds);
       setGistStatus('Checking the backup…');
       const parsed = validateSave(text);            // the whole save, before anything local changes
-      const remote = summarize(parsed), local = summarize(game);
+      const remote = summarize(parsed), local = deviceState().sum;
       const risky = behind(remote, local);
       const warn = risky ? '<div style="margin:0 0 8px;padding:8px;border:1px solid rgba(255,120,120,.6);border-radius:8px;font-size:.84rem;line-height:1.45;">⚠️ The backup is behind this device. Restoring replaces the more advanced progress on this device (a copy is kept, and “Undo last restore” puts it back).</div>' : '';
       const ok = await ask(risky ? '⚠️ Restore an older backup?' : '⬇️ Restore this backup?', warn + compareHtml('Backup (will be restored)', remote, local, data.updated_at), risky ? 'Restore anyway' : 'Restore backup', 'Cancel');
