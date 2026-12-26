@@ -3,8 +3,9 @@
   // WHAT'S NEW -- the recent additions in one place, so they can be found. It opens once after an update (on the first visit to the Port screen) and
   // any time from the Log screen. Add an entry to NEWS and raise NEWS_VERSION to show it again. "Seen" is a per-device note (localStorage).
   // -------------------------------------------------------------------
-  const NEWS_VERSION = 63;
+  const NEWS_VERSION = 64;
   const NEWS = [
+    ['🤝', 'The whole Daybreak party fights beside you', 'In the four second-expedition fights (the Retainer’s Hollow, the Treeline Detail, Skarrowyn and Nyxathorne), Daybreak Aisyah and Soel now stand with Daybreak San and Joel, with their pair abilities (Sisterblades, Spirit Resonance and United Front). They are there for those fights only and never join your crew.'],
     ['🛟', 'Clearer load errors', 'If a screen fails to draw while a save is loading, the game now still opens your save and tells you what failed (with the reason), instead of reporting that the save could not be read. A save that really cannot be read still says so.'],
     ['📅', 'Dailies count every sale', 'The daily “Sell 10 goods” now counts goods you sell at the late-game trading partners (the five places that buy your whole hold at a bonus), not only at ordinary ports. Selling there used to leave it stuck at 0/10.'],
     ['🪟', 'The Window Between Worlds', 'The second Aethon expedition begins: When Daybreak Meets Crimson Tide chapters 151 to 170, text only, optional, and open once Chapter 150 is read (from Fair Tide). Vaeren and Joelle travel with San and Joel as supervised story companions and never go into a fight. You reunite with the Daybreak party, meet Jorvin, Zul and Dr. AA, restore Daybreak San’s phone, face the Retainer’s Hollow, the Treeline Detail, Skarrowyn and Nyxathorne beside the Daybreak San and Joel (for those fights only), and see through Varel’s Vision Machine. It is a window, not a road home. While the twins travel, letters to them wait.'],

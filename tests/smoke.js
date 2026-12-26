@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|Dailies count every sale|Clearer load errors|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -2958,6 +2958,48 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     return o;
   });
   check('A screen that fails to draw while loading no longer reports the save as unreadable: the save stays loaded, the game opens and the message names the failure; unreadable data still says so', !lde.error && lde.named && lde.loaded && lde.unreadable, JSON.stringify(lde));
+
+  // 3a90. The whole Daybreak party (San, Joel, Aisyah, Soel) stands with the crew in the four second-expedition fights, with their pair abilities, still capped and temporary; the earlier woodland fight keeps its two
+  const al4 = await page.evaluate(async () => {
+    const o = {};
+    const keep = { story: game.daybreakStory, rc: JSON.stringify(game.raidsCleared || null), loc: game.location, vis: JSON.stringify(game.daybreakVisited || null), xp: game.xpTotal, ship: game.horizonShipAcquired, tier: game.shipTier, rnd: Math.random, fi: JSON.stringify(game.fieldedIds || null), trip: JSON.stringify(game.daybreakTrip || null), fc: JSON.stringify(game.foundCompanions || {}) };
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    try {
+      game.horizonShipAcquired = true; game.arc42Complete = true; game.xpTotal = xpForLevel(790); game.shipTier = VESSELS.findIndex(v => v.id === 'horizon_junk'); closeModal(); await wait(300); closeModal();
+      const read = {}; for (let n = 1; n <= 162; n++) read[n] = true;
+      game.daybreakStory = { read, seen: {}, choice: {}, checked: {}, fights: {}, crossed: true }; game.raidsCleared = {}; game.daybreakVisited = {}; game.daybreakReunited = true;
+      const A = window.ctAllies, st = game.daybreakStory;
+      const four = id => A.encounters[id] && A.encounters[id].members.slice().sort().join() === 'lod_aisyah,lod_joel,lod_san,lod_soel';
+      o.table = four('db_boss_the_retainer_s_hollow') && four('db_boss_the_treeline_detail') && four('db_hunt_skarrowyn') && four('db_hunt_nyxathorne') && A.encounters.db_boss_the_woodland_crossing.members.join() === 'lod_san,lod_joel';
+      Math.random = () => 0.99; game.location = 'db_the_retainer_s_hollow'; st.fightOpen = 'db_the_retainer_s_hollow'; window.__dbStoryChapter = 163;
+      o.active = !!A.active('db_boss_the_retainer_s_hollow') && A.active('db_boss_the_retainer_s_hollow').members.length === 4;
+      game.foundCompanions = game.foundCompanions || {}; ['joel', 'aisyah', 'soel'].forEach(i => { game.foundCompanions[i] = true; });
+      game.fieldedIds = ['san', 'joel', 'aisyah', 'soel'];
+      const fieldBefore = JSON.stringify(getFieldedIds().slice().sort()), rosterBefore = JSON.stringify(Object.keys(game.foundCompanions).sort());
+      enterRaid('db_boss_the_retainer_s_hollow'); await wait(300);
+      o.fight = !!(game.raid && game.raid.active) && game.combatEnemy && game.combatEnemy.kind === 'raid';
+      const hp0 = game.combatEnemyHp, mx = game.combatEnemy.hp;
+      const joel = getCrimsonCombatParty().find(m => m.id === 'joel'); game.partyHp.joel = Math.round(effectiveMaxHp(joel) * 0.3);
+      o.crewHas = getCrimsonCombatParty().some(m => m.id === 'aisyah') && getCrimsonCombatParty().some(m => m.id === 'soel');
+      for (let i = 0; i < 6 && game.inCombat && !game.combatResolved; i++) { enemyCounterAttack(); await wait(20); }
+      const lg = game.combatLog.join(' | ');
+      o.log = /Aisyah \(original\)/.test(lg) && /Soel \(original\)/.test(lg) && /San \(original\)/.test(lg) && /Joel \(original\)/.test(lg);
+      o.abilities = /Sisterblades/.test(lg) && /Spirit Resonance/.test(lg) && /Twin Aegis/.test(lg) && /Convergence/.test(lg);
+      o.dealt = game.combatEnemyHp < hp0 && (hp0 - game.combatEnemyHp) <= mx * 0.10 * 6 + 1;
+      o.counted = (game.daybreakAllies.uses.sisterblades || 0) >= 1 && (game.daybreakAllies.uses.spirit_resonance || 0) >= 1;
+      o.noLeak = JSON.stringify(Object.keys(game.foundCompanions).sort()) === rosterBefore && !getFieldedIds().some(i => /^lod_/.test(i)) && JSON.stringify(getFieldedIds().slice().sort()) === fieldBefore;
+      // leaving without a win: the whole party is gone
+      exitRaidBattleToArchive(); await wait(500); closeModal();
+      o.gone = A.active('db_boss_the_retainer_s_hollow') === null && st.fightOpen === null;
+      // a repeat of the boss later is the crew alone
+      read[163] = true; game.location = 'db_the_retainer_s_hollow'; o.alone = A.active('db_boss_the_retainer_s_hollow') === null;
+    } catch (e) { o.error = String(e && e.stack || e).slice(0, 500); }
+    Math.random = keep.rnd;
+    game.daybreakStory = keep.story; game.raidsCleared = JSON.parse(keep.rc); game.location = keep.loc; game.daybreakVisited = JSON.parse(keep.vis); game.xpTotal = keep.xp; game.horizonShipAcquired = keep.ship; game.shipTier = keep.tier; game.fieldedIds = JSON.parse(keep.fi) || game.fieldedIds; game.foundCompanions = JSON.parse(keep.fc); if (keep.trip !== 'null') game.daybreakTrip = JSON.parse(keep.trip); else delete game.daybreakTrip;
+    try { game.inCombat = false; game.raid = { active: false, raidId: null, stageIndex: 0, participants: [] }; window.__dbStoryChapter = null; goScreen('port'); } catch (e) {} closeModal();
+    return o;
+  });
+  check('Second-expedition fights: the whole Daybreak party (San, Joel, Aisyah, Soel) stands with the crew with their pair abilities, capped and temporary, and gone when the fight is left; the woodland fight keeps its two', !al4.error && Object.keys(al4).every(k => al4[k] === true), JSON.stringify(al4));
 
   // 3a55. Arc LVI: sixteen-plus chapters (776 to 791); the riverside mill and market open at 784, the sail chain holds, no fights
   const a56 = await page.evaluate(() => {
