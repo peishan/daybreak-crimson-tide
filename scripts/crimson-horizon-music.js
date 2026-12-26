@@ -103,6 +103,8 @@
     return null;
   }
   function chosen(base){
+    // Aethon has its own music (scripts/daybreak-music.js), whatever the sequel is doing
+    try { const d = window.daybreakMusicKey ? window.daybreakMusicKey(base) : null; if (d) return d; } catch(e) {}
     const w = wanted(base);
     return (w && available[w] === true) ? w : base;
   }
