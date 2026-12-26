@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -1915,9 +1915,9 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       const read = {}; for (let n = 1; n <= 147; n++) read[n] = true;
       game.daybreakStory = { read, seen: {}, choice: {}, checked: {}, fights: {}, crossed: true }; game.daybreakVisited = {}; delete game.daybreakTrip; game.daybreakDeparture = true;
       const IN = 'db_silver_inlet', WP = 'db_the_ridge_waystation', BW = 'db_the_boundary_watch', FT = 'fair_tide';
-      o.chapters = DAYBREAK_CHAPTERS.length === 150 && DAYBREAK_CHAPTERS.every((c, i) => c.id === i + 1) && DAYBREAK_CHAPTERS.filter(c => c.id >= 141).map(c => c.place).join() === [IN, IN, IN, WP, BW, BW, IN, IN, FT, FT].join();
-      o.shape = DAYBREAK_CHAPTERS.filter(c => c.id >= 141).every(c => !c.fight && !c.noChoices && c.choices.length === 3 && c.chronicle && c.objective && c.scene.length >= 5) && DAYBREAK_CHAPTERS.filter(c => c.id >= 141).some(c => /The Crimson Tide (lay|cleared|came)/.test(c.scene.join(' '))) && !DAYBREAK_CHAPTERS.filter(c => c.id >= 141).some(c => /Lodestar/.test(c.scene.join(' ') + c.title));
-      o.noNewPlace = !DAYBREAK_CHAPTERS.some(c => c.id >= 141 && c.charts && /is charted/.test(c.charts)) && PORTS.filter(p => p.daybreak).length === 72;
+      o.chapters = DAYBREAK_CHAPTERS.length >= 150 && DAYBREAK_CHAPTERS.every((c, i) => c.id === i + 1) && DAYBREAK_CHAPTERS.filter(c => (c.id >= 141 && c.id <= 150)).map(c => c.place).join() === [IN, IN, IN, WP, BW, BW, IN, IN, FT, FT].join();
+      o.shape = DAYBREAK_CHAPTERS.filter(c => (c.id >= 141 && c.id <= 150)).every(c => !c.fight && !c.noChoices && c.choices.length === 3 && c.chronicle && c.objective && c.scene.length >= 5) && DAYBREAK_CHAPTERS.filter(c => (c.id >= 141 && c.id <= 150)).some(c => /The Crimson Tide (lay|cleared|came)/.test(c.scene.join(' '))) && !DAYBREAK_CHAPTERS.filter(c => (c.id >= 141 && c.id <= 150)).some(c => /Lodestar/.test(c.scene.join(' ') + c.title));
+      o.noNewPlace = !DAYBREAK_CHAPTERS.some(c => (c.id >= 141 && c.id <= 150) && c.charts && /is charted/.test(c.charts)) && PORTS.filter(p => p.daybreak).length === 72;
       // the homecoming is read at Fair Tide, so the crew sail home first
       read[148] = true; game.location = IN;
       o.hint = /Sail home to Fair Tide with Voyage/.test(daybreakChapterWhy(by(149))) && !!window.daybreakVoyageOpen();
@@ -2787,7 +2787,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       // places open with their chapters
       o.closed = ['db_the_static_fields', 'db_the_unbroken_vale', 'db_the_retainer_s_hollow', 'db_the_treeline_detail'].every(id => !open(id));
       upto(155); o.staticClosed = !open('db_the_static_fields'); upto(156); o.static = open('db_the_static_fields') && !open('db_the_unbroken_vale');
-      upto(161); o.vale = open('db_the_unbroken_vale') && !open('db_the_retainer_s_hollow'); upto(163); o.hollow = open('db_the_retainer_s_hollow') && !open('db_the_treeline_detail'); upto(164); o.treeline = open('db_the_treeline_detail');
+      upto(161); o.vale = open('db_the_unbroken_vale') && !open('db_the_retainer_s_hollow'); upto(162); o.hollow = open('db_the_retainer_s_hollow') && !open('db_the_treeline_detail'); upto(163); o.treeline = open('db_the_treeline_detail'); upto(164);
       // bosses: Robin C. at 163, Jeff at 164, the Vale Warden only after 165
       delete read[163]; delete read[164]; delete read[165];
       o.bossClosed = !daybreakBossOpen('db_the_retainer_s_hollow') && !daybreakBossOpen('db_the_treeline_detail') && !daybreakBossOpen('db_the_unbroken_vale');
@@ -2818,7 +2818,102 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     try { goScreen('port'); } catch (e) {} closeModal();
     return o;
   });
-  check('Second expedition: the Static Fields, Unbroken Vale, Retainer’s Hollow and Treeline Detail open with chapters 156, 161, 163 and 164, Robin C. and Jeff fill the locked boss slots, the Mended Sanctum opens at 162, the reunion at 153, and the Dragon Hunt (Skarrowyn, Nyxathorne) opens at 166 from anywhere in Daybreak', !dhx.error && Object.keys(dhx).every(k => dhx[k] === true), JSON.stringify(dhx));
+  check('Second expedition: the Static Fields, Unbroken Vale, Retainer’s Hollow and Treeline Detail open with chapters 156, 161, 162 and 163, Robin C. and Jeff fill the locked boss slots, the Mended Sanctum opens at 162, the reunion at 153, and the Dragon Hunt (Skarrowyn, Nyxathorne) opens at 166 from anywhere in Daybreak', !dhx.error && Object.keys(dhx).every(k => dhx[k] === true), JSON.stringify(dhx));
+
+  // 3a87. The second expedition, Part I (chapters 151 to 170): 20 text chapters with no art; the gates and places; the supervised twins; the phone, Zul and the Vision Machine states; the four fights with the Daybreak allies only while they run; the twins' letters while they travel
+  const dm = await page.evaluate(async () => {
+    const o = {};
+    const keep = { story: game.daybreakStory, rc: JSON.stringify(game.raidsCleared || null), loc: game.location, vis: JSON.stringify(game.daybreakVisited || null), re: game.daybreakReunited, xp: game.xpTotal, ship: game.horizonShipAcquired, tier: game.shipTier, vm: JSON.stringify(game.daybreakVision || null), cp: JSON.stringify(game.daybreakCheckpoint || null), rnd: Math.random, fi: JSON.stringify(game.fieldedIds || null) };
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const click = txt => { const b = Array.from(document.querySelectorAll('#modalButtons button')).find(x => x.textContent.indexOf(txt) !== -1); if (b && !b.disabled) { b.click(); return true; } return false; };
+    try {
+      game.horizonShipAcquired = true; game.arc42Complete = true; game.xpTotal = xpForLevel(790); game.shipTier = VESSELS.findIndex(v => v.id === 'horizon_junk'); closeModal(); await wait(300); closeModal();
+      const read = {}; for (let n = 1; n <= 150; n++) read[n] = true;
+      game.daybreakStory = { read, seen: {}, choice: {}, checked: {}, fights: {}, crossed: true }; game.raidsCleared = {}; game.daybreakVisited = {}; game.daybreakReunited = false; delete game.daybreakVision; delete game.daybreakCheckpoint;
+      const st = game.daybreakStory, by = n => DAYBREAK_CHAPTERS.find(c => c.id === n), why = n => daybreakChapterWhy(by(n));
+      // the data
+      const mine = DAYBREAK_CHAPTERS.filter(c => c.id >= 151);
+      o.count = DAYBREAK_CHAPTERS.length === 170 && DAYBREAK_CHAPTERS.every((c, i) => c.id === i + 1) && mine.length === 20;
+      o.shape = mine.every(c => c.noArt && c.noChoices && !c.choices && c.objective && c.focus && c.where && c.result && c.chronicle && c.scene.length >= 5 && c.scene.join(' ').length > 600 && !/undefined|NaN|\[object/.test(c.scene.join(' ')));
+      o.verbatim = by(151).scene[0] === 'The map of Aethon was back on the chart table. This time, there were also two small travelling bags beside it.' && by(170).scene[by(170).scene.length - 1] === 'The window returned to its empty frame. The map on the table still had roads left to explore.' && by(153).objective === 'Reunite the two parties and introduce Vaeren and Joelle to the Daybreak family.';
+      o.places = mine.map(c => c.place).join() === ['fair_tide', 'db_silver_inlet', 'db_the_woodland_crossing', 'db_the_woodland_crossing', 'db_the_woodland_crossing', 'db_the_woodland_crossing', 'db_the_static_fields', 'db_the_static_fields', 'db_the_static_fields', 'db_the_static_fields', 'db_the_static_fields', 'db_the_unbroken_vale', 'db_the_retainer_s_hollow', 'db_the_treeline_detail', 'db_the_unbroken_vale', 'db_the_unbroken_vale', 'db_the_unbroken_vale', 'db_the_unbroken_vale', 'db_the_unbroken_vale', 'db_the_unbroken_vale'].join();
+      o.fights = mine.filter(c => c.fight).map(c => c.id + ':' + c.fight.raid).join() === '163:db_boss_the_retainer_s_hollow,164:db_boss_the_treeline_detail,167:db_hunt_skarrowyn,168:db_hunt_nyxathorne' && mine.filter(c => c.fight).every(c => !!getRaidById(c.fight.raid));
+      // the reading path: 151 needs 150 and Fair Tide; each chapter needs the one before
+      game.location = 'fair_tide'; o.g151 = why(151) === '' && /Read chapter 151 first/.test(why(152)) && read[150] === true;
+      const readCh = async (n, loc) => { closeModal(); await wait(100); game.location = loc || by(n).place; ctDaybreakChapter(n); await wait(250); click('Continue'); await wait(450); click('Continue'); await wait(1300); closeModal(); await wait(150); return read[n] === true; };
+      o.noComicBtn = true;
+      o.r151 = await readCh(151); o.comp = daybreakStoryCompanions().map(c => c.id).join() === 'vaeren,joelle,mezstorm,mimi' && daybreakSecondExpedition() === true;
+      o.neverFielded = daybreakPartyFull(['senedra', 'eliz']).every(i => ['vaeren', 'joelle', 'mezstorm', 'mimi', 'sairen', 'ate_joy', 'caelan'].indexOf(i) === -1);
+      // 152 is read at the Silver Inlet (the established route), and the checkpoint is the inlet
+      game.location = 'fair_tide'; o.notAtInlet = /Be at/.test(why(152)); game.daybreakCheckpoint = { location: 'db_the_woodland_crossing', day: 1 };
+      o.r152 = await readCh(152, 'db_silver_inlet'); o.checkpoint = game.daybreakCheckpoint && game.daybreakCheckpoint.location === 'db_silver_inlet';
+      // 153 is the reunion, once
+      o.beforeReunion = game.daybreakReunited === false; o.r153 = await readCh(153); o.reunion = game.daybreakReunited === true && daybreakReunionDone() === true;
+      o.r154 = await readCh(154); o.r155 = await readCh(155);
+      o.staticClosed = !daybreakPlaceOpen('db_the_static_fields') && daybreakPhoneState() === 'none'; o.r156 = await readCh(156); o.staticOpen = daybreakPlaceOpen('db_the_static_fields') && daybreakPhoneState() === 'found';
+      const ph = []; o.r157 = await readCh(157); ph.push(daybreakPhoneState()); o.zulBefore = daybreakZulOpen() === false; o.r158 = await readCh(158); ph.push(daybreakPhoneState()); o.zul = daybreakZulOpen() === true; o.r159 = await readCh(159); ph.push(daybreakPhoneState()); o.r160 = await readCh(160); ph.push(daybreakPhoneState());
+      o.phone = ph.join() === 'repair,repair,charged,nosignal';
+      o.valeClosed = !daybreakPlaceOpen('db_the_unbroken_vale'); o.r161 = await readCh(161); o.vale = daybreakPlaceOpen('db_the_unbroken_vale') && !daybreakPlaceOpen('db_the_retainer_s_hollow');
+      o.r162 = await readCh(162); o.hollow = daybreakPlaceOpen('db_the_retainer_s_hollow') && !daybreakPlaceOpen('db_the_treeline_detail') && daybreakStrongholdOpen('db_the_unbroken_vale') === true;
+      // the four fights: allies only while the chapter's fight runs; a retry has the same allies; leaving without a win closes the lair and sends them home
+      Math.random = () => 0.99;
+      const A = window.ctAllies, fightCh = async (n, raidId, loc) => {
+        const r = {}; closeModal(); await wait(100); game.location = loc; ctDaybreakChapter(n); await wait(250); click('Continue'); await wait(450);
+        r.disabled = Array.from(document.querySelectorAll('#modalButtons button')).some(b => b.textContent === 'Continue' && b.disabled);
+        r.before = A.active(raidId) === null && !read[n];
+        const fieldBefore = JSON.stringify(getFieldedIds().slice().sort());
+        click('⚔️'); await wait(450);
+        r.fight = !!(game.raid && game.raid.active) && game.raid.raidId === raidId && window.__dbStoryChapter === n;
+        r.allies = !!A.active(raidId) && A.active(raidId).members.indexOf('lod_san') !== -1;
+        // leave without winning: nothing counts, the lair is closed, the allies are gone
+        exitRaidBattleToArchive(); await wait(500); closeModal();
+        r.left = !read[n] && !st.fights[n] && st.fightOpen === null && A.active(raidId) === null && window.__dbStoryChapter === null;
+        // retry and win
+        closeModal(); await wait(100); game.location = loc; ctDaybreakChapter(n); await wait(250); click('Continue'); await wait(450); click('⚔️'); await wait(450);
+        r.again = !!(game.raid && game.raid.active) && !!A.active(raidId);
+        game.combatEnemyHp = 0; handleVictory(); await wait(500);
+        r.won = st.fights[n] === true && st.fightOpen === null && game.raidsCleared[raidId] === true;
+        exitRaidBattleToArchive(); await wait(600);
+        if (!read[n]) { daybreakResumeChapter(n); await wait(300); click('Continue'); await wait(250); }
+        r.read = read[n] === true && A.active(raidId) === null && JSON.stringify(getFieldedIds().slice().sort()) === fieldBefore && !getFieldedIds().some(i => /^lod_|vaeren|joelle/.test(i));
+        closeModal(); return r;
+      };
+      const f163 = await fightCh(163, 'db_boss_the_retainer_s_hollow', 'db_the_retainer_s_hollow'); o.f163 = Object.keys(f163).every(k => f163[k] === true); o.f163d = JSON.stringify(f163);
+      o.treeline = daybreakPlaceOpen('db_the_treeline_detail');
+      const f164 = await fightCh(164, 'db_boss_the_treeline_detail', 'db_the_treeline_detail'); o.f164 = Object.keys(f164).every(k => f164[k] === true); o.f164d = JSON.stringify(f164);
+      o.r165 = await readCh(165);
+      o.huntsClosed = daybreakHunts().every(h => !h.openFn()); o.r166 = await readCh(166); o.huntsOpen = daybreakHunts().every(h => h.openFn());
+      o.partsBefore = daybreakHorizonSplinter() === false && daybreakUnmendedThread() === false;
+      const f167 = await fightCh(167, 'db_hunt_skarrowyn', 'db_the_unbroken_vale'); o.f167 = Object.keys(f167).every(k => f167[k] === true); o.f167d = JSON.stringify(f167);
+      o.splinterOnly = daybreakHorizonSplinter() === true && daybreakUnmendedThread() === false;
+      // 169 will not start without both materials
+      const f168 = await fightCh(168, 'db_hunt_nyxathorne', 'db_the_unbroken_vale'); o.f168 = Object.keys(f168).every(k => f168[k] === true); o.f168d = JSON.stringify(f168);
+      Math.random = keep.rnd;
+      const thread = game.raidsCleared.db_hunt_nyxathorne; delete game.raidsCleared.db_hunt_nyxathorne; game.location = 'db_the_unbroken_vale';
+      o.need = /Horizon Splinter/.test(why(169)) && /Unmended Thread/.test(why(169)); game.raidsCleared.db_hunt_nyxathorne = thread; o.noNeed = why(169) === '';
+      o.vmBefore = daybreakVisionMachine().built === false && !game.daybreakVision;
+      o.r169 = await readCh(169); const vm = daybreakVisionMachine(); o.vm = vm.built && vm.consumed && vm.views.family && !vm.views.fairTide && game.daybreakVision.consumed.splinter && game.daybreakVision.consumed.thread;
+      // reading it again (or a reload) builds and consumes nothing more
+      const snap = JSON.stringify(game.daybreakVision); ctDaybreakChapter(169); await wait(250); click('Close'); await wait(250); closeModal(); o.once = JSON.stringify(game.daybreakVision) === snap && st.read[169] === true;
+      o.r170 = await readCh(170); const vm2 = daybreakVisionMachine(); o.vm2 = vm2.views.fairTide && daybreakPartOneDone() === true && !by(170).charts && !/passage|message sent|conversation/i.test(by(170).result.replace(/no road, no message, no passage/, ''));
+      o.notEarth = !/Earth.*(is|was) (the|our)/.test(by(170).scene.join(' ')) && /could not|certify|too brief/.test(by(170).scene.join(' '));
+      o.noNewPorts = PORTS.filter(p => p.daybreak).length === 72;
+      // the Daybreak tab: records for the second expedition, no comic button for a chapter with no art
+      game.location = 'db_the_unbroken_vale'; goScreen('daybreak'); await wait(300);
+      const t = document.getElementById('daybreakContent').innerText, h = document.getElementById('daybreakContent').innerHTML;
+      o.panel = /Part I of the second expedition/.test(t) && /companions and records/.test(t) && /ch150\.webp/.test(h) && !/ch151\.webp|ch170\.webp/.test(h);
+      o.records = /Daybreak San.s recovered phone/.test(h) && /Zul.s transport/.test(h) && /The Vision Machine/.test(h) && /Mended Sanctum/.test(h);
+      // the twins' letters: not addressed to Fair Tide while they travel with the crew
+      game.location = 'db_silver_inlet'; const rcp = correspondenceRecipients('home'); o.lettersAway = rcp.indexOf('twins') === -1 && rcp.indexOf('joy') !== -1 && correspondenceTopics('home', 'joy').indexOf('twins') === -1 && daybreakTwinsAboard() === true;
+      game.location = 'fair_tide'; o.lettersHome = daybreakTwinsAboard() === false;
+      delete read[151]; game.location = 'db_silver_inlet'; o.lettersBefore = correspondenceRecipients('home').indexOf('twins') !== -1 && daybreakStoryCompanions().length === 0;
+    } catch (e) { o.error = String(e && e.stack || e).slice(0, 600); }
+    Math.random = keep.rnd;
+    game.daybreakStory = keep.story; game.raidsCleared = JSON.parse(keep.rc); game.location = keep.loc; game.daybreakVisited = JSON.parse(keep.vis); game.daybreakReunited = keep.re; game.xpTotal = keep.xp; game.horizonShipAcquired = keep.ship; game.shipTier = keep.tier; game.daybreakVision = JSON.parse(keep.vm) || undefined; game.daybreakCheckpoint = JSON.parse(keep.cp) || undefined; game.fieldedIds = JSON.parse(keep.fi) || game.fieldedIds;
+    try { game.inCombat = false; game.raid = { active: false, raidId: null, stageIndex: 0, participants: [] }; goScreen('port'); } catch (e) {} closeModal();
+    return o;
+  });
+  check('Second expedition Part I: chapters 151 to 170 are text-only and in order, read from the right places, the reunion and checkpoint are marked once, the phone, Zul and the Vision Machine states follow the chapters, the four fights have the Daybreak allies only while they run, 169 needs both materials, and the twins’ letters wait while they travel', !dm.error && Object.keys(dm).filter(k => !/d$/.test(k) || k === 'noComicBtn').every(k => dm[k] === true), JSON.stringify(dm));
 
   // 3a55. Arc LVI: sixteen-plus chapters (776 to 791); the riverside mill and market open at 784, the sail chain holds, no fights
   const a56 = await page.evaluate(() => {

@@ -233,6 +233,7 @@
   window.exitRaidBattleToArchive = function(){
     const back = !!window.__dbReturn, chapter = window.__dbStoryChapter;
     window.__dbReturn = false; window.__dbStoryChapter = null;
+    if (chapter) { try { const st = window.daybreakStoryState && window.daybreakStoryState(); if (st) st.fightOpen = null; } catch (e) {} }   // leaving a story fight unwon closes its lair again
     const r = oldExit ? oldExit.apply(this, arguments) : undefined;
     if (back) { try { goScreen(chapter ? 'port' : 'daybreak'); if (chapter && window.daybreakResumeChapter) setTimeout(function(){ window.daybreakResumeChapter(chapter); }, 400); } catch (e) {} }
     return r;
