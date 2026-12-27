@@ -3016,7 +3016,7 @@
       chronicle: ['Ser Aldric and Wren welcome the crew to the Mended Sanctum. It is a safe place to rest, away from the encounters ahead.', '🕯️'],
       charts: 'The Retainer’s Hollow is charted.' },
     { id: 163, title: 'The Retainer\'s Hollow', place: 'db_the_retainer_s_hollow', where: '💼 The Retainer’s Hollow · The office in the clearing',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'An office where no office belongs, and the person Daybreak San has to answer.',
       scene: [
         `The clearing contained an office where no office belonged. The familiar arrangement of its corridors was enough to make both Sans pause.`,
