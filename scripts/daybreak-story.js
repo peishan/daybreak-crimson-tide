@@ -3036,7 +3036,7 @@
       chronicle: ['At the Retainer’s Hollow, Daybreak San answers Robin and the two parties fight side by side. Then there is a road outside.', '💼'],
       charts: 'The Treeline Detail is charted.' },
     { id: 164, title: 'The Treeline Detail', place: 'db_the_treeline_detail', where: '🪵 The Treeline Detail · The loading area',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'A loading area that reminds both Joels of somewhere, and a man who remembers one of them.',
       scene: [
         `The loading area at the edge of the Vale reminded both Joels of a place they had once known.`,
@@ -3087,7 +3087,7 @@
       chronicle: ['Varel proposes a Vision Machine: an aperture for seeing across the boundary, not for crossing it. It needs a splinter of Skarrowyn’s scale and a thread of Nyxathorne.', '🔭'],
       charts: 'The Dragon Hunt is open: Skarrowyn and Nyxathorne.' },
     { id: 167, title: 'The Split Horizon', place: 'db_the_unbroken_vale', where: '🐲 The Dragon Hunt · The Split Horizon',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'A dragon whose divided scales hold two incompatible skies.',
       scene: [
         `The travelling children stayed at the secure camp, well away from the guardian's domain.`,
@@ -3103,7 +3103,7 @@
       result: 'Skarrowyn is overcome, and one Horizon Splinter is recovered for Varel. It is the first of the two things the window needs.',
       chronicle: ['Skarrowyn, the Split Horizon, is overcome and one stable splinter of its scale is recovered. The children stayed at the secure camp.', '🐲'] },
     { id: 168, title: 'The Unmended Wound', place: 'db_the_unbroken_vale', where: '🐉 The Dragon Hunt · The Unmended Wound',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'A creature the land has learned to grow around.',
       scene: [
         `Nyxathorne's presence was different. The ground felt unfinished around it, as though a tear had been left open for so long that the land had learned to grow around the absence.`,
