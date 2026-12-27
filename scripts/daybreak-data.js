@@ -1804,6 +1804,20 @@ window.DAYBREAK_REGIONS = [
     ],
     "blurb": "An echo-port with a colonial waterfront, where an investigation has only just begun.",
     "scene": "Batavia’s colonial waterfront runs along a harbour of warehouses and quiet godowns, an echo-port like the others and not the Batavia of any map. In the warehouse district something has been seen that nobody can explain, and the crew have only begun to ask about it. They watch from a distance and keep to the lit street. Nothing here is settled yet."
+   },
+   {
+    "id": "db_the_open_water",
+    "n": "The Open Water",
+    "x": 38,
+    "y": 90,
+    "lv": 100,
+    "dg": 3,
+    "goods": [
+     "db_pearls",
+     "db_essence"
+    ],
+    "blurb": "A stretch of open sea in the mirror sea, far from any port, where a ship was found in trouble.",
+    "scene": "Open water in the mirror sea, a long way from any port, where the sea is wide and nothing marks the place. It is where the Wraithtide was found in trouble, and it is only passing water. The crew come here on purpose, with the Daybreak ship and with other adults they trust, and the children are never aboard."
    }
   ]
  }

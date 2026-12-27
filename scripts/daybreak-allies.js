@@ -74,6 +74,8 @@
   ENCOUNTERS.db_boss_what_the_architect_was_actually_drawing = { group: 'lod_original', members: four, when: chapterFight(198, 'db_what_the_architect_was_actually_drawing') };
   ENCOUNTERS.db_boss_the_last_page_of_the_index = { group: 'lod_original', members: four, when: chapterFight(204, 'db_the_last_page_of_the_index') };
   ENCOUNTERS.db_boss_proof_it_can_be_done_gently = { group: 'lod_original', members: four, when: chapterFight(209, 'db_proof_it_can_be_done_gently') };
+  // Part VIII (303): Daybreak San directs her companions at sea, with Joel and Aisyah. Soel and the children are not aboard, and the Wraithtide's own crew is shown in the scene only.
+  ENCOUNTERS.db_boss_the_open_water = { group: 'lod_original', members: ['lod_san', 'lod_joel', 'lod_aisyah'], when: chapterFight(303, 'db_the_open_water') };
   ENCOUNTERS.db_opt_blank_stretch = { group: 'lod_original', members: ['lod_san', 'lod_joel', 'lod_aisyah', 'lod_soel'], when: function(){ return chapterRead(139) && !chapterRead(140); } };
 
   function state(){ return game.daybreakAllies = game.daybreakAllies || { uses: {}, fights: {} }; }
