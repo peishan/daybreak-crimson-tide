@@ -3637,9 +3637,14 @@
   // LEVEL GATES: each chapter asks for a level that climbs from the crossing's own gate (455, chapter 001) to LEVEL_LAST at chapter LEVEL_CHAPTERS, in a
   // straight line, so the journal keeps pace with the captain. Only chapters you have not read are held back: a read chapter can always be replayed, and a save
   // that is already past a chapter's level never notices. Fights and bosses sit inside their chapters, so they follow the same ramp.
-  const LEVEL_LAST = 600, LEVEL_CHAPTERS = 150;
+  // The second expedition (chapter 151 onwards) is for a party that has long since passed the first expedition's top gate (600), so its gates start well above
+  // that: Level 800 at chapter 151, then a little over one level more for each chapter (about Level 900 at chapter 230), with no upper end. A party at Level 750 or
+  // 780 therefore has to climb to read on; the tests show the gates at 151, 170, 190, 210 and 230.
+  const LEVEL_LAST = 600, LEVEL_CHAPTERS = 150, PART2_FIRST = 800, PART2_STEP = 1.25;
   function chapterLevel(id){
-    const first = Number(window.daybreakGateLevel) || 455, t = Math.max(0, Math.min(1, (Number(id) - 1) / (LEVEL_CHAPTERS - 1)));
+    id = Number(id);
+    if (id > LEVEL_CHAPTERS) return Math.round(PART2_FIRST + (id - (LEVEL_CHAPTERS + 1)) * PART2_STEP);
+    const first = Number(window.daybreakGateLevel) || 455, t = Math.max(0, Math.min(1, (id - 1) / (LEVEL_CHAPTERS - 1)));
     return Math.round(first + t * (LEVEL_LAST - first));
   }
   window.daybreakChapterLevel = chapterLevel;

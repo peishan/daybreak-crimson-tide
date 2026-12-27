@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|Safer Gist backup|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|Safer Gist backup|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -2070,7 +2070,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     try {
       game.horizonShipAcquired = true; game.arc42Complete = true; game.shipTier = VESSELS.findIndex(v => v.id === 'horizon_junk');
       const L = window.daybreakChapterLevel, by = n => DAYBREAK_CHAPTERS.find(c => c.id === n);
-      o.ramp = L(1) === 455 && L(150) === 600 && L(151) === 600 && L(76) === 528 && DAYBREAK_CHAPTERS.every((c, i) => i === 0 || L(c.id) >= L(c.id - 1));
+      o.ramp = L(1) === 455 && L(150) === 600 && L(151) === 800 && L(76) === 528 && DAYBREAK_CHAPTERS.every((c, i) => i === 0 || L(c.id) >= L(c.id - 1));
       const read = {}; for (let n = 1; n <= 75; n++) read[n] = true;
       game.daybreakStory = { read, seen: {}, choice: {}, checked: {}, fights: {}, crossed: true }; game.daybreakVisited = {};
       game.location = by(76).place;
@@ -2830,7 +2830,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const wait = ms => new Promise(r => setTimeout(r, ms));
     const click = txt => { const b = Array.from(document.querySelectorAll('#modalButtons button')).find(x => x.textContent.indexOf(txt) !== -1); if (b && !b.disabled) { b.click(); return true; } return false; };
     try {
-      game.horizonShipAcquired = true; game.arc42Complete = true; game.xpTotal = xpForLevel(790); game.shipTier = VESSELS.findIndex(v => v.id === 'horizon_junk'); closeModal(); await wait(300); closeModal();
+      game.horizonShipAcquired = true; game.arc42Complete = true; game.xpTotal = xpForLevel(1000); game.shipTier = VESSELS.findIndex(v => v.id === 'horizon_junk'); closeModal(); await wait(300); closeModal();
       const read = {}; for (let n = 1; n <= 150; n++) read[n] = true;
       game.daybreakStory = { read, seen: {}, choice: {}, checked: {}, fights: {}, crossed: true }; game.raidsCleared = {}; game.daybreakVisited = {}; game.daybreakReunited = false; delete game.daybreakVision; delete game.daybreakCheckpoint;
       const st = game.daybreakStory, by = n => DAYBREAK_CHAPTERS.find(c => c.id === n), why = n => daybreakChapterWhy(by(n));
@@ -3065,7 +3065,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const wait = ms => new Promise(r => setTimeout(r, ms));
     const click = txt => { const b = Array.from(document.querySelectorAll('#modalButtons button')).find(x => x.textContent.indexOf(txt) !== -1); if (b && !b.disabled) { b.click(); return true; } return false; };
     try {
-      game.horizonShipAcquired = true; game.arc42Complete = true; game.xpTotal = xpForLevel(790); game.shipTier = VESSELS.findIndex(v => v.id === 'horizon_junk'); closeModal(); await wait(300); closeModal();
+      game.horizonShipAcquired = true; game.arc42Complete = true; game.xpTotal = xpForLevel(1000); game.shipTier = VESSELS.findIndex(v => v.id === 'horizon_junk'); closeModal(); await wait(300); closeModal();
       const read = {}; for (let n = 1; n <= 170; n++) read[n] = true;
       game.daybreakStory = { read, seen: {}, choice: {}, checked: {}, fights: {}, crossed: true }; game.raidsCleared = {}; game.daybreakVisited = { db_the_unbroken_vale: true }; game.daybreakReunited = true; delete game.daybreakSeam; delete game.daybreakWarren; delete game.daybreakCheckpoint;
       game.foundCompanions = game.foundCompanions || {}; ['joel', 'aisyah', 'soel'].forEach(i => { game.foundCompanions[i] = true; }); game.fieldedIds = ['san', 'joel', 'aisyah', 'soel'];
@@ -3156,6 +3156,34 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     return o;
   });
   check('Second expedition Part II: chapters 171 to 190 are text-only and in order, the frontier opens one place at a time, the four fights have the Daybreak party (with Iris and Ash in 176 and Liang in 189) only while they run, the controlled seam is a separate crossing with the way back always open, and the Warren shutdown and the new signal are marked once', !dm2.error && Object.keys(dm2).filter(k => !/^f\d+d$/.test(k)).every(k => dm2[k] === true), JSON.stringify(dm2));
+
+  // 3a92. Level gates for the return to Daybreak (chapter 151 onwards): well above a Level 750 party, rising with the chapters, no upper end; the first expedition's gates are unchanged; a read chapter is never held back
+  const lgt = await page.evaluate(async () => {
+    const o = {};
+    const keep = { story: game.daybreakStory, loc: game.location, xp: game.xpTotal, ship: game.horizonShipAcquired, tier: game.shipTier };
+    try {
+      game.horizonShipAcquired = true; game.arc42Complete = true; game.shipTier = VESSELS.findIndex(v => v.id === 'horizon_junk'); closeModal();
+      const g = daybreakChapterLevel;
+      o.first = g(1) === 455 && g(150) === 600 && g(149) < 600 && g(75) > 455 && g(75) < 600;
+      o.second = g(151) === 800 && g(170) === 824 && g(190) === 849 && g(210) === 874 && g(230) === 899;
+      let mono = true; for (let n = 151; n <= 260; n++) if (g(n) < g(n - 1)) mono = false; o.rising = mono && g(260) > g(230);
+      o.aboveParty = [150, 160, 170, 190, 210, 230].every(n => n === 150 || g(n) > 780) && g(151) - g(150) === 200;
+      const read = {}; for (let n = 1; n <= 150; n++) read[n] = true; game.daybreakStory = { read, seen: {}, choice: {}, checked: {}, fights: {}, crossed: true };
+      game.location = 'fair_tide'; const by = n => DAYBREAK_CHAPTERS.find(c => c.id === n);
+      game.xpTotal = xpForLevel(780); o.held = /Reach Level 800 to read this chapter \(you are Level 780\)/.test(daybreakChapterWhy(by(151)));
+      game.xpTotal = xpForLevel(799); o.heldAt799 = daybreakChapterWhy(by(151)) !== '';
+      game.xpTotal = xpForLevel(800); o.openAt800 = daybreakChapterWhy(by(151)) === '';
+      game.xpTotal = xpForLevel(780); read[151] = true; o.readStays = daybreakChapterWhy(by(151)) === '';   // a chapter already read is never held back
+      delete read[151];
+      game.xpTotal = xpForLevel(3000); o.farAbove = daybreakChapterWhy(by(151)) === '';
+      game.xpTotal = xpForLevel(780); goScreen('daybreak'); await new Promise(r => setTimeout(r, 300));
+      const t = document.getElementById('daybreakContent').innerText; o.chip = /Lv\. 800/.test(t) && /Reach Level 800/.test(t);
+    } catch (e) { o.error = String(e && e.stack || e).slice(0, 300); }
+    game.daybreakStory = keep.story; game.location = keep.loc; game.xpTotal = keep.xp; game.horizonShipAcquired = keep.ship; game.shipTier = keep.tier;
+    try { goScreen('port'); } catch (e) {} closeModal();
+    return o;
+  });
+  check('Return-to-Daybreak level gates: chapter 151 asks Level 800 and each later chapter a little over one level more (about 899 at 230), well above a Level 750 party; the first expedition’s gates are unchanged; a chapter already read is never held back', !lgt.error && Object.keys(lgt).every(k => lgt[k] === true), JSON.stringify(lgt));
 
   // 3a55. Arc LVI: sixteen-plus chapters (776 to 791); the riverside mill and market open at 784, the sail chain holds, no fights
   const a56 = await page.evaluate(() => {
