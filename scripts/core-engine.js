@@ -2703,7 +2703,14 @@ function setArc1Objective(next, completedLabel=null) {
       change_plan:'Change the plan', complete_chapter_4:'Open Story → Chapter 4', complete_chapter_5:'Open Story → Chapter 5', complete_chapter_6:'Open Story → Chapter 6', recruit_joel:'Defeat the Wreck Warden and rescue Joel',
       continue_voyage:'Continue the Voyage'
     };
-    goalToast(completedLabel, nextLabels[next] || next);
+    // later steps (chapter 7 onward, the sail steps) are not in the table above: say them in words, never as the raw key
+    const humanise = function(k){
+      let m;
+      if ((m = /^complete_chapter_(\d+)$/.exec(k))) return 'Open Story → Chapter ' + m[1];
+      if ((m = /^sail_(.+)$/.exec(k))) { const port = (typeof PORTS !== 'undefined' && PORTS.find(p => p.id === m[1])); return 'Sail to ' + (port ? port.name : m[1].replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase())); }
+      const t = String(k).replace(/_/g, ' '); return t.charAt(0).toUpperCase() + t.slice(1);
+    };
+    goalToast(completedLabel, nextLabels[next] || humanise(next));
   }
   renderMainGoal();
   renderObjectiveActionPanel();
@@ -3524,7 +3531,9 @@ function renderExplore() {
     } else {
       const escaped = port.recruitment === 'escape';
       const label = escaped ? 'Optional Guardian' : 'Guardian';
-      html += `<article class="quest-item" style="border-left-color:var(--danger);"><div style="display:flex;gap:10px;align-items:center;"><div style="font-size:1.8rem;">${g.art}</div><div style="flex:1;"><strong>${g.name}</strong><br><span style="font-size:0.8rem;opacity:0.8;">${g.desc}</span><br><span style="font-size:0.8rem;">${g.hp} HP · ${label}</span></div><button class="btn btn-small btn-danger" onclick="startGuardianFight('${port.id}')">${escaped ? 'Challenge' : 'Face Them'}</button></div></article>`;
+      // the fight is tuned to the story level (startGuardianFight), so the card shows that HP and not the base one
+      const gq = ARC1_STORY_QUESTS.find(q => q.portId === port.id), gHp = (scaleCrimsonEnemy(g, 'guardian', (gq && gq.level) || level()) || g).hp;
+      html += `<article class="quest-item" style="border-left-color:var(--danger);"><div style="display:flex;gap:10px;align-items:center;"><div style="font-size:1.8rem;">${g.art}</div><div style="flex:1;"><strong>${g.name}</strong><br><span style="font-size:0.8rem;opacity:0.8;">${g.desc}</span><br><span style="font-size:0.8rem;">${gHp} HP · ${label}</span></div><button class="btn btn-small btn-danger" onclick="startGuardianFight('${port.id}')">${escaped ? 'Challenge' : 'Face Them'}</button></div></article>`;
     }
   } else if (port.id === 'singapore') {
     html += `<p style="font-size:0.85rem;opacity:0.6;margin-top:14px;">San's home port. No one left to find here — just the road ahead.</p>`;
@@ -6667,6 +6676,9 @@ function updateUI() {
   document.getElementById('cargoDisplay').textContent = game.cargoUsed + '/' + game.cargoCapacity;
   document.getElementById('dayDisplay').textContent = game.day;
   document.getElementById('levelDisplay').textContent = level();
+  // the Seafarer's Rest note was set when the rest was used and never cleared, so it still said "Used today" days later
+  const restNote = document.getElementById('freeRestStatus');
+  if (restNote && game.freeRestDay !== game.day && /^Used today/.test(restNote.textContent)) restNote.textContent = '';
   updateCrimsonXPDisplay();
 
   let repText = 'Unknown';
@@ -6715,9 +6727,9 @@ function renderPartyList() {
     // is a single-row horizontal strip; tapping the header (or any
     // portrait) expands back to the full detail view below, nothing
     // lost, just not shown by default.
-    container.innerHTML = '<div class="party-strip">' + party.map(m => {
-      const hp = game.partyHp[m.id] != null ? game.partyHp[m.id] : m.hp;
-      const maxHp = effectiveMaxHp(m);
+    container.innerHTML = '<div class="party-strip">' + party.concat(game.temporaryCrew || []).map(m => {
+      const hp = game.partyHp[m.id] != null ? game.partyHp[m.id] : (m.hp || m.maxHp);
+      const maxHp = m.maxHp && !ALL_PARTY.some(x => x.id === m.id) ? Number(m.maxHp) : effectiveMaxHp(m);
       const hpPct = Math.max(0, hp / maxHp * 100);
       const hpColor = hpPct > 50 ? 'var(--success)' : hpPct > 25 ? '#f39c12' : 'var(--danger)';
       return `<div class="party-strip-item ${hp<=0?'party-strip-fallen':''}" onclick="togglePartyListExpanded()">
@@ -6728,11 +6740,12 @@ function renderPartyList() {
     return;
   }
 
-  container.innerHTML = party.map(m => {
-    const hp = game.partyHp[m.id] != null ? game.partyHp[m.id] : m.hp;
-    const maxHp = effectiveMaxHp(m);
-    const mp = game.partyMp[m.id] != null ? game.partyMp[m.id] : m.mp;
-    const maxMp = effectiveMaxMp(m);
+  container.innerHTML = party.concat(game.temporaryCrew || []).map(m => {
+    const hand = !ALL_PARTY.some(x => x.id === m.id);   // a hired hand from the Tavern, not a story crew member
+    const maxHp = hand ? Number(m.maxHp || m.hp || 1) : effectiveMaxHp(m);
+    const maxMp = hand ? Number(m.maxMp || m.mp || 0) : effectiveMaxMp(m);
+    const hp = game.partyHp[m.id] != null ? game.partyHp[m.id] : (hand ? maxHp : m.hp);
+    const mp = game.partyMp[m.id] != null ? game.partyMp[m.id] : (hand ? maxMp : m.mp);
     const hpPct = Math.max(0, hp / maxHp * 100);
     return `<div class="party-member">
       ${portraitMarkup(m, "party")}
@@ -6740,7 +6753,7 @@ function renderPartyList() {
       <div class="party-name">${m.name}</div>
       <div class="party-role">${m.role}</div>
       <div class="party-hp-bar"><div class="party-hp-fill" style="width:${hpPct}%;background:${hpPct > 50 ? 'var(--success)' : hpPct > 25 ? '#f39c12' : 'var(--danger)'};"></div></div>
-      <div style="font-size:0.7rem;">${hp}/${maxHp} HP${m.mp > 0 ? ' | ' + mp + '/' + maxMp + ' MP' : ''}</div>
+      <div style="font-size:0.7rem;">${hp}/${maxHp} HP${(m.mp > 0 || maxMp > 0) ? ' | ' + mp + '/' + maxMp + ' MP' : ''}</div>
       </div></div>`;
   }).join('');
 }
@@ -6871,6 +6884,22 @@ function renderIntel() {
     '<strong>Local Danger:</strong> ' + '⚔️'.repeat(currentPort.danger) + '<br>' +
     '<em style="opacity:0.7;">Prices change every day. Buy low here, sell high elsewhere!</em>';
 }
+// Hired hands (the temporary crew from the Tavern) fight beside the story crew but were listed nowhere on the Crew
+// or Port screens. This is their small card list: name, role, HP and MP.
+function hiredHandsHtml() {
+  const hands = game.temporaryCrew || [];
+  if (!hands.length) return '';
+  return '<div class="panel" style="margin-top:12px;"><div class="panel-title">🧑‍✈️ Hired hands (' + hands.length + ')</div>' +
+    '<p style="font-size:.78rem;opacity:.75;margin:0 0 8px;">Hired at the Tavern. They fight beside your crew and are rested with everyone else.</p>' +
+    hands.map(t => {
+      const maxHp = Number(t.maxHp || t.hp || 1), maxMp = Number(t.maxMp || t.mp || 0);
+      const hp = game.partyHp && game.partyHp[t.id] != null ? game.partyHp[t.id] : maxHp;
+      const mp = game.partyMp && game.partyMp[t.id] != null ? game.partyMp[t.id] : maxMp;
+      return '<div class="crew-row" style="margin:6px 0;">' + portraitMarkup(t, 'party') +
+        '<div class="crew-main"><div class="crew-name">' + esc(t.name) + '</div><div class="crew-sub">' + esc(t.role || 'Hired hand') + '</div>' +
+        '<div style="font-size:.78rem;">' + hp + '/' + maxHp + ' HP' + (maxMp > 0 ? ' | ' + mp + '/' + maxMp + ' MP' : '') + '</div></div></div>';
+    }).join('') + '</div>';
+}
 function renderPartyScreen() {
   const container = document.getElementById('partyDetail');
   const party = getActiveParty();
@@ -6935,6 +6964,7 @@ function renderPartyScreen() {
         </details>
       </div>`;
     }).join('') + '</div>';
+  html += hiredHandsHtml();
   container.innerHTML = html;
 }
 function renderInventory() {

@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V860 · Checklist and Sail Fixes';
+window.__CT_BUILD__='V861 · Hired Hands Aboard';
