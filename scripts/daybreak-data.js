@@ -1671,5 +1671,126 @@ window.DAYBREAK_REGIONS = [
     "scene": "The garden has grown wild and some roof tiles are missing, but the place does not feel abandoned. Cats sleep on the low walls. It is a quiet world beyond a worn path, and the only thing it asks of visitors is that they mind where they sit."
    }
   ]
+ },
+ {
+  "id": "the-mirror-sea",
+  "name": "The Mirror Sea",
+  "map": "assets/daybreak/maps/starting-lands.webp",
+  "levels": "Daybreak level 100",
+  "blurb": "Aethon’s own seas, with the Daybreak guild’s ship and ports that echo an earlier world. They are living places and not routes to Earth. (The map is the Starting Lands’, until a map of its own is drawn.)",
+  "locs": [
+   {
+    "id": "db_the_shipyard_coast",
+    "n": "The Shipyard Coast",
+    "x": 12,
+    "y": 50,
+    "lv": 100,
+    "dg": 1,
+    "goods": [
+     "db_ore",
+     "db_seeds"
+    ],
+    "blurb": "The coast near the drowned world’s edge where Bren builds the Daybreak guild’s ship.",
+    "scene": "Bren’s yard stands on a quiet stretch of coast, with a slip and a half-built hull that grows through four stages: the Hull, the Rigging, the Fittings and the day it is ready to sail. The Crimson Tide’s sailors inspect and advise, and Elian asks his questions from a safe viewing area."
+   },
+   {
+    "id": "db_mirror_singapore",
+    "n": "Mirror Singapore",
+    "x": 32,
+    "y": 32,
+    "lv": 100,
+    "dg": 1,
+    "goods": [
+     "db_pearls",
+     "db_ledgers"
+    ],
+    "blurb": "A living port in Aethon’s waters whose skyline feels familiar, an echo of an earlier world.",
+    "scene": "The skyline feels familiar to both couples, and it is not the Singapore of any map they carry. Aethon’s waters keep echoes of an earlier world, and this is a living port in them, with its own people. Parco Molo, the navigator, is waiting."
+   },
+   {
+    "id": "db_mirror_malacca",
+    "n": "Mirror Malacca",
+    "x": 20,
+    "y": 66,
+    "lv": 100,
+    "dg": 1,
+    "goods": [
+     "db_ledgers",
+     "db_ore"
+    ],
+    "blurb": "An echo-port in the mirror sea, the introductory call where the strategist joins.",
+    "scene": "This is a brief introductory call, not the port’s own story. Bapoleon Nonaparte, the Daybreak guild’s strategist, comes aboard here. A repeated name does not make it the Malacca of any DCT region, and its ruins and secrets are left alone for now."
+   },
+   {
+    "id": "db_mirror_palembang",
+    "n": "Mirror Palembang",
+    "x": 46,
+    "y": 70,
+    "lv": 100,
+    "dg": 2,
+    "goods": [
+     "db_pearls",
+     "db_herbs"
+    ],
+    "blurb": "An echo-port of lanterns on the water, where Shui Gui remembers someone.",
+    "scene": "Palembang’s harbour fills with lanterns at night. The navigator Parco Molo’s home port is here, and so is a spirit who remembers a particular person. The crew speak to her, learn the name Wen, and remember him."
+   },
+   {
+    "id": "db_mirror_manila",
+    "n": "Mirror Manila",
+    "x": 62,
+    "y": 56,
+    "lv": 100,
+    "dg": 1,
+    "goods": [
+     "db_ledgers",
+     "db_ore"
+    ],
+    "blurb": "An echo-port in the mirror sea, the introductory call where the quartermaster joins.",
+    "scene": "This is a brief introductory call, not the port’s own story. Zheng He, the Daybreak guild’s quartermaster, joins the ship here and sees to the loading and the order of things below decks. The port’s own story is for a later time."
+   },
+   {
+    "id": "db_mirror_hanoi",
+    "n": "Mirror Hanoi",
+    "x": 74,
+    "y": 34,
+    "lv": 100,
+    "dg": 1,
+    "goods": [
+     "db_herbs",
+     "db_relics"
+    ],
+    "blurb": "An echo-port in the mirror sea, the introductory call where the storyteller joins.",
+    "scene": "This is a brief introductory call, not the port’s own story. Sinbad, the Daybreak guild’s storyteller, comes aboard here with his warnings and his tales of the mirror sea. The port’s own story is for a later time."
+   },
+   {
+    "id": "db_mirror_bangkok",
+    "n": "Mirror Bangkok",
+    "x": 84,
+    "y": 56,
+    "lv": 100,
+    "dg": 1,
+    "goods": [
+     "db_herbs",
+     "db_seeds"
+    ],
+    "blurb": "An echo-port with a canal market, where something has been moving the teacups.",
+    "scene": "At the canal market a teacup keeps moving by itself. After closing, Bapoleon finds the culprit: a willing, animate teapot, not a monster, who is given a place on a shelf aboard the Daybreak ship. This is Bangkok as the mirror sea has it, and the relief port is a different place, to the south."
+   },
+   {
+    "id": "db_the_southern_landing",
+    "n": "A Port South of Bangkok",
+    "x": 90,
+    "y": 78,
+    "lv": 100,
+    "dg": 2,
+    "goods": [
+     "db_herbs",
+     "db_ore"
+    ],
+    "blurb": "A storm-damaged port south of Bangkok where the relief ship delivers its medicine and provisions.",
+    "scene": "The settlement has been battered by a storm and needs medicine and provisions. The relief ship delivers them once, and Ferris’s ledger gets its one word for it. It is a separate port to the south of Bangkok, and not Bangkok."
+   }
+  ]
  }
 ];

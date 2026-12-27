@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V854 · The Child Who Listens';
+window.__CT_BUILD__='V855 · The Same Current';
