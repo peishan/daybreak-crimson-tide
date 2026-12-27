@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V851 · Return-to-Daybreak level gates';
+window.__CT_BUILD__='V852 · A Door Opened on Purpose';
