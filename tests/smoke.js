@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Hired Hands Aboard|Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -3689,6 +3689,47 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     return o;
   });
   check('Fresh-start fixes: the guide ticks "Win a harbour fight" only on a win and "Sell goods at a new port" only in another port, a locked port names itself, the top bar is labelled Hull and its level follows XP', !muse.error && Object.keys(muse).every(k => muse[k] === true), JSON.stringify(muse));
+
+  // 3b02. Second fresh-start playtest fixes: later objective toasts are words, hired hands are on the Crew and Port screens, Soel gives no help before Level 10, the guardian card shows the fight's real HP, and the Seafarer's Rest note clears
+  const muse2 = await page.evaluate(async () => {
+    const o = {};
+    const keep = { loc: game.location, xp: game.xpTotal, tc: JSON.stringify(game.temporaryCrew || []), frd: game.freeRestDay, day: game.day, exp: game.partyListExpanded, obj: game.arc1Objective };
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const toasts = []; const oldToast = window.toast; window.toast = function(m){ toasts.push(String(m)); return oldToast.apply(this, arguments); };
+    try {
+      closeModal(); goScreen('port'); await wait(200);
+      // objective toasts
+      setArc1Objective('complete_chapter_8', 'chapter 7'); setArc1Objective('sail_palembang', 'chapter 8'); setArc1Objective('hire_the_quartermaster_now', 'x');
+      o.noRawKeys = toasts.length >= 3 && toasts.every(t => !/complete_chapter|sail_palembang|hire_the/.test(t)) && toasts.some(t => /Open Story → Chapter 8/.test(t)) && toasts.some(t => /Sail to Palembang/.test(t));
+      // hired hands
+      game.xpTotal = xpForLevel(9);
+      game.temporaryCrew = [Object.assign({}, TEMP_CREW.find(c => c.id === 'deckhand'))];
+      game.partyListExpanded = true; renderPartyList(); const portTxt = document.getElementById('partyList').innerText;
+      o.portList = /Toran/.test(portTxt) && /85\/85 HP/.test(portTxt);
+      game.partyListExpanded = false; renderPartyList(); o.portStrip = /Toran/.test(document.getElementById('partyList').innerText);
+      goScreen('party'); await wait(300); const crew = document.getElementById('partyDetail').innerText;
+      o.crewScreen = /Hired hands \(1\)/.test(crew) && /Toran/.test(crew) && /Guard/.test(crew);
+      game.temporaryCrew = []; renderPartyScreen(); o.noneNoPanel = !/Hired hands/.test(document.getElementById('partyDetail').innerText);
+      // Soel: no help from him before Level 10
+      game.xpTotal = xpForLevel(9);
+      const soelSkill = ['wits', 'might', 'grace', 'grit', 'charm'].filter(s => { try { return (window.portEventHelpers ? window.portEventHelpers(s) : []).indexOf('soel') !== -1; } catch (e) { return false; } });
+      game.xpTotal = xpForLevel(10); const soelAt10 = ['wits', 'might', 'grace', 'grit', 'charm'].some(s => window.portEventHelpers(s).indexOf('soel') !== -1);
+      o.soelHelper = soelSkill.length === 0 && soelAt10;
+      // guardian card HP matches the fight
+      goScreen('port'); game.location = 'malacca'; game.xpTotal = xpForLevel(5); await wait(100);
+      const q = ARC1_STORY_QUESTS.find(x => x.portId === 'malacca'); const fightHp = scaleCrimsonEnemy(GUARDIANS.wreck_warden, 'guardian', (q && q.level) || level()).hp;
+      o.fightScaled = fightHp < GUARDIANS.wreck_warden.hp && fightHp > 0;
+      // Seafarer's Rest note
+      const note = document.getElementById('freeRestStatus'); note.textContent = 'Used today. Fully recovered; 20% encounter risk. Available again after the day advances.';
+      game.freeRestDay = game.day; updateUI(); o.noteKept = /Used today/.test(note.textContent);
+      game.day += 3; updateUI(); o.noteCleared = note.textContent === '';
+    } catch (e) { o.error = String(e && e.stack || e).slice(0, 600); }
+    window.toast = oldToast;
+    try { game.location = keep.loc; game.xpTotal = keep.xp; game.temporaryCrew = JSON.parse(keep.tc); game.freeRestDay = keep.frd; game.day = keep.day; game.partyListExpanded = keep.exp; game.arc1Objective = keep.obj; } catch (e) {}
+    try { goScreen('port'); } catch (e) {} closeModal();
+    return o;
+  });
+  check('Second playtest fixes: later objective toasts are words, hired hands are listed on the Crew and Port screens, Soel gives no help before Level 10, and the Seafarer’s Rest note clears when the day moves on', !muse2.error && Object.keys(muse2).every(k => muse2[k] === true), JSON.stringify(muse2));
 
   // 3a55. Arc LVI: sixteen-plus chapters (776 to 791); the riverside mill and market open at 784, the sail chain holds, no fights
   const a56 = await page.evaluate(() => {

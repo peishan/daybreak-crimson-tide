@@ -69,7 +69,8 @@
 
   function aboard(id){
     try {
-      if (id === 'san' || id === 'soel') return true;
+      if (id === 'san') return true;
+      if (id === 'soel') return typeof level === 'function' ? level() >= 10 : false;   // Soel joins at Level 10, so no help before then
       return typeof window.isFielded === 'function' ? !!window.isFielded(id) : false;
     } catch (e) { return false; }
   }
@@ -83,6 +84,7 @@
   function dcFor(ev){ return ev[7] + (portDanger() >= 3 ? 1 : 0); }
   function chance(ev){ const need = dcFor(ev) - bonus(ev[6]); return Math.max(5, Math.min(95, Math.round((21 - need) / 20 * 100))); }
   window.portEventChance = function(){ return chance(pick()); };
+  window.portEventHelpers = helpers;   // who aboard helps with a skill (used by the smoke test)
   window.ctSkillBonus = bonus;   // the crew's bonus for a skill (wits, might, grace, grit, charm); the sea choices (scripts/sea-choices.js) use it too
 
   function addGoods(portSpecs){
