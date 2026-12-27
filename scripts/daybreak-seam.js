@@ -1,0 +1,105 @@
+(function(){
+  // -------------------------------------------------------------------
+  // THE CONTROLLED SEAM (When Daybreak Meets Crimson Tide, chapters 178 to 190). A separate, local crossing from the Mended Grove to Liang's former world
+  // (The Threshold District, The Unpaid Ledger, The Signal Dark, Where the Bunnies Ran, The Last Warren, The System That Won't Stop).
+  //
+  // It is one of THREE separate interworld functions and does not touch the other two:
+  //   * Voyage / the Horizon Engine is the physical crossing between Aethon and Fair Tide (scripts/aethon-lock.js). Unchanged.
+  //   * The Vision Machine is an observation window (chapters 169 and 170). Unchanged.
+  //   * This seam is a local, controlled crossing under Varel and Daybreak Mimi, with the way back confirmed first. It opens when Chapter 184 is read.
+  //
+  // Rules:
+  //   * The far side is reached ONLY by the seam (a button, never an ordinary sail), and left only by the seam. You can always come back: the return is
+  //     always on offer while you are over there, and it needs nothing.
+  //   * It is never part of Voyage: from the far side the Lodestar cannot sail to Fair Tide, and "Return to Aethon" never points over there (the checkpoint is
+  //     kept on the Aethon side).
+  //   * The twins stay at the Mended Grove on the Aethon side, under supervision, and are never taken across.
+  //   * Nothing here is stored beyond game.daybreakSeam = { open, base, signal } (set when the chapters are read) and game.daybreakWarren = { shutdown }.
+  // -------------------------------------------------------------------
+  const BASE = 'db_the_unbroken_vale';
+  const FAR = ['db_the_threshold_district', 'db_the_unpaid_ledger', 'db_the_signal_dark', 'db_where_the_bunnies_ran', 'db_the_last_warren', 'db_the_system_that_won_t_stop'];
+  const isFar = function(id){ return FAR.indexOf(id) !== -1; };
+  const read = function(n){ try { return !!(window.daybreakChapterRead && window.daybreakChapterRead(n)); } catch (e) { return false; } };
+  const esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  const placeName = function(id){ try { const p = PORTS.find(function(x){ return x.id === id; }); return p ? p.name : id; } catch (e) { return id; } };
+  window.daybreakIsSeamWorld = isFar;
+  window.daybreakSeamBase = BASE;
+  window.daybreakSeamOpen = function(){ return read(184) || !!(game.daybreakSeam && game.daybreakSeam.open); };
+
+  // The conditions for the crossing (also the requirement for Chapter 184): the way back is known (the Mended Grove has been visited, or you are there)
+  // and San and Joel, the adults, are in the party. The twins are never part of it.
+  window.daybreakSeamReady = function(){
+    let ids = []; try { ids = typeof getFieldedIds === 'function' ? getFieldedIds() : []; } catch (e) {}
+    const party = ids.indexOf('san') !== -1 && ids.indexOf('joel') !== -1;
+    const route = game.location === BASE || !!(game.daybreakVisited && game.daybreakVisited[BASE]) || read(170);
+    return { ok: party && route, party: party, route: route };
+  };
+
+  // ---- the guard on sailing ----
+  const oldSail = window.sailTo;
+  if (typeof oldSail === 'function') window.sailTo = function(id){
+    try {
+      const toFar = isFar(id), fromFar = isFar(game.location);
+      if (toFar && !fromFar) { if (typeof toast === 'function') toast('🌀 That world is reached only through the controlled seam at the Mended Grove (the seam card in the Daybreak tab).', 4200); return; }
+      if (fromFar && !toFar) { if (typeof toast === 'function') toast('🌀 You are on the far side of the seam. Return through the seam to the Mended Grove first (the seam card in the Daybreak tab).', 4200); return; }
+    } catch (e) {}
+    return oldSail.apply(this, arguments);
+  };
+  // "Return to Aethon" and the saved checkpoint always point at the Aethon side.
+  function fixCheckpoint(){ try { const c = game.daybreakCheckpoint; if (c && isFar(c.location)) game.daybreakCheckpoint = { location: BASE, day: c.day || game.day || 0 }; } catch (e) {} }
+  const oldGo = window.goScreen;
+  if (typeof oldGo === 'function') window.goScreen = function(){ const r = oldGo.apply(this, arguments); fixCheckpoint(); return r; };
+  const oldReturn = window.ctDaybreakReturn;
+  if (typeof oldReturn === 'function') window.ctDaybreakReturn = function(){ fixCheckpoint(); return oldReturn.apply(this, arguments); };
+
+  // ---- crossing and returning ----
+  function arrive(id){
+    game.location = id; game.daybreakVisited = game.daybreakVisited || {}; game.daybreakVisited[id] = true;
+    try { if (typeof generateMarketPrices === 'function') generateMarketPrices(); } catch (e) {}
+    try { document.querySelectorAll('.screen').forEach(function(s){ s.classList.remove('active'); }); const ps = document.getElementById('portScreen'); if (ps) ps.classList.add('active'); } catch (e) {}
+    try { if (typeof saveGameQuiet === 'function') saveGameQuiet(); } catch (e) {}
+    try { if (typeof updateUI === 'function') updateUI(); } catch (e) {}
+    try { if (typeof window.syncDaybreakNav === 'function') window.syncDaybreakNav(); } catch (e) {}
+    try { if (typeof window.renderDaybreak === 'function') window.renderDaybreak(); } catch (e) {}
+  }
+  window.ctDaybreakSeamCross = function(dest){
+    if (!window.daybreakSeamOpen()) return;
+    if (game.location !== BASE) { if (typeof toast === 'function') toast('🌀 The crossing is at the Mended Grove, in Varel’s work area. Sail there first.', 3600); return; }
+    const to = dest === 'db_the_last_warren' && read(187) ? 'db_the_last_warren' : 'db_the_threshold_district';
+    const rdy = window.daybreakSeamReady();
+    if (!rdy.ok) { if (typeof toast === 'function') toast('🌀 The crossing needs San and Joel in the party and the way back confirmed.', 3600); return; }
+    showModal('🌀 Cross the seam?', '<div style="font-size:.86rem;line-height:1.55;">Varel and Daybreak Mimi hold the seam open, and the way back is confirmed: you can return through it at any time. You will arrive at <strong>' + esc(placeName(to)) + '</strong>.<br><br>The twins stay at the Mended Grove on the Aethon side, with designated adults. Nobody takes Vaeren or Joelle across.</div>',
+      [{ text: '🌀 Cross', action: function(){ closeModal(); arrive(to); } }, { text: 'Not now', action: function(){ closeModal(); } }]);
+  };
+  window.ctDaybreakSeamReturn = function(){
+    if (!isFar(game.location)) return;
+    arrive(BASE);
+    if (typeof toast === 'function') toast('🌀 You are back at the Mended Grove, on the Aethon side.', 3200);
+  };
+
+  // ---- the card in the Daybreak tab ----
+  function panel(){
+    if (!window.daybreakSeamOpen()) return '';
+    const far = isFar(game.location), here = game.location === BASE;
+    let body;
+    if (far) body = '<div style="font-size:.84rem;line-height:1.5;">You are on the far side of the seam, in Liang’s former world. The way back is confirmed and always open.</div><div style="margin-top:8px;"><button class="btn btn-small btn-success" onclick="ctDaybreakSeamReturn()">↩️ Return through the seam to the Mended Grove</button></div>';
+    else if (here) body = '<div style="font-size:.84rem;line-height:1.5;">The controlled seam is open at the Mended Grove. The way back is confirmed, and the twins stay here under supervision.' + (read(190) ? ' The seam is also answering a different signature, which is only observed: nothing is entered or opened.' : '') + '</div>' +
+      '<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;"><button class="btn btn-small btn-magic" onclick="ctDaybreakSeamCross(\'db_the_threshold_district\')">🌀 Cross to the Threshold District</button>' + (read(187) ? '<button class="btn btn-small btn-magic" onclick="ctDaybreakSeamCross(\'db_the_last_warren\')">🐇 Cross to the Last Warren</button>' : '') + '</div>';
+    else body = '<div style="font-size:.84rem;line-height:1.5;">The controlled seam is open at the Mended Grove, in Varel’s work area. Sail there to use it.</div>';
+    return '<div class="panel" style="margin-top:10px;border:1px solid rgba(120,200,255,.45);"><div class="panel-title">🌀 The controlled seam</div>' + body + '<div style="font-size:.74rem;opacity:.7;margin-top:6px;">A local crossing, separate from Voyage (the Horizon Engine) and from the Vision Machine.</div></div>';
+  }
+  const oldRender = window.renderDaybreak;
+  window.renderDaybreak = function(){
+    const r = oldRender ? oldRender.apply(this, arguments) : undefined;
+    try { const el = document.getElementById('daybreakContent'); const p = panel(); if (el && p && window.daybreakOpen && window.daybreakOpen()) { const d = el.querySelector('details'); if (d) d.insertAdjacentHTML('beforebegin', p); else el.insertAdjacentHTML('afterbegin', p); } } catch (e) { console.error('daybreak seam', e); }
+    return r;
+  };
+
+  // ---- region tabs: a region appears when its story does ----
+  try {
+    (window.DAYBREAK_REGIONS || []).forEach(function(r){
+      if (r.id === 'the-thinning') r.showWhen = function(){ return read(171) || (game.daybreakVisited && Object.keys(game.daybreakVisited).some(function(k){ return (r.locs || []).some(function(l){ return l.id === k; }); })); };
+      if (r.id === 'the-portal-world') r.showWhen = function(){ return read(184) || isFar(game.location); };
+    });
+  } catch (e) {}
+})();

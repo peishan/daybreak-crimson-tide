@@ -49,6 +49,18 @@
       ['db_m_rust_haulers', 'Rust Haulers', '⚙️', 450, 37, 425, 175, 'Dock machinery still working a shift that ended.', 'db_ore'],
       ['db_m_shift_echoes', 'Shift Echoes', '🔔', 460, 38, 435, 180, 'The bell rang once. They are still waiting for the second.', 'db_relics']
     ],
+    'the-thinning': [
+      ['db_m_fading_echoes', 'Fading Echoes', '🔊', 540, 46, 520, 215, 'Sounds that reach you late, from a place that is no longer there.', 'db_void'],
+      ['db_m_colourless_wisps', 'Colourless Wisps', '🌫️', 550, 47, 530, 220, 'They take the colour from what they touch, and do not seem to notice.', 'db_essence'],
+      ['db_m_misplaced_stones', 'Misplaced Stones', '🪨', 570, 48, 540, 225, 'They are not where the map put them. They are certain it is the map that is wrong.', 'db_relics'],
+      ['db_m_thinning_remnants', 'Thinning Remnants', '👤', 580, 49, 550, 230, 'What is left of a path once nothing is keeping it warm.', 'db_void']
+    ],
+    'the-portal-world': [
+      ['db_m_patrol_sentries', 'Patrol Sentries', '🤖', 600, 50, 570, 235, 'They enforce rules that nobody is left to change.', 'db_ore'],
+      ['db_m_looping_announcers', 'Looping Announcers', '📢', 620, 51, 580, 240, 'The same instruction, over and over, to a street with nobody in it.', 'db_storm'],
+      ['db_m_idle_terminals', 'Idle Terminals', '🏧', 640, 52, 590, 245, 'Empty shops that go on processing sales for people who are not there.', 'db_ledgers'],
+      ['db_m_relay_drones', 'Relay Drones', '📡', 660, 53, 600, 250, 'They carry an emergency signal from one failing system to the next.', 'db_storm']
+    ],
     'verdant-reach': [
       ['db_m_thorn_vagrants', 'Thorn Vagrants', '🌿', 470, 39, 450, 190, 'Green, thin, and not at all gentle about it.', 'db_seeds'],
       ['db_m_hollow_retainers', 'Hollow Retainers', '🛡️', 490, 40, 465, 195, 'They served a house that is gone, and serve it still.', 'db_relics'],

@@ -17,7 +17,7 @@
   const GATE_LEVEL = 455;
   const REGIONS = window.DAYBREAK_REGIONS || [];
   const GOODS_DEF = window.DAYBREAK_GOODS || {};
-  const REGION_ICON = { 'starting-lands': '🌲', 'arcane-ascent': '🔮', 'elemental-wars': '🔥', 'aftermath-roads': '🛤️', 'verdant-reach': '🌱' };
+  const REGION_ICON = { 'starting-lands': '🌲', 'arcane-ascent': '🔮', 'elemental-wars': '🔥', 'aftermath-roads': '🛤️', 'verdant-reach': '🌱', 'the-thinning': '🌫️', 'the-portal-world': '🌀' };
   const LOCS = [];
   REGIONS.forEach(function(r){ r.locs.forEach(function(l){ LOCS.push(Object.assign({ region: r.id }, l)); }); });
   const ID_SET = {}; LOCS.forEach(function(l){ ID_SET[l.id] = l; });
@@ -107,7 +107,7 @@
       return;
     }
     const total = LOCS.length, seen = LOCS.filter(function(l){ return visited()[l.id]; }).length;
-    const tabs = REGIONS.map(function(r){
+    const tabs = REGIONS.filter(function(r){ return typeof r.showWhen !== 'function' || r.showWhen(); }).map(function(r){
       const n = r.locs.filter(function(l){ return visited()[l.id]; }).length;
       return '<button class="btn btn-small' + (r.id === region ? ' btn-success' : '') + '" style="flex:0 0 auto;white-space:nowrap;" onclick="ctDaybreakRegion(\'' + r.id + '\')">' + (REGION_ICON[r.id] || '🌄') + ' ' + r.name + ' · ' + n + '/' + r.locs.length + '</button>';
     }).join('');
