@@ -3257,7 +3257,7 @@
       result: 'The original Daybreak Iris and her fox Ash are met, and the parties accept their request to help hold the far boundary. They are not the Iris and Ash of the Crimson Tide crew.',
       chronicle: ['At the Farthest Kindling the parties meet Iris and her fox Ash, who have kept a watch at the boundary alone. San offers both parties’ help.', '🦊'] },
     { id: 176, title: 'The Line Neither Could Hold Alone', place: 'db_the_farthest_kindling', where: '🔥 The Farthest Kindling · The boundary',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'The distortion spreads along the exposed boundary, and the two parties join Iris rather than replace her.',
       scene: [
         `The distortion spread along the exposed boundary as Iris and Ash took up their familiar positions.`,
