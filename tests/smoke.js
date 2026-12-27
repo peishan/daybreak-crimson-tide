@@ -2070,7 +2070,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     try {
       game.horizonShipAcquired = true; game.arc42Complete = true; game.shipTier = VESSELS.findIndex(v => v.id === 'horizon_junk');
       const L = window.daybreakChapterLevel, by = n => DAYBREAK_CHAPTERS.find(c => c.id === n);
-      o.ramp = L(1) === 455 && L(150) === 600 && L(151) === 600 && L(76) === 528 && DAYBREAK_CHAPTERS.every((c, i) => i === 0 || L(c.id) >= L(c.id - 1));
+      o.ramp = L(1) === 455 && L(150) === 600 && L(151) === 800 && L(76) === 528 && DAYBREAK_CHAPTERS.every((c, i) => i === 0 || L(c.id) >= L(c.id - 1));
       const read = {}; for (let n = 1; n <= 75; n++) read[n] = true;
       game.daybreakStory = { read, seen: {}, choice: {}, checked: {}, fights: {}, crossed: true }; game.daybreakVisited = {};
       game.location = by(76).place;
