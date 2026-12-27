@@ -2776,14 +2776,17 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       // a real voyage into Aethon: whatever the dice give, never a pirate or sea fight
       const keys = [];
       window.startCombat = function(e){ keys.push(e.kind + ':' + e.key); };
-      let seq = 0; const plan = [0.01, 0.99, 0.99, 0.99, 0.99];
-      game.location = FT; goScreen('port'); closeModal(); seq = 0; Math.random = function(){ return plan[Math.min(seq++, plan.length - 1)]; }; doVoyage(IN, 1, 3); for (let w = 0; w < 40 && keys.length < 1; w++) await wait(500);
-      Math.random = keep.rnd;
+      // The dice are scripted by phase, not by call count: anything else that rolls Math.random while the voyage waits for its first day (timers, ambient effects)
+      // must not use up the script. Before the event pool is read every roll is 0.01 (an event happens); once it is read, the rolls that follow in that same
+      // synchronous step are the scripted ones (then 0.99).
+      const scripted = after => { let read = false, q = []; const oldPool = window.voyageEventPool; window.voyageEventPool = function(){ read = true; q = after.slice(); return oldPool.apply(this, arguments); }; Math.random = function(){ return read ? (q.length ? q.shift() : 0.99) : 0.01; }; return function(){ window.voyageEventPool = oldPool; Math.random = keep.rnd; }; };
+      game.location = FT; goScreen('port'); closeModal(); let done = scripted([0.99, 0.99, 0.99, 0.99]); doVoyage(IN, 1, 3); for (let w = 0; w < 40 && keys.length < 1; w++) await wait(500);
+      done();
       o.voyageWild = keys.length === 1 && /^harbor:db_m_/.test(keys[0]);
       // and from Veyren a frigate can still come (the dice pick it)
-      keys.length = 0; seq = 0; const plan2 = [0.01, 0.0, 0.0, 0.99, 0.99];   // event roll, the first pool entry, then past the two chances to turn away
-      game.location = 'singapore'; goScreen('port'); closeModal(); seq = 0; Math.random = function(){ return plan2[Math.min(seq++, plan2.length - 1)]; }; doVoyage('malacca', 1, 3); for (let w = 0; w < 40 && keys.length < 1; w++) await wait(500);
-      Math.random = keep.rnd;
+      keys.length = 0;   // the first pool entry, then past the two chances to turn away
+      game.location = 'singapore'; goScreen('port'); closeModal(); done = scripted([0.0, 0.0, 0.99, 0.99]); doVoyage('malacca', 1, 3); for (let w = 0; w < 40 && keys.length < 1; w++) await wait(500);
+      done();
       o.veyrenStillPirates = keys.length === 1 && /^sea:/.test(keys[0]);
     } catch (e) { o.error = String(e && e.stack || e).slice(0, 500); }
     Math.random = keep.rnd; window.startCombat = keep.sc; window.toast = keep.toast; window.rivalCaptured = keep.rcFn;
