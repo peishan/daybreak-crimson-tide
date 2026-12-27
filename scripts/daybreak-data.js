@@ -1145,5 +1145,177 @@ window.DAYBREAK_REGIONS = [
     "scene": "It is a hall of roots, each as thick as a mast, and at the centre a single sealed bud the size of a lantern. San and Joel stand in front of it for a long time. The bud is warm. It is, she says, not theirs to open, and not theirs to name. They lay a hand each against it. It pulses once, steadily, like a very large and patient heart, and they go away quietly."
    }
   ]
+ },
+ {
+  "id": "the-thinning",
+  "name": "The Thinning",
+  "map": "assets/daybreak/maps/verdant-reach.webp",
+  "levels": "Daybreak levels 96–100",
+  "blurb": "The frontier beyond the Mended Grove, where the land itself is becoming hard to make sense of. (The map is the Verdant Reach’s, until a map of its own is drawn.)",
+  "locs": [
+   {
+    "id": "db_the_thinning",
+    "n": "The Thinning",
+    "x": 20,
+    "y": 30,
+    "lv": 96,
+    "dg": 3,
+    "goods": [
+     "db_void",
+     "db_essence"
+    ],
+    "blurb": "Beyond the last ordinary ground the land looks as though someone has begun erasing it.",
+    "scene": "Colours fade here, sounds arrive late, and the paths no longer agree with where the maps put them. San marks the stretch that was restored and agrees with her counterpart to check it again on the next passage."
+   },
+   {
+    "id": "db_the_held_line",
+    "n": "The Held Line",
+    "x": 38,
+    "y": 46,
+    "lv": 97,
+    "dg": 3,
+    "goods": [
+     "db_relics",
+     "db_void"
+    ],
+    "blurb": "Ground that something defended for a very long time, and nearly wore itself through holding.",
+    "scene": "Something held this ground. It was not abandoned like the rest of the Thinning, but the effort of holding it has nearly worn the defender through. Aisyah marks where supplies can be left for future visitors, and San says that someone needs to come back before it gets this bad again."
+   },
+   {
+    "id": "db_where_others_still_hold",
+    "n": "Where Others Still Hold",
+    "x": 55,
+    "y": 30,
+    "lv": 98,
+    "dg": 3,
+    "goods": [
+     "db_herbs",
+     "db_relics"
+    ],
+    "blurb": "A failing boundary with fresh grass still between the damaged stones, and a worn defensive mark that is intact.",
+    "scene": "There is fresh grass between the damaged stones and a defensive mark that still holds. The two parties push the disturbance back and leave supplies where later travellers can reach them."
+   },
+   {
+    "id": "db_someone_else_s_watch",
+    "n": "Someone Else’s Watch",
+    "x": 60,
+    "y": 58,
+    "lv": 99,
+    "dg": 3,
+    "goods": [
+     "db_herbs",
+     "db_seeds"
+    ],
+    "blurb": "A watch kept by someone else: a half-filled waterskin by a tree and a carefully tended fire whose embers have not quite cooled.",
+    "scene": "Senedra finds fresh footprints, a half-filled waterskin and the remains of a tended fire. Nobody knows who left the supplies, which matters less than the fact that somebody did. She copies the trail onto the map."
+   },
+   {
+    "id": "db_the_farthest_kindling",
+    "n": "The Farthest Kindling",
+    "x": 80,
+    "y": 40,
+    "lv": 100,
+    "dg": 3,
+    "goods": [
+     "db_embers",
+     "db_essence"
+    ],
+    "blurb": "The far end of the frontier, where a scout and her fox keep a watch that has outgrown what the two of them can safely hold.",
+    "scene": "Iris and her fox Ash keep a camp at the edge of the boundary. The frontier is still enormous, but the work of keeping it no longer has to be done alone."
+   }
+  ]
+ },
+ {
+  "id": "the-portal-world",
+  "name": "Liang’s Former World",
+  "map": "assets/daybreak/maps/aftermath-roads.webp",
+  "levels": "Daybreak level 100",
+  "blurb": "A world that was already collapsing when Liang found himself in it, reached only through the controlled seam. (The map is the Aftermath Roads’, until a map of its own is drawn.)",
+  "locs": [
+   {
+    "id": "db_the_threshold_district",
+    "n": "The Threshold District",
+    "x": 22,
+    "y": 28,
+    "lv": 100,
+    "dg": 3,
+    "goods": [
+     "db_ore",
+     "db_storm"
+    ],
+    "blurb": "A city that keeps behaving as though its people have somewhere to go.",
+    "scene": "Unattended streetlights change. Announcement systems repeat the same instructions, and empty shops go on processing transactions for people who are no longer there. Liang recognises the equipment, though the district has changed since he left."
+   },
+   {
+    "id": "db_the_unpaid_ledger",
+    "n": "The Unpaid Ledger",
+    "x": 40,
+    "y": 44,
+    "lv": 100,
+    "dg": 3,
+    "goods": [
+     "db_ledgers",
+     "db_relics"
+    ],
+    "blurb": "An abandoned marketplace whose automatic rules still run, with nobody left to change them.",
+    "scene": "Automated sentries still enforce rules that nobody is present to change. The adult parties defend themselves, keep Liang clear of the damaged infrastructure, and Senedra finds a route through the market toward the old relay district."
+   },
+   {
+    "id": "db_the_signal_dark",
+    "n": "The Signal Dark",
+    "x": 58,
+    "y": 26,
+    "lv": 100,
+    "dg": 3,
+    "goods": [
+     "db_storm",
+     "db_ore"
+    ],
+    "blurb": "The old relay district, caught in a repeating emergency state.",
+    "scene": "The relay system repeats the same emergency over and over. The party traces the signal far enough to learn which way it points, and withdraws before the next patrol arrives."
+   },
+   {
+    "id": "db_where_the_bunnies_ran",
+    "n": "Where the Bunnies Ran",
+    "x": 34,
+    "y": 62,
+    "lv": 100,
+    "dg": 3,
+    "goods": [
+     "db_herbs",
+     "db_seeds"
+    ],
+    "blurb": "A shelter network that has changed, though its hidden storage spaces still feel familiar.",
+    "scene": "Two long ears are cut into a support beam, with edges fresh enough to show that somebody left the mark recently. Liang runs a finger close to it without touching. “That’s ours.” A nearby supply cache has been kept up."
+   },
+   {
+    "id": "db_the_last_warren",
+    "n": "The Last Warren",
+    "x": 62,
+    "y": 60,
+    "lv": 100,
+    "dg": 3,
+    "goods": [
+     "db_herbs",
+     "db_ledgers"
+    ],
+    "blurb": "A refuge where the surviving Bunnies still live, with their records and the names they want to remember.",
+    "scene": "The last symbol is painted openly by a sheltered entrance. The survivors keep the names of the people they lost in the refuge’s records, beside the other things they want to remember."
+   },
+   {
+    "id": "db_the_system_that_won_t_stop",
+    "n": "The System That Won’t Stop",
+    "x": 80,
+    "y": 40,
+    "lv": 100,
+    "dg": 4,
+    "goods": [
+     "db_storm",
+     "db_ore"
+    ],
+    "blurb": "A core chamber still obeying an emergency directive that nobody has renewed in a very long time.",
+    "scene": "The lights repeat an emergency sequence, and the automated defenders carry out instructions that no living person has renewed. It is not a creature that chose to attack the city: it is a machine still obeying an obsolete order."
+   }
+  ]
  }
 ];

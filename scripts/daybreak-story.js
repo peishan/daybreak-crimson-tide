@@ -19,9 +19,9 @@
   const XP = 3400;
 
   // place id -> the chapter whose reading opens it
-  const GATES = { db_silver_inlet: 2, db_whispering_woods: 3, db_cursed_catacombs: 4, db_frostspire_ruins: 10, db_abyssal_depths: 16, db_starlight_spire: 22, db_the_astral_maelstrom: 27, db_infernal_crucible: 32, db_the_shattered_veil: 38, db_dragon_s_maw: 43, db_wayside_camp: 50, db_gatehouse_stronghold: 55, db_ashfall_market: 61, db_rustbound_docks: 70, db_the_widow_s_watch: 79, db_the_drowned_ledger: 91, db_the_upper_landing: 100, db_the_ridge_waystation: 103, db_the_stonecutters_terrace: 104, db_the_boundary_watch: 110, db_the_woodland_trail: 125, db_the_woodland_crossing: 127, db_the_static_fields: 156, db_the_unbroken_vale: 161, db_the_retainer_s_hollow: 162, db_the_treeline_detail: 163 };
+  const GATES = { db_silver_inlet: 2, db_whispering_woods: 3, db_cursed_catacombs: 4, db_frostspire_ruins: 10, db_abyssal_depths: 16, db_starlight_spire: 22, db_the_astral_maelstrom: 27, db_infernal_crucible: 32, db_the_shattered_veil: 38, db_dragon_s_maw: 43, db_wayside_camp: 50, db_gatehouse_stronghold: 55, db_ashfall_market: 61, db_rustbound_docks: 70, db_the_widow_s_watch: 79, db_the_drowned_ledger: 91, db_the_upper_landing: 100, db_the_ridge_waystation: 103, db_the_stonecutters_terrace: 104, db_the_boundary_watch: 110, db_the_woodland_trail: 125, db_the_woodland_crossing: 127, db_the_static_fields: 156, db_the_unbroken_vale: 161, db_the_retainer_s_hollow: 162, db_the_treeline_detail: 163, db_the_thinning: 171, db_the_held_line: 172, db_where_others_still_hold: 173, db_someone_else_s_watch: 173, db_the_farthest_kindling: 174, db_the_threshold_district: 184, db_the_unpaid_ledger: 185, db_the_signal_dark: 185, db_where_the_bunnies_ran: 185, db_the_last_warren: 186, db_the_system_that_won_t_stop: 188 };
   // boss lair id -> the chapter that must be read before the area boss can be fought from the Daybreak tab
-  const BOSS_GATES = { db_whispering_woods: 4, db_cursed_catacombs: 9, db_abyssal_depths: 22, db_the_astral_maelstrom: 31, db_infernal_crucible: 37, db_the_shattered_veil: 43, db_dragon_s_maw: 48, db_gatehouse_stronghold: 59, db_ashfall_market: 67, db_the_drowned_ledger: 96, db_the_stonecutters_terrace: 107, db_the_woodland_crossing: 134, db_the_retainer_s_hollow: 163, db_the_treeline_detail: 164, db_the_unbroken_vale: 165 };
+  const BOSS_GATES = { db_whispering_woods: 4, db_cursed_catacombs: 9, db_abyssal_depths: 22, db_the_astral_maelstrom: 31, db_infernal_crucible: 37, db_the_shattered_veil: 43, db_dragon_s_maw: 48, db_gatehouse_stronghold: 59, db_ashfall_market: 67, db_the_drowned_ledger: 96, db_the_stonecutters_terrace: 107, db_the_woodland_crossing: 134, db_the_retainer_s_hollow: 163, db_the_treeline_detail: 164, db_the_unbroken_vale: 165, db_the_thinning: 172, db_the_held_line: 173, db_the_farthest_kindling: 176, db_the_system_that_won_t_stop: 189 };
 
   const CHAPTERS = [
     { id: 1, title: 'The Shield in the Hold', place: 'fair_tide', where: '⚓ Fair Tide · Aboard the Lodestar, in the hold',
@@ -3159,7 +3159,398 @@
       objective: 'Observe Fair Tide through the Vision Machine, record its limits, and complete the first joint Daybreak research phase.',
       onRead: 'fairtide',
       result: 'The window shows Fair Tide for a moment, and one brief, uncertain glimpse of a kitchen that could not be identified. It is a window only: no road, no message, no passage. The way home is the Voyage, as before.',
-      chronicle: ['Through the Vision Machine the crew see Fair Tide, and for an instant an ordinary kitchen that no one can name. It is a view, not a road. The map still has roads left to explore.', '🌅'] }
+      chronicle: ['Through the Vision Machine the crew see Fair Tide, and for an instant an ordinary kitchen that no one can name. It is a view, not a road. The map still has roads left to explore.', '🌅'] },
+
+    // ---- The second expedition, Part II: The Roads That Held (chapters 171 to 190). Text scenes only (noArt). ----
+    { id: 171, title: 'Beyond the Grove', place: 'db_the_unbroken_vale', where: '🌿 The Mended Grove · The approach to The Thinning',
+      noChoices: true, noArt: true,
+      focus: 'The land beyond the grove is becoming hard to make sense of, and the twins stay at the grove with supervision.',
+      scene: [
+        `The map beyond the Mended Grove looked very different from the one San had brought from Fair Tide.`,
+        `Daybreak San explained that the region ahead was not simply an old ruin. The land itself was becoming difficult to make sense of. Travellers reported colours fading, sounds reaching them late and paths that no longer seemed to agree with where the maps had placed them.`,
+        `Renn wanted to see the boundary of the disturbance. Erynn wanted to know whether it resembled anything they had observed in Veyren. The two Mimis agreed to compare their impressions.`,
+        `Before leaving, DCT San made the usual arrangements for Vaeren and Joelle. They would remain in the safety of the grove with designated adult supervision. Sister Wren had already shown them a place to play well away from the research equipment. Soel, unfortunately, was much more interesting to them than the toys.`,
+        `Joel checked the travelling party's supplies.`,
+        `“We can always come back and look again,” he said.`,
+        `“That is rather the point of this place,” Daybreak Joel answered.`,
+        `At the edge of the trees, both parties stopped. Beyond the last ordinary stretch of ground, the landscape looked as though someone had begun erasing it.`
+      ],
+      objective: 'Chart the approach to The Thinning and establish the safe expedition staging point at the Mended Grove.',
+      result: 'The approach to The Thinning is charted, and the Mended Grove is the safe staging point for the expedition. The twins stay there under designated adult supervision, and the Vision Machine and the Grove stay as they were.',
+      chronicle: ['Beyond the Mended Grove the land looks as though someone has begun erasing it. The twins stay at the grove with designated adult supervision while both parties go to look.', '🌫️'],
+      charts: 'The Thinning is charted.' },
+    { id: 172, title: 'The Unmade', place: 'db_the_thinning', where: '🌫️ The Thinning · The first crossing',
+      noChoices: true, noArt: true,
+      focus: 'The ground ahead is losing its shape, and something pale is coming out of the distortion.',
+      scene: [
+        `Senedra raised her hand. The sound of her warning came a moment after the gesture.`,
+        `Renn marked the discrepancy. DCT Mimi could feel the disturbance even where the instruments produced no reading. Her Daybreak counterpart described it as an absence that had begun spreading into the things around it.`,
+        `Daybreak San looked toward their Soel.`,
+        `“It's like nothing is keeping this place warm anymore.”`,
+        `Before anyone could answer, the ground in front of them began to lose its shape. From the pale distortion, the Unmade emerged.`,
+        `The two parties moved together. Daybreak Joel took the nearer approach, and DCT Joel raised Shield Wall where the fading terrain threatened to separate the fighters. For now, only the two expedition groups were there to keep the route secure.`,
+        `When the Unmade fell back, colour returned to the nearest stones. Further away, the land remained uncertain.`,
+        `“Have we fixed it?” DCT San asked.`,
+        `“Part of it,” her counterpart replied. “For now.”`,
+        `They marked the restored stretch and agreed to check it again on their next passage.`
+      ],
+      objective: 'Defeat the Unmade with Daybreak allied support and stabilise the first crossing through The Thinning.',
+      fight: { raid: 'db_boss_the_thinning', label: '⚔️ Face the Unmade', text: 'The ground ahead loses its shape and the Unmade comes out of the pale distortion. The Daybreak San, Joel, Aisyah and Soel fight beside your party for this fight only: they do not join your crew or your roster, and they cannot be called on again. The twins stay at the supervised camp.' },
+      result: 'The Unmade falls back and colour returns to the nearest stones. The first stretch of The Thinning is steadied for now, and the rest is still uncertain.',
+      chronicle: ['The two parties drive back the Unmade and steady the first stretch of The Thinning. Part of it is fixed, for now.', '🌫️'],
+      charts: 'The Held Line is charted.' },
+    { id: 173, title: 'A Line Held Too Long', place: 'db_the_held_line', where: '🛡️ The Held Line',
+      noChoices: true, noArt: true,
+      focus: 'Something has defended this ground for a very long time, and nearly worn itself through.',
+      scene: [
+        `Farther along, the landscape bore the signs of a struggle that had continued for a very long time.`,
+        `Something had defended this ground. It had not been abandoned like other parts of The Thinning, but the effort of holding it had nearly worn the defender through.`,
+        `Daybreak Soel grew unusually still. His San told the visitors about the spirit that had come before him and the part of his own journey they had not witnessed.`,
+        `DCT San listened without assuming her Soel shared the exact same inheritance. Both cats had chosen their respective families; that did not make their histories identical.`,
+        `When What Alone Becomes rose at the defended boundary, its exhausted magic lashed out at the approaching parties. DCT Joel held a stable line while the Daybreak paladin worked his way toward the centre. The others supported them until the hostile pressure finally subsided.`,
+        `They did not destroy the place they had come to protect.`,
+        `Aisyah marked where supplies could be left for future visitors. Daybreak San looked back at the exhausted ground.`,
+        `“Someone needs to come back before it gets this bad again.”`,
+        `DCT San nodded. “Then let's make sure somebody can.”`
+      ],
+      objective: 'Defeat What Alone Becomes and establish a supported watch at The Held Line.',
+      fight: { raid: 'db_boss_the_held_line', label: '⚔️ Face What Alone Becomes', text: 'What Alone Becomes lashes out with exhausted magic at anyone who approaches the boundary. The Daybreak San, Joel, Aisyah and Soel fight beside your party for this fight only: they do not join your crew or your roster, and they cannot be called on again. The twins stay at the supervised camp.' },
+      result: 'What Alone Becomes is overcome without destroying the place it was defending. A supported watch is set at The Held Line, with supplies left for later visitors.',
+      chronicle: ['What Alone Becomes is overcome at The Held Line, and the place it defended is not destroyed. Supplies are left for a supported watch, so that somebody can come back.', '🛡️'],
+      charts: 'Where Others Still Hold and Someone Else’s Watch are charted.' },
+    { id: 174, title: 'Before the Next Line Breaks', place: 'db_where_others_still_hold', where: '🏕️ Where Others Still Hold · Someone Else’s Watch',
+      noChoices: true, noArt: true,
+      focus: 'Two failing boundaries, and fresh footprints at the second.',
+      scene: [
+        `The parties went looking for a failing boundary before it became another Held Line.`,
+        `At the first site, there was still fresh grass between the damaged stones. A worn defensive mark remained intact. The group helped push the disturbance back and left supplies at a place where subsequent travellers could reach them.`,
+        `At the next site, Senedra found something unexpected: fresh footprints.`,
+        `There was a half-filled waterskin beside a tree and the remains of a carefully tended fire. Someone else had been here, recently enough that the embers had not entirely cooled.`,
+        `Daybreak Joel smiled.`,
+        `“We're not the only ones doing this.”`,
+        `The two Soels inspected the same trail. DCT San pointed out the place where the other watch had begun, while the Daybreak party finished securing the exposed ground.`,
+        `They did not know who had left the supplies. That did not matter as much as the fact that someone had.`,
+        `Senedra copied the trail onto the map. It led farther into the frontier, toward a watch that was still occupied.`
+      ],
+      objective: 'Survey the two intermediate frontier regions and follow the evidence of another active watch.',
+      result: 'Both intermediate sites are surveyed and their supplies left. The trail of another watch, still occupied, is copied onto the map and leads toward the far frontier.',
+      chronicle: ['The parties help two failing boundaries and find fresh footprints, a half-filled waterskin and a tended fire. Someone else is doing this work. The trail leads on.', '👣'],
+      charts: 'The Farthest Kindling is charted.' },
+    { id: 175, title: 'The Scout With the Fox', place: 'db_the_farthest_kindling', where: '🔥 The Farthest Kindling · The camp',
+      noChoices: true, noArt: true,
+      focus: 'A scout and her fox, and a threat at the boundary that has grown past what they can contain.',
+      scene: [
+        `The woman at the camp was checking her equipment when the two parties arrived. A fox stepped out from behind her.`,
+        `“Iris,” she introduced herself. “And that's Ash.”`,
+        `DCT San stopped for a second, then smiled.`,
+        `“Of course it is.”`,
+        `“We know another Iris and Ash,” DCT Joel explained. “They're part of our crew back in Veyren.”`,
+        `Iris glanced from one Joel to the other and decided that explanation could wait until everyone had sat down.`,
+        `She told the visitors that Ash had chosen her during a difficult part of her journey. Since then, she had spent her time supporting threatened boundaries, without knowing there were people elsewhere doing the same work.`,
+        `Daybreak San introduced their Soel. DCT San introduced their own.`,
+        `Ash studied both cats. The cats studied Ash.`,
+        `“Right,” Iris said. “Two families, two cats, and apparently another me somewhere.”`,
+        `Her expression became more serious as she pointed to the far boundary. A threat had grown beyond what she and Ash could safely contain.`,
+        `San offered both parties' help.`
+      ],
+      objective: 'Meet the original Daybreak Iris and Ash, and accept their request to support the frontier watch.',
+      result: 'The original Daybreak Iris and her fox Ash are met, and the parties accept their request to help hold the far boundary. They are not the Iris and Ash of the Crimson Tide crew.',
+      chronicle: ['At the Farthest Kindling the parties meet Iris and her fox Ash, who have kept a watch at the boundary alone. San offers both parties’ help.', '🦊'] },
+    { id: 176, title: 'The Line Neither Could Hold Alone', place: 'db_the_farthest_kindling', where: '🔥 The Farthest Kindling · The boundary',
+      noChoices: true, noArt: true,
+      focus: 'The distortion spreads along the exposed boundary, and the two parties join Iris rather than replace her.',
+      scene: [
+        `The distortion spread along the exposed boundary as Iris and Ash took up their familiar positions.`,
+        `The two parties joined her rather than replacing her.`,
+        `Daybreak Joel held the nearest approach while DCT Joel guarded the retreat. Iris called out the places where the disturbance was moving, and Senedra relayed the changes to the Crimson Tide fighters.`,
+        `Both Sans directed their own groups. Ash and the Daybreak Soel helped the original defenders maintain their footing; DCT Soel stayed with his own family and crew.`,
+        `The creature at the centre of the disturbance resisted every attempt to hold back the spreading damage. No single group could contain the whole boundary, but together they had enough room to support one another.`,
+        `At last the distortion receded.`,
+        `Iris lowered her weapon. Ash pressed close to her side.`,
+        `“I was going to keep trying on my own,” she admitted.`,
+        `Daybreak San shook her head. “You don't need to do that anymore.”`,
+        `DCT San looked along the restored boundary. The frontier was still enormous. There would always be places needing another visit, but they had made it possible for people to share the work.`
+      ],
+      objective: 'Defeat The Line Neither Could Hold Alone alongside Daybreak Iris, Ash and the allied party.',
+      fight: { raid: 'db_boss_the_farthest_kindling', label: '⚔️ Hold the line', text: 'The distortion spreads along the exposed boundary. The Daybreak San, Joel, Aisyah and Soel, with Iris and Ash, fight beside your party for this fight only: they do not join your crew or your roster, and they cannot be called on again. The twins stay at the supervised camp.' },
+      result: 'The line is restored. No single group could have held the whole boundary, and the watch can now be shared. Iris and Ash keep their post.',
+      chronicle: ['The two parties and Iris and Ash overcome the creature at the heart of the disturbance. The frontier is still enormous, but the work of holding it is shared now.', '🔥'] },
+    { id: 177, title: 'Something We Keep Doing', place: 'db_the_unbroken_vale', where: '🌿 The Mended Grove · The frontier watch',
+      noChoices: true, noArt: true,
+      focus: 'The visits are quieter now, and the watch is kept in routes rather than promises.',
+      scene: [
+        `The next visits were quieter.`,
+        `They returned to the marked sites, checked the supplies and helped repair the places that had begun to weaken again. Iris exchanged notes with Senedra. The two expedition groups agreed on watch routes rather than promising to cover the entire frontier in one journey.`,
+        `Renn began recording the difference between an immediate victory and a lasting improvement.`,
+        `Back at the Mended Grove, Wren had helped the twins make little grass charms. Vaeren presented his to Joel with great solemnity. Joelle had decided that hers belonged near Soel.`,
+        `The Daybreak paladin watched the family for a while.`,
+        `“Do they always keep you this busy?”`,
+        `DCT Joel laughed. “You should see what happens when both of them decide they've got the same idea.”`,
+        `San returned to the chart table once the children were settled. The frontier needed continued care, but it did not need every traveller to remain here forever.`,
+        `They left the local watch under Iris's guidance and prepared to investigate new routes once word arrived.`
+      ],
+      objective: 'Establish the frontier\'s ongoing watch arrangements and make optional Kindling patrols available without requiring them to progress.',
+      onRead: 'watch',
+      result: 'The frontier’s watch arrangements are set: routes shared between the two groups, the local watch under Iris. Nothing here is required to move the story on, and there are no patrols to grind.',
+      chronicle: ['The two expedition groups agree on watch routes rather than promising to cover the whole frontier at once. At the grove, Vaeren gives Joel a grass charm.', '🌱'] },
+    { id: 178, title: 'A Signal in Both Directions', place: 'db_the_static_fields', where: '🔧 The Static Fields · Jorvin’s workshop',
+      noChoices: true, noArt: true,
+      focus: 'Jorvin has an instrument that is doing something new.',
+      scene: [
+        `Jorvin arrived carrying a salvaged instrument that Renn did not recognise.`,
+        `“It's doing something new,” he said.`,
+        `“New good or new bad?” DCT Joel asked.`,
+        `“New interesting. I haven't decided about the other two.”`,
+        `Jorvin had recorded disturbances associated with people arriving in Aethon. Those readings had generally pointed in one direction. This one was different: the instrument detected a stable response from the other side.`,
+        `Daybreak Mimi had noticed the same phenomenon independently. DCT Mimi studied the readings alongside her, while Erynn compared them with the Crimson Tide's existing crossing records.`,
+        `They were not looking at the Horizon Engine's route to Fair Tide. Nor was it the Vision Machine's deliberate, observation-only aperture.`,
+        `It was an opening found within Aethon's own boundary environment.`,
+        `“Can someone go through it?” Daybreak San asked.`,
+        `“Possibly,” Jorvin replied. “Which is why I would rather we measured it than found out by somebody falling through.”`,
+        `He pointed to the region beyond the known frontier.`,
+        `The captain ordered the party to prepare a reconnaissance journey. Nobody would cross until they had established how the opening behaved.`
+      ],
+      objective: 'Investigate Jorvin\'s two-way boundary reading and mark the new seam for reconnaissance.',
+      result: 'Jorvin’s reading is registered: a stable response from the other side, found in Aethon’s own boundary and separate from the Horizon Engine and the Vision Machine. The seam is marked for reconnaissance, and nobody crosses yet.',
+      chronicle: ['Jorvin’s salvaged instrument picks up a stable response from the other side of an opening in Aethon’s own boundary. Nobody will cross until it has been measured.', '📡'] },
+    { id: 179, title: 'Not Earth, Not Veyren', place: 'db_the_farthest_kindling', where: '🌀 The frontier seam · The observation point',
+      noChoices: true, noArt: true,
+      focus: 'A narrow distortion at the edge of the map, and a destination nobody can name.',
+      scene: [
+        `At the edge of the mapped region, the air formed a narrow distortion that appeared and faded without entirely disappearing.`,
+        `Jorvin checked the instrument. Renn compared the response with his measurements from earlier journeys. Erynn and the two Mimis took independent observations.`,
+        `The readings did not match the Crimson Tide's established route home. Nor did they resemble the signatures Jorvin associated with the people who had originally arrived in Aethon.`,
+        `“Not the Earth we left,” Daybreak Joel said.`,
+        `“Not Fair Tide either,” DCT San added.`,
+        `The destination remained unknown. A repeating pattern suggested that the opening might hold in both directions, but nobody could establish its full safety from this side.`,
+        `Varel advised them to remain outside until they understood more.`,
+        `For once, Renn did not argue.`,
+        `The party marked the safe observation point, placed warning signs and prepared to withdraw. Then the opening widened slightly.`,
+        `Something fell out of it.`,
+        `Then something else.`,
+        `Then several rabbits.`
+      ],
+      objective: 'Establish that the seam leads toward an unidentified world and secure its Aethon-side observation point.',
+      result: 'The seam leads toward a world that is not Earth, not Veyren and not Fair Tide, and is not yet identified. Its Aethon-side observation point is marked and secured. Nobody crosses.',
+      chronicle: ['At the edge of the map a narrow seam comes and goes. Its far side matches no known route, so the party marks a safe observation point and withdraws. Then several rabbits fall out of it.', '🌀'] },
+    { id: 180, title: 'Kaya Kaya', place: 'db_the_farthest_kindling', where: '🌀 The frontier seam · The safe camp',
+      noChoices: true, noArt: true,
+      focus: 'A stranger lands among a crowd of rabbits and tries to reassure them.',
+      scene: [
+        `The stranger landed amid a small crowd of rabbits and immediately tried to reassure them that everything was perfectly fine.`,
+        `DCT San recognised his voice before she caught a proper look at him.`,
+        `“So that's another one.”`,
+        `He spotted Daybreak Aisyah.`,
+        `“Kaya kaya!”`,
+        `Aisyah stared at him. “KW Liang?”`,
+        `The stranger stood up very quickly. His pockets were full of salvaged devices and bits of equipment. The rabbits appeared to be keeping a much better eye on the surrounding terrain than he was.`,
+        `DCT Aisyah laughed when she heard the familiar nickname. Daybreak Liang, discovering there was another version of the woman he knew, needed a moment to process the situation.`,
+        `“Wait. Which Aisyah?”`,
+        `“Both,” DCT San told him.`,
+        `He looked at the two Sans, then the two Joels.`,
+        `“I'm going to need a bit more time for this.”`,
+        `They explained their respective journeys. DCT San mentioned the KW Liang she already knew from Veyren and his rabbit Snowball, but did not assume that this stranger and his companions had the same abilities or history.`,
+        `They brought him back to the safe camp so the researchers could examine the seam without leaving him stranded.`
+      ],
+      objective: 'Welcome the original Daybreak KW Liang and his rabbits, and register him as a distinct Daybreak character.',
+      result: 'The Daybreak KW Liang and his rabbits are welcomed and brought to the safe camp. He is his own person, not the KW Liang of the Crimson Tide, and his rabbits are not Snowball.',
+      chronicle: ['A stranger falls out of the seam among a small crowd of rabbits. It is another KW Liang, and he knows Aisyah by her nickname.', '🐇'] },
+    { id: 181, title: 'The Cost of Speed', place: 'db_the_farthest_kindling', where: '🐇 The frontier · A short field outing',
+      noChoices: true, noArt: true,
+      focus: 'Liang is fast, but has not yet learned how his new companions move together.',
+      scene: [
+        `Liang joined a short, agreed field outing with the Daybreak party. San's crew accompanied them.`,
+        `He was fast. He could summon his rabbits at a moment's notice and slip away from danger with impressive ease. But he had not yet learned how his new companions moved together.`,
+        `When the fighting began, he took an opening without checking the others' positions. Daybreak Aisyah received a glancing wound while the party recovered its formation.`,
+        `They finished the encounter and returned to the safe camp. Eliz made sure Aisyah's injury was properly tended.`,
+        `Liang was unusually quiet.`,
+        `“I thought I was helping.”`,
+        `“You were trying to,” Daybreak Aisyah told him. “Next time, wait for us to call you into the opening.”`,
+        `DCT Joel agreed. He had spent enough time teaching crew members to fight together to know the difference between quick movement and coordinated movement.`,
+        `Liang asked whether he could practise with them.`,
+        `The two parties arranged a simple drill with safe equipment. This time, he listened first.`
+      ],
+      objective: 'Complete the supervised field encounter and Liang\'s coordination lesson.',
+      result: 'The field outing is finished and Liang’s coordination lesson is done. Daybreak Aisyah’s glancing wound is hers alone and is tended: nothing here changes anyone on your crew.',
+      chronicle: ['Liang takes an opening without checking where the others are, and Daybreak Aisyah is grazed. After a lesson in moving together, he listens first.', '🐇'] },
+    { id: 182, title: 'A Place at the Table', place: 'db_the_unbroken_vale', where: '🌿 The Mended Grove · The Daybreak camp',
+      noChoices: true, noArt: true,
+      focus: 'Over the following visits, Liang finds his place.',
+      scene: [
+        `Over the following visits, Liang grew more comfortable with the Daybreak party.`,
+        `He helped repair a salvaged reader with Jorvin, discussed routes and supply records with the two Aisyahs, and began to recognise when his companions needed him to wait rather than act.`,
+        `The nickname had brought a familiar rhythm back into Daybreak Aisyah's life. There was more trust between them now than there had been on the day he arrived, though neither group needed to name that relationship for them.`,
+        `Eventually Liang asked to remain with the Daybreak family.`,
+        `Daybreak San welcomed him. Daybreak Aisyah reminded him that joining properly meant sharing both the ordinary work and the exciting adventures.`,
+        `DCT San applauded the decision.`,
+        `Later, the twins watched the rabbits from a safe distance. Joelle was fascinated, Vaeren was determined to know where they all went, and Soel regarded the gathering with considerable suspicion.`,
+        `DCT Joel looked from the children to the rabbits.`,
+        `“Perhaps we don't need any more passengers on the ship.”`,
+        `Liang laughed. “Don't worry. We know where we belong.”`
+      ],
+      objective: 'Witness Liang\'s acceptance into the original Daybreak party and register his encounter-local allied availability.',
+      onRead: 'liang',
+      result: 'Liang joins the original Daybreak party. He is available as a temporary ally in the larger fights ahead, and never joins your crew or roster.',
+      chronicle: ['Liang asks to stay with the Daybreak family, and Daybreak San welcomes him.', '🐇'] },
+    { id: 183, title: 'The People He Left Behind', place: 'db_the_unbroken_vale', where: '🌿 The Mended Grove · The Guild Hall',
+      noChoices: true, noArt: true,
+      focus: 'A scouting report sounds like the place Liang came from before Aethon.',
+      scene: [
+        `A scouting report described a distant district whose systems appeared to be running without anyone maintaining them.`,
+        `Liang recognised the description.`,
+        `For the first time since his arrival, he spoke about the place he had come from immediately before Aethon. It was not his original Earth. It was another world, already suffering a collapse when he found himself there.`,
+        `He and a group of survivors had called themselves the Bunnies. They had shared supplies, found routes through damaged districts and avoided things they could not fight.`,
+        `Liang had left in search of help. Instead, he had found the seam that brought him to Aethon.`,
+        `“I don't know what happened to them after I left.”`,
+        `Daybreak Aisyah put down the report.`,
+        `“Then let's find out.”`,
+        `DCT San offered the assistance of the Crimson Tide researchers. They had followed uncertain routes before, but knew better than to promise that a familiar destination was still waiting unchanged.`,
+        `Liang looked at the map.`,
+        `“If they're there, I'd like to see them again.”`,
+        `They agreed to investigate.`
+      ],
+      objective: 'Record Liang\'s account of the Bunnies and accept the joint expedition to investigate his former world.',
+      result: 'Liang’s account of the Bunnies is recorded, and the joint expedition to his former world is accepted.',
+      chronicle: ['A scouting report of a district running with nobody to maintain it sounds like Liang’s old home. He asks to see the Bunnies again if they are there.', '🗺️'] },
+    { id: 184, title: 'A Seam, Not a Window', place: 'db_the_unbroken_vale', where: '🌀 The Mended Grove · Varel’s crossing site',
+      noChoices: true, noArt: true,
+      focus: 'A separate, controlled crossing, with the way back confirmed before anyone goes.',
+      scene: [
+        `Jorvin brought his earlier readings. Varel and Daybreak Mimi began the work of directing a physical crossing toward the signature Liang remembered.`,
+        `DCT Mimi assessed the boundary while Renn prepared observation equipment. Erynn explained the difference between a known, anchored Horizon Engine voyage and an opening whose far endpoint had not yet been established.`,
+        `They would not use the Vision Machine's observation frame as a door.`,
+        `Instead, Varel worked with the existing two-way seam and assessed whether it could hold long enough for a controlled expedition. Jorvin monitored the readings, while the DCT research team contributed the return checks they used on their own journeys.`,
+        `San insisted on confirming the way back before authorising any crossing. A designated group remained on the Aethon side with the children. No one would take Vaeren or Joelle into an unstable new world.`,
+        `When the opening finally held, Liang stood at the threshold.`,
+        `“This time, I'm choosing to go.”`,
+        `Daybreak Aisyah stood beside him.`,
+        `They stepped through with the approved adult parties.`
+      ],
+      objective: 'Establish a separately controlled interworld crossing and confirm the known return route before entering Liang\'s former world.',
+      requires: function(){ return !window.daybreakSeamReady || window.daybreakSeamReady().ok; }, requiresText: 'The controlled crossing needs the way back confirmed (the Mended Grove is the checkpoint, and you must have been there) and San and Joel in the party. The twins stay at the grove under supervision.',
+      onRead: 'seam',
+      result: 'The controlled seam is open at the Mended Grove, with the way back confirmed. The twins stay on the Aethon side under supervision. Use the seam card in the Daybreak tab to cross and to return. The Threshold District is charted.',
+      chronicle: ['Varel and Daybreak Mimi hold the seam open. The way back is confirmed, the twins stay in Aethon with designated adults, and the approved adult parties cross with Liang.', '🌀'],
+      charts: 'The Threshold District is charted. The controlled seam is open at the Mended Grove.' },
+    { id: 185, title: 'The City That Kept Working', place: 'db_the_threshold_district', where: '🏙️ The Threshold District · The Unpaid Ledger · The Signal Dark',
+      noChoices: true, noArt: true,
+      focus: 'A city that is still working, with nobody left in it.',
+      scene: [
+        `They emerged in a city that was still behaving as though its inhabitants had somewhere to go.`,
+        `Unattended streetlights changed. Announcement systems repeated the same instructions. A little farther on, empty shops continued processing transactions for people who were no longer there.`,
+        `Liang recognised the type of equipment, even where the district itself had changed.`,
+        `“This wasn't all shut down when I left.”`,
+        `Jorvin examined what could be observed safely from the edge of the route. Renn made notes on the difference between this technology and Veyren's constructs. Erynn and both Mimis found no reason to describe the mechanisms as magical simply because their behaviour was unfamiliar.`,
+        `Automated sentries still enforced rules nobody was present to change. The adult parties defended themselves and kept Liang clear of the worst of the damaged infrastructure.`,
+        `Senedra found a route through the marketplace toward the old relay district. The relay system was caught in a repeating emergency state.`,
+        `They traced the signal far enough to establish its direction, then withdrew before the next patrol arrived.`
+      ],
+      objective: 'Survey the Threshold District, Unpaid Ledger and Signal Dark and trace the malfunctioning relay toward the Bunnies\' old territory.',
+      result: 'The three districts are surveyed as one investigation, and the failing relay’s direction is traced toward the Bunnies’ old territory.',
+      chronicle: ['The city keeps working for people who are no longer there. The parties trace the relay’s signal far enough to learn its direction, then withdraw before the next patrol.', '🏙️'],
+      charts: 'The Unpaid Ledger, The Signal Dark and Where the Bunnies Ran are charted.' },
+    { id: 186, title: 'Two Ears on the Wall', place: 'db_where_the_bunnies_ran', where: '🐇 Where the Bunnies Ran',
+      noChoices: true, noArt: true,
+      focus: 'Two long ears cut into a support beam, with fresh edges.',
+      scene: [
+        `Liang was quieter on their second approach.`,
+        `He searched the walls almost as carefully as Senedra searched the road. Much of the old shelter network had changed, but the arrangement of hidden storage spaces still felt familiar.`,
+        `DCT Joel noticed a small mark cut into a support beam.`,
+        `Two long ears.`,
+        `Liang stopped. He ran his finger close to the mark without disturbing it.`,
+        `“That's ours.”`,
+        `The edges were fresh enough to show that somebody had left it more recently than the surrounding damage. How recently, neither party could say with certainty.`,
+        `DCT Aisyah checked a nearby supply cache. There were signs that someone had maintained it.`,
+        `For Liang, the discovery changed everything. People had been here. They had been leaving marks intentionally, just as the Bunnies had always done.`,
+        `Senedra recorded the route without exposing the concealed shelter. San ordered the group to return to their safe staging point before attempting the next stretch.`,
+        `They would follow the new trail when they were properly prepared.`
+      ],
+      objective: 'Record the fresh Bunny marker and protected supply cache, then secure the trail toward the Last Warren.',
+      result: 'The fresh Bunny marker and the protected supply cache are recorded, and the trail toward the Last Warren is secured. The hidden shelter itself is not exposed.',
+      chronicle: ['Liang finds two long ears cut into a beam, and a supply cache that somebody has kept up. The route is recorded without exposing the shelter.', '🐇'],
+      charts: 'The Last Warren is charted.' },
+    { id: 187, title: 'The Last Warren', place: 'db_the_last_warren', where: '🐇 The Last Warren',
+      noChoices: true, noArt: true,
+      focus: 'Four people stand waiting at the end of the marks.',
+      scene: [
+        `The next set of marks drew them farther into the district.`,
+        `At first the signs were discreet. Then they became easier to follow, as though the people leaving them had recognised who was approaching.`,
+        `The last symbol was painted openly near a sheltered entrance.`,
+        `Four people stood waiting.`,
+        `Liang stopped in the street.`,
+        `One of them stepped forward. She was older than the person he remembered, with the sharp, practical expression of someone accustomed to keeping others safe.`,
+        `“Reyes,” he said.`,
+        `She looked at him for a long time.`,
+        `“So you did find a way back.”`,
+        `Liang could not answer immediately. Daybreak Aisyah waited beside him. The Crimson Tide crew held back and allowed the reunion to happen without an entire expedition crowding into it.`,
+        `Reyes explained that the surviving Bunnies had moved repeatedly as the city's systems deteriorated. They had not all survived, but a group of them was still here.`,
+        `There would be time for questions.`,
+        `For now, she invited Liang and his companions inside.`
+      ],
+      objective: 'Reach the Last Warren and reunite Liang with Reyes and the surviving Bunnies.',
+      result: 'The Last Warren is reached and Liang is reunited with Reyes and the surviving Bunnies. The refuge is a safe checkpoint.',
+      chronicle: ['At the Last Warren, Reyes and three other survivors are waiting. Liang is reunited with them, and the Crimson Tide crew hold back to let it happen.', '🐇'] },
+    { id: 188, title: 'The Names We Still Say', place: 'db_the_last_warren', where: '🐇 The Last Warren · The refuge',
+      noChoices: true, noArt: true,
+      focus: 'What happened after Liang left, and the problem that still threatens the refuge.',
+      scene: [
+        `Reyes waited until the travellers were settled before telling Liang what had happened after he left.`,
+        `They had lost Denny and Old Mateo. Neither had died on the day Liang went in search of help. The survivors had kept their names in the refuge's records, alongside the other things they wanted to remember.`,
+        `Liang listened without trying to turn the conversation into a joke.`,
+        `“I wasn't there.”`,
+        `Reyes agreed. He had been searching for help. The disaster had continued in his absence, and it would be wrong to make him responsible for everything he had been unable to prevent.`,
+        `Daybreak Aisyah sat beside him. The others gave him room.`,
+        `Afterwards, Reyes showed the joint expedition the problem that still threatened the refuge: an emergency directive operating the city's automated machinery long after the original crisis had passed.`,
+        `The failing relay had passed its instructions from one system to the next. No one left in the Warren had been able to reach the central core and stop it.`,
+        `Jorvin asked to see their records. Renn and Erynn began following the technical evidence while the Bunnies explained the route that remained accessible.`,
+        `Liang looked at the map with them.`,
+        `“If we can stop it,” he said, “I'd like to try.”`
+      ],
+      objective: 'Hear the Bunnies\' account, preserve their records, and identify the source of the continuing emergency protocol.',
+      result: 'The Bunnies’ account is heard and their records kept, with the names of Denny and Old Mateo. The continuing emergency is traced to an old directive still running the city’s machinery, and The System That Won’t Stop is charted.',
+      chronicle: ['Reyes tells Liang about Denny and Old Mateo, whose names the survivors keep. She shows the joint expedition the emergency directive that is still running the city’s machines.', '🕯️'],
+      charts: 'The System That Won’t Stop is charted.' },
+    { id: 189, title: 'The Order That Never Stood Down', place: 'db_the_system_that_won_t_stop', where: '🚨 The System That Won’t Stop · The core chamber',
+      noChoices: true, noArt: true,
+      focus: 'A core still obeying an emergency order that nobody has renewed.',
+      scene: [
+        `The core chamber was still functioning.`,
+        `Its lights repeated an emergency sequence; automated defenders continued carrying out instructions that no living person had renewed. The system's response intensified when the parties approached the access point.`,
+        `The researchers confirmed what the Bunnies had told them. The core was not a creature that had chosen to attack the city. It was a machine still obeying an obsolete directive.`,
+        `Liang guided the party through the known approach. Daybreak Joel and DCT Joel held the protective positions while their respective groups neutralised the hostile defences.`,
+        `Jorvin and the technical team worked with the recovered system records and the authorised shutdown route. They would disable the emergency core, not destroy the essential systems that the inhabitants still depended on.`,
+        `When the final defender ceased moving, the override took effect.`,
+        `One bank of lights went dark. Then another.`,
+        `For the first time since they entered the district, the announcements stopped.`,
+        `Liang stood beside the others, listening to the unfamiliar quiet.`,
+        `Reyes would have a chance to decide what the Bunnies did next. The work of restoring their home belonged to its survivors, but they would no longer have to keep doing it under the same relentless emergency order.`
+      ],
+      objective: 'Defeat The Order That Never Stood Down and complete the controlled shutdown of the obsolete emergency protocol.',
+      fight: { raid: 'db_boss_the_system_that_won_t_stop', label: '⚔️ Reach the core', text: 'The core’s defenders carry out an order nobody has renewed. The Daybreak San, Joel, Aisyah and Soel, with Liang and his rabbits, fight beside your party for this fight only: they do not join your crew or your roster, and they cannot be called on again. The twins stay at the supervised camp. It is a machine obeying an old directive, and the aim is a controlled shutdown.' },
+      onRead: 'warren',
+      result: 'The core’s defenders are overcome and the emergency directive is cancelled, once. The essential systems and the refuge stay as they were. What the Bunnies do next is theirs to decide.',
+      chronicle: ['The defenders of the core are overcome and the obsolete emergency order is shut down. The announcements stop, and the quiet is unfamiliar. The city is not destroyed, and it is not instantly restored.', '🚨'] },
+    { id: 190, title: 'Something Noticed Us First', place: 'db_the_unbroken_vale', where: '🌿 The Mended Grove · The observation point',
+      noChoices: true, noArt: true,
+      focus: 'Everyone comes back, and the seam has begun answering something else.',
+      scene: [
+        `The expedition returned to the Aethon staging point through the controlled seam.`,
+        `Vaeren and Joelle reached for their parents as soon as they saw them. DCT Joel picked up both children for a moment before passing Joelle to San.`,
+        `The crew recorded the successful crossing and the changed conditions in Liang's former world. The Bunnies remained where they had chosen to stay, with their own plans and a safer route for future contact.`,
+        `Liang was quieter than usual. He was glad to be back with the Daybreak party, and glad to know the way to people he had once thought lost.`,
+        `At the observation point, Varel was studying a new reading.`,
+        `The two Mimis felt it too.`,
+        `The seam had begun responding to a different signature. It did not resemble the former world Liang had led them to, and certainly did not match any known route to Earth or Veyren.`,
+        `Renn closed the previous record and opened a fresh page.`,
+        `“Another destination?”`,
+        `“Possibly,” Varel answered. “But this one appears to have noticed us.”`,
+        `DCT San looked at her counterpart. They agreed to finish the current expedition record before investigating further.`,
+        `There would be another journey. For now, everyone they had taken across had come safely back.`
+      ],
+      objective: 'Return to Aethon, record the completed Warren expedition, and register the new, unexplored seam response.',
+      onRead: 'signal',
+      result: 'The Warren expedition is recorded and everyone who crossed has come back. The Warren stays reachable through the seam. The seam now answers a different signature, which is only observed: nothing is entered, named or opened.',
+      chronicle: ['The expedition returns through the controlled seam, and the twins run to their parents. At the observation point the seam is answering a new signature, one that seems to have noticed them.', '🌀'] }
   ];
   window.DAYBREAK_CHAPTERS = CHAPTERS;
   const byId = function(id){ return CHAPTERS.find(function(c){ return c.id === id; }); };
@@ -3261,10 +3652,13 @@
     if (levelShort(ch)) return levelText(ch);
     if (ch.requires && !ch.requires()) return ch.requiresText || 'Something is still missing.';
     if (game.location !== ch.place && ch.place === 'fair_tide' && ch.id > 2) return 'Sail home to Fair Tide with Voyage (in the Daybreak tab) to read this chapter.';
-    if (game.location !== ch.place) return 'Be at ' + placeName(ch.place) + ' to read this chapter.';
+    if (game.location !== ch.place) return seamBlocked(ch.place) ? (inSeamWorld(ch.place) ? 'This chapter is read on the far side of the seam. Cross it from the Mended Grove (the seam card in the Daybreak tab).' : 'Return through the seam to Aethon first (the seam card in the Daybreak tab), then read this chapter.') : 'Be at ' + placeName(ch.place) + ' to read this chapter.';
     return '';
   }
   function placeName(id){ try { const p = PORTS.find(function(x){ return x.id === id; }); return p ? p.name : id; } catch (e) { return id; } }
+  // Liang’s former world is across the controlled seam (scripts/daybreak-seam.js): a chapter there cannot be reached by an ordinary sail, nor one in Aethon from there.
+  function inSeamWorld(p){ try { return !!(window.daybreakIsSeamWorld && window.daybreakIsSeamWorld(p)); } catch (e) { return false; } }
+  function seamBlocked(p){ try { return inSeamWorld(p) !== inSeamWorld(game.location); } catch (e) { return false; } }
   window.daybreakChapterWhy = why;
   // The first expedition is complete when chapter 150 is read. Derived from the chapters (nothing stored), so a replay or a reload cannot grant it twice.
   window.daybreakFirstExpeditionDone = function(){ return read(150); };
@@ -3307,7 +3701,18 @@
     else if (kind === 'reunion') { if (typeof window.daybreakMarkReunion === 'function') window.daybreakMarkReunion(); }
     else if (kind === 'vision') { const v = game.daybreakVision = game.daybreakVision || {}; v.consumed = { splinter: true, thread: true }; v.built = true; }
     else if (kind === 'fairtide') { const v = game.daybreakVision = game.daybreakVision || {}; v.fairTide = true; }
+    // Part II (171 to 190): marked once, when the chapter is first read
+    else if (kind === 'seam') { const s = game.daybreakSeam = game.daybreakSeam || {}; s.open = true; s.base = 'db_the_unbroken_vale'; }   // 184: the controlled crossing, with the way back confirmed
+    else if (kind === 'warren') { const w = game.daybreakWarren = game.daybreakWarren || {}; w.shutdown = true; }   // 189: the obsolete emergency directive is cancelled, once
+    else if (kind === 'signal') { const s = game.daybreakSeam = game.daybreakSeam || {}; s.signal = true; }   // 190: a new response, observed only
   }
+  // ---- Part II helpers (derived from the chapters read) ----
+  window.daybreakPartTwoDone = function(){ return read(190); };
+  window.daybreakIrisMet = function(){ return read(175); };
+  window.daybreakLiangMet = function(){ return read(180); };
+  window.daybreakLiangJoined = function(){ return read(182); };
+  window.daybreakWarrenShutdown = function(){ return read(189) && !!(game.daybreakWarren && game.daybreakWarren.shutdown); };
+  window.daybreakNewSignal = function(){ return read(190) && !!(game.daybreakSeam && game.daybreakSeam.signal); };
 
   // ---- reading ----
   let ctx = null;   // { extras } for the chapter being read
@@ -3461,7 +3866,7 @@
       else if (!problem) act = '<button class="btn btn-small btn-success" onclick="ctDaybreakChapter(' + ch.id + ')">📖 Read Chapter</button>';
       else if (ch.id > 1 && !read(ch.id - 1)) act = '<span style="font-size:.72rem;opacity:.7;">🔒 Read the chapter before it first.</span>';
       else if (levelShort(ch)) act = '<span style="font-size:.74rem;opacity:.75;">🔒 ' + esc(levelText(ch)) + '</span>';
-      else if (game.location !== ch.place && isDb(ch.place) && placeOpen(ch.place)) act = '<button class="btn btn-small btn-magic" onclick="sailTo(\'' + ch.place + '\')">⛵ Sail to ' + esc(placeName(ch.place)) + '</button>';
+      else if (game.location !== ch.place && isDb(ch.place) && placeOpen(ch.place) && !seamBlocked(ch.place)) act = '<button class="btn btn-small btn-magic" onclick="sailTo(\'' + ch.place + '\')">⛵ Sail to ' + esc(placeName(ch.place)) + '</button>';
       else act = '<span style="font-size:.74rem;opacity:.75;">' + esc(problem) + '</span>';
       return '<article class="quest-item ' + (done ? 'completed' : (!problem ? 'active' : '')) + '"><strong>' + n + ' · ' + esc(ch.title) + '</strong>' + (done ? '' : ' <span class="story-chip">Lv. ' + chapterLevel(ch.id) + '</span>') + '<br><span style="font-size:.74rem;opacity:.7;">' + esc(ch.where) + '</span><br>' +
         '<span style="font-size:.82rem;opacity:.85;">' + esc(ch.focus) + '</span><div class="story-actions" style="margin-top:4px;">' + act + '</div></article>';
@@ -3474,6 +3879,13 @@
       if (ph !== 'none') out.push(li('📱 <strong>Daybreak San’s recovered phone</strong>: ' + { found: 'found, not to be opened or tested without her consent', repair: 'with Jorvin for repair', charged: 'repaired and started once', nosignal: 'works on its own saved photographs and messages. No service, no calls, no messages from anywhere. It stays with her; it is not in the crew’s hold' }[ph] + '.'));
       if (read(158)) out.push(li('🚐 <strong>Zul’s transport</strong>: registered. He knows the roads and the safe staging points, but he does not open a locked place or skip a danger. The places the journal has charted are open from where they were.'));
       if (read(162)) out.push(li('🕯️ <strong>The Mended Sanctum</strong>: a safe place to rest in the Unbroken Vale.'));
+      if (read(171)) out.push(li('🌿 <strong>The twins on the frontier and across the seam</strong>: they stay at the Mended Grove under designated adult supervision, away from The Thinning, the frontier fights, the seam and Liang’s world.'));
+      if (read(173)) out.push(li('🛡️ <strong>The frontier watch</strong>: a supported watch at The Held Line' + (read(177) ? ', shared watch routes between the two groups, and Iris’s local watch at the Farthest Kindling. Nothing here is required to move on.' : '.')));
+      if (read(175)) out.push(li('🦊 <strong>Daybreak Iris and Ash</strong>: the original Daybreak scout and her fox, met at the Farthest Kindling. They are not the Iris and Ash of the Crimson Tide crew.'));
+      if (read(180)) out.push(li('🐇 <strong>Daybreak KW Liang</strong>' + (read(182) ? ', a member of the Daybreak party since Chapter 182 (a temporary ally in the larger fights, never in your crew)' : ', met at the frontier seam') + '. He is not the KW Liang of the Crimson Tide crew, and his rabbits are not Snowball.'));
+      if (read(184)) out.push(li('🌀 <strong>The controlled seam</strong>: open at the Mended Grove, with the way back confirmed. It is separate from Voyage and from the Vision Machine. Use the seam card in the Daybreak tab to cross and return.'));
+      if (read(187)) out.push(li('🐇 <strong>The Last Warren</strong>: a refuge with a safe checkpoint, reached through the seam' + (window.daybreakWarrenShutdown() ? '. The obsolete emergency directive has been cancelled (once). The city is not destroyed and not instantly restored: what the Bunnies do next is theirs to decide.' : '.')));
+      if (window.daybreakNewSignal()) out.push(li('📡 <strong>A new response at the seam</strong>: observed only. Nothing has been entered, named or opened.'));
       if (read(166) && !read(168)) out.push(li('🐲 <strong>Varel’s request</strong>: a Horizon Splinter (Skarrowyn) and an Unmended Thread (Nyxathorne), from the Dragon Hunt. ' + (window.daybreakHorizonSplinter && window.daybreakHorizonSplinter() ? '✓ Splinter' : 'Splinter not yet') + ' · ' + (window.daybreakUnmendedThread && window.daybreakUnmendedThread() ? '✓ Thread' : 'Thread not yet') + '.'));
       const vm = window.daybreakVisionMachine();
       if (vm.built) out.push(li('🔮 <strong>The Vision Machine</strong> (Mended Grove): built once; the Splinter and the Thread are used. Two views are recorded: Daybreak San’s home' + (vm.views.fairTide ? ' and Fair Tide' : '') + '. It is a window only: no travel, no messages, no conversation. Further viewings are not part of the journal yet.'));
@@ -3483,7 +3895,7 @@
     const next = CHAPTERS.find(function(c){ return !read(c.id); });
     return '<div class="panel" style="margin-top:10px;"><div class="panel-title">📖 When Daybreak meets Crimson Tide <span style="font-size:.74rem;opacity:.7;font-weight:400;">· ' + readN + ' of ' + CHAPTERS.length + ' read</span></div>' +
       '<div style="font-size:.76rem;opacity:.75;margin-bottom:6px;">The crew’s own version of Aethon. Each chapter charts the next place. ' + (read(150) ? 'The first expedition is complete, and Aethon stays open to return to.' : 'More chapters are on the way.') + '</div>' +
-      (next ? '<div style="font-size:.74rem;opacity:.75;margin-bottom:2px;">Next chapter</div>' + row(next) : '<div style="font-size:.84rem;margin-bottom:6px;">' + (read(170) ? '✓ Part I of the second expedition, The Window Between Worlds, is read. More is on the way, and Aethon stays open to return to.' : read(150) ? '✓ The first expedition is complete. The Bridge and Crimson Horizon continue as they were, and Aethon stays open to return to.' : '✓ Every chapter so far is read. More are on the way.') + '</div>') +
+      (next ? '<div style="font-size:.74rem;opacity:.75;margin-bottom:2px;">Next chapter</div>' + row(next) : '<div style="font-size:.84rem;margin-bottom:6px;">' + (read(190) ? '✓ Part II of the second expedition, The Roads That Held, is read. More is on the way, and Aethon stays open to return to.' : read(170) ? '✓ Part I of the second expedition, The Window Between Worlds, is read. More is on the way, and Aethon stays open to return to.' : read(150) ? '✓ The first expedition is complete. The Bridge and Crimson Horizon continue as they were, and Aethon stays open to return to.' : '✓ Every chapter so far is read. More are on the way.') + '</div>') +
       secondNotes() +
       '<details style="margin-top:6px;"><summary style="cursor:pointer;font-size:.8rem;opacity:.85;">Who is in the comics</summary><img src="assets/daybreak/cast.webp" alt="Character reference: San, Joel, Aisyah, Eliz, Senedra, Renn, Erynn, Zaki and Soel" style="width:100%;border-radius:10px;margin-top:6px;display:block;" loading="lazy"><div style="font-size:.74rem;opacity:.75;margin-top:4px;">The comic pages draw this crew. In the game your own party sails; these are the suggested defaults.</div></details>' +
       '<details style="margin-top:6px;"><summary style="cursor:pointer;font-size:.8rem;opacity:.85;">All chapters</summary>' + CHAPTERS.map(row).join('') + '</details></div>';

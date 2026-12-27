@@ -3,8 +3,9 @@
   // WHAT'S NEW -- the recent additions in one place, so they can be found. It opens once after an update (on the first visit to the Port screen) and
   // any time from the Log screen. Add an entry to NEWS and raise NEWS_VERSION to show it again. "Seen" is a per-device note (localStorage).
   // -------------------------------------------------------------------
-  const NEWS_VERSION = 64;
+  const NEWS_VERSION = 65;
   const NEWS = [
+    ['🌀', 'The Roads That Held', 'The second expedition goes on: When Daybreak Meets Crimson Tide chapters 171 to 190, text only and optional, after chapter 170. Follow the frontier beyond the Mended Grove (The Thinning, The Held Line and the far watch), meet the Daybreak Iris and Ash and KW Liang, and cross the controlled seam, a separate crossing from Voyage and the Vision Machine with the way back always open, into Liang’s former world to find the Bunnies. Four required fights, with the Daybreak party beside you for those fights only. The twins stay at the Mended Grove under supervision.'],
     ['🤝', 'The whole Daybreak party fights beside you', 'In the four second-expedition fights (the Retainer’s Hollow, the Treeline Detail, Skarrowyn and Nyxathorne), Daybreak Aisyah and Soel now stand with Daybreak San and Joel, with their pair abilities (Sisterblades, Spirit Resonance and United Front). They are there for those fights only and never join your crew.'],
     ['🛟', 'Clearer load errors', 'If a screen fails to draw while a save is loading, the game now still opens your save and tells you what failed (with the reason), instead of reporting that the save could not be read. A save that really cannot be read still says so.'],
     ['📅', 'Dailies count every sale', 'The daily “Sell 10 goods” now counts goods you sell at the late-game trading partners (the five places that buy your whole hold at a bonus), not only at ordinary ports. Selling there used to leave it stuck at 0/10.'],

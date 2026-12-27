@@ -38,6 +38,9 @@
       lod_san:    { name: 'San (original)',    icon: '🔮', role: 'striker',  with: 'san',    text: 'A sorceress in midnight-blue robes. She holds a fight’s attention with bursts of magic from the bank.' },
       lod_joel:   { name: 'Joel (original)',   icon: '🛡️', role: 'guard',    with: 'joel',   text: 'A paladin in dark plate and his own heraldic shield. He braces on the higher side and keeps the way clear.' },
       lod_aisyah: { name: 'Aisyah (original)', icon: '🗡️', role: 'rogue',    with: 'aisyah', text: 'Short dark hair and two daggers. She checks the exits before she sits down.' },
+      lod_iris:   { name: 'Iris (original)',    icon: '🏹', role: 'rogue',    with: 'iris',   text: 'A Kindled scout of the far frontier. She calls out where the disturbance is moving, and takes the nearest approach beside the two parties rather than in front of them.' },
+      lod_ash:    { name: 'Ash (original)',    icon: '🦊', role: 'familiar', with: 'ash',    text: 'Her fox. He steadies the original defenders’ footing, and mends whoever is hurt most.' },
+      lod_liang:  { name: 'Liang (original)',  icon: '🐇', role: 'rogue',    with: 'kw_liang', text: 'KW Liang of the Daybreak party, with his rabbits. Quick, and learning to wait to be called into the opening.' },
       lod_soel:   { name: 'Soel (original)',   icon: '🐈', role: 'familiar', with: 'soel',   text: 'Grey and white, amber-eyed, no stripes. He stops exactly when yours does.' }
     },
     abilities: [
@@ -60,6 +63,12 @@
   ENCOUNTERS.db_boss_the_treeline_detail = { group: 'lod_original', members: ['lod_joel', 'lod_san', 'lod_aisyah', 'lod_soel'], when: chapterFight(164, 'db_the_treeline_detail') };
   ENCOUNTERS.db_hunt_skarrowyn = { group: 'lod_original', members: ['lod_san', 'lod_joel', 'lod_aisyah', 'lod_soel'], when: chapterFight(167) };
   ENCOUNTERS.db_hunt_nyxathorne = { group: 'lod_original', members: ['lod_san', 'lod_joel', 'lod_aisyah', 'lod_soel'], when: chapterFight(168) };
+  // Part II (172, 173, 176, 189): the Daybreak party again, with Iris and Ash for 176 and Liang and his rabbits for 189 (he joins the party in 182).
+  const four = ['lod_san', 'lod_joel', 'lod_aisyah', 'lod_soel'];
+  ENCOUNTERS.db_boss_the_thinning = { group: 'lod_original', members: four, when: chapterFight(172, 'db_the_thinning') };
+  ENCOUNTERS.db_boss_the_held_line = { group: 'lod_original', members: four, when: chapterFight(173, 'db_the_held_line') };
+  ENCOUNTERS.db_boss_the_farthest_kindling = { group: 'lod_original', members: four.concat(['lod_iris', 'lod_ash']), when: chapterFight(176, 'db_the_farthest_kindling') };
+  ENCOUNTERS.db_boss_the_system_that_won_t_stop = { group: 'lod_original', members: four.concat(['lod_liang']), when: function(){ return chapterRead(182) && chapterFight(189, 'db_the_system_that_won_t_stop')(); } };
   ENCOUNTERS.db_opt_blank_stretch = { group: 'lod_original', members: ['lod_san', 'lod_joel', 'lod_aisyah', 'lod_soel'], when: function(){ return chapterRead(139) && !chapterRead(140); } };
 
   function state(){ return game.daybreakAllies = game.daybreakAllies || { uses: {}, fights: {} }; }

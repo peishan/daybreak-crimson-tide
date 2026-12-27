@@ -122,6 +122,10 @@
     ['db_sunreach_fields', 'The Sunreach Elder', '☀️', 'The fields are hers, and she has opinions about everything that crosses them.'],
     ['db_the_rootbound_sanctuary', 'The Verdant Heart', '💚', 'The deepest place in the Reach, and it is awake.'],
     ['db_the_retainer_s_hollow', 'Robin C.', '💼', 'An office where no office belongs, and a man who talks about work, obligations and who is responsible when something goes wrong. (The second expedition, Chapter 163.)'],
+    ['db_the_thinning', 'The Unmade', '🌫️', 'Where the ground loses its shape, something pale comes out of the distortion. It is not hostile so much as an absence that has begun spreading into the things around it. (The second expedition, Chapter 172.)'],
+    ['db_the_held_line', 'What Alone Becomes', '🌑', 'A defender worn nearly through by holding the line for too long. Its exhausted magic lashes out at anyone who approaches the boundary. (The second expedition, Chapter 173.)'],
+    ['db_the_farthest_kindling', 'The Line Neither Could Hold Alone', '🔥', 'A creature at the centre of a disturbance that no single group can contain along the whole of the boundary. (The second expedition, Chapter 176.)'],
+    ['db_the_system_that_won_t_stop', 'The Order That Never Stood Down', '🚨', 'A core and its defenders, still carrying out an emergency order that nobody has renewed. It is a machine obeying an obsolete directive, not a creature that chose to attack. (The second expedition, Chapter 189.)'],
     ['db_the_treeline_detail', 'Jeff, the SK* Son-in-Law', '🪵', 'He remembers the employee who made the long shifts bearable, right up until that employee began to ask questions. (The second expedition, Chapter 164.)']
   ];
 
