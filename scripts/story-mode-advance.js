@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V856 · Whatever Shape We Take';
+window.__CT_BUILD__='V857 · The Things That Answer';
