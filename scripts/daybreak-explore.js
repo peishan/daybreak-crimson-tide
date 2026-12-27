@@ -67,6 +67,12 @@
       ['db_m_stray_copyists', 'Stray Copyists', '📜', 720, 56, 630, 265, 'Copies of a page, without the cautions that came with it.', 'db_ledgers'],
       ['db_m_threshold_remnants', 'Threshold Remnants', '🚪', 740, 57, 640, 270, 'What is left of an opening that was forced and never closed.', 'db_void']
     ],
+    'the-mirror-sea': [
+      ['db_m_echo_stevedores', 'Echo Stevedores', '⚓', 820, 62, 690, 295, 'Dockworkers of an earlier world, still loading a ship that is not there.', 'db_ore'],
+      ['db_m_salt_glass_crabs', 'Salt-Glass Crabs', '🦀', 840, 63, 700, 300, 'They are made of the sea’s reflection, and they pinch.', 'db_pearls'],
+      ['db_m_tide_wisps', 'Tide Wisps', '🌊', 860, 64, 710, 305, 'They follow a current that only they can feel.', 'db_essence'],
+      ['db_m_ledger_gulls', 'Ledger Gulls', '🕊️', 880, 65, 720, 310, 'They count the ships, and are not satisfied with the number.', 'db_ledgers']
+    ],
     'the-further-worlds': [
       ['db_m_undecided_shapes', 'Undecided Shapes', '🌫️', 760, 58, 650, 275, 'They are still working out what to be, and are not hurried by visitors.', 'db_essence'],
       ['db_m_roadway_wards', 'Roadway Wards', '🛤️', 780, 59, 660, 280, 'Guards of a road that was built to be used more than once.', 'db_ore'],

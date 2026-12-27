@@ -17,7 +17,7 @@
   const GATE_LEVEL = 455;
   const REGIONS = window.DAYBREAK_REGIONS || [];
   const GOODS_DEF = window.DAYBREAK_GOODS || {};
-  const REGION_ICON = { 'starting-lands': '🌲', 'arcane-ascent': '🔮', 'elemental-wars': '🔥', 'aftermath-roads': '🛤️', 'verdant-reach': '🌱', 'the-thinning': '🌫️', 'the-portal-world': '🌀', 'the-wider-aethon': '🏛️', 'the-further-worlds': '🚪' };
+  const REGION_ICON = { 'starting-lands': '🌲', 'arcane-ascent': '🔮', 'elemental-wars': '🔥', 'aftermath-roads': '🛤️', 'verdant-reach': '🌱', 'the-thinning': '🌫️', 'the-portal-world': '🌀', 'the-wider-aethon': '🏛️', 'the-further-worlds': '🚪', 'the-mirror-sea': '⚓' };
   const LOCS = [];
   REGIONS.forEach(function(r){ r.locs.forEach(function(l){ LOCS.push(Object.assign({ region: r.id }, l)); }); });
   const ID_SET = {}; LOCS.forEach(function(l){ ID_SET[l.id] = l; });

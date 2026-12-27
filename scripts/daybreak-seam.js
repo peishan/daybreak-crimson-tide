@@ -123,6 +123,7 @@
       if (r.id === 'the-thinning') r.showWhen = function(){ return read(171) || (game.daybreakVisited && Object.keys(game.daybreakVisited).some(function(k){ return (r.locs || []).some(function(l){ return l.id === k; }); })); };
       if (r.id === 'the-portal-world') r.showWhen = function(){ return read(184) || worldOf(game.location) === 'liang'; };
       if (r.id === 'the-wider-aethon') r.showWhen = function(){ return read(192) || (r.locs || []).some(function(l){ return game.daybreakVisited && game.daybreakVisited[l.id]; }); };
+      if (r.id === 'the-mirror-sea') r.showWhen = function(){ return read(251) || (r.locs || []).some(function(l){ return game.daybreakVisited && game.daybreakVisited[l.id]; }); };
       if (r.id === 'the-further-worlds') r.showWhen = function(){ return read(191) || isFar(game.location); };
     });
   } catch (e) {}
