@@ -209,7 +209,7 @@
   const TWIN_BODY = {
     safe: 'We are safe! The ship is big, the sea is big, and there is a lighthouse here with a drawer for letters. We are looking after each other.',
     miss: 'We miss you! We miss the harbour, and the table, and the spoons. We are coming home, and we will tell you everything.',
-    found: 'We found a lighthouse with a drawer, and silver grass that goes on and on. Joel says it was very big. Perhaps you can draw it for us.',
+    found: 'We found a lighthouse with a drawer, and silver grass that goes on and on. Perhaps you can draw it for us.',
     reply: 'Thank you for the drawing! We love it, and we are keeping it. We will write again soon.'
   };
   function compose(l){

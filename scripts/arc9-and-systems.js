@@ -2511,7 +2511,6 @@
       throw fail('RESTORE');
     }
     // 3. the same load a normal Continue does; if it cannot even show the port, roll back
-    try { creds.lastSync = Date.now(); saveGistCreds(creds); } catch (e) {}   // a full device must not turn a finished restore into a "failed" one
     try { if (typeof loadGame === 'function') loadGame(); } catch (e) {}
     const port = document.getElementById('portScreen');
     if (port && !port.classList.contains('active')) {
@@ -2519,6 +2518,7 @@
       try { if (typeof loadGame === 'function') loadGame(); } catch (e) {}
       throw fail('RESTORE');
     }
+    try { creds.lastSync = Date.now(); saveGistCreds(creds); } catch (e) {}   // only a restore that stuck counts as a sync, and a full device must not turn a finished restore into a "failed" one
     refreshUndo();
   }
 
