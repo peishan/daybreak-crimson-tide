@@ -1193,7 +1193,7 @@ window.DAYBREAK_REGIONS = [
      "db_relics"
     ],
     "blurb": "A failing boundary with fresh grass still between the damaged stones, and a worn defensive mark that is intact.",
-    "scene": "There is fresh grass between the damaged stones and a defensive mark that still holds. The two parties push the disturbance back and leave supplies where later travellers can reach them."
+    "scene": "There is fresh grass between the damaged stones and a defensive mark that still holds. The two parties push the disturbance back and leave supplies where later travellers can reach them. It is a small thing, and it is the kind of work that keeps the next boundary from failing."
    },
    {
     "id": "db_someone_else_s_watch",
@@ -1221,7 +1221,7 @@ window.DAYBREAK_REGIONS = [
      "db_essence"
     ],
     "blurb": "The far end of the frontier, where a scout and her fox keep a watch that has outgrown what the two of them can safely hold.",
-    "scene": "Iris and her fox Ash keep a camp at the edge of the boundary. The frontier is still enormous, but the work of keeping it no longer has to be done alone."
+    "scene": "Iris and her fox Ash keep a camp at the edge of the boundary. The frontier is still enormous, and there will always be places that need another visit, but the work of keeping it no longer has to be done by two people alone. It can be shared."
    }
   ]
  },
@@ -1272,7 +1272,7 @@ window.DAYBREAK_REGIONS = [
      "db_ore"
     ],
     "blurb": "The old relay district, caught in a repeating emergency state.",
-    "scene": "The relay system repeats the same emergency over and over. The party traces the signal far enough to learn which way it points, and withdraws before the next patrol arrives."
+    "scene": "The relay system repeats the same emergency over and over. The party traces the signal far enough to learn which way it points, and withdraws before the next patrol arrives. Nobody tries to touch the machinery: the direction is enough for now."
    },
    {
     "id": "db_where_the_bunnies_ran",
@@ -1300,7 +1300,7 @@ window.DAYBREAK_REGIONS = [
      "db_ledgers"
     ],
     "blurb": "A refuge where the surviving Bunnies still live, with their records and the names they want to remember.",
-    "scene": "The last symbol is painted openly by a sheltered entrance. The survivors keep the names of the people they lost in the refuge’s records, beside the other things they want to remember."
+    "scene": "The last symbol is painted openly by a sheltered entrance. The survivors keep the names of the people they lost in the refuge’s records, beside the other things they want to remember. Reyes and the people with her are waiting, and they have had a long time to decide who they are willing to let in."
    },
    {
     "id": "db_the_system_that_won_t_stop",
