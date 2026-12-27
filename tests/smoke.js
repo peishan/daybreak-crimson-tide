@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -3643,6 +3643,52 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     return o;
   });
   check('Second expedition battle art: only the fight chapters with a finished comic page carry art, each page is a real image, and every other chapter stays text-only', !dmArt.error && Object.keys(dmArt).every(k => dmArt[k] === true), JSON.stringify(dmArt));
+
+  // 3b01. Fresh-start playtest fixes: the guide's "Win a harbour fight" and "Sell goods at a new port" tick on the real thing, a locked port explains itself, the top bar says Hull and keeps the level in step, and "1 unit" is singular
+  const muse = await page.evaluate(async () => {
+    const o = {};
+    const keep = { tut: JSON.stringify(game.tutorial || null), loc: game.location, xp: game.xpTotal, gold: game.gold, inCombat: game.inCombat, cargo: JSON.stringify([game.cargo, game.cargoUsed]), obj: game.objective };
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const toasts = []; const oldToast = window.toast; window.toast = function(m){ toasts.push(String(m)); return oldToast.apply(this, arguments); };
+    try {
+      closeModal(); goScreen('port'); await wait(200);
+      game.tutorial = { on: true, flags: {}, collapsed: true };
+      game.location = 'singapore'; game.gold = 5000;
+      const target = Object.keys(HARBOR_ENEMIES).find(k => HARBOR_ENEMIES[k] && HARBOR_ENEMIES[k].hp && !HARBOR_ENEMIES[k].kind) || Object.keys(HARBOR_ENEMIES)[0];
+      // starting a fight is not winning it
+      startHarborFight(target); await wait(250);
+      o.started = !!game.inCombat && !game.tutorial.flags.fought;
+      // a failed or successful flee is not a win
+      game.combatEnemyHp = 5; const rnd = Math.random; Math.random = () => 0.1; fleeCombat(); Math.random = rnd; await wait(200);
+      o.fled = !game.inCombat && !game.tutorial.flags.fought;
+      closeModal(); goScreen('port'); await wait(200);
+      startHarborFight(target); await wait(250);
+      for (let k = 0; k < 10 && game.inCombat && !game.combatResolved; k++) { game.combatEnemyHp = 0; handleVictory(); await wait(150); }
+      o.won = game.tutorial.flags.fought === true;
+      closeModal(); await wait(150); closeModal();
+      // selling in the port the goods were bought in is not a new port
+      goScreen('port'); game.location = 'singapore'; game.tutorial.flags = {};
+      const g0 = Object.keys(GOODS || {})[0];
+      buyGood(g0, 1); await wait(100);
+      sellGood(g0, 1); await wait(100);
+      o.sameFlag = game.tutorial.flags.sold !== true;
+      game.location = 'malacca'; buyGood(g0, 1); sellGood(g0, 1); await wait(100);
+      o.newPort = game.tutorial.flags.sold === true;
+      // a locked port says which port and why
+      game.location = 'singapore'; game.xpTotal = 0; toasts.length = 0;
+      const locked = PORTS.find(p => p.id !== 'singapore' && !isPortUnlocked(p.id));
+      if (locked) { sailTo(locked.id); o.lockedToast = toasts.some(t => t.indexOf(locked.name) !== -1 && /locked/.test(t)); renderNavigation(); await wait(150); const card = document.querySelector('#navigateGrid [data-port="' + locked.id + '"], [data-port="' + locked.id + '"]'); o.lockedClickable = !!(card && /sailTo/.test(card.getAttribute('onclick') || '')); } else { o.lockedToast = o.lockedClickable = true; }
+      // top bar
+      const pill = document.getElementById('healthDisplay').parentElement; o.hull = /Hull/.test(pill.textContent) && /hull/i.test(pill.getAttribute('title') || '');
+      game.xpTotal = xpForLevel(4); await wait(1000); o.levelSync = document.getElementById('levelDisplay').textContent === '4';
+      game.xpTotal = xpForLevel(6); await wait(1000); o.levelSync2 = document.getElementById('levelDisplay').textContent === '6';
+    } catch (e) { o.error = String(e && e.stack || e).slice(0, 600); }
+    window.toast = oldToast;
+    try { game.tutorial = JSON.parse(keep.tut) || undefined; game.location = keep.loc; game.xpTotal = keep.xp; game.gold = keep.gold; } catch (e) {}
+    try { goScreen('port'); } catch (e) {} closeModal();
+    return o;
+  });
+  check('Fresh-start fixes: the guide ticks "Win a harbour fight" only on a win and "Sell goods at a new port" only in another port, a locked port names itself, the top bar is labelled Hull and its level follows XP', !muse.error && Object.keys(muse).every(k => muse[k] === true), JSON.stringify(muse));
 
   // 3a55. Arc LVI: sixteen-plus chapters (776 to 791); the riverside mill and market open at 784, the sail chain holds, no fights
   const a56 = await page.evaluate(() => {

@@ -239,11 +239,35 @@
     };
   }
   wrapSpend('buyGood', 'bought', false);
-  wrapSpend('sellGood', 'sold', true);
-  ['startHarborFight', 'startCombat'].forEach(function(name){
-    const old = window[name]; if (typeof old !== 'function') return;
-    window[name] = function(){ try { if (T()) flags().fought = true; } catch(e) {} return old.apply(this, arguments); };
-  });
+  (function(){
+    const old = window.buyGood; if (typeof old !== 'function') return;
+    window.buyGood = function(){
+      const before = game.gold;
+      const r = old.apply(this, arguments);
+      try { if (T() && game.gold < before && !flags().firstBuyPort) flags().firstBuyPort = game.location; } catch(e) {}
+      return r;
+    };
+  })();
+  // "Sell goods at a new port": only a sale somewhere other than the port the goods were first bought in counts
+  (function(){
+    const old = window.sellGood; if (typeof old !== 'function') return;
+    window.sellGood = function(){
+      const before = game.gold;
+      const r = old.apply(this, arguments);
+      try { if (T() && game.gold > before && game.location !== (flags().firstBuyPort || 'singapore')) { flags().sold = true; render(); } } catch(e) {}
+      return r;
+    };
+  })();
+  // "Win a harbour fight" ticks when a fight is actually won (the whole group down), not when one is started or fled
+  (function(){
+    const old = window.handleVictory; if (typeof old !== 'function') return;
+    window.handleVictory = function(){
+      const wasIn = !!(game.inCombat && !game.combatResolved);
+      const r = old.apply(this, arguments);
+      try { if (wasIn && game.combatResolved && T()) { flags().fought = true; render(); } } catch(e) {}
+      return r;
+    };
+  })();
   (function(){
     const old = window.freeRestAtPort; if (typeof old !== 'function') return;
     window.freeRestAtPort = function(){ const r = old.apply(this, arguments); try { if (T()) { flags().rested = true; render(); } } catch(e) {} return r; };

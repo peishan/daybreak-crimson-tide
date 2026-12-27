@@ -4168,7 +4168,7 @@ function renderNavigation() {
     const unlocked = isPortUnlocked(port.id);
     const isObjectiveDestination = objective === 'sail_malacca' && port.id === 'malacca';
     if (!unlocked) {
-      return `<div class="port-card" data-port="${port.id}" style="opacity:.55;"><div class="port-icon">🔒</div><div class="port-name">${port.name}</div><div class="port-dist">Locked</div></div>`;
+      return `<div class="port-card" data-port="${port.id}" onclick="sailTo('${port.id}')" style="opacity:.55;cursor:pointer;"><div class="port-icon">🔒</div><div class="port-name">${port.name}</div><div class="port-dist">Locked</div></div>`;
     }
     const dist = currentPort?.distances?.[port.id] ?? '?';
     return `<div class="port-card ${isObjectiveDestination ? 'objective-target' : ''}" data-port="${port.id}" onclick="sailTo('${port.id}')" style="cursor:pointer;"><div class="port-icon">${port.icon}</div><div class="port-name">${port.name}</div><div class="port-dist">${isObjectiveDestination ? '🎯 Current Objective' : '⛵ ' + dist + ' units'} </div></div>`;
@@ -4181,14 +4181,18 @@ function renderNavigation() {
     '<br>Ship condition: ' + (game.health > 70 ? 'Good' : game.health > 30 ? 'Damaged' : '<span style="color: var(--danger);">Critical</span>') + '.';
 }
 function sailTo(portId) {
-  if(!isPortUnlocked(portId)){ toast('🔒 This port is locked. Follow the current Objective first.'); return; }
+  if(!isPortUnlocked(portId)){
+    const lockedPort = PORTS.find(p => p.id === portId);
+    toast('🔒 ' + (lockedPort ? lockedPort.name : 'This port') + ' is locked. ' + (objectiveState() === 'reach_level_5' ? 'Reach Level 5 first (you are Level ' + level() + ').' : 'Follow the current Objective first.'));
+    return;
+  }
   const currentPort = PORTS.find(p => p.id === game.location);
   const targetPort = PORTS.find(p => p.id === portId);
   const dist = currentPort.distances[portId];
   let travelDays = Math.max(1, dist - (game.ship.sails >= 3 ? 1 : 0));
   if (typeof window.ctTalentDays === 'function') travelDays = window.ctTalentDays(travelDays);   // Captain's Talents (scripts/talents.js)
 
-  showModal('Set Sail?', 'Sail to ' + targetPort.name + '?<br><br>Distance: ' + dist + ' units<br>Travel time: ' + travelDays + ' day' + (travelDays > 1 ? 's' : '') + '<br>Danger level: ' + '⚔️'.repeat(targetPort.danger) + (typeof window.seaHostilityLabel === 'function' ? '<br>Raider activity today: ' + window.seaHostilityLabel(portId) + '<br>Weather: ' + window.seaWeatherLine() : '') + ((typeof window.ctStorySail === 'function' && window.ctStorySail(portId)) ? '<br>🛡️ Story voyage: pirates and sea monsters will not trouble this crossing.' : '') + (typeof window.seaRiskLine === 'function' ? window.seaRiskLine(portId, targetPort.danger) : ''),
+  showModal('Set Sail?', 'Sail to ' + targetPort.name + '?<br><br>Distance: ' + dist + (dist === 1 ? ' unit' : ' units') + '<br>Travel time: ' + travelDays + ' day' + (travelDays > 1 ? 's' : '') + '<br>Danger level: ' + '⚔️'.repeat(targetPort.danger) + (typeof window.seaHostilityLabel === 'function' ? '<br>Raider activity today: ' + window.seaHostilityLabel(portId) + '<br>Weather: ' + window.seaWeatherLine() : '') + ((typeof window.ctStorySail === 'function' && window.ctStorySail(portId)) ? '<br>🛡️ Story voyage: pirates and sea monsters will not trouble this crossing.' : '') + (typeof window.seaRiskLine === 'function' ? window.seaRiskLine(portId, targetPort.danger) : ''),
     [{text: '⚓ Set Sail', action: () => { closeModal(); doVoyage(portId, travelDays, targetPort.danger); }},
      {text: 'Stay in Port', action: closeModal}]);
 }
@@ -7042,6 +7046,17 @@ function updateCrimsonXPDisplay() {
   if (ltext) ltext.textContent = `${pct}% → NEXT LEVEL`;
   if (lbar) lbar.style.width = pct + '%';
 }
+// The top bar's level and XP bar used to refresh only when updateUI() ran, so after a fight or chapter that
+// gave XP they could show the old level for a while. Keep them in step with the real level.
+setInterval(function(){
+  try {
+    if (typeof game === 'undefined' || !game || typeof level !== 'function') return;
+    const el = document.getElementById('levelDisplay'); if (!el) return;
+    const l = String(level()), pct = Math.round(crimsonXPPercent()) + '% → NEXT LEVEL', t = document.getElementById('portXPText');
+    if (el.textContent !== l) el.textContent = l;
+    if (t && t.textContent !== pct) updateCrimsonXPDisplay();
+  } catch (e) {}
+}, 700);
 window.addEventListener('pageshow', () => {
   try { renderLandingV24(); renderAFKWelcome(); renderLandingSaveState(); } catch(e) {}
 });
