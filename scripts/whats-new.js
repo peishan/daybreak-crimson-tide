@@ -3,8 +3,9 @@
   // WHAT'S NEW -- the recent additions in one place, so they can be found. It opens once after an update (on the first visit to the Port screen) and
   // any time from the Log screen. Add an entry to NEWS and raise NEWS_VERSION to show it again. "Seen" is a per-device note (localStorage).
   // -------------------------------------------------------------------
-  const NEWS_VERSION = 65;
+  const NEWS_VERSION = 66;
   const NEWS = [
+    ['📶', 'Level gates for the return to Daybreak', 'The second-expedition chapters (151 onwards) now ask for a level, well above the first expedition’s top gate: Level 800 at chapter 151, rising a little over one level for each chapter after it (about 849 at chapter 190 and 899 at chapter 230). A chapter you have already read can always be replayed, and a party already past a gate is never held back.'],
     ['🌀', 'The Roads That Held', 'The second expedition goes on: When Daybreak Meets Crimson Tide chapters 171 to 190, text only and optional, after chapter 170. Follow the frontier beyond the Mended Grove (The Thinning, The Held Line and the far watch), meet the Daybreak Iris and Ash and KW Liang, and cross the controlled seam, a separate crossing from Voyage and the Vision Machine with the way back always open, into Liang’s former world to find the Bunnies. Four required fights, with the Daybreak party beside you for those fights only. The twins stay at the Mended Grove under supervision.'],
     ['🤝', 'The whole Daybreak party fights beside you', 'In the four second-expedition fights (the Retainer’s Hollow, the Treeline Detail, Skarrowyn and Nyxathorne), Daybreak Aisyah and Soel now stand with Daybreak San and Joel, with their pair abilities (Sisterblades, Spirit Resonance and United Front). They are there for those fights only and never join your crew.'],
     ['🛟', 'Clearer load errors', 'If a screen fails to draw while a save is loading, the game now still opens your save and tells you what failed (with the reason), instead of reporting that the save could not be read. A save that really cannot be read still says so.'],
