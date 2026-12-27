@@ -1464,6 +1464,20 @@ window.DAYBREAK_REGIONS = [
     ],
     "blurb": "A shallow creek beside a peaceful stretch of road.",
     "scene": "A shallow creek runs over ordinary stones beneath the trees, beside a level stretch of road. There is no ruin, no unusual reading and no stranger waiting with a message. It is a good place to stop for the evening, drink, eat and sleep, and leave the camp tidy in the morning."
+   },
+   {
+    "id": "db_the_drowned_world",
+    "n": "The Drowned World",
+    "x": 86,
+    "y": 78,
+    "lv": 100,
+    "dg": 2,
+    "goods": [
+     "db_pearls",
+     "db_void"
+    ],
+    "blurb": "A flooded region the Daybreak travellers met before, reached by a verified adult-led route to a protected observation point.",
+    "scene": "Flooded roofs of an older settlement lie just under the surface, and the water has the stillness of something listening. The Daybreak party has been here before, and the guest expedition has checked the border. The observation point is a protected, adult-led position with a clear way back. Nothing here is to be fought."
    }
   ]
  },
