@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -3034,6 +3034,60 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     return o;
   });
   check('The daily “Sell 10 goods” counts sales at ordinary ports and the trading partners’ Sell All, and only once the sequel has begun', !dsl.error && dsl.port && dsl.partner && dsl.both && dsl.notBeforeSequel, JSON.stringify(dsl));
+
+  // 3a94. Gist backup, review fixes: Push uploads the very save its confirmation describes (even when the game in memory is a blank Day 1 and the real save is in storage); a restore never overwrites a safety copy that holds further progress; Undo with a damaged safety copy says so; a refused request (not a token, limit or missing-Gist problem) has its own message
+  const gfx = await page.evaluate(async () => {
+    const o = {};
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const keep = { game: JSON.stringify(game), save: localStorage.getItem(SAVE_KEY), creds: localStorage.getItem('crimson-tide-gist-creds'), snap: localStorage.getItem('crimson-tide-pre-restore-snapshot'), fetch: window.fetch };
+    const click = re => { const b = Array.from(document.querySelectorAll('#modalButtons button')).find(x => re.test(x.textContent)); if (b) b.click(); return !!b; };
+    const mk = (day, lvl) => { const g = JSON.parse(JSON.stringify(window.__base || game)); g.day = day; g.xpTotal = xpForLevel(lvl); g.xp = g.xpTotal; g.gold = 1000 + day; g.location = 'fair_tide'; return g; };
+    const status = () => document.getElementById('gistStatusMsg') ? document.getElementById('gistStatusMsg').textContent : '';
+    try {
+      closeModal();
+      localStorage.setItem('crimson-tide-gist-creds', JSON.stringify({ token: 'ghp_FAKEtoken0000000000000000000000TEST', gistId: '', lastSync: null }));
+      // A. memory is a blank Day 1, the real save (Day 300, Level 700) is in storage: that is what is described and what is uploaded
+      window.__base = JSON.parse(JSON.stringify(game)); const blank = mk(1, 1); Object.keys(blank).filter(k => /^arc\d+Complete$/.test(k)).forEach(k => delete blank[k]);
+      Object.keys(game).forEach(k => { delete game[k]; }); Object.assign(game, blank);
+      localStorage.setItem(SAVE_KEY, JSON.stringify(mk(300, 700)));
+      const sent = [];
+      window.fetch = async (url, opts) => { sent.push({ url: String(url), method: (opts && opts.method) || 'GET', body: opts && opts.body || '' }); return new Response(JSON.stringify({ id: 'abcdef0123456789abcdef0123456789' }), { status: 201, headers: { 'content-type': 'application/json' } }); };
+      const p = pushToGist(); let said = '';
+      for (let i = 0; i < 40; i++) { await wait(100); const t = document.getElementById('modalText'); if (document.getElementById('modalOverlay').classList.contains('active') && t) { said = t.textContent; break; } }
+      o.described = /Day 300/.test(said) && /Level 700/.test(said);
+      click(/Create backup/); await p; await wait(100);
+      const post = sent.find(x => x.method === 'POST'); let up = null; try { up = JSON.parse(JSON.parse(post.body).files['crimson-tide-save.json'].content); } catch (e) {}
+      o.uploaded = !!up && up.day === 300 && Math.abs(up.xpTotal - xpForLevel(700)) < 1;
+      // B. a restore keeps a safety copy that is further on than this device (restoring twice loses nothing)
+      closeModal(); localStorage.setItem('crimson-tide-gist-creds', JSON.stringify({ token: 'ghp_FAKEtoken0000000000000000000000TEST', gistId: 'abcdef0123456789abcdef0123456789', lastSync: null }));
+      const far = JSON.stringify(mk(500, 800)); localStorage.setItem('crimson-tide-pre-restore-snapshot', JSON.stringify({ ts: 1, raw: far }));
+      Object.keys(game).forEach(k => { delete game[k]; }); Object.assign(game, mk(100, 300)); localStorage.setItem(SAVE_KEY, JSON.stringify(mk(100, 300)));
+      const backup = JSON.stringify(mk(50, 200));
+      window.fetch = async (url, opts) => new Response(JSON.stringify({ id: 'abcdef0123456789abcdef0123456789', updated_at: '2026-12-20T10:00:00Z', files: { 'crimson-tide-save.json': { filename: 'crimson-tide-save.json', size: new TextEncoder().encode(backup).length, truncated: false, content: backup } } }), { status: 200, headers: { 'content-type': 'application/json' } });
+      const q = pullFromGist(); let asked = false;
+      for (let i = 0; i < 60; i++) { await wait(100); if (document.getElementById('modalOverlay').classList.contains('active') && /Restore|Overwrite/i.test(document.getElementById('modalTitle').textContent)) { asked = true; break; } }
+      click(/^Restore (backup|anyway)$/); await q; await wait(300); closeModal();
+      const snapNow = JSON.parse(localStorage.getItem('crimson-tide-pre-restore-snapshot') || 'null');
+      o.restored = asked && game.day === 50;
+      o.keptFurther = !!snapNow && snapNow.raw === far;
+      // C. Undo with a damaged safety copy does not throw, says so, and clears it
+      localStorage.setItem('crimson-tide-pre-restore-snapshot', JSON.stringify({ ts: 1, raw: '{damaged' }));
+      let threw = false; try { await undoGistRestore(); } catch (e) { threw = true; }
+      o.undoSafe = !threw && /could not be read/.test(status()) && !localStorage.getItem('crimson-tide-pre-restore-snapshot');
+      // D. a request GitHub refuses (422) is not called "a problem on GitHub's side"
+      window.fetch = async () => new Response(JSON.stringify({ message: 'Validation Failed' }), { status: 422, headers: { 'content-type': 'application/json' } });
+      await pullFromGist(); await wait(200);
+      o.refused = /refused the request/.test(status()) && /status 422/.test(status()) && !/problem on its side/.test(status());
+    } catch (e) { o.error = String(e && e.stack || e).slice(0, 400); }
+    window.fetch = keep.fetch; closeModal(); delete window.__base;
+    try { Object.keys(game).forEach(k => { delete game[k]; }); Object.assign(game, JSON.parse(keep.game)); } catch (e) {}
+    if (keep.save !== null) localStorage.setItem(SAVE_KEY, keep.save); else localStorage.removeItem(SAVE_KEY);
+    if (keep.creds !== null) localStorage.setItem('crimson-tide-gist-creds', keep.creds); else localStorage.removeItem('crimson-tide-gist-creds');
+    if (keep.snap !== null) localStorage.setItem('crimson-tide-pre-restore-snapshot', keep.snap); else localStorage.removeItem('crimson-tide-pre-restore-snapshot');
+    try { goScreen('port'); } catch (e) {}
+    return o;
+  });
+  check('Gist backup review fixes: Push uploads the save its confirmation describes, a restore keeps a safety copy that is further on, Undo with a damaged copy says so, and a refused request has its own message', !gfx.error && Object.keys(gfx).every(k => gfx[k] === true), JSON.stringify(gfx));
 
   // 3a89. Loading a save: if a screen fails to draw after the save was read, the save stays loaded, the game opens, and the message names the failure; unreadable data still says it could not be read
   const lde = await page.evaluate(async () => {
