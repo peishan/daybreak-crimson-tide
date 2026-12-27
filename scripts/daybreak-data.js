@@ -1790,6 +1790,20 @@ window.DAYBREAK_REGIONS = [
     ],
     "blurb": "A storm-damaged port south of Bangkok where the relief ship delivers its medicine and provisions.",
     "scene": "The settlement has been battered by a storm and needs medicine and provisions. The relief ship delivers them once, and Ferris’s ledger gets its one word for it. It is a separate port to the south of Bangkok, and not Bangkok."
+   },
+   {
+    "id": "db_mirror_batavia",
+    "n": "Mirror Batavia",
+    "x": 56,
+    "y": 84,
+    "lv": 100,
+    "dg": 1,
+    "goods": [
+     "db_ledgers",
+     "db_herbs"
+    ],
+    "blurb": "An echo-port with a colonial waterfront, where an investigation has only just begun.",
+    "scene": "Batavia’s colonial waterfront runs along a harbour of warehouses and quiet godowns, an echo-port like the others and not the Batavia of any map. In the warehouse district something has been seen that nobody can explain, and the crew have only begun to ask about it. They watch from a distance and keep to the lit street. Nothing here is settled yet."
    }
   ]
  }
