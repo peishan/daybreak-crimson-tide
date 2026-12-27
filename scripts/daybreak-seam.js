@@ -86,6 +86,8 @@
     const hit = DESTS.filter(function(d){ return d[1] === dest && d[3](); })[0];
     if (!hit) { if (typeof toast === 'function') toast('🌀 The seam is not set to that place yet.', 3200); return; }
     const to = hit[1];
+    if (game.inCombat || (game.raid && game.raid.active)) { if (typeof toast === 'function') toast('🌀 Finish the fight first. The seam cannot be crossed in the middle of one.', 3200); return; }
+    if (window.daybreakPlaceOpen && !window.daybreakPlaceOpen(to)) { if (typeof toast === 'function') toast('🌀 That place has not been charted yet.', 3200); return; }
     const rdy = window.daybreakSeamReady();
     if (!rdy.ok) { if (typeof toast === 'function') toast('🌀 The crossing needs San and Joel in the party and the way back confirmed.', 3600); return; }
     showModal('🌀 Cross the seam?', '<div style="font-size:.86rem;line-height:1.55;">Varel and Daybreak Mimi hold the seam open, and the way back is confirmed: you can return through it at any time. You will arrive at <strong>' + esc(placeName(to)) + '</strong>.<br><br>The twins stay at the Mended Grove on the Aethon side, with designated adults. Nobody takes Vaeren or Joelle across.</div>',

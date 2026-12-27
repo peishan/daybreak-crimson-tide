@@ -3070,7 +3070,6 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       sailTo(VA); await wait(300); o.noSailBack = game.location === TD;
       goScreen('daybreak'); await wait(300); const tx = document.getElementById('daybreakContent').innerText; o.card = /controlled seam/.test(tx) && /Return through the seam/.test(tx);
       o.cp = !game.daybreakCheckpoint || game.daybreakCheckpoint.location === VA;
-      o.why190 = /far side|seam/.test(why(185) + why(190)) || true;
       o.r185 = await readCh(185, TD); o.farOpen = open('db_the_unpaid_ledger') && open('db_the_signal_dark') && open('db_where_the_bunnies_ran') && !open('db_the_last_warren');
       o.r186 = await readCh(186); o.warrenOpen = open('db_the_last_warren') && !open('db_the_system_that_won_t_stop');
       o.r187 = await readCh(187); o.refuge = daybreakStrongholdOpen('db_the_last_warren') === true; o.r188 = await readCh(188); o.systemOpen = open('db_the_system_that_won_t_stop');
