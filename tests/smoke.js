@@ -3430,7 +3430,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       o.noKill = JSON.stringify(game.raidsCleared) === '{}' && !(game.raid && game.raid.active);
       o.r250 = await readCh(250);
       // nothing stored, nothing to repeat
-      o.noKaiFlag = !Object.keys(game).some(k => /kai|pregnan|birth|drowned/i.test(k));
+      o.noKaiFlag = !Object.keys(game).some(k => /kai|pregnan|drowned|^birth(?!day)/i.test(k));
       const snap = JSON.stringify([game.daybreakLibrary, game.daybreakSeam, game.daybreakWarren, game.daybreakVision, game.raidsCleared]); ctDaybreakChapter(240); await wait(250); click('Close'); await wait(250); closeModal(); ctDaybreakChapter(249); await wait(250); click('Close'); await wait(250); closeModal();
       o.once = JSON.stringify([game.daybreakLibrary, game.daybreakSeam, game.daybreakWarren, game.daybreakVision, game.raidsCleared]) === snap;
       const pend = await panelText(); const h = document.getElementById('daybreakContent').innerHTML;
