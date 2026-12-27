@@ -17,8 +17,24 @@
   //   * Nothing here is stored beyond game.daybreakSeam = { open, base, signal } (set when the chapters are read) and game.daybreakWarren = { shutdown }.
   // -------------------------------------------------------------------
   const BASE = 'db_the_unbroken_vale';
-  const FAR = ['db_the_threshold_district', 'db_the_unpaid_ledger', 'db_the_signal_dark', 'db_where_the_bunnies_ran', 'db_the_last_warren', 'db_the_system_that_won_t_stop'];
-  const isFar = function(id){ return FAR.indexOf(id) !== -1; };
+  // The far sides, one WORLD each. You can sail between the places of one world, never from one world to another (go back through the seam first).
+  const WORLDS = {
+    liang: ['db_the_threshold_district', 'db_the_unpaid_ledger', 'db_the_signal_dark', 'db_where_the_bunnies_ran', 'db_the_last_warren', 'db_the_system_that_won_t_stop'],
+    forming: ['db_the_first_uncertainty', 'db_where_the_map_gives_up', 'db_the_half_finished_hall', 'db_the_waiting_shape', 'db_what_it_was_becoming'],
+    roads: ['db_a_door_that_knew_it_was_a_door', 'db_the_garden_that_remembers_every_path', 'db_where_they_practiced_leaving_gently', 'db_the_toll_they_chose_to_pay', 'db_the_last_working_threshold', 'db_proof_it_can_be_done_gently'],
+    library: ['db_the_library', 'db_the_waystation']
+  };
+  // where each crossing lands, and when it is on offer: [world, landing place, button, open when]
+  const DESTS = [
+    ['liang', 'db_the_threshold_district', '🌀 Cross to the Threshold District', function(){ return read(184); }],
+    ['liang', 'db_the_last_warren', '🐇 Cross to the Last Warren', function(){ return read(187); }],
+    ['forming', 'db_the_first_uncertainty', '🌫️ Cross to The First Uncertainty', function(){ return read(191); }],
+    ['roads', 'db_a_door_that_knew_it_was_a_door', '🛤️ Cross to the Steadfast Roads', function(){ return read(204); }],
+    ['library', 'db_the_library', '📚 Cross to the Library', function(){ return read(209); }]
+  ];
+  function worldOf(id){ const k = Object.keys(WORLDS); for (let i = 0; i < k.length; i++) if (WORLDS[k[i]].indexOf(id) !== -1) return k[i]; return null; }
+  const isFar = function(id){ return worldOf(id) !== null; };
+  window.daybreakSeamWorld = worldOf;
   const read = function(n){ try { return !!(window.daybreakChapterRead && window.daybreakChapterRead(n)); } catch (e) { return false; } };
   const esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   const placeName = function(id){ try { const p = PORTS.find(function(x){ return x.id === id; }); return p ? p.name : id; } catch (e) { return id; } };
@@ -40,6 +56,7 @@
   if (typeof oldSail === 'function') window.sailTo = function(id){
     try {
       const toFar = isFar(id), fromFar = isFar(game.location);
+      if (toFar && fromFar && worldOf(id) !== worldOf(game.location)) { if (typeof toast === 'function') toast('🌀 That is another world. Return through the seam to the Mended Grove first, then cross to it (the seam card in the Daybreak tab).', 4200); return; }
       if (toFar && !fromFar) { if (typeof toast === 'function') toast('🌀 That world is reached only through the controlled seam at the Mended Grove (the seam card in the Daybreak tab).', 4200); return; }
       if (fromFar && !toFar) { if (typeof toast === 'function') toast('🌀 You are on the far side of the seam. Return through the seam to the Mended Grove first (the seam card in the Daybreak tab).', 4200); return; }
     } catch (e) {}
@@ -65,7 +82,9 @@
   window.ctDaybreakSeamCross = function(dest){
     if (!window.daybreakSeamOpen()) return;
     if (game.location !== BASE) { if (typeof toast === 'function') toast('🌀 The crossing is at the Mended Grove, in Varel’s work area. Sail there first.', 3600); return; }
-    const to = dest === 'db_the_last_warren' && read(187) ? 'db_the_last_warren' : 'db_the_threshold_district';
+    const hit = DESTS.filter(function(d){ return d[1] === dest && d[3](); })[0];
+    if (!hit) { if (typeof toast === 'function') toast('🌀 The seam is not set to that place yet.', 3200); return; }
+    const to = hit[1];
     const rdy = window.daybreakSeamReady();
     if (!rdy.ok) { if (typeof toast === 'function') toast('🌀 The crossing needs San and Joel in the party and the way back confirmed.', 3600); return; }
     showModal('🌀 Cross the seam?', '<div style="font-size:.86rem;line-height:1.55;">Varel and Daybreak Mimi hold the seam open, and the way back is confirmed: you can return through it at any time. You will arrive at <strong>' + esc(placeName(to)) + '</strong>.<br><br>The twins stay at the Mended Grove on the Aethon side, with designated adults. Nobody takes Vaeren or Joelle across.</div>',
@@ -80,11 +99,11 @@
   // ---- the card in the Daybreak tab ----
   function panel(){
     if (!window.daybreakSeamOpen()) return '';
-    const far = isFar(game.location), here = game.location === BASE;
+    const far = isFar(game.location), here = game.location === BASE;   // the card shows the way over from the Mended Grove and the way back from any far side
     let body;
     if (far) body = '<div style="font-size:.84rem;line-height:1.5;">You are on the far side of the seam, in Liang’s former world. The way back is confirmed and always open.</div><div style="margin-top:8px;"><button class="btn btn-small btn-success" onclick="ctDaybreakSeamReturn()">↩️ Return through the seam to the Mended Grove</button></div>';
-    else if (here) body = '<div style="font-size:.84rem;line-height:1.5;">The controlled seam is open at the Mended Grove. The way back is confirmed, and the twins stay here under supervision.' + (read(190) ? ' The seam is also answering a different signature, which is only observed: nothing is entered or opened.' : '') + '</div>' +
-      '<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;"><button class="btn btn-small btn-magic" onclick="ctDaybreakSeamCross(\'db_the_threshold_district\')">🌀 Cross to the Threshold District</button>' + (read(187) ? '<button class="btn btn-small btn-magic" onclick="ctDaybreakSeamCross(\'db_the_last_warren\')">🐇 Cross to the Last Warren</button>' : '') + '</div>';
+    else if (here) body = '<div style="font-size:.84rem;line-height:1.5;">The controlled seam is open at the Mended Grove. The way back is confirmed, and the twins stay here under supervision. Each destination is a separate, verified world.' + (read(190) && !read(191) ? ' The seam is also answering a different signature, which is only observed: nothing is entered or opened.' : '') + '</div>' +
+      '<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;">' + DESTS.filter(function(d){ return d[3](); }).map(function(d){ return '<button class="btn btn-small btn-magic" onclick="ctDaybreakSeamCross(\'' + d[1] + '\')">' + d[2] + '</button>'; }).join('') + '</div>';
     else body = '<div style="font-size:.84rem;line-height:1.5;">The controlled seam is open at the Mended Grove, in Varel’s work area. Sail there to use it.</div>';
     return '<div class="panel" style="margin-top:10px;border:1px solid rgba(120,200,255,.45);"><div class="panel-title">🌀 The controlled seam</div>' + body + '<div style="font-size:.74rem;opacity:.7;margin-top:6px;">A local crossing, separate from Voyage (the Horizon Engine) and from the Vision Machine.</div></div>';
   }
@@ -99,7 +118,9 @@
   try {
     (window.DAYBREAK_REGIONS || []).forEach(function(r){
       if (r.id === 'the-thinning') r.showWhen = function(){ return read(171) || (game.daybreakVisited && Object.keys(game.daybreakVisited).some(function(k){ return (r.locs || []).some(function(l){ return l.id === k; }); })); };
-      if (r.id === 'the-portal-world') r.showWhen = function(){ return read(184) || isFar(game.location); };
+      if (r.id === 'the-portal-world') r.showWhen = function(){ return read(184) || worldOf(game.location) === 'liang'; };
+      if (r.id === 'the-wider-aethon') r.showWhen = function(){ return read(190) || (r.locs || []).some(function(l){ return game.daybreakVisited && game.daybreakVisited[l.id]; }); };
+      if (r.id === 'the-further-worlds') r.showWhen = function(){ return read(191) || isFar(game.location); };
     });
   } catch (e) {}
 })();

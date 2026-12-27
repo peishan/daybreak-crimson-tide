@@ -61,6 +61,18 @@
       ['db_m_idle_terminals', 'Idle Terminals', '🏧', 640, 52, 590, 245, 'Empty shops that go on processing sales for people who are not there.', 'db_ledgers'],
       ['db_m_relay_drones', 'Relay Drones', '📡', 660, 53, 600, 250, 'They carry an emergency signal from one failing system to the next.', 'db_storm']
     ],
+    'the-wider-aethon': [
+      ['db_m_loose_draft_lines', 'Loose Draft-Lines', '✏️', 680, 54, 610, 255, 'Lines of light that go on drawing with nobody holding the pen.', 'db_essence'],
+      ['db_m_unfinished_sentries', 'Unfinished Sentries', '🗿', 700, 55, 620, 260, 'Wardens drawn but never quite completed, still standing guard.', 'db_relics'],
+      ['db_m_stray_copyists', 'Stray Copyists', '📜', 720, 56, 630, 265, 'Copies of a page, without the cautions that came with it.', 'db_ledgers'],
+      ['db_m_threshold_remnants', 'Threshold Remnants', '🚪', 740, 57, 640, 270, 'What is left of an opening that was forced and never closed.', 'db_void']
+    ],
+    'the-further-worlds': [
+      ['db_m_undecided_shapes', 'Undecided Shapes', '🌫️', 760, 58, 650, 275, 'They are still working out what to be, and are not hurried by visitors.', 'db_essence'],
+      ['db_m_roadway_wards', 'Roadway Wards', '🛤️', 780, 59, 660, 280, 'Guards of a road that was built to be used more than once.', 'db_ore'],
+      ['db_m_archive_dust', 'Archive Dust', '📚', 800, 60, 670, 285, 'The dust of a library, restless where it is disturbed.', 'db_relics'],
+      ['db_m_stray_garden_things', 'Garden Wanderers', '🌿', 820, 61, 680, 290, 'The garden that remembers every path also remembers who walked them.', 'db_herbs']
+    ],
     'verdant-reach': [
       ['db_m_thorn_vagrants', 'Thorn Vagrants', '🌿', 470, 39, 450, 190, 'Green, thin, and not at all gentle about it.', 'db_seeds'],
       ['db_m_hollow_retainers', 'Hollow Retainers', '🛡️', 490, 40, 465, 195, 'They served a house that is gone, and serve it still.', 'db_relics'],

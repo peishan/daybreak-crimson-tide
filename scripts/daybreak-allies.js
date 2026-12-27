@@ -69,6 +69,11 @@
   ENCOUNTERS.db_boss_the_held_line = { group: 'lod_original', members: four, when: chapterFight(173, 'db_the_held_line') };
   ENCOUNTERS.db_boss_the_farthest_kindling = { group: 'lod_original', members: four.concat(['lod_iris', 'lod_ash']), when: chapterFight(176, 'db_the_farthest_kindling') };
   ENCOUNTERS.db_boss_the_system_that_won_t_stop = { group: 'lod_original', members: four.concat(['lod_liang']), when: function(){ return chapterRead(182) && chapterFight(189, 'db_the_system_that_won_t_stop')(); } };
+  // Parts III and IV (196, 198, 204, 209): the Daybreak party again, with Liang for 196 (he joined in 182)
+  ENCOUNTERS.db_boss_what_it_was_becoming = { group: 'lod_original', members: four.concat(['lod_liang']), when: function(){ return chapterRead(182) && chapterFight(196, 'db_what_it_was_becoming')(); } };
+  ENCOUNTERS.db_boss_what_the_architect_was_actually_drawing = { group: 'lod_original', members: four, when: chapterFight(198, 'db_what_the_architect_was_actually_drawing') };
+  ENCOUNTERS.db_boss_the_last_page_of_the_index = { group: 'lod_original', members: four, when: chapterFight(204, 'db_the_last_page_of_the_index') };
+  ENCOUNTERS.db_boss_proof_it_can_be_done_gently = { group: 'lod_original', members: four, when: chapterFight(209, 'db_proof_it_can_be_done_gently') };
   ENCOUNTERS.db_opt_blank_stretch = { group: 'lod_original', members: ['lod_san', 'lod_joel', 'lod_aisyah', 'lod_soel'], when: function(){ return chapterRead(139) && !chapterRead(140); } };
 
   function state(){ return game.daybreakAllies = game.daybreakAllies || { uses: {}, fights: {} }; }
