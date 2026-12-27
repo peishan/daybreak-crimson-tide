@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V859 · The Line, Drawn';
+window.__CT_BUILD__='V860 · Checklist and Sail Fixes';
