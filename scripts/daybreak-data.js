@@ -1818,6 +1818,20 @@ window.DAYBREAK_REGIONS = [
     ],
     "blurb": "A stretch of open sea in the mirror sea, far from any port, where a ship was found in trouble.",
     "scene": "Open water in the mirror sea, a long way from any port, where the sea is wide and nothing marks the place. It is where the Wraithtide was found in trouble, and it is only passing water. The crew come here on purpose, with the Daybreak ship and with other adults they trust, and the children are never aboard."
+   },
+   {
+    "id": "db_the_mooring_point",
+    "n": "The Mooring Point",
+    "x": 22,
+    "y": 74,
+    "lv": 100,
+    "dg": 2,
+    "goods": [
+     "db_ledgers",
+     "db_ore"
+    ],
+    "blurb": "A mooring on the mirror Malacca waterfront that the harbour workers have asked the crews to make safe.",
+    "scene": "A stretch of the waterfront in mirror Malacca, where a mooring point has stopped being safe to use. The harbour workers have already kept the public away and cleared a way for themselves. The crew come here at the harbour’s request and not to hunt anything, and the children and bystanders are kept well back."
    }
   ]
  }

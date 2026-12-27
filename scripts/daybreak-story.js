@@ -19,9 +19,9 @@
   const XP = 3400;
 
   // place id -> the chapter whose reading opens it
-  const GATES = { db_silver_inlet: 2, db_whispering_woods: 3, db_cursed_catacombs: 4, db_frostspire_ruins: 10, db_abyssal_depths: 16, db_starlight_spire: 22, db_the_astral_maelstrom: 27, db_infernal_crucible: 32, db_the_shattered_veil: 38, db_dragon_s_maw: 43, db_wayside_camp: 50, db_gatehouse_stronghold: 55, db_ashfall_market: 61, db_rustbound_docks: 70, db_the_widow_s_watch: 79, db_the_drowned_ledger: 91, db_the_upper_landing: 100, db_the_ridge_waystation: 103, db_the_stonecutters_terrace: 104, db_the_boundary_watch: 110, db_the_woodland_trail: 125, db_the_woodland_crossing: 127, db_the_static_fields: 156, db_the_unbroken_vale: 161, db_the_retainer_s_hollow: 162, db_the_treeline_detail: 163, db_the_thinning: 171, db_the_held_line: 172, db_where_others_still_hold: 173, db_someone_else_s_watch: 173, db_the_farthest_kindling: 174, db_the_threshold_district: 184, db_the_unpaid_ledger: 185, db_the_signal_dark: 185, db_where_the_bunnies_ran: 185, db_the_last_warren: 186, db_the_system_that_won_t_stop: 188, db_the_first_uncertainty: 191, db_where_the_map_gives_up: 191, db_the_half_finished_hall: 191, db_the_architect_s_former_chamber: 192, db_every_door_it_ever_drew: 193, db_the_waiting_shape: 194, db_what_it_was_becoming: 195, db_the_scaffold_behind_everything: 196, db_what_the_architect_was_actually_drawing: 197, db_what_the_index_now_draws: 199, db_someone_else_s_careful_door: 200, db_a_door_forced_open_wrong: 201, db_what_patience_actually_costs: 202, db_the_last_page_of_the_index: 203, db_a_door_that_knew_it_was_a_door: 204, db_the_garden_that_remembers_every_path: 204, db_where_they_practiced_leaving_gently: 205, db_the_toll_they_chose_to_pay: 206, db_the_last_working_threshold: 207, db_proof_it_can_be_done_gently: 208, db_the_library: 209, db_the_waystation: 215, db_where_the_water_runs_clear: 229, db_the_drowned_world: 247, db_the_shipyard_coast: 251, db_mirror_singapore: 252, db_mirror_malacca: 254, db_mirror_palembang: 254, db_mirror_manila: 254, db_mirror_hanoi: 254, db_the_southern_landing: 257, db_mirror_bangkok: 259, db_mirror_batavia: 289, db_the_open_water: 301 };
+  const GATES = { db_silver_inlet: 2, db_whispering_woods: 3, db_cursed_catacombs: 4, db_frostspire_ruins: 10, db_abyssal_depths: 16, db_starlight_spire: 22, db_the_astral_maelstrom: 27, db_infernal_crucible: 32, db_the_shattered_veil: 38, db_dragon_s_maw: 43, db_wayside_camp: 50, db_gatehouse_stronghold: 55, db_ashfall_market: 61, db_rustbound_docks: 70, db_the_widow_s_watch: 79, db_the_drowned_ledger: 91, db_the_upper_landing: 100, db_the_ridge_waystation: 103, db_the_stonecutters_terrace: 104, db_the_boundary_watch: 110, db_the_woodland_trail: 125, db_the_woodland_crossing: 127, db_the_static_fields: 156, db_the_unbroken_vale: 161, db_the_retainer_s_hollow: 162, db_the_treeline_detail: 163, db_the_thinning: 171, db_the_held_line: 172, db_where_others_still_hold: 173, db_someone_else_s_watch: 173, db_the_farthest_kindling: 174, db_the_threshold_district: 184, db_the_unpaid_ledger: 185, db_the_signal_dark: 185, db_where_the_bunnies_ran: 185, db_the_last_warren: 186, db_the_system_that_won_t_stop: 188, db_the_first_uncertainty: 191, db_where_the_map_gives_up: 191, db_the_half_finished_hall: 191, db_the_architect_s_former_chamber: 192, db_every_door_it_ever_drew: 193, db_the_waiting_shape: 194, db_what_it_was_becoming: 195, db_the_scaffold_behind_everything: 196, db_what_the_architect_was_actually_drawing: 197, db_what_the_index_now_draws: 199, db_someone_else_s_careful_door: 200, db_a_door_forced_open_wrong: 201, db_what_patience_actually_costs: 202, db_the_last_page_of_the_index: 203, db_a_door_that_knew_it_was_a_door: 204, db_the_garden_that_remembers_every_path: 204, db_where_they_practiced_leaving_gently: 205, db_the_toll_they_chose_to_pay: 206, db_the_last_working_threshold: 207, db_proof_it_can_be_done_gently: 208, db_the_library: 209, db_the_waystation: 215, db_where_the_water_runs_clear: 229, db_the_drowned_world: 247, db_the_shipyard_coast: 251, db_mirror_singapore: 252, db_mirror_malacca: 254, db_mirror_palembang: 254, db_mirror_manila: 254, db_mirror_hanoi: 254, db_the_southern_landing: 257, db_mirror_bangkok: 259, db_mirror_batavia: 289, db_the_open_water: 301, db_the_mooring_point: 327 };
   // boss lair id -> the chapter that must be read before the area boss can be fought from the Daybreak tab
-  const BOSS_GATES = { db_the_open_water: 303, db_whispering_woods: 4, db_cursed_catacombs: 9, db_abyssal_depths: 22, db_the_astral_maelstrom: 31, db_infernal_crucible: 37, db_the_shattered_veil: 43, db_dragon_s_maw: 48, db_gatehouse_stronghold: 59, db_ashfall_market: 67, db_the_drowned_ledger: 96, db_the_stonecutters_terrace: 107, db_the_woodland_crossing: 134, db_the_retainer_s_hollow: 163, db_the_treeline_detail: 164, db_the_unbroken_vale: 165, db_the_thinning: 172, db_the_held_line: 173, db_the_farthest_kindling: 176, db_the_system_that_won_t_stop: 189, db_what_it_was_becoming: 196, db_what_the_architect_was_actually_drawing: 198, db_the_last_page_of_the_index: 204, db_proof_it_can_be_done_gently: 209 };
+  const BOSS_GATES = { db_the_mooring_point: 328, db_the_open_water: 303, db_whispering_woods: 4, db_cursed_catacombs: 9, db_abyssal_depths: 22, db_the_astral_maelstrom: 31, db_infernal_crucible: 37, db_the_shattered_veil: 43, db_dragon_s_maw: 48, db_gatehouse_stronghold: 59, db_ashfall_market: 67, db_the_drowned_ledger: 96, db_the_stonecutters_terrace: 107, db_the_woodland_crossing: 134, db_the_retainer_s_hollow: 163, db_the_treeline_detail: 164, db_the_unbroken_vale: 165, db_the_thinning: 172, db_the_held_line: 173, db_the_farthest_kindling: 176, db_the_system_that_won_t_stop: 189, db_what_it_was_becoming: 196, db_what_the_architect_was_actually_drawing: 198, db_the_last_page_of_the_index: 204, db_proof_it_can_be_done_gently: 209 };
 
   const CHAPTERS = [
     { id: 1, title: 'The Shield in the Hold', place: 'fair_tide', where: '⚓ Fair Tide · Aboard the Lodestar, in the hold',
@@ -6048,7 +6048,358 @@
       ],
       objective: 'Complete the first bounded Farspeaker signal test, record the unidentified fragment and safely close the chamber; no conversation or homeworld connection is confirmed yet.',
       result: 'A first bounded signal test is carried out. One fragment is recorded and nobody can tell its speaker or word. No conversation, home world or route is confirmed.',
-      chronicle: ['The first signal test catches a single fragment, too brief and distorted to identify. It is recorded as promising, and nothing more.', '📡'] }
+      chronicle: ['The first signal test catches a single fragment, too brief and distorted to identify. It is recorded as promising, and nothing more.', '📡'] },
+
+    // ---- The second expedition, Part IX: Across the Distance (311 to 330). Chapters 311 to 316 follow the original journal; 317 to 330 are a proposed continuation awaiting approval. One fight (328). ----
+    { id: 311, title: 'The Wraithtide, Waiting', place: 'db_the_open_water', where: '⛵ The mirror sea · Open water',
+      noChoices: true, noArt: true,
+      focus: 'A ship that has chosen to wait.',
+      scene: [
+        `The Wraithtide was visible before the guild vessel rounded the headland.`,
+        `This time her sails were intact. Marisol Kade stood on the deck without giving an order to pursue or withdraw. Her ship held a waiting position.`,
+        `Daybreak Joel checked the familiar colours. Captain San recognised the difference between a captain who had been forced to stop and one who had decided to remain.`,
+        `Kade raised a hand.`,
+        `“I haven't come to be rescued.”`,
+        `Daybreak San smiled. “Then what brings you here?”`,
+        `Kade looked at the other vessel, and for a moment appeared to weigh the merits of turning away again. She did neither that nor offer the usual dry deflection.`,
+        `“I came to ask for help.”`,
+        `The visitors remembered the damage they had helped her survive, and the little she had shared afterward. It was tempting to take her arrival as the beginning of an alliance. Captain San resisted that temptation.`,
+        `The rescue had saved lives. This encounter belonged to Kade's decision alone.`,
+        `They arranged a safe meeting, giving the Wraithtide space to remain under her own command. No one spoke of payment, loyalty or an obligation to stay.`,
+        `When Kade stepped aboard, the conversation began on a very different footing from their earlier meetings.`
+      ],
+      objective: 'Meet the Wraithtide following Kade\'s voluntary return and arrange a peaceful conversation without treating the ship as an ally or recruit.',
+      result: 'Kade’s voluntary return is met and a peaceful conversation is arranged. The Wraithtide is her own ship under her own command, and she is not an ally or a recruit.',
+      chronicle: ['The Wraithtide is found waiting. Marisol Kade has come, by her own choice, to ask for help.', '⛵'] },
+    { id: 312, title: 'A Question Freely Offered', place: 'db_the_open_water', where: '📜 The guild vessel · The captain’s table',
+      noChoices: true, noArt: true,
+      focus: 'A request, freely made.',
+      scene: [
+        `Kade unfolded a worn collection of notes. Some described the sky during her crossing; others were fragments of information gathered in the mirror ports.`,
+        `She had spent a very long time searching for a reason why the storm had stranded her. She had sought answers, but had rarely asked anyone to help interpret what she had found.`,
+        `“I think your archivist could tell me something I have missed,” she told Daybreak San.`,
+        `Renn Evergreen was the name she had decided to approach.`,
+        `DCT Renn glanced toward his hosts. The parallels with his own crew's investigations were apparent, but the notes belonged to Kade. He asked whether she would be comfortable allowing the visitors to participate rather than reaching for the papers.`,
+        `She agreed to a limited review.`,
+        `Parco remarked that admitting one needed another person's perspective was often uncomfortable precisely because it mattered.`,
+        `Kade gave him a sceptical look.`,
+        `“Does it improve?”`,
+        `“A little.”`,
+        `“That will do.”`,
+        `Daybreak San arranged the consultation at the Library. Captain San offered to carry nothing beyond what Kade wished to share, and left the choice of which papers should accompany them entirely to her.`,
+        `They had a concrete task now, one that did not require the captain to explain every part of her former life.`
+      ],
+      objective: 'Accept Kade\'s specific request for assistance with her storm-crossing evidence and arrange a meeting with Evergreen.',
+      result: 'Kade’s specific request is accepted: she wants Renn Evergreen to look at her storm-crossing notes. What she shares is her choice.',
+      chronicle: ['Kade asks for help with one specific thing, her notes on the storm, and what she shares is for her to decide.', '📜'] },
+    { id: 313, title: 'Company in the Looking', place: 'db_the_library', where: '📚 The Library · A consultation',
+      noChoices: true, noArt: true,
+      focus: 'Someone else looking too.',
+      scene: [
+        `Evergreen listened before he examined the pages.`,
+        `He separated the captain's own observations from the accounts she had collected after arriving. Several descriptions were compelling, but compelling was not the same as corroborated.`,
+        `DCT Renn recognised the importance of making that distinction. Captain San explained that their storm had left them with an equally difficult collection of certainties and gaps.`,
+        `“Are you saying that what happened to them happened to me?” Kade asked.`,
+        `“Not yet,” Evergreen answered.`,
+        `He could offer a careful investigation. He could not promise a return passage, a date or an explanation simply because he now understood how important those things were to her.`,
+        `Kade looked at her notes.`,
+        `She had been the only person asking these questions for so long that the offer of help seemed almost more unsettling than another failed lead.`,
+        `Daybreak San made it clear that an investigation did not require Kade to join their guild or make a declaration of friendship. The Wraithtide would remain hers and she could leave whenever she wished.`,
+        `Kade accepted the arrangement.`,
+        `Evergreen opened a separate research record. Within it, the captain's unknown crossing remained exactly that: unknown. For the first time, however, there would be more than one person helping her look for an answer.`
+      ],
+      objective: 'Record Kade\'s evidence in a distinct host research dossier and agree to limited collaborative study; no home route or permanent alliance is unlocked.',
+      result: 'Kade’s evidence is recorded in a research dossier of its own and a limited, shared study is agreed. It opens no route home and no alliance, and her crossing stays unexplained.',
+      chronicle: ['Evergreen opens a research record of its own for Kade’s crossing. For the first time more than one person is looking for the answer.', '📚'] },
+    { id: 314, title: 'A Voice in the Static', place: 'db_the_library', where: '📡 The Library · The Farspeaker chamber',
+      noChoices: true, noArt: true,
+      focus: 'A voice she knew.',
+      scene: [
+        `Several weeks passed before Evergreen considered another promising test appropriate.`,
+        `The ancient Farspeaker had already produced its first structured fragment. The work since then had been quiet, repetitive and often inconclusive. Daybreak San helped prepare the chamber. The visitors compared observation records without altering the device's original working.`,
+        `The noise finally changed again.`,
+        `Evergreen had begun to suspect that the response was not wholly random. Perhaps the instrument was drawn toward a connection the Vision Machine had previously shown Daybreak San. That was a hypothesis, not an established rule.`,
+        `The next signal persisted for several seconds.`,
+        `Daybreak San lifted her head.`,
+        `There were no clear words, but something in the cadence reached her before she could explain what it was.`,
+        `“I know that voice.”`,
+        `Daybreak Joel moved closer. He did not ask her to prove it before she had finished listening.`,
+        `Captain San felt a strange mixture of recognition and distance. She knew what it was to long for the people she had left, yet she understood that the memory belonged to the woman beside her.`,
+        `Evergreen recorded both the duration and Daybreak San's identification. He distinguished what the instruments had captured from what she recognised personally.`,
+        `They ended the session while the chamber remained stable.`
+      ],
+      objective: 'Conduct the second bounded Farspeaker test and record Daybreak San\'s recognition of a familiar voice without yet claiming an intelligible conversation.',
+      result: 'A second bounded Farspeaker test is made. Daybreak San recognises a familiar voice, and no clear words are made out.',
+      chronicle: ['In the chamber a longer signal comes through. There are no words, but Daybreak San knows the voice.', '📡'] },
+    { id: 315, title: 'Hearing Her Hear You', place: 'db_the_library', where: '📡 The Library · The Farspeaker chamber',
+      noChoices: true, noArt: true,
+      focus: 'Hearing her hear you.',
+      scene: [
+        `The next usable connection began as a thin interruption of ordinary static.`,
+        `Daybreak San leaned toward the device.`,
+        `“Mama?”`,
+        `For a few moments there was only the uneven sound of a distant breath.`,
+        `Then came the answering voice.`,
+        `“San? Is that you?”`,
+        `Nothing in the Vision Machine had prepared her for being heard in return. She had watched familiar places before without being able to make herself known to anyone within them.`,
+        `This was different.`,
+        `Daybreak Joel stood quietly beside her while Evergreen watched the chamber. In the brief time available, San abandoned the questions she had spent weeks preparing.`,
+        `“I'm safe,” she said. “I'm well. I wanted you to know.”`,
+        `Mama repeated the reassurance as though it were the one piece she needed to hold onto.`,
+        `The signal began to break apart before either could finish the next thought. Evergreen did not attempt to force it back.`,
+        `The chamber fell quiet.`,
+        `Daybreak San could not have explained all that had happened to her, where she now lived or what had become of the world she remembered. But she had spoken, and someone had answered.`,
+        `Captain San left her counterpart time to absorb what had occurred. The visitors did not attempt a second call on behalf of their own family.`
+      ],
+      objective: 'Witness Daybreak San\'s first brief two-way Farspeaker conversation with Mama, then end the session safely once the signal fades.',
+      result: 'Daybreak San’s first brief two-way conversation with her mother is witnessed, and the session ends safely when the signal fades. What was said is hers.',
+      chronicle: ['For a few moments Daybreak San is heard, and answered. The signal fades before either can say more.', '📡'] },
+    { id: 316, title: 'Rarely, But Truly', place: 'db_the_library', where: '🍵 The Library · The next day',
+      noChoices: true, noArt: true,
+      focus: 'Rarely, but truly.',
+      scene: [
+        `Evergreen allowed a day to pass before discussing the implications.`,
+        `The Farspeaker drew on a finite working whose limits he did not yet fully understand. He cautioned Daybreak San that a dependable daily conversation was beyond what he could offer. The device had not become a doorway, and there was no evidence that it could transport anything.`,
+        `She asked how often another conversation might be possible.`,
+        `He could not give her a reliable interval.`,
+        `That answer might once have felt intolerable. Now she found she could accept it. She had wanted certainty that the silence was not absolute, and she had received exactly that.`,
+        `Daybreak Joel brought her a cup of tea after the conversation.`,
+        `She asked for a sheet of paper, and began an ordinary letter to Kai. He was still reachable through the familiar arrangements they had used before. There was no reason to turn every act of communication into an arcane experiment.`,
+        `Captain San watched her fold the paper. It reminded her of the letters carried between Fair Tide and Aethon and the value of having a reliable means of reaching someone without requiring a miraculous one.`,
+        `Evergreen closed the latest chamber record with the working still protected.`,
+        `The two crews had learned something remarkable. They had also learned what not to ask of it.`
+      ],
+      objective: 'Record the finite, rare nature of the Farspeaker connection and continue ordinary family correspondence by the existing routes.',
+      result: 'The Farspeaker’s connection is recorded as rare and not dependable, with no interval to count on. Family news still goes by ordinary letter.',
+      chronicle: ['The connection is real, rare and unpredictable. Daybreak San writes to Kai the ordinary way.', '🍵'] },
+    { id: 317, title: 'The Two Kinds of Distance', place: 'db_the_library', where: '📚 The Library · The courtyard',
+      noChoices: true, noArt: true,
+      focus: 'Two kinds of distance.',
+      scene: [
+        `Captain San asked Evergreen whether a response from one familiar person meant the instrument might eventually reach a different world or timeline.`,
+        `He shook his head slowly.`,
+        `They had evidence of one brief exchange, not a general address book. The relationships between the mirror sea, the remembered world and the visitors' home were still uncertain.`,
+        `DCT Erynn drew a simple diagram using separate circles for the known places. He marked the physical journeys with solid lines, ordinary correspondence with another marking and the Farspeaker observation as a single interrupted line. He left the other connections blank.`,
+        `Daybreak Joel appreciated the distinction.`,
+        `“We know how to get our visitors home. That doesn't mean we know their original home.”`,
+        `Captain San nodded. They could be hopeful without assuming their counterparts' experiences would transfer to them.`,
+        `She offered to send a summary to Fair Tide's researchers, with Evergreen's approval and without including private family dialogue.`,
+        `Evergreen agreed. The summary would contain only the observed milestone and the unresolved technical questions.`,
+        `The group left the courtyard with a clearer map, although the number of lines on it had scarcely increased.`
+      ],
+      objective: 'Separate verified travel, correspondence, observation and Farspeaker communication; prepare an approved research summary for Fair Tide.',
+      result: 'Travel, letters, observation and the Farspeaker are kept apart on one diagram, and a summary is prepared for Fair Tide with Evergreen’s approval and without any private family words.',
+      chronicle: ['Erynn draws what is known and what is not. A summary for Fair Tide is prepared, with nothing private in it.', '🗺️'] },
+    { id: 318, title: 'What a Letter Can Carry', place: 'db_the_unbroken_vale', where: '✉️ The Guild Hall · The correspondence desk',
+      noChoices: true, noArt: true,
+      focus: 'What a letter can carry.',
+      scene: [
+        `Daybreak San and Joel wrote a reply to their visitors' home before the next departure.`,
+        `They described the restored contact in broad terms and acknowledged the help the DCT researchers had given Evergreen. Joel added a note about the mirror-sea ports and the work being done with Kade.`,
+        `Captain San offered space for a personal message, but did not insist on one.`,
+        `Daybreak San chose to keep Mama's words private. She was comfortable sharing the discovery, not the conversation itself. The others accepted the distinction immediately.`,
+        `At the desk, DCT Joel assembled the accompanying research envelope, a separate packet of route notes and a small bundle of drawings intended for the twins.`,
+        `Soel settled beside the chair while the two women compared the seals they would use.`,
+        `There was something pleasantly ordinary about the process. The crews had crossed extraordinary distances, yet most of what they could carry safely was still ink, paper, supplies and news.`,
+        `They prepared the established homeward route instead of trying to send the envelope through the Farspeaker.`
+      ],
+      objective: 'Prepare the approved research summary and family letter separately for delivery through the existing correspondence and Voyage arrangements.',
+      result: 'The research packet and a private family letter are prepared separately, to go by the ordinary route. Daybreak San chooses to keep her mother’s words to herself.',
+      chronicle: ['Two envelopes are prepared, one of research and one of family news. Neither goes through the Farspeaker.', '✉️'] },
+    { id: 319, title: 'The Route Already Known', place: 'db_the_unbroken_vale', where: '⛵ The known route home · Aethon to Fair Tide',
+      noChoices: true, noArt: true,
+      focus: 'The route already known.',
+      scene: [
+        `The next journey home did not require a new discovery.`,
+        `The DCT crew made ready the route established during their earlier expeditions. The separate Daybreak vessel remained with its host crew, and the Wraithtide was not part of the return party.`,
+        `Joel checked their supplies while San reviewed what they had agreed to bring back. Renn was particularly careful about the labelled envelopes. None of the host's sensitive chamber notes had been copied without permission.`,
+        `The crossing was familiar enough for the crew to settle into their usual work, although the memory of their first difficult passage remained with them.`,
+        `San thought of the Farspeaker as they travelled. She did not confuse the brief opening in its silence with the navigable route before them.`,
+        `When the known homeward bearing held, the familiar landmarks brought relief.`,
+        `The twins were waiting in a safe place in Fair Tide with their carers, not on the crossing.`,
+        `The moment the visitors arrived, the crew's first business was checking in at the harbour and returning to their families. Research could wait until everyone had rested.`
+      ],
+      objective: 'Return through the existing verified voyage route to Fair Tide and deliver the correspondence safely, without unlocking a new destination.',
+      result: 'The crew set out home by the verified route, and no new destination is opened. The Daybreak ship and the Wraithtide stay behind.',
+      chronicle: ['The Crimson Tide’s crew take the route they already know. It is a familiar crossing, and nothing new is charted.', '⛵'] },
+    { id: 320, title: 'At the Family Table', place: 'fair_tide', where: '🏠 Fair Tide · The family table',
+      noChoices: true, noArt: true,
+      focus: 'Drawings on the table.',
+      scene: [
+        `Vaeren and Joelle were more interested in the drawings than in the explanation of the expedition.`,
+        `Joel placed them on the table, and the children quickly decided which ones belonged to whom. San promised to tell them about the visitors after everyone had had something to eat.`,
+        `There was no need to describe the Wraithtide rescue or the dangerous parts of the journey in detail. They spoke instead of a place where people waited for letters, and two friends who had been pleased to receive news from Fair Tide.`,
+        `The previous absence had been difficult for the adults and children alike. This time, the family settled back into its familiar rhythm without making a promise about how long every future expedition would last.`,
+        `Later, after the evening meal, San read the note from Daybreak San again.`,
+        `Joel joined her with a second cup and a smile.`,
+        `Their worlds contained similarities, but their homes were distinct. They could care for the people in the other world without making the life in front of them feel like a lesser substitute.`,
+        `Together they set aside a quiet moment to write back later.`
+      ],
+      objective: 'Reunite with Vaeren and Joelle at home and acknowledge the returned drawings and family correspondence.',
+      result: 'The family reunion is acknowledged and the returned drawings and letters are shared. The children do not hear the dangerous parts.',
+      chronicle: ['Vaeren and Joelle go through the drawings before they hear anything else. The family settles back into its rhythm.', '🏠'] },
+    { id: 321, title: 'Notes for the Workshop', place: 'fair_tide', where: '🔬 Fair Tide · The research workshop',
+      noChoices: true, noArt: true,
+      focus: 'Notes for the workshop.',
+      scene: [
+        `Renn and Erynn presented the authorised summary to Varel.`,
+        `Varel found the distinction between the two ancient devices important. The Vision Machine had offered an observation of a remote scene. The Farspeaker had briefly permitted a reciprocal conversation, at least in the particular circumstances recorded by Evergreen.`,
+        `Neither finding established the origin of the matching pendants, the shield or the Horizon Engine.`,
+        `Erynn placed the summary beside their earlier correspondence records. He asked whether they should begin an additional research programme.`,
+        `Varel suggested something less ambitious first: keep a reliable comparison of the different methods and do not change any of them merely to see whether a new connection could be forced.`,
+        `Renn noted the places where the observations agreed and the places where they did not.`,
+        `By the end of the meeting, they had a short list of questions Evergreen might be interested in reviewing. None required taking the Farspeaker from its chamber, copying its construction or making a risky experiment.`,
+        `Captain San authorised a reply and left the relevant persons to decide how the scholarly collaboration would proceed.`
+      ],
+      objective: 'Archive the approved Farspeaker summary in Fair Tide\'s research records and prepare specific comparison questions for Evergreen.',
+      result: 'The approved summary is filed in Fair Tide’s research records and comparison questions are prepared for Evergreen. Nothing is built, copied or tested.',
+      chronicle: ['Renn, Erynn and Varel file the summary and prepare a short list of careful questions.', '🔬'] },
+    { id: 322, title: 'A Request from the Other Shore', place: 'fair_tide', where: '✉️ Fair Tide · The correspondence desk',
+      noChoices: true, noArt: true,
+      focus: 'A request from the other shore.',
+      scene: [
+        `A subsequent letter arrived through the established arrangements.`,
+        `Evergreen had received the questions and had a modest request. The next time the DCT crew returned, he would appreciate a clean copy of their known route observations. He was especially interested in examples where a bearing remained dependable despite inconsistent local signals.`,
+        `He did not ask for any valuable device or an attempt to reactivate the Farspeaker.`,
+        `The letter included a short note from Kade. She was willing to let the researchers compare some of her storm records with those route observations. Her request was only that the comparison remain between the people involved.`,
+        `Captain San checked the ship's schedule with Joel.`,
+        `It could be handled on a future voyage without disrupting the work at Fair Tide. They would prepare the documents first, and then decide when it made sense to leave.`,
+        `San accepted the request on those terms. The family reply could travel with the same outward voyage if it was ready.`
+      ],
+      objective: 'Accept the optional correspondence request and prepare a copy of known route observations for Evergreen and Kade.',
+      result: 'The optional request is accepted: a clean copy of known route observations for Evergreen and Kade. It asks for nothing valuable and nothing to be reactivated.',
+      chronicle: ['A letter arrives with a modest request from Evergreen, and a note from Kade. San says yes, on a future voyage.', '✉️'] },
+    { id: 323, title: 'A Packet, Not a Promise', place: 'fair_tide', where: '📦 Fair Tide · The harbour and workshop',
+      noChoices: true, noArt: true,
+      focus: 'A packet, not a promise.',
+      scene: [
+        `The crew assembled the requested record from information already held in their archive.`,
+        `Renn omitted speculative conclusions while Erynn checked that the documents referred to the appropriate route and expedition. Joel included the ordinary conditions under which the record had been made, without claiming those conditions were universal.`,
+        `The packet was not a new chart to the world Kade remembered.`,
+        `San made this clear in the accompanying letter. She would not allow another captain to mistake a fragment of information for a safe passage.`,
+        `The second envelope was a family letter, written for their Daybreak counterparts. The children added their own scribbles at the table while Joel packed the documents carefully.`,
+        `At the harbour, the crew entrusted the packets to the DCT ship's normal cargo arrangements rather than creating a new magical delivery method.`,
+        `When they were ready to travel, both letters would arrive together, but be handed to their intended recipients separately.`
+      ],
+      objective: 'Prepare and secure the research packet and private family letter as separate correspondence items for the next Aethon visit.',
+      result: 'The research packet and the family letter are prepared and secured as separate items, to go by the ordinary cargo route. The packet is made clear to be no chart of the world Kade remembers.',
+      chronicle: ['The crew prepare a packet of existing records, and a separate family letter with the children’s scribbles.', '📦'] },
+    { id: 324, title: 'Back to the Library', place: 'db_the_library', where: '📚 The Library · The receiving desk',
+      noChoices: true, noArt: true,
+      focus: 'Back to the Library.',
+      scene: [
+        `The return crossing brought the visitors to a harbour that no longer felt entirely unfamiliar.`,
+        `Daybreak San and Joel met them after the arrangements were complete. The two families exchanged their letters, leaving personal news to be read in private.`,
+        `Evergreen received the research packet at the Library.`,
+        `He recognised the value of the visitors' observations, although much of it lay in their limitations. They could identify where the DCT crew had travelled successfully, not how every possible world might be connected.`,
+        `He suggested that Kade review her own notes beside the copies when she next visited. No test in the Farspeaker chamber would be necessary for this comparison.`,
+        `DCT Erynn agreed to annotate the documents during their stay, and Renn took responsibility for keeping the provenance of each observation distinct.`,
+        `The delivering of the letters and research packet had been an ordinary, successful voyage objective. Nothing remained to be fought or rescued merely to complete it.`
+      ],
+      objective: 'Deliver the requested packet to Evergreen and the family letter to the Daybreak couple using the established Aethon travel route.',
+      result: 'The packet is delivered to Evergreen and the family letter to the Daybreak couple by the known route. Nothing was fought or rescued.',
+      chronicle: ['The letters are exchanged and the research packet reaches Evergreen. It is an ordinary, successful voyage.', '📚'] },
+    { id: 325, title: 'Kade\'s Own Chart', place: 'db_the_library', where: '📍 The Library · The chart table',
+      noChoices: true, noArt: true,
+      focus: 'Kade’s own chart.',
+      scene: [
+        `Kade returned to the Library carrying the pages she had agreed to share.`,
+        `The two Renns helped her arrange them by the order in which she had obtained them rather than assuming each belonged to the storm itself.`,
+        `Some information had come from conversations in the mirror ports. Some she had recorded personally after her arrival. Only a few marks were as old as the crossing she wished to understand.`,
+        `Kade was initially frustrated by the shrinking collection of direct evidence.`,
+        `Captain San pointed out that a smaller reliable record was more useful than a detailed chart built from assumptions. She had learned that lesson during her own time at sea.`,
+        `Kade considered the pages again.`,
+        `One observation could be investigated from a known, safe harbour: a particular discrepancy she had noted in an earlier chart. The precise location involved would be selected from the host's verified mirror-sea records.`,
+        `She agreed to revisit it only if the weather and route conditions allowed.`,
+        `Evergreen recorded the next step as a comparison of observations, not an attempt to sail through a storm.`
+      ],
+      objective: 'Help Kade distinguish firsthand records from later accounts and identify one safe host-chart comparison for the next local voyage.',
+      result: 'Kade’s firsthand records are told apart from later accounts and one safe harbour comparison is chosen for the next local voyage.',
+      chronicle: ['Kade and the two Renns sort her pages by when she got them. One comparison can be made from a safe harbour.', '📍'] },
+    { id: 326, title: 'The Harbour That Kept Its Bearings', place: 'db_mirror_malacca', where: '⚓ Mirror Malacca · The harbour',
+      noChoices: true, noArt: true,
+      focus: 'The harbour that kept its bearings.',
+      scene: [
+        `The crews selected a harbour already known to the Daybreak expedition.`,
+        `The Wraithtide remained under Kade's command. The Daybreak guild ship transported its own people, while the DCT visitors took part according to the agreed local arrangements. No new route was being tested.`,
+        `Once ashore, the researchers compared Kade's older notes with the landmarks and records available to them.`,
+        `The discrepancy was still present, but it did not prevent ordinary navigation. The two accounts appeared to have been made under different circumstances.`,
+        `Evergreen asked that they not interpret a difference in direction as proof of an opening between worlds.`,
+        `The researchers documented the observation, the limitations of the comparison and the fact that the return route was unchanged.`,
+        `Kade looked disappointed briefly, then nodded.`,
+        `They had eliminated one tempting explanation. That was useful work, even if it did not yet bring her any closer to home in the way she had imagined.`,
+        `The group prepared to leave before conditions deteriorated.`
+      ],
+      objective: 'Visit the agreed existing mirror harbour, compare Kade\'s records against its established route markers and return with a bounded observation.',
+      result: 'Kade’s older notes are compared with a known mirror harbour’s markers and a bounded observation is recorded. A difference in direction is not proof of an opening, and the return route is unchanged.',
+      chronicle: ['Kade’s notes are held against a harbour the guild already knows. The difference is real, and it explains nothing yet.', '⚓'] },
+    { id: 327, title: 'The Problem Alongside the Pier', place: 'db_mirror_malacca', where: '🏗️ Mirror Malacca · The waterfront',
+      noChoices: true, noArt: true,
+      focus: 'A problem alongside the pier.',
+      scene: [
+        `Before departure, the harbour workers raised an immediate concern unrelated to the storm research.`,
+        `A disturbance near a mooring point had made it difficult to move supplies safely. The workers had already kept civilians away from the affected section.`,
+        `Daybreak Joel and Captain San helped establish a clear route for the workers to withdraw. The crew waited for a reliable description of what was happening before deciding whether it required combat.`,
+        `A hostile creature was eventually identified in the troubled section. If the party left without addressing the danger, the local ships would continue to have trouble loading.`,
+        `San agreed to assist through the harbour's existing encounter arrangements. Kade offered to protect her own vessel and keep the passage clear, rather than place the Wraithtide under the command of another captain.`,
+        `The two parties checked that the children and uninvolved travellers remained in their safe locations.`,
+        `Once the workers were clear, Joel signalled that the group could approach.`
+      ],
+      objective: 'Accept the local waterfront protection request, secure the affected area and prepare the bounded hostile-creature encounter.',
+      result: 'The waterfront protection request is accepted, the affected area is secured and the encounter is prepared. The children and bystanders are kept in safe places, and Kade keeps command of her own ship.',
+      chronicle: ['Before leaving, the crew are asked to help clear a mooring point. The workers withdraw to safety first.', '🏗️'],
+      charts: 'The mooring point on the waterfront is charted.' },
+    { id: 328, title: 'A Safe Place to Moor', place: 'db_the_mooring_point', where: '⚓ Mirror Malacca · The mooring point',
+      noChoices: true, noArt: true,
+      focus: 'A safe place to moor.',
+      scene: [
+        `The creature attempted to drive the people away from the affected waterfront.`,
+        `Daybreak Joel held the approaching threat away from the workers while the visiting Joel supported the line with his shield. The two Sans coordinated their group's protection and spells without crossing each other's paths.`,
+        `The adult companions used their established roles and abilities. Kade's crew maintained the agreed evacuation and mooring arrangements.`,
+        `The travellers concentrated on clearing the harbour rather than pursuing the creature beyond the occupied area. Under the combined pressure it withdrew, and the group waited until the path was clear before allowing work to resume.`,
+        `The outcome did not explain Kade's storm or reveal a new power at the site. It meant that the local labourers could return safely to their tasks.`,
+        `The harbour workers thanked the two crews. Captain San accepted their ordinary hospitality and let the host port record the encounter as settled.`,
+        `Kade returned to the Wraithtide on her own terms. The Daybreak group prepared the return journey with the visiting crew.`
+      ],
+      objective: 'Complete the local allied encounter, protect the waterfront and confirm the harbour is safe for ordinary loading; no new ship, recruit or world unlock.',
+      fight: { raid: 'db_boss_the_mooring_point', label: '⚔️ Clear the mooring point', text: 'A creature is keeping the dock workers away from the mooring. Daybreak San, Joel and Aisyah fight beside your party for this fight only: they do not join your crew or your roster, and they cannot be called on again. Kade’s crew keeps the mooring and the evacuation in order from the Wraithtide. The aim is to clear the waterfront, not to hunt the creature. The children are not there.' },
+      result: 'The harbour is made safe for ordinary loading. The creature is driven off and not pursued. It is not tied to Kade’s storm or any other mystery, and no ship, recruit or world comes of it.',
+      chronicle: ['The creature at the mooring is driven back by the two crews and not chased. Work on the waterfront can start again.', '⚓'] },
+    { id: 329, title: 'Something Worth Recording', place: 'db_the_library', where: '📚 The Library · The debrief',
+      noChoices: true, noArt: true,
+      focus: 'Something worth recording.',
+      scene: [
+        `Back at the Library, Evergreen reviewed the harbour observation independently of the defence encounter.`,
+        `The threat at the waterfront had been a real local problem, but there was no basis for connecting it to the discrepancy in Kade's chart. The two were recorded separately.`,
+        `Kade was relieved that the researchers had not turned the rescue into another demand for gratitude.`,
+        `She asked whether her remaining notes might eventually be useful.`,
+        `“Some might,” Evergreen answered. “And some might tell us which explanations we can stop pursuing.”`,
+        `DCT Renn added the crew's own observations with their respective origins clearly marked.`,
+        `The latest record did not identify a route home for Kade, a common cause for the storms or a repeatable Farspeaker destination. It did provide something they could share responsibly with the people at Fair Tide.`,
+        `Kade chose to keep working with the Library.`,
+        `The others accepted this without making it a formal alliance, and arranged for the next agreed question to be sent through ordinary correspondence.`
+      ],
+      objective: 'Return the harbour findings to Evergreen and Kade, close the local request, and preserve the storm-crossing dossier as unresolved.',
+      result: 'The harbour findings are returned and the local request is closed. The creature and Kade’s chart are recorded separately, and her dossier stays unresolved.',
+      chronicle: ['Evergreen records the harbour observation and the defence separately. Kade chooses to keep working with the Library.', '📚'] },
+    { id: 330, title: 'The Next Letter', place: 'db_the_unbroken_vale', where: '✉️ The Guild Hall · The correspondence table',
+      noChoices: true, noArt: true,
+      focus: 'The next letter.',
+      scene: [
+        `Daybreak San and Captain San sat together at the desk before the visitors' next departure.`,
+        `One was writing to a family whose letters travelled by familiar means. The other was preparing a note to be read at Fair Tide. Both knew now that extraordinary discoveries did not make the ordinary ways of keeping in touch obsolete.`,
+        `The two Joels reviewed the voyage preparations. The next visit would begin when the crews had a reason to make it, not simply because another chapter demanded they leave.`,
+        `Evergreen left one open question in the shared research record. Kade's chart had more unexplored details than the latest investigation could settle. The Farspeaker remained protected, available only for rare, authorised story events.`,
+        `Captain San sealed the latest packet.`,
+        `They had maintained a friendship, helped a harbour and learned what their investigations could and could not establish. Neither home had been replaced by the other.`,
+        `Daybreak San smiled.`,
+        `“Write when you arrive.”`,
+        `San promised that she would.`,
+        `The correspondence desk remained available, the verified routes remained usable and the latest research question remained open for a future visit.`
+      ],
+      objective: 'Complete the reply and archive the latest expedition findings; retain optional letter-writing, travel and future research quests without imposing a new main-campaign gate.',
+      result: 'The reply is written and the latest findings are archived. Letters, routes and future research stay open as options, with no new gate on the main campaign.',
+      chronicle: ['The two Sans sit down to write. Nothing about the next visit is decided except that it will happen when there is a reason.', '✉️'] }
   ];
   window.DAYBREAK_CHAPTERS = CHAPTERS;
   const byId = function(id){ return CHAPTERS.find(function(c){ return c.id === id; }); };
@@ -6225,6 +6576,7 @@
   window.daybreakPartSixDone = function(){ return read(270); };
   window.daybreakPartSevenDone = function(){ return read(290); };
   window.daybreakPartEightDone = function(){ return read(310); };
+  window.daybreakPartNineDone = function(){ return read(330); };
   window.daybreakIrisMet = function(){ return read(175); };
   window.daybreakLiangMet = function(){ return read(180); };
   window.daybreakLiangJoined = function(){ return read(182); };
@@ -6429,7 +6781,12 @@
       if (read(301)) out.push(li('❄️ <strong>Bapoleon’s winter crossing</strong>: a private account he chose to share, and the reason for his caution. It changes nothing about his role, stats or skills.'));
       if (read(304)) out.push(li('🌊 <strong>The rescue of the Wraithtide</strong>: the creature was driven off and both ships stayed afloat. Nothing was sunk or captured, no ship or crew was gained, and what the creature was is unknown. Captain Kade told the crew, by her own choice, how a storm took her into the mirror sea and closed behind her. The Wraithtide is damaged and her own, and she has made no promise to anyone.'));
       if (read(307)) out.push(li('🏛️ <strong>Daybreak San’s wraith</strong>: a private, quiet scene that was hers alone, answered in her own words. Nothing was fought or forgotten, the Hall is as it was, and what she shares, and with whom, is her decision.'));
-      if (read(308)) out.push(li('📡 <strong>The Farspeaker</strong>: an ancient device meant to carry a signal across a gap, found through the Library’s oldest margins' + (read(309) ? ', recovered damaged from a sealed chamber' : '') + (read(310) ? ', and tested once, carefully, catching one fragment nobody could identify' : '') + '. It is its own device, apart from the Vision Machine, the phone, the letters, the Horizon Engine and the Lodestar. It is no conversation yet, and no route and no confirmed destination.'));
+      if (read(308)) out.push(li('📡 <strong>The Farspeaker</strong>: an ancient device meant to carry a signal across a gap, found through the Library’s oldest margins' + (read(309) ? ', recovered damaged from a sealed chamber' : '') + (read(310) ? ', and tested once, carefully, catching one fragment nobody could identify' : '') + '. It is its own device, apart from the Vision Machine, the phone, the letters, the Horizon Engine and the Lodestar. ' + (read(316) ? 'Daybreak San has spoken with her mother once, briefly, and what was said is hers. The connection is rare and cannot be relied on, with no interval to count on. It is no call and no route, it carries nothing, and no destination is confirmed. Family news still goes by ordinary letter.' : read(315) ? 'Daybreak San has spoken with her mother, briefly. What was said is hers.' : read(314) ? 'Daybreak San recognised a familiar voice in it, though no words were clear.' : 'It is no conversation yet, and no route and no confirmed destination.')));
+      if (read(313)) out.push(li('🗂️ <strong>Kade’s storm dossier</strong>: a research record of its own, shared by her choice, with Renn Evergreen and the visitors. It is unresolved. It opens no route home and no alliance, her crossing is not shown to be the same as yours, and the Wraithtide stays hers.'));
+      if (read(317)) out.push(li('🗺️ <strong>Four kinds of distance</strong>: verified travel, ordinary letters, observation and the Farspeaker are kept apart. One brief exchange is not an address book, and none of it says how to reach anyone’s original home.'));
+      if (read(324)) out.push(li('📦 <strong>The packets</strong>: a research packet and a separate family letter were carried by the known route and delivered once. Neither went through the Farspeaker, and no new route was opened.'));
+      if (read(326)) out.push(li('⚓ <strong>The harbour comparison</strong>: Kade’s older notes were held against a harbour the guild already knows. A difference in direction was recorded and it is not proof of an opening between worlds.'));
+      if (read(328)) out.push(li('⚓ <strong>The mooring point</strong>: the creature was driven off and not chased, and the waterfront can load ships again. It is not tied to Kade’s storm or to anything else. No ship, recruit or world came of it.'));
       if (read(290)) out.push(li('🏚️ <strong>Mirror Batavia</strong>: a jiangshi was sighted in the warehouse district, and the investigation is open. Nothing is explained, defeated or cleared.'));
       if (read(270)) out.push(li('🌊 <strong>The provisional water connection</strong>: the creek, the drowned world, Kai, Soel and the mirror sea may be linked, and nobody knows how. It is not a route to Earth and not a way to travel.'));
       if (read(233)) out.push(li('🩺 <strong>Daybreak San’s news</strong>: confirmed by Jovie and shared only with the people she chose. It is Daybreak San and Joel’s story, and is not Captain San’s or Aethon’s Codex couple’s. The twins are never in the medical care or the labour.'));
@@ -6447,7 +6804,7 @@
     const next = CHAPTERS.find(function(c){ return !read(c.id); });
     return '<div class="panel" style="margin-top:10px;"><div class="panel-title">📖 When Daybreak meets Crimson Tide <span style="font-size:.74rem;opacity:.7;font-weight:400;">· ' + readN + ' of ' + CHAPTERS.length + ' read</span></div>' +
       '<div style="font-size:.76rem;opacity:.75;margin-bottom:6px;">The crew’s own version of Aethon. Each chapter charts the next place. ' + (read(150) ? 'The first expedition is complete, and Aethon stays open to return to.' : 'More chapters are on the way.') + '</div>' +
-      (next ? '<div style="font-size:.74rem;opacity:.75;margin-bottom:2px;">Next chapter</div>' + row(next) : '<div style="font-size:.84rem;margin-bottom:6px;">' + (read(310) ? '✓ Part VIII of the second expedition, The Things That Answer, is read. One fragment is only a beginning, and Aethon stays open to return to.' : read(290) ? '✓ Part VII of the second expedition, Whatever Shape We Take, is read. Batavia is only begun, and Aethon stays open to return to.' : read(270) ? '✓ Part VI of the second expedition, The Same Current, is read. It is not the end of the story, and Aethon stays open to return to.' : read(250) ? '✓ Part V of the second expedition, The Child Who Listens, is read. It closes a family milestone and not the story, and Aethon stays open to return to.' : read(230) ? '✓ Part IV of the second expedition, The Things We Choose to Keep, is read. It ends at an ordinary creek, and more is on the way. Aethon stays open to return to.' : read(210) ? '✓ Part III of the second expedition, A Door Opened on Purpose, is read, and the Library is open. More is on the way, and Aethon stays open to return to.' : read(190) ? '✓ Part II of the second expedition, The Roads That Held, is read. More is on the way, and Aethon stays open to return to.' : read(170) ? '✓ Part I of the second expedition, The Window Between Worlds, is read. More is on the way, and Aethon stays open to return to.' : read(150) ? '✓ The first expedition is complete. The Bridge and Crimson Horizon continue as they were, and Aethon stays open to return to.' : '✓ Every chapter so far is read. More are on the way.') + '</div>') +
+      (next ? '<div style="font-size:.74rem;opacity:.75;margin-bottom:2px;">Next chapter</div>' + row(next) : '<div style="font-size:.84rem;margin-bottom:6px;">' + (read(330) ? '✓ Part IX of the second expedition, Across the Distance, is read. The letters, the routes and the research all stay open, and Aethon stays open to return to.' : read(310) ? '✓ Part VIII of the second expedition, The Things That Answer, is read. One fragment is only a beginning, and Aethon stays open to return to.' : read(290) ? '✓ Part VII of the second expedition, Whatever Shape We Take, is read. Batavia is only begun, and Aethon stays open to return to.' : read(270) ? '✓ Part VI of the second expedition, The Same Current, is read. It is not the end of the story, and Aethon stays open to return to.' : read(250) ? '✓ Part V of the second expedition, The Child Who Listens, is read. It closes a family milestone and not the story, and Aethon stays open to return to.' : read(230) ? '✓ Part IV of the second expedition, The Things We Choose to Keep, is read. It ends at an ordinary creek, and more is on the way. Aethon stays open to return to.' : read(210) ? '✓ Part III of the second expedition, A Door Opened on Purpose, is read, and the Library is open. More is on the way, and Aethon stays open to return to.' : read(190) ? '✓ Part II of the second expedition, The Roads That Held, is read. More is on the way, and Aethon stays open to return to.' : read(170) ? '✓ Part I of the second expedition, The Window Between Worlds, is read. More is on the way, and Aethon stays open to return to.' : read(150) ? '✓ The first expedition is complete. The Bridge and Crimson Horizon continue as they were, and Aethon stays open to return to.' : '✓ Every chapter so far is read. More are on the way.') + '</div>') +
       secondNotes() +
       '<details style="margin-top:6px;"><summary style="cursor:pointer;font-size:.8rem;opacity:.85;">Who is in the comics</summary><img src="assets/daybreak/cast.webp" alt="Character reference: San, Joel, Aisyah, Eliz, Senedra, Renn, Erynn, Zaki and Soel" style="width:100%;border-radius:10px;margin-top:6px;display:block;" loading="lazy"><div style="font-size:.74rem;opacity:.75;margin-top:4px;">The comic pages draw this crew. In the game your own party sails; these are the suggested defaults.</div></details>' +
       '<details style="margin-top:6px;"><summary style="cursor:pointer;font-size:.8rem;opacity:.85;">All chapters</summary>' + CHAPTERS.map(row).join('') + '</details></div>';

@@ -130,6 +130,7 @@
     ['db_what_the_architect_was_actually_drawing', 'The Draft That Kept Drawing', '✏️', 'An unattended drafting process drawing toward a door that nobody has chosen to open. It does not understand the wishes of the people standing in front of it. (The second expedition, Chapter 198.)'],
     ['db_the_last_page_of_the_index', 'The Warning Nobody Heeded Yet', '🗝️', 'The last guard of the Architect’s final warning. It is not a plea to stop exploring, but the thing that keeps the warning safe until it is read. (The second expedition, Chapter 204.)'],
     ['db_proof_it_can_be_done_gently', 'The Last Roadwarden', '🛤️', 'The guardian of the method the Roadwardens completed. It was placed to keep careless visitors out, not to make the road impossible to use. (The second expedition, Chapter 209.)'],
+    ['db_the_mooring_point', 'The Thing at the Mooring', '🦀', 'A creature that has taken a mooring point on the waterfront and is keeping the workers from it. It can be driven off, and nobody has said what it is. (The second expedition, Chapter 328.)'],
     ['db_the_open_water', 'The Thing in the Water', '🌊', 'A large creature of the deep that has a damaged ship in its reach. Nobody knows what it is, and it can be driven off but not understood. (The second expedition, Chapter 303.)'],
     ['db_the_treeline_detail', 'Jeff, the SK* Son-in-Law', '🪵', 'He remembers the employee who made the long shifts bearable, right up until that employee began to ask questions. (The second expedition, Chapter 164.)']
   ];
