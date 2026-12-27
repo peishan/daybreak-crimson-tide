@@ -3218,7 +3218,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       o.r223 = await readCh(223); o.history = game.daybreakVision.history === true && daybreakVisionMachine().built === true && read[170] === true;
       o.r224 = await readCh(224); o.r225 = await readCh(225); o.noJovieYet = !game.daybreakLibrary.jovie; o.r226 = await readCh(226); o.r227 = await readCh(227); o.jovie = game.daybreakLibrary.jovie === true;
       o.r228 = await readCh(228); o.noTamsinYet = !game.daybreakLibrary.tamsin; o.r229 = await readCh(229); o.tamsin = game.daybreakLibrary.tamsin === true;
-      o.noCreekYet = !game.daybreakLibrary.creek && !open('db_where_the_water_runs_clear') === false;
+      o.creekCharted = !game.daybreakLibrary.creek && open('db_where_the_water_runs_clear') === true;   // charted by 229, and nothing recorded until 230 is read
       o.r230 = await readCh(230); o.creek = game.daybreakLibrary.creek === true && daybreakPartFourDone() === true && !by(230).charts && !/pregnan|prophecy|shimmer|symptom/i.test(by(230).scene.join(' ') + by(230).result + by(230).chronicle[0]);
       // reading again changes nothing
       const snap = JSON.stringify([game.daybreakLibrary, game.daybreakVision, game.daybreakSeam, game.daybreakWarren]); ctDaybreakChapter(230); await wait(250); click('Close'); await wait(250); closeModal(); ctDaybreakChapter(210); await wait(250); click('Close'); await wait(250); closeModal();

@@ -32,6 +32,7 @@
     ['roads', 'db_a_door_that_knew_it_was_a_door', '🛤️ Cross to the Steadfast Roads', function(){ return read(204); }],
     ['library', 'db_the_library', '📚 Cross to the Library', function(){ return read(209); }]
   ];
+  const WORLD_NAME = { liang: 'Liang’s former world', forming: 'the still-forming world', roads: 'the Steadfast Roads', library: 'the Library’s world' };
   function worldOf(id){ const k = Object.keys(WORLDS); for (let i = 0; i < k.length; i++) if (WORLDS[k[i]].indexOf(id) !== -1) return k[i]; return null; }
   const isFar = function(id){ return worldOf(id) !== null; };
   window.daybreakSeamWorld = worldOf;
@@ -101,7 +102,7 @@
     if (!window.daybreakSeamOpen()) return '';
     const far = isFar(game.location), here = game.location === BASE;   // the card shows the way over from the Mended Grove and the way back from any far side
     let body;
-    if (far) body = '<div style="font-size:.84rem;line-height:1.5;">You are on the far side of the seam, in Liang’s former world. The way back is confirmed and always open.</div><div style="margin-top:8px;"><button class="btn btn-small btn-success" onclick="ctDaybreakSeamReturn()">↩️ Return through the seam to the Mended Grove</button></div>';
+    if (far) body = '<div style="font-size:.84rem;line-height:1.5;">You are on the far side of the seam, in ' + (WORLD_NAME[worldOf(game.location)] || 'another world') + '. The way back is confirmed and always open.</div><div style="margin-top:8px;"><button class="btn btn-small btn-success" onclick="ctDaybreakSeamReturn()">↩️ Return through the seam to the Mended Grove</button></div>';
     else if (here) body = '<div style="font-size:.84rem;line-height:1.5;">The controlled seam is open at the Mended Grove. The way back is confirmed, and the twins stay here under supervision. Each destination is a separate, verified world.' + (read(190) && !read(191) ? ' The seam is also answering a different signature, which is only observed: nothing is entered or opened.' : '') + '</div>' +
       '<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;">' + DESTS.filter(function(d){ return d[3](); }).map(function(d){ return '<button class="btn btn-small btn-magic" onclick="ctDaybreakSeamCross(\'' + d[1] + '\')">' + d[2] + '</button>'; }).join('') + '</div>';
     else body = '<div style="font-size:.84rem;line-height:1.5;">The controlled seam is open at the Mended Grove, in Varel’s work area. Sail there to use it.</div>';
@@ -119,7 +120,7 @@
     (window.DAYBREAK_REGIONS || []).forEach(function(r){
       if (r.id === 'the-thinning') r.showWhen = function(){ return read(171) || (game.daybreakVisited && Object.keys(game.daybreakVisited).some(function(k){ return (r.locs || []).some(function(l){ return l.id === k; }); })); };
       if (r.id === 'the-portal-world') r.showWhen = function(){ return read(184) || worldOf(game.location) === 'liang'; };
-      if (r.id === 'the-wider-aethon') r.showWhen = function(){ return read(190) || (r.locs || []).some(function(l){ return game.daybreakVisited && game.daybreakVisited[l.id]; }); };
+      if (r.id === 'the-wider-aethon') r.showWhen = function(){ return read(192) || (r.locs || []).some(function(l){ return game.daybreakVisited && game.daybreakVisited[l.id]; }); };
       if (r.id === 'the-further-worlds') r.showWhen = function(){ return read(191) || isFar(game.location); };
     });
   } catch (e) {}

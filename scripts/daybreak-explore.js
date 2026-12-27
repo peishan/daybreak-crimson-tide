@@ -71,7 +71,7 @@
       ['db_m_undecided_shapes', 'Undecided Shapes', '🌫️', 760, 58, 650, 275, 'They are still working out what to be, and are not hurried by visitors.', 'db_essence'],
       ['db_m_roadway_wards', 'Roadway Wards', '🛤️', 780, 59, 660, 280, 'Guards of a road that was built to be used more than once.', 'db_ore'],
       ['db_m_archive_dust', 'Archive Dust', '📚', 800, 60, 670, 285, 'The dust of a library, restless where it is disturbed.', 'db_relics'],
-      ['db_m_stray_garden_things', 'Garden Wanderers', '🌿', 820, 61, 680, 290, 'The garden that remembers every path also remembers who walked them.', 'db_herbs']
+      ['db_m_garden_wanderers', 'Garden Wanderers', '🌿', 820, 61, 680, 290, 'The garden that remembers every path also remembers who walked them.', 'db_herbs']
     ],
     'verdant-reach': [
       ['db_m_thorn_vagrants', 'Thorn Vagrants', '🌿', 470, 39, 450, 190, 'Green, thin, and not at all gentle about it.', 'db_seeds'],
