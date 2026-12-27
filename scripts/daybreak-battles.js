@@ -126,6 +126,10 @@
     ['db_the_held_line', 'What Alone Becomes', '🌑', 'A defender worn nearly through by holding the line for too long. Its exhausted magic lashes out at anyone who approaches the boundary. (The second expedition, Chapter 173.)'],
     ['db_the_farthest_kindling', 'The Line Neither Could Hold Alone', '🔥', 'A creature at the centre of a disturbance that no single group can contain along the whole of the boundary. (The second expedition, Chapter 176.)'],
     ['db_the_system_that_won_t_stop', 'The Order That Never Stood Down', '🚨', 'A core and its defenders, still carrying out an emergency order that nobody has renewed. It is a machine obeying an obsolete directive, not a creature that chose to attack. (The second expedition, Chapter 189.)'],
+    ['db_what_it_was_becoming', 'An Unwritten Thing', '🌫️', 'It holds several possible forms at once and answers whatever it is shown. Meeting it with restraint, and not with force, lets it settle into a place of its own. (The second expedition, Chapter 196.)'],
+    ['db_what_the_architect_was_actually_drawing', 'The Draft That Kept Drawing', '✏️', 'An unattended drafting process drawing toward a door that nobody has chosen to open. It does not understand the wishes of the people standing in front of it. (The second expedition, Chapter 198.)'],
+    ['db_the_last_page_of_the_index', 'The Warning Nobody Heeded Yet', '🗝️', 'The last guard of the Architect’s final warning. It is not a plea to stop exploring, but the thing that keeps the warning safe until it is read. (The second expedition, Chapter 204.)'],
+    ['db_proof_it_can_be_done_gently', 'The Last Roadwarden', '🛤️', 'The guardian of the method the Roadwardens completed. It was placed to keep careless visitors out, not to make the road impossible to use. (The second expedition, Chapter 209.)'],
     ['db_the_treeline_detail', 'Jeff, the SK* Son-in-Law', '🪵', 'He remembers the employee who made the long shifts bearable, right up until that employee began to ask questions. (The second expedition, Chapter 164.)']
   ];
 

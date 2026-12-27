@@ -1317,5 +1317,345 @@ window.DAYBREAK_REGIONS = [
     "scene": "The lights repeat an emergency sequence, and the automated defenders carry out instructions that no living person has renewed. It is not a creature that chose to attack the city: it is a machine still obeying an obsolete order."
    }
   ]
+ },
+ {
+  "id": "the-wider-aethon",
+  "name": "The Wider Aethon",
+  "map": "assets/daybreak/maps/arcane-ascent.webp",
+  "levels": "Daybreak level 100",
+  "blurb": "The Architect’s old workings, the uncatalogued regions where others experiment with doors, and an ordinary stop on the road. (The map is the Arcane Ascent’s, until a map of its own is drawn.)",
+  "locs": [
+   {
+    "id": "db_the_architect_s_former_chamber",
+    "n": "The Architect’s Former Chamber",
+    "x": 18,
+    "y": 26,
+    "lv": 100,
+    "dg": 3,
+    "goods": [
+     "db_essence",
+     "db_relics"
+    ],
+    "blurb": "The chamber of the being responsible for the original Daybreak conflict, where a stroke of light still appears with nobody drawing it.",
+    "scene": "The remains of old plans line the walls. Beyond them a stroke of light appears, then another, and there is nobody drawing them. Defeating a maker does not always end its work, and the Daybreak party had not expected this room to still be at it."
+   },
+   {
+    "id": "db_every_door_it_ever_drew",
+    "n": "Every Door It Ever Drew",
+    "x": 36,
+    "y": 40,
+    "lv": 100,
+    "dg": 3,
+    "goods": [
+     "db_essence",
+     "db_void"
+    ],
+    "blurb": "A hall of doorways, some complete and some little more than outlines, one of which a certain couple cannot stop looking at.",
+    "scene": "The hall stretches farther than either group can see. Doorways stand in rows, some complete and others only outlines on the wall, and the researchers copy what they can without opening any. One door is ordinary-looking and holds Daybreak San and Joel in front of it without explanation."
+   },
+   {
+    "id": "db_the_scaffold_behind_everything",
+    "n": "The Scaffold Behind Everything",
+    "x": 54,
+    "y": 24,
+    "lv": 100,
+    "dg": 3,
+    "goods": [
+     "db_crystal",
+     "db_relics"
+    ],
+    "blurb": "The structure beneath the Architect’s drafting chambers, more complicated than any of the door plans.",
+    "scene": "Beneath the drafting chambers the exposed structure is more complicated than any single door plan, and Varel finds something familiar in its underlying organisation. It does not make his work less his own. It suggests that more people may be able to understand it than he used to think."
+   },
+   {
+    "id": "db_what_the_architect_was_actually_drawing",
+    "n": "What the Architect Was Actually Drawing",
+    "x": 72,
+    "y": 36,
+    "lv": 100,
+    "dg": 4,
+    "goods": [
+     "db_essence",
+     "db_crystal"
+    ],
+    "blurb": "The last region of the Architect’s work, where a drafting process is still working toward a door.",
+    "scene": "A line of light appears beside the familiar door and moves toward its threshold. The site is safe to study and not safe to enter, and the door itself stays closed until the people it belongs to decide, together, to open it."
+   },
+   {
+    "id": "db_what_the_index_now_draws",
+    "n": "What the Index Now Draws",
+    "x": 20,
+    "y": 60,
+    "lv": 100,
+    "dg": 3,
+    "goods": [
+     "db_ledgers",
+     "db_relics"
+    ],
+    "blurb": "A camp where traders have brought a copied page of the Architect’s Index, incomplete and not to be trusted as whole.",
+    "scene": "A salvaged copy of an Index page lies on the table. Its markings resemble the ones in the Architect’s hall, but several important details are missing or wrongly repeated, and its last owner tried to fill the gaps. It would be dangerous to treat it as complete."
+   },
+   {
+    "id": "db_someone_else_s_careful_door",
+    "n": "Someone Else’s Careful Door",
+    "x": 38,
+    "y": 72,
+    "lv": 100,
+    "dg": 3,
+    "goods": [
+     "db_herbs",
+     "db_ledgers"
+    ],
+    "blurb": "The home of the Ashgrove Circle: three researchers and a single carefully maintained threshold.",
+    "scene": "Three researchers keep one threshold in careful order. Their log records failed tests and corrections apart from verified crossings, and the passage they allow people to use has stayed stable. They compare procedures with the visitors and do not try to take their designs."
+   },
+   {
+    "id": "db_a_door_forced_open_wrong",
+    "n": "A Door Forced Open Wrong",
+    "x": 56,
+    "y": 64,
+    "lv": 100,
+    "dg": 4,
+    "goods": [
+     "db_void",
+     "db_storm"
+    ],
+    "blurb": "An unfinished opening that was forced past its limits, with something caught inside it.",
+    "scene": "An unfinished opening was forced beyond its limits. Something remains caught in the unstable space, appearing and vanishing without ever completing its passage, and the people who tried the opening cannot safely go near it again."
+   },
+   {
+    "id": "db_what_patience_actually_costs",
+    "n": "What Patience Actually Costs",
+    "x": 72,
+    "y": 70,
+    "lv": 100,
+    "dg": 3,
+    "goods": [
+     "db_ledgers",
+     "db_herbs"
+    ],
+    "blurb": "The Ashgrove Circle’s ledger of what their one stable door really cost.",
+    "scene": "The Circle’s successful door cost far more than its short record of stable crossings suggests: abandoned experiments, spent materials and long stretches in which nothing visible happened. The Circle’s advice is to put the costs and difficulties in the plan, and not to leave the first people through to discover them."
+   },
+   {
+    "id": "db_the_last_page_of_the_index",
+    "n": "The Last Page of the Index",
+    "x": 84,
+    "y": 52,
+    "lv": 100,
+    "dg": 4,
+    "goods": [
+     "db_relics",
+     "db_essence"
+    ],
+    "blurb": "A guarded vault holding the last part of the Architect’s Index, and its warning.",
+    "scene": "The final part of the Index was kept behind a guarded vault. The ward keeps people away from the record and does not sustain another unstable door. What it protects is a warning the Architect understood too late: a door can be possible to draw without being safe to use."
+   },
+   {
+    "id": "db_where_the_water_runs_clear",
+    "n": "Where the Water Runs Clear",
+    "x": 88,
+    "y": 22,
+    "lv": 100,
+    "dg": 1,
+    "goods": [
+     "db_herbs",
+     "db_seeds"
+    ],
+    "blurb": "A shallow creek beside a peaceful stretch of road.",
+    "scene": "A shallow creek runs over ordinary stones beneath the trees, beside a level stretch of road. There is no ruin, no unusual reading and no stranger waiting with a message. It is a good place to stop for the evening, drink, eat and sleep, and leave the camp tidy in the morning."
+   }
+  ]
+ },
+ {
+  "id": "the-further-worlds",
+  "name": "The Further Worlds",
+  "map": "assets/daybreak/maps/elemental-wars.webp",
+  "levels": "Daybreak level 100",
+  "blurb": "Worlds reached only through the controlled seam: a still-forming world, the Steadfast Roads, the Library and a quiet waystation. (The map is the Elemental Wars’, until a map of its own is drawn.)",
+  "locs": [
+   {
+    "id": "db_the_first_uncertainty",
+    "n": "The First Uncertainty",
+    "x": 10,
+    "y": 24,
+    "lv": 100,
+    "dg": 3,
+    "goods": [
+     "db_void",
+     "db_essence"
+    ],
+    "blurb": "The first ground of a still-forming world, whose outline seems to change when you look away.",
+    "scene": "The ground holds, though its outline seems to change when you look away. In the distance, structures stand only partly defined, and there is no damaged machinery here. Renn asks where to start, and Erynn says: by remembering the way back."
+   },
+   {
+    "id": "db_where_the_map_gives_up",
+    "n": "Where the Map Gives Up",
+    "x": 24,
+    "y": 40,
+    "lv": 100,
+    "dg": 3,
+    "goods": [
+     "db_void",
+     "db_relics"
+    ],
+    "blurb": "Ground that rearranges itself, so that the same rise turns up on the wrong side of the path.",
+    "scene": "Senedra is sure they have passed the same rise before, and the second time it is on the wrong side of the path. The ground itself has altered. Dreamsight offers several possible arrangements at once, and a Diviner’s sense can feel the change without knowing which shape will stay."
+   },
+   {
+    "id": "db_the_half_finished_hall",
+    "n": "The Half-Finished Hall",
+    "x": 38,
+    "y": 26,
+    "lv": 100,
+    "dg": 3,
+    "goods": [
+     "db_crystal",
+     "db_essence"
+    ],
+    "blurb": "A hall whose columns fade before they meet the ceiling.",
+    "scene": "Some of the floor is solid stone, and other stretches seem to be deciding whether to remain. Near an unfinished pillar lies a loose fragment bearing a familiar seal. The parties take nothing else, only the observations they need to find it again."
+   },
+   {
+    "id": "db_the_waiting_shape",
+    "n": "The Waiting Shape",
+    "x": 52,
+    "y": 38,
+    "lv": 100,
+    "dg": 3,
+    "goods": [
+     "db_essence",
+     "db_void"
+    ],
+    "blurb": "A chamber where the undecided surroundings are gathering into a single enormous shape.",
+    "scene": "The doorways are more definite than before, and something ahead gathers the undecided surroundings into one shape. It listens. It watches without attacking, and it changes in response to what the visitors do, so what they do matters more than they realised."
+   },
+   {
+    "id": "db_what_it_was_becoming",
+    "n": "What It Was Becoming",
+    "x": 66,
+    "y": 28,
+    "lv": 100,
+    "dg": 4,
+    "goods": [
+     "db_essence",
+     "db_crystal"
+    ],
+    "blurb": "The chamber where An Unwritten Thing chose to become a place.",
+    "scene": "The floor is entirely solid, the columns have definite edges and warm light settles across the chamber. The shape is no longer an opponent: the space around it has become a place in its own right, and the visitors leave it as it chose to be."
+   },
+   {
+    "id": "db_a_door_that_knew_it_was_a_door",
+    "n": "A Door That Knew It Was a Door",
+    "x": 14,
+    "y": 62,
+    "lv": 100,
+    "dg": 2,
+    "goods": [
+     "db_ore",
+     "db_herbs"
+    ],
+    "blurb": "An intact threshold with its purpose clearly marked, and a garden beyond.",
+    "scene": "The threshold is neither an unfinished outline nor a structure struggling to exist. Its access conditions are written down, and the parties go through only after the route is verified. Beyond it is a garden whose paths were laid out with extraordinary care."
+   },
+   {
+    "id": "db_the_garden_that_remembers_every_path",
+    "n": "The Garden That Remembers Every Path",
+    "x": 28,
+    "y": 76,
+    "lv": 100,
+    "dg": 2,
+    "goods": [
+     "db_herbs",
+     "db_seeds"
+    ],
+    "blurb": "A planned garden whose paths each lead to a destination, and every one of them back again.",
+    "scene": "Even the seemingly decorative arrangements correspond to distinct destinations and directions, and the pattern is designed to make every return path recognisable. Someone understood the importance of the way back long before the Crimson Tide set sail."
+   },
+   {
+    "id": "db_where_they_practiced_leaving_gently",
+    "n": "Where They Practised Leaving Gently",
+    "x": 44,
+    "y": 66,
+    "lv": 100,
+    "dg": 2,
+    "goods": [
+     "db_ore",
+     "db_relics"
+    ],
+    "blurb": "A training station of repeated exercises, and a map on which every destination has a return bearing.",
+    "scene": "The marks in the stone show repeated exercises, and written instructions give the same procedures at different levels of difficulty. The people who learned here were not trusted with a real passage because they had finished one exercise, and the map further on records a return bearing for every destination."
+   },
+   {
+    "id": "db_the_toll_they_chose_to_pay",
+    "n": "The Toll They Chose to Pay",
+    "x": 60,
+    "y": 56,
+    "lv": 100,
+    "dg": 2,
+    "goods": [
+     "db_ledgers",
+     "db_ore"
+    ],
+    "blurb": "A toll gate and a watch post, whose records name the people who kept the roads safe.",
+    "scene": "The toll records list what travellers paid for the use and upkeep of the protected passages, so the cost was stated and not left to a consequence on the far side. At the next station a faded inscription names the Roadwardens, who inspected the thresholds and kept the routes safe, patiently and regularly."
+   },
+   {
+    "id": "db_the_last_working_threshold",
+    "n": "The Last Working Threshold",
+    "x": 74,
+    "y": 70,
+    "lv": 100,
+    "dg": 3,
+    "goods": [
+     "db_relics",
+     "db_ore"
+    ],
+    "blurb": "A threshold at the end of the road that still answers its controls.",
+    "scene": "The threshold still responds to its proper controls, and Varel refuses to activate it to prove what the instruments already show. The Roadwardens’ own written accounts of earlier failures sit nearby, with the corrections they chose not to erase."
+   },
+   {
+    "id": "db_proof_it_can_be_done_gently",
+    "n": "Proof It Can Be Done Gently",
+    "x": 88,
+    "y": 40,
+    "lv": 100,
+    "dg": 4,
+    "goods": [
+     "db_relics",
+     "db_essence"
+    ],
+    "blurb": "The final hall of the Roadwardens, where the method they completed is protected.",
+    "scene": "The guardian was placed to keep careless visitors from the method, not to make the road impossible to use. Inside, the records give a complete, tested approach: preparation, verification and retreat, and the conditions under which a passage should not be used."
+   },
+   {
+    "id": "db_the_library",
+    "n": "The Library",
+    "x": 46,
+    "y": 16,
+    "lv": 100,
+    "dg": 1,
+    "goods": [
+     "db_ledgers",
+     "db_relics"
+    ],
+    "blurb": "An intact library with a lamp burning, where an alchemist and archivist keeps the shelves.",
+    "scene": "The shelves are intact and the ceiling has not needed rebuilding. A lamp burns farther inside, where someone was at work before the visitors came. Renn Evergreen keeps the Library and the research that goes on in it, and there is an empty reading table for anyone willing to let the research take as long as it needs."
+   },
+   {
+    "id": "db_the_waystation",
+    "n": "The Waystation",
+    "x": 70,
+    "y": 12,
+    "lv": 100,
+    "dg": 1,
+    "goods": [
+     "db_herbs",
+     "db_seeds"
+    ],
+    "blurb": "A small stone waystation among trees, with a wild garden and a good many cats.",
+    "scene": "The garden has grown wild and some roof tiles are missing, but the place does not feel abandoned. Cats sleep on the low walls. It is a quiet world beyond a worn path, and the only thing it asks of visitors is that they mind where they sit."
+   }
+  ]
  }
 ];
