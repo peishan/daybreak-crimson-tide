@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V864 · Carry On Across the Water';
+window.__CT_BUILD__='V865 · Word Games';
