@@ -238,7 +238,6 @@ const PRECACHE_URLS = [
   './scripts/story-sync-on-read.js',
   './scripts/notify-banner.js',
   './scripts/timed-reminders.js',
-  './scripts/water-log.js',
   './scripts/wide-mode.js',
   './scripts/calm-corner.js',
   './scripts/a11y-polish.js',

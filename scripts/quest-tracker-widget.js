@@ -18,7 +18,7 @@
   // their markup here carries no interactivity risk.
   // -------------------------------------------------------------------
 
-  let open = false;
+  let open = false, lastHtml = '';
 
   function renderQuestTrackerContent(){
     const content = document.getElementById('ctQuestTrackerContent');
@@ -39,7 +39,13 @@
     try {
       html += '<div class="panel">' + bountyBoardHTML() + '</div>';
     } catch(e) {}
-    content.innerHTML = html || '<p style="font-size:.85rem;opacity:.6;">Nothing to report yet.</p>';
+    html = html || '<p style="font-size:.85rem;opacity:.6;">Nothing to report yet.</p>';
+    // Quest progress can change without a screen redraw (a sale, a fight), so a drawer left open goes stale: it is rebuilt by a timer too.
+    // Nothing is touched when the markup is the same, or while a box inside the drawer has the cursor (typing an amount), so nothing blinks or loses text.
+    if (html === lastHtml) return;
+    if (content.contains(document.activeElement) && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return;
+    lastHtml = html;
+    content.innerHTML = html;
   }
   window.renderQuestTrackerWidget = renderQuestTrackerContent;
 
@@ -47,7 +53,7 @@
     open = !open;
     const panel = document.getElementById('ctQuestTrackerPanel');
     if (panel) panel.classList.toggle('open', open);
-    if (open) renderQuestTrackerContent();
+    if (open) { lastHtml = ''; renderQuestTrackerContent(); }
   };
 
   // Small badge on the collapsed tab itself when a daily reward is ready
@@ -72,4 +78,5 @@
     refreshQuestTrackerBadge();
     return result;
   };
+  setInterval(function(){ if (open) { try { renderQuestTrackerContent(); } catch (e) {} } }, 1500);
 })();
