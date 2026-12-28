@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Water in Millilitres|Hired Hands Aboard|Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Tablet and PC Mode|Water in Millilitres|Hired Hands Aboard|Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -3762,6 +3762,35 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     return o;
   });
   check('Quest drawer left open: refreshes by itself, and is not rebuilt when nothing changed', !qdr.error && qdr.open && qdr.notRebuilt && qdr.refreshed, JSON.stringify(qdr));
+
+  // 3b05. Tablet / PC mode: Auto is the phone layout on a phone and the wide layout from 800 px up, Settings can force either, the container widens and the main screens use two columns
+  await page.evaluate(() => { try { localStorage.removeItem('ct_layout'); window.ctLayout.apply(); } catch (e) {} });
+  const wide0 = await page.evaluate(() => ({ cls: document.documentElement.classList.contains('ct-wide'), mode: window.ctLayout.mode() }));
+  await page.setViewportSize({ width: 1280, height: 800 }); await page.waitForTimeout(400);
+  const wide1 = await page.evaluate(async () => {
+    const o = {};
+    try {
+      closeModal(); goScreen('navigate'); await new Promise(r => setTimeout(r, 200));
+      const cont = document.querySelector('#navigateScreen .game-container');
+      o.auto = document.documentElement.classList.contains('ct-wide') && cont.getBoundingClientRect().width > 900;
+      o.twoCols = getComputedStyle(cont).gridTemplateColumns.split(' ').length === 2;
+      showSettings(); await new Promise(r => setTimeout(r, 100));
+      const sel = document.getElementById('ctLayoutSel'); o.settingsRow = !!sel && sel.value === 'auto' && sel.options.length === 3;
+      sel.value = 'phone'; sel.dispatchEvent(new Event('change', { bubbles: true }));
+      o.phoneForced = !document.documentElement.classList.contains('ct-wide') && cont.getBoundingClientRect().width <= 600 && window.ctLayout.mode() === 'phone';
+      closeModal();
+    } catch (e) { o.error = String(e && e.stack || e).slice(0, 400); }
+    return o;
+  });
+  await page.setViewportSize({ width: 412, height: 860 }); await page.waitForTimeout(400);
+  const wide2 = await page.evaluate(() => {
+    const o = {}; const w = () => document.documentElement.classList.contains('ct-wide');
+    window.ctLayout.setMode('wide'); o.wideForced = w() && getComputedStyle(document.documentElement).getPropertyValue('--ct-phone-max').trim() === '1240px';
+    window.ctLayout.setMode('auto'); o.autoPhone = !w();
+    localStorage.removeItem('ct_layout'); window.ctLayout.apply(); try { goScreen('port'); } catch (e) {} closeModal();
+    return o;
+  });
+  check('Tablet / PC mode: Auto switches on from 800 px, the container widens with two columns, Settings can force Phone or Tablet / PC, and a phone stays one column', !wide1.error && !wide0.cls && wide0.mode === 'auto' && wide1.auto && wide1.twoCols && wide1.settingsRow && wide1.phoneForced && wide2.wideForced && wide2.autoPhone, JSON.stringify([wide0, wide1, wide2]));
 
   // 3a55. Arc LVI: sixteen-plus chapters (776 to 791); the riverside mill and market open at 784, the sail chain holds, no fights
   const a56 = await page.evaluate(() => {

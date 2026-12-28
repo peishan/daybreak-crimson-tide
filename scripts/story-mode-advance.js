@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V862 · Water Log';
+window.__CT_BUILD__='V863 · Tablet and PC Mode';
