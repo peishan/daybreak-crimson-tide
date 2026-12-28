@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Hired Hands Aboard|Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Word Games|Hired Hands Aboard|Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -3730,6 +3730,74 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     return o;
   });
   check('Second playtest fixes: later objective toasts are words, hired hands are listed on the Crew and Port screens, Soel gives no help before Level 10, and the Seafarer’s Rest note clears when the day moves on', !muse2.error && Object.keys(muse2).every(k => muse2[k] === true), JSON.stringify(muse2));
+
+  // 3b07. Word games: a Tavern panel, Word Zap, Word Guess and Anagrams play and pay (five paid wins a day), and Scrabble Duo checks, scores and plays a full 15 x 15 game against a partner that replies, saves, resumes and reports back to a host
+  const wgm = await page.evaluate(async () => {
+    const o = {}; const wait = ms => new Promise(r => setTimeout(r, ms));
+    const keepWg = JSON.stringify(game.wordGames || null), keepGold = game.gold, keepConfirm = window.confirm;
+    try {
+      game.wordGames = null; game.xpTotal = xpForLevel(10);
+      closeModal(); goScreen('tavern'); await wait(250);
+      const panel = document.getElementById('ctWordGamesTavern'); o.panel = !!panel && ['Word Zap', 'Word Guess', 'Anagrams', 'Scrabble Duo'].every(n => panel.innerText.indexOf(n) >= 0) && /5 paid wins left/.test(panel.innerText);
+      // Word Zap
+      ctWordGames.open('zap'); for (let i = 0; i < 40 && !ctWordGames._state().Z; i++) await wait(100);
+      let Z = ctWordGames._state().Z; o.zap = !!Z && Z.letters.length === 7 && Z.all.indexOf(Z.word) >= 0 && Z.target >= 35;
+      const good = Z.all.find(w => w.length === 3) || Z.all[0], gs = ctWordGames._zapScore(good);
+      good.split('').forEach(ch => { const i = Z.letters.findIndex((c, k) => c === ch && Z.cur.indexOf(k) < 0); ctWordGames.zapTap(i); }); ctWordGames.zapGo();
+      o.zapScore = Z.score === gs && Z.found.indexOf(good) >= 0;
+      let bi = -1, bj = -1; for (let i = 0; i < 7 && bi < 0; i++) for (let j = 0; j < 7; j++) if (i !== j && !ctWordGames.isWord(Z.letters[i] + Z.letters[j])) { bi = i; bj = j; break; }
+      ctWordGames.zapTap(bi); ctWordGames.zapTap(bj); ctWordGames.zapGo(); o.zapBad = Z.score === gs && /not in the word list/.test(Z.msg);
+      Z.score = 9999; Z.time = 1; await wait(1300); o.zapEnd = Z.done && /Zapped/.test(document.getElementById('ctWgBody').innerText);
+      const wg0 = game.wordGames; o.zapPaid = wg0.paid === 1 && wg0.wins === 1 && game.gold > keepGold && wg0.best.zap === 9999;
+      closeModal(); ctWordGames.api.closeOverlay();
+      // Word Guess: grading with repeated letters, then a win by typing the answer
+      const gr = ctWordGames._grade; o.grade = gr('speed', 'abide').join('') === 'xxyxy' && gr('allee', 'eagle').join('') === 'yyxyg' && gr('crane', 'crane').join('') === 'ggggg' && gr('eerie', 'there').join('') === 'yxyxg';
+      ctWordGames.open('guess'); for (let i = 0; i < 40 && !ctWordGames._state().W; i++) await wait(100);
+      const W = ctWordGames._state().W; ctWordGames.guessKey('a'); ctWordGames.guessKey('Enter'); o.guessShort = W.guesses.length === 0 && /Five letters/.test(W.msg);
+      'qzxvj'.split('').forEach(c => ctWordGames.guessKey(c)); ctWordGames.guessKey('Enter'); o.guessBad = W.guesses.length === 0 && /not in the word list/.test(W.msg);
+      for (let i = 0; i < 5; i++) ctWordGames.guessKey('Backspace');
+      W.ans.split('').forEach(c => ctWordGames.guessKey(c)); ctWordGames.guessKey('Enter');
+      o.guessWin = W.done && W.won && game.wordGames.paid === 2; ctWordGames.api.closeOverlay();
+      // Anagrams: all five answered
+      ctWordGames.open('anagram'); for (let i = 0; i < 40 && !ctWordGames._state().A; i++) await wait(100);
+      const A = ctWordGames._state().A; o.anagramSet = A.words.length === 5 && A.scr !== A.words[0] && A.scr.split('').sort().join('') === A.words[0].split('').sort().join('');
+      for (let k = 0; k < 5; k++) { const inp = document.getElementById('anIn'); inp.value = A.words[A.i]; ctWordGames.anagramGo(); }
+      o.anagramWin = A.done && A.solved === 5 && game.wordGames.paid === 3; ctWordGames.api.closeOverlay();
+      // the daily cap: only five paid wins
+      for (let k = 0; k < 6; k++) ctWordGames.api.payout('x', true, 1); o.cap = game.wordGames.paid === 5;
+      // Scrabble Duo: the rules
+      const D = ctScrabbleDuo, B = new Array(225).fill(null), pl = (w, r, c, d) => w.split('').map((ch, k) => ({ i: d === 'h' ? r * 15 + c + k : (r + k) * 15 + c, ch }));
+      let e = D._evaluate(B, pl('cat', 7, 6, 'h'), true); o.duoScore = e.ok && e.total === 10;
+      o.duoStar = !D._evaluate(B, pl('cat', 0, 0, 'h'), true).ok; o.duoWord = /not in the word list/.test(D._evaluate(B, pl('xqzv', 7, 5, 'h'), true).err || '');
+      o.duoBingo = D._evaluate(B, pl('decants', 7, 4, 'h'), true).total >= 50 + 7;
+      const B2 = B.slice(); pl('cat', 7, 6, 'h').forEach(p => B2[p.i] = { ch: p.ch, blank: false });
+      o.duoAx = D._evaluate(B2, [{ i: 8 * 15 + 7, ch: 'x' }], false).total === 9; o.duoLone = /connect/.test(D._evaluate(B2, pl('zz', 3, 3, 'h'), false).err || '');
+      o.duoBlank = D._evaluate(B, [{ i: 112, ch: 'c', blank: true }, { i: 113, ch: 'a' }, { i: 114, ch: 't' }], true).total === (0 + 1 + 1) * 2;
+      const mv = D._scoreMoves(B2, D._genMoves(B2, 'retsuin'.split(''), false), false); o.duoMoves = mv.length > 100 && mv.slice(0, 40).every(m => D._evaluate(B2, m.place, false).ok);
+      // a game: start, play my best move, the partner answers, it is saved and can be resumed
+      ctWordGames.open('duo'); await wait(1200); o.duoSetup = /New game/.test(document.getElementById('ctWgBody').innerText);
+      document.getElementById('scdLevel').value = 'easy'; D.begin(); await wait(200);
+      let st = D._state(); o.duoBoard = document.querySelectorAll('#scdBoard button').length === 225 && st.S.rack.me.length === 7 && st.S.bag.length === 86;
+      const best = D._scoreMoves(st.S.board, D._genMoves(st.S.board, st.S.rack.me, true), true).find(m => m.place.every(x => !x.blank));
+      const used = []; best.place.forEach(pl2 => { const k = st.S.rack.me.findIndex((t, idx) => t === pl2.ch && used.indexOf(idx) < 0); used.push(k); st.ui.sel = k; D.cell(pl2.i); });
+      D.play(); o.duoPlayed = D._state().S.score.me === best.score;
+      for (let i = 0; i < 60 && D._state().S.turn !== 'me'; i++) await wait(150);
+      st = D._state(); o.duoReply = st.S.turn === 'me' && st.S.score.ai > 0 && st.S.board.filter(Boolean).length > best.place.length;
+      const snap = JSON.stringify(D._pack(st.S)), re = D._unpack(JSON.parse(snap)); o.duoPack = JSON.stringify(D._pack(re)) === snap;
+      o.duoSaved = !!(game.wordGames.duo && game.wordGames.duo.s);
+      ctWordGames.api.closeOverlay(); ctWordGames.open('duo'); await wait(1200); o.duoResumeAsk = /in progress/.test(document.getElementById('ctWgBody').innerText);
+      D.resume(); o.duoResumed = D._state().S.score.me === best.score && D._state().S.board.filter(Boolean).length === st.S.board.filter(Boolean).length;
+      // a host (Game Night) gets the result when the game ends
+      let got = null; window.confirm = () => true;
+      ctWordGames.api.closeOverlay(); D.open({ api: ctWordGames.api, opponent: 'Test', level: 'normal', persist: false, autostart: true, fresh: true, onDone: (w, l, r) => { got = { w: w, l: l, r: r }; } }); await wait(1300);
+      o.hostStart = D._state().S && D._state().S.opp === 'Test'; D.resign(); await wait(200);
+      o.hostDone = !!got && got.w === false && got.r.resigned === true && !document.getElementById('ctWgOverlay');
+    } catch (e) { o.error = String(e && e.stack || e).slice(0, 600); }
+    window.confirm = keepConfirm;
+    try { game.wordGames = JSON.parse(keepWg); game.gold = keepGold; ctWordGames.api.closeOverlay(); goScreen('port'); } catch (e) {} closeModal();
+    return o;
+  });
+  check('Word games: a Tavern panel, Word Zap, Word Guess and Anagrams play and pay (five paid wins a day), and Scrabble Duo checks and scores plays, finds the partner\'s replies, saves, resumes and reports to a host', !wgm.error && Object.keys(wgm).every(k => wgm[k] === true), JSON.stringify(wgm));
 
   // 3a55. Arc LVI: sixteen-plus chapters (776 to 791); the riverside mill and market open at 784, the sail chain holds, no fights
   const a56 = await page.evaluate(() => {
