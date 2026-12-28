@@ -4252,6 +4252,9 @@ function doVoyage(portId, days, dangerLevel) {
   game.daysSinceInterception = game.daysSinceInterception || 0;
   renderInterceptionStreak();
 
+  // where this voyage stands if a sea fight interrupts it, so winning can carry on instead of ending the trip (see continueVoyage)
+  const voyageFrom = game.location;
+  game.voyageResume = null;
   // A voyage the story asks for (the current Objective is to sail to this port) is never cut short by pirates or sea monsters.
   let storySafe = false;
   try { storySafe = typeof window.ctStorySail === 'function' && !!window.ctStorySail(portId); } catch (e) {}
@@ -4287,6 +4290,7 @@ function doVoyage(portId, days, dangerLevel) {
         game.daysSinceInterception = Math.max(0, (game.daysSinceInterception || 0) - INTERCEPTION_STREAK_PENALTY_DAYS);
         renderInterceptionStreak();
         clearInterval(interval);
+        game.voyageResume = { portId: portId, left: days - currentDay, danger: dangerLevel, from: voyageFrom, day: game.day };
         // Pirates/sirens (scripts/voyage-group-encounters.js) fight as a
         // group, one foe at a time in the same encounter; every other
         // sea combat key falls through to the ordinary single fight.
@@ -4320,6 +4324,7 @@ function doVoyage(portId, days, dangerLevel) {
       clearInterval(interval);
       setTimeout(() => {
         game.location = portId;
+        game.voyageResume = null;
         generateMarketPrices();
         const port = PORTS.find(p => p.id === portId);
         logEvent('⚓ Arrived at ' + port.name + '! ' + port.desc, 'neutral');
@@ -4335,21 +4340,30 @@ function doVoyage(portId, days, dangerLevel) {
   }, 600);
 }
 function handleVoyageEvent(event) {
+  // what a sea event gave or cost is also shown on the voyage screen (it used to reach only the Captain's Log, so gold and hull changes looked unexplained)
+  const note = function(text, type) {
+    logEvent(text, type);
+    try {
+      const el = document.getElementById('voyageEvent');
+      if (el) el.innerHTML += '<div style="margin-top:6px;font-size:.9em;">' + esc(text) + '</div>';
+      if (typeof toast === 'function') toast(text, 3200);
+    } catch (e) {}
+  };
   switch(event.type) {
     case 'storm': {
       if (game.ship.sails >= 4) {
-        logEvent('⛈️ A storm approached but your upgraded sails steered clear!', 'good');
+        note('⛈️ A storm approached but your upgraded sails steered clear!', 'good');
       } else {
         const damage = 10 + Math.floor(Math.random() * 15);
         game.health -= damage;
-        logEvent('⛈️ Caught in a storm! Hull took ' + damage + '% damage.', 'bad');
+        note('⛈️ Caught in a storm! Hull took ' + damage + ' damage.', 'bad');
       }
       break;
     }
     case 'merchant': {
       const tipGold = 20 + Math.floor(Math.random() * 30);
       game.gold += tipGold;
-      logEvent('🤝 Friendly merchant shared ' + tipGold + 'g.', 'gold');
+      note('🤝 Friendly merchant shared ' + tipGold + 'g.', 'gold');
       break;
     }
     case 'wreck': {
@@ -4359,23 +4373,23 @@ function handleVoyageEvent(event) {
         const goodId = goodIds[Math.floor(Math.random() * goodIds.length)];
         const qty = 3 + Math.floor(Math.random() * 5);
         game.cargo[goodId] = (game.cargo[goodId] || 0) + qty; game.cargoUsed += GOODS[goodId].weight * qty;
-        logEvent('🚢 Salvaged ' + qty + 'x ' + GOODS[goodId].name + ' from a wreck!', 'good');
+        note('🚢 Salvaged ' + qty + 'x ' + GOODS[goodId].name + ' from a wreck!', 'good');
       } else if (salvage === 1) {
         const goldFound = 30 + Math.floor(Math.random() * 50);
         game.gold += goldFound;
-        logEvent('🚢 Found ' + goldFound + 'g in a floating chest!', 'gold');
+        note('🚢 Found ' + goldFound + 'g in a floating chest!', 'gold');
       } else {
-        logEvent('🚢 The wreck was empty.', 'neutral');
+        note('🚢 The wreck was empty.', 'neutral');
       }
       break;
     }
     case 'calm':
-      logEvent('🌊 Mirror-calm seas. The crew fishes and sings.', 'good');
+      note('🌊 Mirror-calm seas. The crew fishes and sings.', 'good');
       break;
     case 'treasure': {
       const treasure = 50 + Math.floor(Math.random() * 100);
       game.gold += treasure;
-      logEvent('💎 Found ' + treasure + 'g floating in a sealed jar!', 'gold');
+      note('💎 Found ' + treasure + 'g floating in a sealed jar!', 'gold');
       break;
     }
   }
@@ -4416,8 +4430,8 @@ function freeRestAtPort() {
   });
 
   (game.temporaryCrew || []).forEach(m => {
-    game.partyHp[m.id] = Number(m.maxHp || m.hp || 1);
-    game.partyMp[m.id] = Number(m.maxMp || m.mp || 0);
+    game.partyHp[m.id] = effectiveMaxHp(m);
+    game.partyMp[m.id] = effectiveMaxMp(m);
   });
 
   if ('health' in game && 'maxHealth' in game) game.health = game.maxHealth;
@@ -4482,8 +4496,10 @@ function hireTemporaryCrew(id) {
   game.temporaryCrew.push({...hire, temp:true});
   game.partyHp = game.partyHp || {};
   game.partyMp = game.partyMp || {};
-  game.partyHp[hire.id] = hire.maxHp;
-  game.partyMp[hire.id] = Number(hire.maxMp || 30);
+  // a hired hand fights with the same level scaling as the crew, so the Crew tab, the Port list and a rest all use that maximum
+  const hiredHand = game.temporaryCrew[game.temporaryCrew.length - 1];
+  game.partyHp[hire.id] = effectiveMaxHp(hiredHand);
+  game.partyMp[hire.id] = effectiveMaxMp(hiredHand);
   logEvent(`🍺 ${hire.name} joins the crew for this voyage.`, 'good');
   if (objectiveState() === 'recruit_crew') completeObjectiveAndRefresh('complete_chapter_3','recruited a temporary crew member');
   renderPort();
@@ -4552,8 +4568,8 @@ function restoreAllAboardCrew() {
     game.partyMp[m.id] = effectiveMaxMp(m);
   });
   (game.temporaryCrew || []).forEach(m => {
-    game.partyHp[m.id] = Number(m.maxHp || m.hp || 1);
-    game.partyMp[m.id] = Number(m.maxMp || m.mp || 0);
+    game.partyHp[m.id] = effectiveMaxHp(m);
+    game.partyMp[m.id] = effectiveMaxMp(m);
   });
 }
 // At Fair Tide, shares game.freeRestDay with freeRestAtPort -- one rest per
@@ -4592,8 +4608,8 @@ function restAtTavern() {
   });
 
   (game.temporaryCrew || []).forEach(m => {
-    game.partyHp[m.id] = Number(m.maxHp || m.hp || 1);
-    game.partyMp[m.id] = Number(m.maxMp || m.mp || 0);
+    game.partyHp[m.id] = effectiveMaxHp(m);
+    game.partyMp[m.id] = effectiveMaxMp(m);
   });
 
   if ('health' in game && 'maxHealth' in game) game.health = game.maxHealth;
@@ -5156,10 +5172,29 @@ function exitBattleToPort() {
   }
   game.inCombat = false;
   game.pendingPostBattle = null;
+  game.voyageResume = null;
   hidePostBattleAction();
   goScreen('port');
   if (typeof renderPort === 'function') renderPort();
 }
+// A random sea fight used to end the whole trip: winning only offered Return to Port, so the ship was back where it set out. The fight now remembers the
+// voyage (doVoyage), and a win offers to carry on to the same port for the days still to sail. Only valid straight after that fight (same port, same day).
+function pendingVoyageResume() {
+  const vr = game.voyageResume;
+  return vr && vr.from === game.location && vr.day === game.day && PORTS.some(p => p.id === vr.portId) ? vr : null;
+}
+function continueVoyage() {
+  const vr = pendingVoyageResume();
+  if (!vr) { exitBattleToPort(); return; }
+  try { if (typeof stopAutoBattle === 'function') stopAutoBattle(); } catch(e) {}
+  try { if (typeof endCombat === 'function') endCombat(); } catch(e) {}
+  game.inCombat = false;
+  game.pendingPostBattle = null;
+  hidePostBattleAction();
+  game.voyageResume = null;
+  doVoyage(vr.portId, Math.max(1, vr.left), vr.danger);
+}
+window.continueVoyage = continueVoyage;
 
 // BUG FIX: winning an Inter-World Expedition fight used the generic
 // exitBattleToPort() button, which sails the crew all the way back to
@@ -6430,6 +6465,11 @@ function handleVictory() {
     postBattleMessage = enemy.name + ' is beaten. The chapter is waiting.';
     postBattleButtonsHtml = '<button class="btn btn-success" onclick="exitBattleToPort(); setTimeout(function(){ if (window.__ctResumeCrimsonHorizonChapter) window.__ctResumeCrimsonHorizonChapter(); }, 600);">📖 Back to the Chapter</button>';
     }
+  } else if (enemy.kind === 'sea' && pendingVoyageResume()) {
+    const vr = pendingVoyageResume(), dest = PORTS.find(p => p.id === vr.portId);
+    postBattleMessage = 'The sea is clear again. ' + enemy.name + ' will not trouble the rest of the crossing.';
+    postBattleButtonsHtml = '<button class="btn btn-success" onclick="continueVoyage()">⛵ Continue the Voyage to ' + esc(dest.name) + '</button> ' +
+      '<button class="btn btn-danger" onclick="exitBattleToPort()">🏛️ Return to Port</button>';
   } else if (enemy.kind === 'raid') {
     // See exitRaidBattleToArchive()'s own comment for why this branch
     // exists at all — the generic default below built a broken "Challenge
@@ -6718,7 +6758,7 @@ function renderPartyList() {
   const party = getActiveParty();
   const toggleLabel = document.getElementById('partyListToggleLabel');
   const expanded = !!game.partyListExpanded;
-  if (toggleLabel) toggleLabel.textContent = party.length + ' crew ' + (expanded ? '▲' : '▼');
+  if (toggleLabel) toggleLabel.textContent = (party.length + (game.temporaryCrew || []).length) + ' crew ' + (expanded ? '▲' : '▼');
 
   if (!expanded) {
     // Collapsed by default — was the whole reason this changed: with
@@ -6729,7 +6769,7 @@ function renderPartyList() {
     // lost, just not shown by default.
     container.innerHTML = '<div class="party-strip">' + party.concat(game.temporaryCrew || []).map(m => {
       const hp = game.partyHp[m.id] != null ? game.partyHp[m.id] : (m.hp || m.maxHp);
-      const maxHp = m.maxHp && !ALL_PARTY.some(x => x.id === m.id) ? Number(m.maxHp) : effectiveMaxHp(m);
+      const maxHp = effectiveMaxHp(m);
       const hpPct = Math.max(0, hp / maxHp * 100);
       const hpColor = hpPct > 50 ? 'var(--success)' : hpPct > 25 ? '#f39c12' : 'var(--danger)';
       return `<div class="party-strip-item ${hp<=0?'party-strip-fallen':''}" onclick="togglePartyListExpanded()">
@@ -6742,8 +6782,8 @@ function renderPartyList() {
 
   container.innerHTML = party.concat(game.temporaryCrew || []).map(m => {
     const hand = !ALL_PARTY.some(x => x.id === m.id);   // a hired hand from the Tavern, not a story crew member
-    const maxHp = hand ? Number(m.maxHp || m.hp || 1) : effectiveMaxHp(m);
-    const maxMp = hand ? Number(m.maxMp || m.mp || 0) : effectiveMaxMp(m);
+    const maxHp = effectiveMaxHp(m);
+    const maxMp = effectiveMaxMp(m);
     const hp = game.partyHp[m.id] != null ? game.partyHp[m.id] : (hand ? maxHp : m.hp);
     const mp = game.partyMp[m.id] != null ? game.partyMp[m.id] : (hand ? maxMp : m.mp);
     const hpPct = Math.max(0, hp / maxHp * 100);
@@ -6892,7 +6932,7 @@ function hiredHandsHtml() {
   return '<div class="panel" style="margin-top:12px;"><div class="panel-title">🧑‍✈️ Hired hands (' + hands.length + ')</div>' +
     '<p style="font-size:.78rem;opacity:.75;margin:0 0 8px;">Hired at the Tavern. They fight beside your crew and are rested with everyone else.</p>' +
     hands.map(t => {
-      const maxHp = Number(t.maxHp || t.hp || 1), maxMp = Number(t.maxMp || t.mp || 0);
+      const maxHp = effectiveMaxHp(t), maxMp = effectiveMaxMp(t);
       const hp = game.partyHp && game.partyHp[t.id] != null ? game.partyHp[t.id] : maxHp;
       const mp = game.partyMp && game.partyMp[t.id] != null ? game.partyMp[t.id] : maxMp;
       return '<div class="crew-row" style="margin:6px 0;">' + portraitMarkup(t, 'party') +
@@ -6911,7 +6951,7 @@ function renderPartyScreen() {
       ? [...fieldedIds].filter(id => !window.isFreeFieldId(id)).length
       : fieldedIds.size;
     html += '<div class="panel" style="margin-bottom:12px;"><div class="panel-title">⚔️ Fielded for the Voyage</div>'+
-      '<p style="font-size:.85rem;opacity:.85;">'+nonExemptFielded+' / '+fieldCap+' fielded. Everyone else is at Fair Tide — send someone home to make room, or bring someone new aboard. San, Joel, Aisyah and Soel are always with the crew (San, Joel and Soel never count against this).</p></div>';
+      '<p style="font-size:.85rem;opacity:.85;">'+nonExemptFielded+' / '+fieldCap+' crew places used. Everyone else is at Fair Tide — send someone home to make room, or bring someone new aboard. San, Joel, Aisyah and Soel are always with the crew; San, Joel and Soel are always fielded and never use a place.</p></div>';
   }
   html += '<div class="main-grid">' +
     party.map(m => {
