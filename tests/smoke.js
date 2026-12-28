@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Hired Hands Aboard|Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Water in Millilitres|Hired Hands Aboard|Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -1632,45 +1632,58 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('Weekly check-in popup: Continue Voyage opens the calendar once the other popups are closed, Check in pays once, Later and Continue close it, and a claimed day shows nothing', !cip.ERROR && cip.loaded && cip.waits && cip.popup && cip.noAuto && cip.claimed && cip.closed && cip.again, JSON.stringify(cip));
 
-  // 3a66. Water tracker: tap a glass to log it, fill up to a tapped glass, the last full glass takes one back, goal and glass size, litres, seven days, new day starts empty, shown in the Tavern and the quest tracker, kept off the save
+  // 3a66. Water tracker (millilitres): quick amounts, a custom amount, Undo, goal and goal notice, seven days, a new day starts empty, an old tally in glasses is converted once, the Settings switch hides it (past days kept), shown in the Tavern and the quest tracker, kept off the save
   const wtr = await page.evaluate(async () => {
     const o = {};
     const keepLs = localStorage.getItem('ct_water_log');
-    const glassBtns = () => [...document.querySelectorAll('#ctWaterTavern .ctw-g')];
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const toasts = []; const oldToast = window.toast; window.toast = function(m){ toasts.push(String(m)); return oldToast.apply(this, arguments); };
     try {
       localStorage.removeItem('ct_water_log');
-      o.empty = ctWaterState().glasses === 0 && ctWaterState().goal === 8 && ctWaterState().ml === 250;
-      const html = ctWaterPanelHTML(); o.eight = (html.match(/class="ctw-g/g) || []).length === 8 && /0 of 8 glasses/.test(html);
-      ctWaterTap(0); o.one = ctWaterState().glasses === 1;
-      ctWaterTap(3); o.fillTo = ctWaterState().glasses === 4;
-      ctWaterTap(1); o.middleIgnored = ctWaterState().glasses === 4;
-      ctWaterTap(3); o.undo = ctWaterState().glasses === 3;
-      o.litres = /0\.8 L/.test(ctWaterPanelHTML());   // 3 x 250 ml
-      ctWaterSetting('goal', 1); ctWaterSetting('ml', 50); o.settings = ctWaterState().goal === 9 && ctWaterState().ml === 300 && /0\.9 L/.test(ctWaterPanelHTML());
-      for (let i = 0; i < 40; i++) ctWaterSetting('goal', 1); o.cap = ctWaterState().goal === 12;
-      for (let i = 0; i < 40; i++) ctWaterSetting('goal', -1); o.floor = ctWaterState().goal === 4;
-      ctWaterSetting('goal', 4); ctWaterTap(8); o.over = ctWaterState().glasses === 9 && /goal reached/.test(ctWaterPanelHTML());
+      o.empty = ctWaterState().ml === 0 && ctWaterState().goal === 2000 && ctWaterState().on === true;
+      const html = ctWaterPanelHTML(); o.panel = /0 of 2000 ml/.test(html) && !/glass/i.test(html.replace(/whichever glass|6 to 8 glasses/g, '')) && (html.match(/ctWaterAdd\(/g) || []).length === 4;
+      ctWaterAdd(250); ctWaterAdd(500); o.added = ctWaterState().ml === 750;
+      o.bad = ctWaterAdd(0) === -1 && ctWaterAdd(5001) === -1 && ctWaterAdd('x') === -1 && ctWaterState().ml === 750;
+      ctWaterAdd(400); ctWaterUndo(); o.undo = ctWaterState().ml === 750 && ctWaterUndo() === -1;
+      ctWaterAdd(500); ctWaterAdd(500); o.noEarlyToast = !toasts.some(t => /Goal reached/.test(t)); ctWaterAdd(250); o.goalToast = o.noEarlyToast && toasts.some(t => /Goal reached: 2 L/.test(t)) && /goal reached/.test(ctWaterPanelHTML());
+      ctWaterSetting('goal', 250); o.settings = ctWaterState().goal === 2250;
+      for (let i = 0; i < 40; i++) ctWaterSetting('goal', 250); o.cap = ctWaterState().goal === 5000;
+      for (let i = 0; i < 40; i++) ctWaterSetting('goal', -250); o.floor = ctWaterState().goal === 500;
+      ctWaterSetting('goal', 1500); o.goalBack = ctWaterState().goal === 2000;
       // a new day starts empty, yesterday stays in the history
-      const st = JSON.parse(localStorage.getItem('ct_water_log')); const keys = Object.keys(st.days); const y = new Date(); y.setDate(y.getDate() - 1); st.days[realDateKey(y)] = 5; delete st.days[realDateKey()]; localStorage.setItem('ct_water_log', JSON.stringify(st));
-      o.newDay = ctWaterState().glasses === 0 && /title="[0-9-]+: 5 glasses"/.test(ctWaterPanelHTML());
-      // shown in the Tavern and the quest tracker; a tap on the rendered glass works
-      goScreen('tavern'); await new Promise(r => setTimeout(r, 150));
-      o.tavern = glassBtns().length >= 4 && !!document.getElementById('ctWaterTavern');
-      glassBtns()[0].click(); o.click = ctWaterState().glasses === 1 && glassBtns()[0].classList.contains('on') && glassBtns()[0].getAttribute('aria-pressed') === 'true';
+      const st = JSON.parse(localStorage.getItem('ct_water_log')); const y = new Date(); y.setDate(y.getDate() - 1); st.days[realDateKey(y)] = 1250; delete st.days[realDateKey()]; localStorage.setItem('ct_water_log', JSON.stringify(st));
+      o.newDay = ctWaterState().ml === 0 && /title="[0-9-]+: 1250 ml"/.test(ctWaterPanelHTML());
+      // an old tally in glasses (goal 8, 300 ml a glass, 5 glasses today) is converted once
+      localStorage.setItem('ct_water_log', JSON.stringify({ goal: 8, ml: 300, days: { [realDateKey()]: 5 } }));
+      o.migrated = ctWaterState().goal === 2400 && ctWaterState().ml === 1500 && JSON.parse(localStorage.getItem('ct_water_log') || '{}').v !== 1;
+      ctWaterAdd(100); o.migratedOnce = ctWaterState().ml === 1600 && ctWaterState().goal === 2400 && JSON.parse(localStorage.getItem('ct_water_log')).v === 2;
+      // shown in the Tavern and the quest tracker; a tap on a rendered button works
+      goScreen('tavern'); await wait(150);
+      o.tavern = !!document.getElementById('ctWaterTavern') && document.querySelectorAll('#ctWaterTavern .ctw-q button').length === 4;
+      document.querySelector('#ctWaterTavern .ctw-q button').click(); o.click = ctWaterState().ml === 1750 && /1750 of 2400 ml/.test(document.getElementById('ctWaterTavern').innerText);
+      const box = document.querySelector('#ctWaterTavern .ctw-in'); box.value = '250'; box.nextElementSibling.click(); o.custom = ctWaterState().ml === 2000;
       o.once = document.querySelectorAll('#ctWaterTavern').length === 1;
-      toggleQuestTracker(); await new Promise(r => setTimeout(r, 150));
+      toggleQuestTracker(); await wait(150);
       o.tracker = /💧 Water/.test(document.getElementById('ctQuestTrackerContent').innerText);
+      o.line = /2000 of 2400 ml so far today/.test(ctWaterLine());
+      // the switch: off hides it everywhere and keeps the days; on brings it back
+      showSettings(); await wait(100);
+      const sw = document.getElementById('ctWaterOn'); o.switchRow = !!sw && sw.checked;
+      sw.checked = false; sw.dispatchEvent(new Event('change', { bubbles: true })); closeModal(); await wait(150);
+      o.off = !document.getElementById('ctWaterTavern') && !/💧 Water/.test(document.getElementById('ctQuestTrackerContent').innerText) && ctWaterLine() === '' && ctWaterAdd(250) === -1 && ctWaterWrapHTML() === '';
+      goScreen('port'); goScreen('tavern'); await wait(150); o.offTavern = !document.getElementById('ctWaterTavern');
+      ctWaterSetOn(true); await wait(150); o.on = !!document.getElementById('ctWaterTavern') && ctWaterState().ml === 2000 && /💧 Water/.test(document.getElementById('ctQuestTrackerContent').innerText);
       toggleQuestTracker();
-      o.line = /1 of \d+ glasses so far today/.test(ctWaterLine());
       o.notInSave = JSON.stringify(game).indexOf('ctw') < 0 && !('water' in game && game.water && game.water.days);
       // junk in storage does not break it
-      localStorage.setItem('ct_water_log', '{not json'); o.junk = ctWaterState().glasses === 0 && ctWaterState().goal === 8;
+      localStorage.setItem('ct_water_log', '{not json'); o.junk = ctWaterState().ml === 0 && ctWaterState().goal === 2000 && ctWaterState().on === true;
     } catch (er) { o.ERROR = er.message; }
+    window.toast = oldToast;
     if (keepLs === null) localStorage.removeItem('ct_water_log'); else localStorage.setItem('ct_water_log', keepLs);
     try { closeModal(); goScreen('port'); } catch (e) {}
     return o;
   });
-  check('Water tracker: tap a glass to log it, fill up to a tapped glass, the last full one takes one back, goal and glass size, litres, seven days, a new day starts empty, in the Tavern and the quest tracker, kept off the save', !wtr.ERROR && wtr.empty && wtr.eight && wtr.one && wtr.fillTo && wtr.middleIgnored && wtr.undo && wtr.litres && wtr.settings && wtr.cap && wtr.floor && wtr.over && wtr.newDay && wtr.tavern && wtr.click && wtr.once && wtr.tracker && wtr.line && wtr.notInSave && wtr.junk, JSON.stringify(wtr));
+  check('Water tracker (ml): quick amounts, custom amount, Undo, goal and goal notice, seven days, a new day starts empty, an old tally in glasses converted once, a Settings switch that hides it and keeps the days, in the Tavern and the quest tracker, kept off the save', !wtr.ERROR && wtr.empty && wtr.panel && wtr.added && wtr.bad && wtr.undo && wtr.goalToast && wtr.settings && wtr.cap && wtr.floor && wtr.goalBack && wtr.newDay && wtr.migrated && wtr.migratedOnce && wtr.tavern && wtr.click && wtr.custom && wtr.once && wtr.tracker && wtr.line && wtr.switchRow && wtr.off && wtr.offTavern && wtr.on && wtr.notInSave && wtr.junk, JSON.stringify(wtr));
 
   // 3a67. The Drowned Ledger (chapters 091 to 100): the place, the floodgate boss, the storehouse stop (097), its requests (099), the second reply (098) and the Upper Landing (100) all come from the chapters read, with nothing stored
   const dlg = await page.evaluate(async () => {
@@ -3730,6 +3743,25 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     return o;
   });
   check('Second playtest fixes: later objective toasts are words, hired hands are listed on the Crew and Port screens, Soel gives no help before Level 10, and the Seafarer’s Rest note clears when the day moves on', !muse2.error && Object.keys(muse2).every(k => muse2[k] === true), JSON.stringify(muse2));
+
+  // 3b04. A quest drawer left open refreshes itself (a change made without a redraw shows within a couple of seconds), and an unchanged drawer is not rebuilt
+  const qdr = await page.evaluate(async () => {
+    const o = {}; const wait = ms => new Promise(r => setTimeout(r, ms)); const keepLs = localStorage.getItem('ct_water_log');
+    try {
+      localStorage.removeItem('ct_water_log'); closeModal(); goScreen('port');
+      toggleQuestTracker(); await wait(200);
+      const c = document.getElementById('ctQuestTrackerContent'); o.open = /0 of 2000 ml/.test(c.innerText);
+      const node = c.firstElementChild;
+      await wait(1800); o.notRebuilt = c.firstElementChild === node;
+      localStorage.setItem('ct_water_log', JSON.stringify({ v: 2, on: true, goal: 2000, days: { [realDateKey()]: 1250 } }));
+      await wait(1900); o.refreshed = /1250 of 2000 ml/.test(c.innerText);
+      toggleQuestTracker();
+    } catch (e) { o.error = String(e).slice(0, 300); }
+    if (keepLs === null) localStorage.removeItem('ct_water_log'); else localStorage.setItem('ct_water_log', keepLs);
+    try { goScreen('port'); } catch (e) {} closeModal();
+    return o;
+  });
+  check('Quest drawer left open: refreshes by itself, and is not rebuilt when nothing changed', !qdr.error && qdr.open && qdr.notRebuilt && qdr.refreshed, JSON.stringify(qdr));
 
   // 3a55. Arc LVI: sixteen-plus chapters (776 to 791); the riverside mill and market open at 784, the sail chain holds, no fights
   const a56 = await page.evaluate(() => {
