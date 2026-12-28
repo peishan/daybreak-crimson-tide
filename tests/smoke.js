@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Hired Hands Aboard|Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Water Log|Hired Hands Aboard|Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -3730,6 +3730,43 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     return o;
   });
   check('Second playtest fixes: later objective toasts are words, hired hands are listed on the Crew and Port screens, Soel gives no help before Level 10, and the Seafarer’s Rest note clears when the day moves on', !muse2.error && Object.keys(muse2).every(k => muse2[k] === true), JSON.stringify(muse2));
+
+  // 3b04. Water log: off by default (no panel, adds refused), in ml with quick amounts, a custom amount, Undo and a goal toast, a 7-day strip, kept per device (not in the save), and a switch in Settings
+  const wlog = await page.evaluate(async () => {
+    const o = {};
+    const keepLs = localStorage.getItem('ct_water_log'), keepKeys = Object.keys(game).length;
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const toasts = []; const oldToast = window.toast; window.toast = function(m){ toasts.push(String(m)); return oldToast.apply(this, arguments); };
+    try {
+      localStorage.removeItem('ct_water_log');
+      closeModal(); goScreen('log'); await wait(150);
+      o.offDefault = !document.getElementById('ctWaterLogPanel') && window.ctWaterLog.prefs().on === false && window.ctWaterLog.prefs().goal === 2000 && window.ctWaterLog.add(250) === -1;
+      showSettings(); await wait(100);
+      const on = document.getElementById('ctWaterOn'); o.settingsRow = !!on && !on.checked && /ml/.test(document.getElementById('ctWaterLogRow').innerText) && !!document.getElementById('ctTimedRemRow');
+      on.checked = true; on.dispatchEvent(new Event('change', { bubbles: true }));
+      o.switchedOn = window.ctWaterLog.prefs().on === true; closeModal();
+      goScreen('log'); await wait(150);
+      const panel = document.getElementById('ctWaterLogPanel');
+      o.panel = !!panel && /0 of 2000 ml today/.test(panel.innerText) && !/glass/.test(panel.querySelector('#ctWaterCount').innerText) && panel.querySelectorAll('[data-ml]').length === 4;
+      panel.querySelector('[data-ml="250"]').click(); panel.querySelector('[data-ml="500"]').click();
+      o.added = /750 of 2000 ml today/.test(document.getElementById('ctWaterLogPanel').innerText);
+      const custom = document.getElementById('ctWaterCustom'); custom.value = '0'; document.getElementById('ctWaterAdd').click();
+      o.badRefused = /750 of 2000/.test(document.getElementById('ctWaterLogPanel').innerText) && toasts.some(t => /1 to 5000/.test(t));
+      custom.value = '400'; document.getElementById('ctWaterAdd').click(); o.custom = /1150 of 2000/.test(document.getElementById('ctWaterLogPanel').innerText);
+      document.getElementById('ctWaterUndo').click(); o.undo = /750 of 2000/.test(document.getElementById('ctWaterLogPanel').innerText) && document.getElementById('ctWaterUndo').disabled;
+      window.ctWaterLog.add(500); window.ctWaterLog.add(500); o.noEarlyToast = !toasts.some(t => /Goal reached/.test(t)); window.ctWaterLog.add(250); o.goalToast = o.noEarlyToast && toasts.some(t => /Goal reached: 2 L/.test(t)) && /2000 of 2000/.test(document.getElementById('ctWaterLogPanel').innerText);
+      o.week = document.getElementById('ctWaterLogPanel').querySelectorAll('[title$=" ml"]').length === 7;
+      window.ctWaterLog.setGoal(1500); o.goalChange = /of 1500 ml/.test(document.getElementById('ctWaterLogPanel').innerText);
+      // the tally is per device: nothing about it is added to the save
+      o.notInSave = Object.keys(game).length === keepKeys && !/water/i.test(JSON.stringify(game).slice(0, 200000).match(/"[a-zA-Z]*[Ww]ater[Ll]og[a-zA-Z]*"/) || '');
+      window.ctWaterLog.setOn(false); o.hides = !document.getElementById('ctWaterLogPanel') && window.ctWaterLog.count() === 2000;
+    } catch (e) { o.error = String(e && e.stack || e).slice(0, 600); }
+    window.toast = oldToast;
+    try { if (keepLs === null) localStorage.removeItem('ct_water_log'); else localStorage.setItem('ct_water_log', keepLs); } catch (e) {}
+    try { goScreen('port'); } catch (e) {} closeModal();
+    return o;
+  });
+  check('Water log: off until Settings turns it on, millilitres with quick amounts, custom amount, Undo, goal notice and a 7-day strip, kept on the device and not in the save', !wlog.error && wlog.offDefault && wlog.settingsRow && wlog.switchedOn && wlog.panel && wlog.added && wlog.badRefused && wlog.custom && wlog.undo && wlog.goalToast && wlog.week && wlog.goalChange && wlog.notInSave && wlog.hides, JSON.stringify(wlog));
 
   // 3a55. Arc LVI: sixteen-plus chapters (776 to 791); the riverside mill and market open at 784, the sail chain holds, no fights
   const a56 = await page.evaluate(() => {
