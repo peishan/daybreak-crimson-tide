@@ -57,7 +57,7 @@ html.ct-wide .crimson-landing{max-width:min(100%,900px);margin:0 auto;}
             [['auto', 'Auto (wide on a tablet or a PC)'], ['phone', 'Phone (one narrow column)'], ['wide', 'Tablet / PC (use the full width)']].map(function(o){ return '<option value="' + o[0] + '"' + (o[0] === cur ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>' +
             '<div style="font-size:.74rem;opacity:.8;line-height:1.4;">Applies at once and is remembered on this device. Wide layout puts the panels in two columns.</div>';
           wrap.querySelector('#ctLayoutSel').addEventListener('change', function(e){ setMode(e.target.value); });
-          const timed = document.getElementById('ctTimedRemRow') || document.getElementById('ctWaterLogRow');
+          const timed = document.getElementById('ctWaterSettingRow') || document.getElementById('ctTimedRemRow');
           diff.parentNode.insertBefore(wrap, timed || diff.previousElementSibling || diff);
         }
       } catch (e) {}
