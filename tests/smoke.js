@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Hired Hands Aboard|Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Carry On Across the Water|Hired Hands Aboard|Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -3705,7 +3705,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       game.xpTotal = xpForLevel(9);
       game.temporaryCrew = [Object.assign({}, TEMP_CREW.find(c => c.id === 'deckhand'))];
       game.partyListExpanded = true; renderPartyList(); const portTxt = document.getElementById('partyList').innerText;
-      o.portList = /Toran/.test(portTxt) && /85\/85 HP/.test(portTxt);
+      { const em = effectiveMaxHp(game.temporaryCrew[0]); o.portList = /Toran/.test(portTxt) && new RegExp(em + '/' + em + ' HP').test(portTxt); }
       game.partyListExpanded = false; renderPartyList(); o.portStrip = /Toran/.test(document.getElementById('partyList').innerText);
       goScreen('party'); await wait(300); const crew = document.getElementById('partyDetail').innerText;
       o.crewScreen = /Hired hands \(1\)/.test(crew) && /Toran/.test(crew) && /Guard/.test(crew);
@@ -3730,6 +3730,49 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     return o;
   });
   check('Second playtest fixes: later objective toasts are words, hired hands are listed on the Crew and Port screens, Soel gives no help before Level 10, and the Seafarer’s Rest note clears when the day moves on', !muse2.error && Object.keys(muse2).every(k => muse2[k] === true), JSON.stringify(muse2));
+
+  // 3b06. Muse's fifth pass: a hired hand shows the same maximum HP/MP on the Crew tab, the Port list and in battle and rests to it, the Your Crew count includes hired hands, and winning a random sea fight offers to carry on to the same port
+  const muse5 = await page.evaluate(async () => {
+    const o = {}; const wait = ms => new Promise(r => setTimeout(r, ms));
+    const keep = { loc: game.location, xp: game.xpTotal, tc: JSON.stringify(game.temporaryCrew || []), day: game.day, exp: game.partyListExpanded, php: JSON.stringify(game.partyHp || {}) };
+    const realRandom = Math.random;
+    try {
+      closeModal(); goScreen('port'); await wait(150);
+      game.xpTotal = xpForLevel(16);
+      game.temporaryCrew = [Object.assign({}, TEMP_CREW[0], { temp: true })];
+      const t = game.temporaryCrew[0], eff = effectiveMaxHp(t), effMp = effectiveMaxMp(t);
+      restoreAllAboardCrew(); o.rest = game.partyHp[t.id] === eff && game.partyMp[t.id] === effMp;
+      goScreen('party'); await wait(250); renderPartyScreen();
+      o.crewTab = new RegExp(eff + '/' + eff + ' HP').test(document.getElementById('partyDetail').innerText);
+      game.partyListExpanded = true; renderPartyList(); o.portList = new RegExp(eff + '/' + eff + ' HP').test(document.getElementById('partyList').innerText);
+      o.battle = effectiveMaxHp(buildCombatRoster().find(m => m.id === t.id)) === eff;
+      o.count = new RegExp('^' + (getActiveParty().length + 1) + ' crew').test(document.getElementById('partyListToggleLabel').textContent.trim());
+      // a won sea fight carries on to the same port
+      goScreen('port'); game.location = 'singapore'; const day = game.day;
+      game.voyageResume = { portId: 'malacca', left: 1, danger: 1, from: 'singapore', day: day };
+      startCombat({ kind: 'sea', key: 'sea_serpent', enemy: scaledEnemyForExplore('sea_serpent', 'sea') }); await wait(300);
+      game.combatEnemyHp = 0; handleVictory(); await wait(300);
+      const btn = [...document.querySelectorAll('button')].find(x => /Continue the Voyage to Malacca/.test(x.innerText));
+      o.offered = !!btn && /Return to Port/.test(document.getElementById('postBattleActions').innerText);
+      Math.random = () => 0.99;
+      if (btn) btn.click();
+      for (let i = 0; i < 12 && game.location !== 'malacca'; i++) await wait(500);
+      o.arrived = game.location === 'malacca' && !game.voyageResume;
+      Math.random = realRandom;
+      // a stale remembered voyage (an earlier day) is not offered
+      closeModal(); goScreen('port'); game.location = 'singapore'; game.voyageResume = { portId: 'malacca', left: 1, danger: 1, from: 'singapore', day: game.day - 2 };
+      startCombat({ kind: 'sea', key: 'sea_serpent', enemy: scaledEnemyForExplore('sea_serpent', 'sea') }); await wait(300);
+      game.combatEnemyHp = 0; handleVictory(); await wait(300);
+      o.stale = ![...document.querySelectorAll('button')].some(x => /Continue the Voyage/.test(x.innerText));
+      // what a sea event gives is shown on the voyage screen too
+      const g0 = game.gold; handleVoyageEvent({ type: 'treasure' }); o.note = game.gold > g0 && /g floating in a sealed jar/.test(document.getElementById('voyageEvent').innerText);
+    } catch (e) { o.error = String(e && e.stack || e).slice(0, 500); }
+    Math.random = realRandom;
+    try { game.voyageResume = null; game.location = keep.loc; game.xpTotal = keep.xp; game.temporaryCrew = JSON.parse(keep.tc); game.day = keep.day; game.partyListExpanded = keep.exp; game.partyHp = JSON.parse(keep.php); exitBattleToPort(); } catch (e) {}
+    try { goScreen('port'); } catch (e) {} closeModal();
+    return o;
+  });
+  check('Fifth-pass fixes: a hired hand has one maximum HP/MP on the Crew tab, the Port list and in battle and rests to it, the Your Crew count includes hired hands, a won sea fight offers to continue to the same port, and a stale one is not offered', !muse5.error && muse5.rest && muse5.crewTab && muse5.portList && muse5.battle && muse5.count && muse5.offered && muse5.arrived && muse5.stale && muse5.note, JSON.stringify(muse5));
 
   // 3a55. Arc LVI: sixteen-plus chapters (776 to 791); the riverside mill and market open at 784, the sail chain holds, no fights
   const a56 = await page.evaluate(() => {
