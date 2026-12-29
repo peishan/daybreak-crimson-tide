@@ -3120,7 +3120,7 @@
       result: 'Nyxathorne is overcome, and one Unmended Thread is recovered and sealed apart from the scale.',
       chronicle: ['Nyxathorne, the Unmended Wound, is overcome and one thread of its magic is recovered and sealed separately.', '🐉'] },
     { id: 169, title: 'Their First Vision', place: 'db_the_unbroken_vale', where: '🔮 The Mended Grove · The Vision Machine',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'Varel places the two materials in the frame.',
       scene: [
         `Varel placed the two materials within the frame. Renn and Erynn confirmed that its stabilisation did not depend on any part of the Crimson Tide's return anchor. DCT Mimi watched for changes at the boundary while her counterpart learned to direct the sight.`,
@@ -3140,7 +3140,7 @@
       result: 'The Vision Machine is built, once: the Splinter and the Thread are used. Daybreak San’s family has its first glimpse of the home it left. The window is a view and nothing else.',
       chronicle: ['The Vision Machine is built. The first vision shows Daybreak San’s mother going about an ordinary task, and nobody on the other side knows they were watched.', '🔮'] },
     { id: 170, title: 'A Harbour in the Glass', place: 'db_the_unbroken_vale', where: '🔮 The Mended Grove · The Vision Machine',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'DCT’s test of the window, aimed at a harbour the crew knows well.',
       scene: [
         `When the frame was ready again, DCT San and Joel asked whether it could be directed toward a place the Crimson Tide crew knew very well.`,
@@ -3180,7 +3180,7 @@
       chronicle: ['Beyond the Mended Grove the land looks as though someone has begun erasing it. The twins stay at the grove with designated adult supervision while both parties go to look.', '🌫️'],
       charts: 'The Thinning is charted.' },
     { id: 172, title: 'The Unmade', place: 'db_the_thinning', where: '🌫️ The Thinning · The first crossing',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'The ground ahead is losing its shape, and something pale is coming out of the distortion.',
       scene: [
         `Senedra raised her hand. The sound of her warning came a moment after the gesture.`,
@@ -3200,7 +3200,7 @@
       chronicle: ['The two parties drive back the Unmade and steady the first stretch of The Thinning. Part of it is fixed, for now.', '🌫️'],
       charts: 'The Held Line is charted.' },
     { id: 173, title: 'A Line Held Too Long', place: 'db_the_held_line', where: '🛡️ The Held Line',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'Something has defended this ground for a very long time, and nearly worn itself through.',
       scene: [
         `Farther along, the landscape bore the signs of a struggle that had continued for a very long time.`,
