@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Crimson Horizon, Arcs LVII to LX|Six More Fights, Drawn|Word Games|Carry On Across the Water|Tablet and PC Mode|Water in Millilitres|Hired Hands Aboard|Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Across the Distance|Crimson Horizon, Arcs LVII to LX|Six More Fights, Drawn|Word Games|Carry On Across the Water|Tablet and PC Mode|Water in Millilitres|Hired Hands Aboard|Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -1109,7 +1109,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const keep = { xp: game.xpTotal, ship: game.horizonShipAcquired, tier: game.shipTier, loc: game.location, vis: game.daybreakVisited, arc: game.arc42Complete, cargo: game.cargo, story: game.daybreakStory };
     try {
       game.daybreakStory = { read: {}, seen: {}, choice: {}, checked: {}, fights: {}, crossed: true, legacy: 'all' }; 
-      o.data = DAYBREAK_REGIONS.length === 10 && PORTS.filter(p => p.daybreak).length === 117 && DAYBREAK_REGIONS.reduce((a, r) => a + r.locs.length, 0) === 117 && Object.keys(DAYBREAK_GOODS).every(k => GOODS[k] && GOODS[k].category === 'daybreak');
+      o.data = DAYBREAK_REGIONS.length === 10 && PORTS.filter(p => p.daybreak).length === 118 && DAYBREAK_REGIONS.reduce((a, r) => a + r.locs.length, 0) === 118 && Object.keys(DAYBREAK_GOODS).every(k => GOODS[k] && GOODS[k].category === 'daybreak');
       o.scenes = DAYBREAK_REGIONS.every(r => r.locs.every(l => l.scene.length > 200 && l.goods.length === 2 && l.goods.every(g => DAYBREAK_GOODS[g])));
       game.arc42Complete = false; game.shipTier = 0; game.horizonShipAcquired = false; game.xpTotal = xpForLevel(750);
       o.noShip = daybreakOpen() === false && isPortUnlocked('db_whispering_woods') === false;
@@ -1164,7 +1164,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       game.avatar = { gender: 'male', name: 'Kael' }; if (window.syncHelmsman) window.syncHelmsman();
       delete game.daybreakTrip; game.daybreakSailing = false; game.location = 'fair_tide';
       game.fieldedIds = ['san', 'joel', 'aisyah', 'soel', 'zaki', 'eliz', 'jade', 'devon']; game.fieldingDecided = Object.keys(game.foundCompanions).concat(game.fieldedIds);
-      o.data = daybreakRaids().length === 6 && daybreakAreaBosses().length === 32 && daybreakRaids().concat(daybreakAreaBosses()).every(r => r.stages.every(s => s.hp > 0 && s.dmg > 0 && s.xp > 0));
+      o.data = daybreakRaids().length === 6 && daybreakAreaBosses().length === 33 && daybreakRaids().concat(daybreakAreaBosses()).every(r => r.stages.every(s => s.hp > 0 && s.dmg > 0 && s.xp > 0));
       o.cap = getShipFieldCap() >= 12;
       delete game.daybreakPartyPref; sailTo('db_whispering_woods'); await new Promise(r => setTimeout(r, 100));
       const box = document.getElementById('dbPartyChoose');
@@ -1415,7 +1415,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       o.event = game.gold > g2 && Object.keys(game.daybreakEvents.done).length === 1;
       const g3 = game.gold; ctDaybreakEvent('risk'); o.eventOnce = game.gold === g3;
       // bosses
-      o.extra = daybreakExtraBosses().length === 15 && daybreakAreaBosses().length === 32;
+      o.extra = daybreakExtraBosses().length === 15 && daybreakAreaBosses().length === 33;
       const lock = id => isRaidUnlocked(getRaidById(id));
       o.optLocked = lock('db_opt_toll_keeper') === false;
       game.daybreakStory.read[10] = true; o.optOpen = lock('db_opt_toll_keeper') === true && lock('db_opt_lamplighter') === false;
@@ -1930,7 +1930,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       const IN = 'db_silver_inlet', WP = 'db_the_ridge_waystation', BW = 'db_the_boundary_watch', FT = 'fair_tide';
       o.chapters = DAYBREAK_CHAPTERS.length >= 150 && DAYBREAK_CHAPTERS.every((c, i) => c.id === i + 1) && DAYBREAK_CHAPTERS.filter(c => (c.id >= 141 && c.id <= 150)).map(c => c.place).join() === [IN, IN, IN, WP, BW, BW, IN, IN, FT, FT].join();
       o.shape = DAYBREAK_CHAPTERS.filter(c => (c.id >= 141 && c.id <= 150)).every(c => !c.fight && !c.noChoices && c.choices.length === 3 && c.chronicle && c.objective && c.scene.length >= 5) && DAYBREAK_CHAPTERS.filter(c => (c.id >= 141 && c.id <= 150)).some(c => /The Crimson Tide (lay|cleared|came)/.test(c.scene.join(' '))) && !DAYBREAK_CHAPTERS.filter(c => (c.id >= 141 && c.id <= 150)).some(c => /Lodestar/.test(c.scene.join(' ') + c.title));
-      o.noNewPlace = !DAYBREAK_CHAPTERS.some(c => (c.id >= 141 && c.id <= 150) && c.charts && /is charted/.test(c.charts)) && PORTS.filter(p => p.daybreak).length === 117;
+      o.noNewPlace = !DAYBREAK_CHAPTERS.some(c => (c.id >= 141 && c.id <= 150) && c.charts && /is charted/.test(c.charts)) && PORTS.filter(p => p.daybreak).length === 118;
       // the homecoming is read at Fair Tide, so the crew sail home first
       read[148] = true; game.location = IN;
       o.hint = /Sail home to Fair Tide with Voyage/.test(daybreakChapterWhy(by(149))) && !!window.daybreakVoyageOpen();
@@ -3010,7 +3010,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       const snap = JSON.stringify(game.daybreakVision); ctDaybreakChapter(169); await wait(250); click('Close'); await wait(250); closeModal(); o.once = JSON.stringify(game.daybreakVision) === snap && st.read[169] === true;
       o.r170 = await readCh(170); const vm2 = daybreakVisionMachine(); o.vm2 = vm2.views.fairTide && daybreakPartOneDone() === true && !by(170).charts && !/passage|message sent|conversation/i.test(by(170).result.replace(/no road, no message, no passage/, ''));
       o.notEarth = !/Earth.*(is|was) (the|our)/.test(by(170).scene.join(' ')) && /could not|certify|too brief/.test(by(170).scene.join(' '));
-      o.noNewPorts = PORTS.filter(p => p.daybreak).length === 117;
+      o.noNewPorts = PORTS.filter(p => p.daybreak).length === 118;
       // the Daybreak tab: records for the second expedition, no comic button for a chapter with no art
       game.location = 'db_the_unbroken_vale'; goScreen('daybreak'); await wait(300);
       const t = document.getElementById('daybreakContent').innerText, h = document.getElementById('daybreakContent').innerHTML;
@@ -3252,7 +3252,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       const snap = JSON.stringify([game.daybreakSeam, game.daybreakWarren]); ctDaybreakChapter(190); await wait(250); click('Close'); await wait(250); closeModal(); o.once = JSON.stringify([game.daybreakSeam, game.daybreakWarren]) === snap;
       game.location = VA; ctDaybreakSeamCross('db_the_last_warren'); await wait(300); click('🌀 Cross'); await wait(500); o.warrenAgain = game.location === 'db_the_last_warren'; ctDaybreakSeamReturn(); await wait(300); o.home = game.location === VA;
       // nothing of Part I, the Bridge, or CH changed; the twins stayed home; no new ports beyond the eleven; the tab says so
-      o.p1 = read[150] === true && read[170] === true && !by(190).charts && PORTS.filter(p => p.daybreak).length === 117;
+      o.p1 = read[150] === true && read[170] === true && !by(190).charts && PORTS.filter(p => p.daybreak).length === 118;
       goScreen('daybreak'); await wait(350); const t2 = document.getElementById('daybreakContent').innerText, h2 = document.getElementById('daybreakContent').innerHTML;
       o.panel = /191 · The World That Answered/.test(t2) && /companions and records/.test(t2) && !/ch171\.webp|ch190\.webp/.test(h2);
       o.records = /twins on the frontier/.test(h2) && /Daybreak KW Liang/.test(h2) && /Daybreak Iris and Ash/.test(h2) && /Last Warren/.test(h2) && /new response at the seam/.test(h2);
@@ -3391,7 +3391,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       o.once = JSON.stringify([game.daybreakLibrary, game.daybreakVision, game.daybreakSeam, game.daybreakWarren]) === snap;
       Math.random = keep.rnd;
       // nothing earlier changed; the tab says so; no art needed
-      o.earlier = read[150] === true && read[190] === true && game.daybreakWarren.shutdown === true && game.daybreakSeam.open === true && PORTS.filter(p => p.daybreak).length === 117;
+      o.earlier = read[150] === true && read[190] === true && game.daybreakWarren.shutdown === true && game.daybreakSeam.open === true && PORTS.filter(p => p.daybreak).length === 118;
       game.location = VA; goScreen('daybreak'); await wait(350); const t2 = document.getElementById('daybreakContent').innerText, h2 = document.getElementById('daybreakContent').innerHTML;
       o.panel = /231 · Something Different/.test(t2) && !/ch191\.webp|ch230\.webp/.test(h2);
       o.records = /The Library/.test(h2) && /Renn Evergreen/.test(h2) && /Soel.s waystation/.test(h2) && /third couple/.test(h2) && /historical view/.test(h2) && /Daybreak Jovie/.test(h2) && /Where the Water Runs Clear/.test(h2);
@@ -3448,7 +3448,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       o.once = JSON.stringify([game.daybreakLibrary, game.daybreakSeam, game.daybreakWarren, game.daybreakVision, game.raidsCleared]) === snap;
       const pend = await panelText(); const h = document.getElementById('daybreakContent').innerHTML;
       o.panel = /251 · The Empty Column/.test(pend) && /Drowned World/.test(h) && /not cleared, nothing was defeated/.test(h) && /twins stay away/.test(h) && !/ch231\.webp|ch250\.webp/.test(h);
-      o.part = daybreakPartFiveDone() === true && PORTS.filter(p => p.daybreak).length === 117;
+      o.part = daybreakPartFiveDone() === true && PORTS.filter(p => p.daybreak).length === 118;
       o.level = daybreakChapterLevel(231) === 900 && daybreakChapterLevel(250) === 924;
     } catch (e) { o.error = String(e && e.stack || e).slice(0, 700); }
     game.daybreakStory = keep.story; game.raidsCleared = JSON.parse(keep.rc); game.location = keep.loc; game.daybreakVisited = JSON.parse(keep.vis); game.daybreakReunited = keep.re; game.xpTotal = keep.xp; game.horizonShipAcquired = keep.ship; game.shipTier = keep.tier;
@@ -3476,7 +3476,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       o.shape = mine.every(c => c.noArt && c.noChoices && !c.choices && !c.fight && c.objective && c.focus && c.where && c.result && c.chronicle && c.scene.length >= 10 && c.scene.join(' ').length > 900 && !/undefined|NaN|\[object/.test(c.scene.join(' ')));
       o.verbatim = by(251).scene[0] === 'Ferris was reviewing the requests the guild had been unable to fulfil when Captain San stopped beside his table.' && by(270).scene[by(270).scene.length - 1] === 'For now, the guild had a ship of its own, and its ledger no longer ended at the coastline.';
       o.last = by(270).title === 'Far Away, Still the Same' && by(251).title === 'The Empty Column' && /provisional water connection/.test(by(270).result);
-      o.region = DAYBREAK_REGIONS.length === 10 && DAYBREAK_REGIONS.find(r => r.id === 'the-mirror-sea').locs.length === 10 && Object.keys(IDS).every(k => PORTS.some(p => p.id === IDS[k]));
+      o.region = DAYBREAK_REGIONS.length === 10 && DAYBREAK_REGIONS.find(r => r.id === 'the-mirror-sea').locs.length === 11 && Object.keys(IDS).every(k => PORTS.some(p => p.id === IDS[k]));
       // mirror ports have ids and names of their own: the DCT ports are untouched, and Batavia is not visited
       const ports = DAYBREAK_REGIONS.find(r => r.id === 'the-mirror-sea').locs;
       o.distinct = ports.every(l => !PORTS.some(p => p.id === l.id && !p.daybreak)) && ['singapore', 'malacca', 'palembang', 'manila', 'hanoi', 'bangkok'].every(id => { const p = PORTS.find(x => x.id === id); return p && !p.daybreak; }) && PORTS.some(p => p.id === 'db_mirror_batavia' && p.daybreak) && !open('db_mirror_batavia');
@@ -3501,7 +3501,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       o.panel = /A Note in the Margin/.test(t) && /Next chapter/.test(t) && !/ch251\.webp|ch270\.webp/.test(h) && /The Mirror Sea/.test(t);
       o.notes = /guild.s ship/.test(h) && /separate from the Crimson Tide and the Lodestar/.test(h) && /not routes to Earth/.test(h) && /Parco Molo/.test(h) && /not in your party/.test(h) && /provisional water connection/.test(h) && /not a route to Earth/.test(h);
       o.level = daybreakChapterLevel(251) === 925 && daybreakChapterLevel(270) === 949;
-      o.part = daybreakPartSixDone() === true && PORTS.filter(p => p.daybreak).length === 117;
+      o.part = daybreakPartSixDone() === true && PORTS.filter(p => p.daybreak).length === 118;
     } catch (e) { o.error = String(e && e.stack || e).slice(0, 700); }
     game.daybreakStory = keep.story; game.raidsCleared = JSON.parse(keep.rc); game.location = keep.loc; game.daybreakVisited = JSON.parse(keep.vis); game.daybreakReunited = keep.re; game.xpTotal = keep.xp; game.horizonShipAcquired = keep.ship; game.shipTier = keep.tier;
     game.daybreakSeam = JSON.parse(keep.seam) || undefined; game.daybreakWarren = JSON.parse(keep.war) || undefined; game.daybreakLibrary = JSON.parse(keep.lib) || undefined;
@@ -3527,7 +3527,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       o.shape = mine.every(c => c.noArt && c.noChoices && !c.choices && !c.fight && c.objective && c.focus && c.where && c.result && c.chronicle && c.scene.length >= 10 && c.scene.join(' ').length > 900 && !/undefined|NaN|\[object/.test(c.scene.join(' ')));
       o.verbatim = by(271).scene[0] === 'Daybreak San had returned to her work on the conditions necessary for a reliable passage between worlds.' && by(290).scene[by(290).scene.length - 1] === 'Batavia had offered them the next mystery, but its explanation would have to wait.';
       o.titles = by(271).title === 'A Note in the Margin' && by(279).title === 'The Storm Finally Broke' && by(280).title === 'One Long Breath' && by(285).title === 'Captain Marisol Kade' && by(290).title === 'At the Edge of Batavia';
-      o.region = DAYBREAK_REGIONS.find(r => r.id === 'the-mirror-sea').locs.length === 10 && PORTS.some(p => p.id === BT && p.daybreak) && !PORTS.some(p => p.id === 'batavia' && p.daybreak) && !!PORTS.find(p => p.id === 'batavia' && !p.daybreak);
+      o.region = DAYBREAK_REGIONS.find(r => r.id === 'the-mirror-sea').locs.length === 11 && PORTS.some(p => p.id === BT && p.daybreak) && !PORTS.some(p => p.id === 'batavia' && p.daybreak) && !!PORTS.find(p => p.id === 'batavia' && !p.daybreak);
       o.closed = !open(BT);
       const readCh = async (n, loc) => { closeModal(); await wait(100); game.location = loc || by(n).place; ctDaybreakChapter(n); await wait(250); click('Continue'); await wait(450); click('Continue'); await wait(1300); closeModal(); await wait(150); return read[n] === true; };
       const hold = JSON.stringify([game.cargo || {}, game.gold, game.ship || null]);
@@ -3556,7 +3556,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       o.panel = /A Passage That Never Finished/.test(t) && /Next chapter/.test(t) && !/ch27\d\.webp|ch28\d\.webp|ch290\.webp/.test(h) && /The Mirror Sea/.test(t);
       o.notes = /Wraithtide/.test(h) && /Marisol Kade/.test(h) && /no victory, no kill, no cargo/.test(h) && /Huli Jing/.test(h) && /no discount, no pet and no recruit/.test(h) && /Mirror Batavia/.test(h) && /Nothing is explained, defeated or cleared/.test(h);
       o.level = daybreakChapterLevel(271) === 950 && daybreakChapterLevel(290) === 974;
-      o.part = daybreakPartSevenDone() === true && PORTS.filter(p => p.daybreak).length === 117;
+      o.part = daybreakPartSevenDone() === true && PORTS.filter(p => p.daybreak).length === 118;
     } catch (e) { o.error = String(e && e.stack || e).slice(0, 700); }
     game.daybreakStory = keep.story; game.raidsCleared = JSON.parse(keep.rc); game.location = keep.loc; game.daybreakVisited = JSON.parse(keep.vis); game.daybreakReunited = keep.re; game.xpTotal = keep.xp; game.horizonShipAcquired = keep.ship; game.shipTier = keep.tier;
     game.daybreakSeam = JSON.parse(keep.seam) || undefined; game.daybreakWarren = JSON.parse(keep.war) || undefined; game.daybreakLibrary = JSON.parse(keep.lib) || undefined;
@@ -3579,13 +3579,13 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       const by = n => DAYBREAK_CHAPTERS.find(c => c.id === n), why = n => daybreakChapterWhy(by(n)), open = id => daybreakPlaceOpen(id);
       const A = window.ctAllies, VA = 'db_the_unbroken_vale', OW = 'db_the_open_water', BOSS = 'db_boss_the_open_water';
       const mine = DAYBREAK_CHAPTERS.filter(c => c.id >= 291 && c.id <= 310);
-      o.count = DAYBREAK_CHAPTERS.length === 310 && DAYBREAK_CHAPTERS.every((c, i) => c.id === i + 1) && mine.length === 20;
+      o.count = DAYBREAK_CHAPTERS.length >= 310 && DAYBREAK_CHAPTERS.every((c, i) => c.id === i + 1) && mine.length === 20;
       o.shape = mine.every(c => (c.noArt || [196, 198, 204, 209, 303].indexOf(c.id) !== -1) && c.noChoices && !c.choices && c.objective && c.focus && c.where && c.result && c.chronicle && c.scene.length >= 10 && c.scene.join(' ').length > 900 && !/undefined|NaN|\[object/.test(c.scene.join(' ')));
       o.verbatim = by(291).scene[0] === 'The next investigation began with an attempt to understand the jiangshi\u2019s repetitive movements.' || by(291).scene[0].indexOf('The next investigation began with an attempt to understand') === 0;
       o.titles = by(291).title === 'A Passage That Never Finished' && by(303).title === 'Fighting the Same Threat' && by(310).title === 'One Word, Barely Held';
       o.onlyOneFight = mine.filter(c => c.fight).map(c => c.id + ':' + c.fight.raid).join() === '303:' + BOSS;
-      o.region = DAYBREAK_REGIONS.find(r => r.id === 'the-mirror-sea').locs.length === 10 && PORTS.some(p => p.id === OW && p.daybreak) && PORTS.filter(p => p.daybreak).length === 117;
-      o.bossListed = daybreakAreaBosses().some(b => b.id === BOSS) && daybreakAreaBosses().length === 32;
+      o.region = DAYBREAK_REGIONS.find(r => r.id === 'the-mirror-sea').locs.length === 11 && PORTS.some(p => p.id === OW && p.daybreak) && PORTS.filter(p => p.daybreak).length === 118;
+      o.bossListed = daybreakAreaBosses().some(b => b.id === BOSS) && daybreakAreaBosses().length === 33;
       o.closed = !open(OW);
       const readCh = async (n, loc) => { closeModal(); await wait(100); game.location = loc || by(n).place; ctDaybreakChapter(n); await wait(250); click('Continue'); await wait(450); click('Continue'); await wait(1300); closeModal(); await wait(150); return read[n] === true; };
       const fightCh = async (n, raidId, loc, expect) => {
@@ -3631,7 +3631,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       const snap = JSON.stringify([game.daybreakLibrary, game.daybreakSeam, game.daybreakWarren, game.raidsCleared, game.cargo, game.gold, game.daybreakVisited, st.fights]); ctDaybreakChapter(292); await wait(250); click('Close'); await wait(250); closeModal(); ctDaybreakChapter(303); await wait(250); click('Close'); await wait(250); closeModal(); ctDaybreakChapter(310); await wait(250); click('Close'); await wait(250); closeModal();
       o.once = JSON.stringify([game.daybreakLibrary, game.daybreakSeam, game.daybreakWarren, game.raidsCleared, game.cargo, game.gold, game.daybreakVisited, st.fights]) === snap;
       game.location = VA; goScreen('daybreak'); await wait(350); const t = document.getElementById('daybreakContent').innerText; h = document.getElementById('daybreakContent').innerHTML;
-      o.panel = /Part VIII of the second expedition/.test(t) && !/ch29\d\.webp|ch30[0-24-9]\.webp|ch310\.webp/.test(h) && /ch303\.webp/.test(h) && /The Mirror Sea/.test(t);
+      o.panel = /The Wraithtide, Waiting/.test(t) && /Next chapter/.test(t) && !/ch29\d\.webp|ch30[0-24-9]\.webp|ch310\.webp/.test(h) && /ch303\.webp/.test(h) && /The Mirror Sea/.test(t);
       o.notes = /Batavia waterfront/.test(h) && /Wangliang/.test(h) && /Egui of Manila/.test(h) && /Bapoleon.s winter crossing/.test(h) && /Daybreak San.s wraith/.test(h) && /nothing was fought or forgotten/i.test(h) && /one fragment nobody could identify/.test(h) && /no conversation yet, and no route/.test(h);
       o.level = daybreakChapterLevel(291) === 975 && daybreakChapterLevel(310) === 999;
       o.part = daybreakPartEightDone() === true;
@@ -3647,7 +3647,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   const dmArt = await page.evaluate(async () => {
     const o = {};
     try {
-      const ART = [163, 164, 167, 168, 176, 189, 196, 198, 204, 209, 303];
+      const ART = [163, 164, 167, 168, 176, 189, 196, 198, 204, 209, 303, 328];
       const withArt = DAYBREAK_CHAPTERS.filter(c => c.id >= 151 && !c.noArt).map(c => c.id);
       o.only = withArt.join() === ART.join();
       o.fights = ART.every(n => { const c = DAYBREAK_CHAPTERS.find(x => x.id === n); return c && c.fight; });
@@ -3743,6 +3743,83 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     return o;
   });
   check('Second playtest fixes: later objective toasts are words, hired hands are listed on the Crew and Port screens, Soel gives no help before Level 10, and the Seafarer’s Rest note clears when the day moves on', !muse2.error && Object.keys(muse2).every(k => muse2[k] === true), JSON.stringify(muse2));
+
+  // 3b03. The second expedition, Part IX (chapters 311 to 330): 20 chapters with one fight (328), at the mirror Malacca waterfront, beside Daybreak San, Joel and Aisyah only; Kade's dossier stays unresolved; the Farspeaker exchange is brief and finite; the packets go by the known route and open nothing; the creature is not tied to any mystery
+  const dm9 = await page.evaluate(async () => {
+    const o = {};
+    const keep = { story: game.daybreakStory, rc: JSON.stringify(game.raidsCleared || null), loc: game.location, vis: JSON.stringify(game.daybreakVisited || null), re: game.daybreakReunited, xp: game.xpTotal, ship: game.horizonShipAcquired, tier: game.shipTier, seam: JSON.stringify(game.daybreakSeam || null), war: JSON.stringify(game.daybreakWarren || null), lib: JSON.stringify(game.daybreakLibrary || null) };
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const click = txt => { const b = Array.from(document.querySelectorAll('#modalButtons button')).find(x => x.textContent.indexOf(txt) !== -1); if (b && !b.disabled) { b.click(); return true; } return false; };
+    try {
+      game.horizonShipAcquired = true; game.arc42Complete = true; game.xpTotal = xpForLevel(1100); game.shipTier = VESSELS.findIndex(v => v.id === 'horizon_junk'); closeModal(); await wait(300); closeModal();
+      const read = {}; for (let n = 1; n <= 310; n++) read[n] = true;
+      game.daybreakStory = { read, seen: {}, choice: {}, checked: {}, fights: {}, crossed: true }; const st = game.daybreakStory;
+      game.raidsCleared = {}; game.daybreakVisited = { db_the_unbroken_vale: true }; game.daybreakReunited = true; game.daybreakSeam = { open: true, base: 'db_the_unbroken_vale', signal: true }; game.daybreakWarren = { shutdown: true }; game.daybreakLibrary = { open: true, tracks: {}, jovie: true, tamsin: true, creek: true };
+      const by = n => DAYBREAK_CHAPTERS.find(c => c.id === n), why = n => daybreakChapterWhy(by(n)), open = id => daybreakPlaceOpen(id);
+      const A = window.ctAllies, VA = 'db_the_unbroken_vale', MP = 'db_the_mooring_point', BOSS = 'db_boss_the_mooring_point', FT = 'fair_tide', ML = 'db_mirror_malacca';
+      const readCh = async (n, loc) => { closeModal(); await wait(100); game.location = loc || by(n).place; ctDaybreakChapter(n); await wait(250); click('Continue'); await wait(450); click('Continue'); await wait(1300); closeModal(); await wait(150); return read[n] === true; };
+      const fightCh = async (n, raidId, loc, expect) => {
+        const r = {}; closeModal(); await wait(100); game.location = loc; ctDaybreakChapter(n); await wait(250); click('Continue'); await wait(450);
+        r.disabled = Array.from(document.querySelectorAll('#modalButtons button')).some(b => b.textContent === 'Continue' && b.disabled);
+        r.before = A.active(raidId) === null && !read[n];
+        const fieldBefore = JSON.stringify(getFieldedIds().slice().sort());
+        click('⚔️'); await wait(450);
+        r.fight = !!(game.raid && game.raid.active) && game.raid.raidId === raidId && window.__dbStoryChapter === n;
+        r.allies = !!A.active(raidId) && A.active(raidId).members.slice().sort().join() === expect.slice().sort().join();
+        exitRaidBattleToArchive(); await wait(500); closeModal();
+        r.left = !read[n] && !st.fights[n] && st.fightOpen === null && A.active(raidId) === null && window.__dbStoryChapter === null;
+        closeModal(); await wait(100); game.location = loc; ctDaybreakChapter(n); await wait(250); click('Continue'); await wait(450); click('⚔️'); await wait(450);
+        r.again = !!(game.raid && game.raid.active) && !!A.active(raidId);
+        game.combatEnemyHp = 0; handleVictory(); await wait(500);
+        r.won = st.fights[n] === true && st.fightOpen === null && game.raidsCleared[raidId] === true;
+        exitRaidBattleToArchive(); await wait(600);
+        if (!read[n]) { daybreakResumeChapter(n); await wait(300); click('Continue'); await wait(1300); closeModal(); }
+        r.read = read[n] === true && A.active(raidId) === null && JSON.stringify(getFieldedIds().slice().sort()) === fieldBefore && !getFieldedIds().some(i => /^lod_|vaeren|joelle/.test(i));
+        closeModal(); return r;
+      };
+      const all = r => Object.keys(r).every(k => r[k] === true);
+      const mine = DAYBREAK_CHAPTERS.filter(c => c.id >= 311 && c.id <= 330);
+      o.count = DAYBREAK_CHAPTERS.length >= 330 && DAYBREAK_CHAPTERS.every((c, i) => c.id === i + 1) && mine.length === 20;
+      o.shape = mine.every(c => (c.noArt || c.id === 328) && c.noChoices && !c.choices && c.objective && c.focus && c.where && c.result && c.chronicle && c.scene.length >= 7 && c.scene.join(' ').length > 600 && !/undefined|NaN|\[object/.test(c.scene.join(' ')));
+      o.verbatim = by(311).scene[0] === 'The Wraithtide was visible before the guild vessel rounded the headland.' && by(330).scene[by(330).scene.length - 1] === 'The correspondence desk remained available, the verified routes remained usable and the latest research question remained open for a future visit.';
+      o.titles = by(311).title === 'The Wraithtide, Waiting' && by(315).title === 'Hearing Her Hear You' && by(328).title === 'A Safe Place to Moor' && by(330).title === 'The Next Letter';
+      o.onlyOneFight = mine.filter(c => c.fight).map(c => c.id + ':' + c.fight.raid).join() === '328:' + BOSS;
+      o.region = DAYBREAK_REGIONS.find(r => r.id === 'the-mirror-sea').locs.length === 11 && PORTS.some(p => p.id === MP && p.daybreak) && PORTS.filter(p => p.daybreak).length === 118 && daybreakAreaBosses().length === 33;
+      o.closed = !open(MP);
+      const keys0 = Object.keys(game).sort().join(',');
+      game.location = by(311).place; o.g311 = why(311) === '' && /Read chapter 311 first/.test(why(312));
+      let ok = true; for (let n = 311; n <= 318; n++) ok = (await readCh(n)) && ok; o.r311to318 = ok;
+      game.location = VA; goScreen('daybreak'); await wait(350); let h = document.getElementById('daybreakContent').innerHTML;
+      o.farspeaker = /Daybreak San has spoken with her mother once, briefly/.test(h) && /what was said is hers/.test(h) && /no call and no route/.test(h) && !/It is no conversation yet/.test(h);
+      o.dossier = /Kade.s storm dossier/.test(h) && /opens no route home and no alliance/.test(h) && /Four kinds of distance/.test(h);
+      // 319 is read in Aethon, 320 to 323 at home in Fair Tide
+      o.r319 = await readCh(319);
+      game.location = VA; o.sailHome = /Sail home to Fair Tide/.test(why(320));
+      ok = true; for (let n = 320; n <= 323; n++) ok = (await readCh(n)) && ok; o.r320to323 = ok;
+      o.r324 = await readCh(324); o.r325 = await readCh(325); o.r326 = await readCh(326);
+      o.mooringClosed = !open(MP);
+      o.r327 = await readCh(327); o.mooringOpen = open(MP) && !daybreakBossOpen(MP);
+      const f328 = await fightCh(328, BOSS, MP, ['lod_san', 'lod_joel', 'lod_aisyah']); o.f328 = all(f328); o.f328d = JSON.stringify(f328);
+      o.bossAfter = !!daybreakBossOpen(MP);
+      o.noSoel = !(A.active(BOSS)) && !getFieldedIds().some(i => /^lod_|vaeren|joelle/.test(i));
+      o.r329 = await readCh(329); o.r330 = await readCh(330);
+      game.location = VA; goScreen('daybreak'); await wait(350); h = document.getElementById('daybreakContent').innerHTML; const t = document.getElementById('daybreakContent').innerText;
+      o.notes = /The packets/.test(h) && /Neither went through the Farspeaker/.test(h) && /harbour comparison/.test(h) && /not proof of an opening between worlds/.test(h) && /The mooring point/.test(h) && /not tied to Kade.s storm/.test(h);
+      o.panel = /Part IX of the second expedition/.test(t) && !/ch3(?:1\d|2[0-79]|30|3[1-9])\.webp/.test(h) && /ch328\.webp/.test(h);
+      o.onlyOneClear = Object.keys(game.raidsCleared).join() === BOSS && Object.keys(st.fights).join() === '328';
+      o.noFlags = !Object.keys(game).some(k => keys0.split(',').indexOf(k) === -1 && /kade|farspeaker|mama|dossier|packet|mooring|wraith/i.test(k));
+      o.dcShips = VESSELS.some(v => v.id === 'horizon_junk') && !VESSELS.some(v => /daybreak|wraith|kade/i.test(v.id));
+      const snap = JSON.stringify([game.daybreakLibrary, game.daybreakSeam, game.daybreakWarren, game.raidsCleared, game.cargo, game.gold, game.daybreakVisited, st.fights]); ctDaybreakChapter(315); await wait(250); click('Close'); await wait(250); closeModal(); ctDaybreakChapter(328); await wait(250); click('Close'); await wait(250); closeModal(); ctDaybreakChapter(330); await wait(250); click('Close'); await wait(250); closeModal();
+      o.once = JSON.stringify([game.daybreakLibrary, game.daybreakSeam, game.daybreakWarren, game.raidsCleared, game.cargo, game.gold, game.daybreakVisited, st.fights]) === snap;
+      o.level = daybreakChapterLevel(311) === 1000 && daybreakChapterLevel(330) === 1024;
+      o.part = daybreakPartNineDone() === true;
+    } catch (e) { o.error = String(e && e.stack || e).slice(0, 700); }
+    game.daybreakStory = keep.story; game.raidsCleared = JSON.parse(keep.rc); game.location = keep.loc; game.daybreakVisited = JSON.parse(keep.vis); game.daybreakReunited = keep.re; game.xpTotal = keep.xp; game.horizonShipAcquired = keep.ship; game.shipTier = keep.tier;
+    game.daybreakSeam = JSON.parse(keep.seam) || undefined; game.daybreakWarren = JSON.parse(keep.war) || undefined; game.daybreakLibrary = JSON.parse(keep.lib) || undefined;
+    try { goScreen('port'); } catch (e) {} closeModal();
+    return o;
+  });
+  check('Second expedition Part IX: chapters 311 to 330 are in order, the one fight (328) is fought at the mooring point beside Daybreak San, Joel and Aisyah only, the Farspeaker exchange is brief and finite, the packets and the harbour comparison open nothing, and the creature is tied to no mystery', !dm9.error && Object.keys(dm9).every(k => dm9[k] === true || k === 'f328d'), JSON.stringify(dm9));
 
   // 3b04. A quest drawer left open refreshes itself (a change made without a redraw shows within a couple of seconds), and an unchanged drawer is not rebuilt
   const qdr = await page.evaluate(async () => {

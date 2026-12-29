@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V867 · Four More Arcs';
+window.__CT_BUILD__='V868 · Across the Distance';
