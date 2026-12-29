@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V866 · Six More Fights, Drawn';
+window.__CT_BUILD__='V867 · Four More Arcs';
