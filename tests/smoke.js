@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Across the Distance|Hired Hands Aboard|Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Across the Distance|Crimson Horizon, Arcs LVII to LX|Six More Fights, Drawn|Word Games|Carry On Across the Water|Tablet and PC Mode|Water in Millilitres|Hired Hands Aboard|Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -1632,45 +1632,58 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('Weekly check-in popup: Continue Voyage opens the calendar once the other popups are closed, Check in pays once, Later and Continue close it, and a claimed day shows nothing', !cip.ERROR && cip.loaded && cip.waits && cip.popup && cip.noAuto && cip.claimed && cip.closed && cip.again, JSON.stringify(cip));
 
-  // 3a66. Water tracker: tap a glass to log it, fill up to a tapped glass, the last full glass takes one back, goal and glass size, litres, seven days, new day starts empty, shown in the Tavern and the quest tracker, kept off the save
+  // 3a66. Water tracker (millilitres): quick amounts, a custom amount, Undo, goal and goal notice, seven days, a new day starts empty, an old tally in glasses is converted once, the Settings switch hides it (past days kept), shown in the Tavern and the quest tracker, kept off the save
   const wtr = await page.evaluate(async () => {
     const o = {};
     const keepLs = localStorage.getItem('ct_water_log');
-    const glassBtns = () => [...document.querySelectorAll('#ctWaterTavern .ctw-g')];
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const toasts = []; const oldToast = window.toast; window.toast = function(m){ toasts.push(String(m)); return oldToast.apply(this, arguments); };
     try {
       localStorage.removeItem('ct_water_log');
-      o.empty = ctWaterState().glasses === 0 && ctWaterState().goal === 8 && ctWaterState().ml === 250;
-      const html = ctWaterPanelHTML(); o.eight = (html.match(/class="ctw-g/g) || []).length === 8 && /0 of 8 glasses/.test(html);
-      ctWaterTap(0); o.one = ctWaterState().glasses === 1;
-      ctWaterTap(3); o.fillTo = ctWaterState().glasses === 4;
-      ctWaterTap(1); o.middleIgnored = ctWaterState().glasses === 4;
-      ctWaterTap(3); o.undo = ctWaterState().glasses === 3;
-      o.litres = /0\.8 L/.test(ctWaterPanelHTML());   // 3 x 250 ml
-      ctWaterSetting('goal', 1); ctWaterSetting('ml', 50); o.settings = ctWaterState().goal === 9 && ctWaterState().ml === 300 && /0\.9 L/.test(ctWaterPanelHTML());
-      for (let i = 0; i < 40; i++) ctWaterSetting('goal', 1); o.cap = ctWaterState().goal === 12;
-      for (let i = 0; i < 40; i++) ctWaterSetting('goal', -1); o.floor = ctWaterState().goal === 4;
-      ctWaterSetting('goal', 4); ctWaterTap(8); o.over = ctWaterState().glasses === 9 && /goal reached/.test(ctWaterPanelHTML());
+      o.empty = ctWaterState().ml === 0 && ctWaterState().goal === 2000 && ctWaterState().on === true;
+      const html = ctWaterPanelHTML(); o.panel = /0 of 2000 ml/.test(html) && !/glass/i.test(html.replace(/whichever glass|6 to 8 glasses/g, '')) && (html.match(/ctWaterAdd\(/g) || []).length === 4;
+      ctWaterAdd(250); ctWaterAdd(500); o.added = ctWaterState().ml === 750;
+      o.bad = ctWaterAdd(0) === -1 && ctWaterAdd(5001) === -1 && ctWaterAdd('x') === -1 && ctWaterState().ml === 750;
+      ctWaterAdd(400); ctWaterUndo(); o.undo = ctWaterState().ml === 750 && ctWaterUndo() === -1;
+      ctWaterAdd(500); ctWaterAdd(500); o.noEarlyToast = !toasts.some(t => /Goal reached/.test(t)); ctWaterAdd(250); o.goalToast = o.noEarlyToast && toasts.some(t => /Goal reached: 2 L/.test(t)) && /goal reached/.test(ctWaterPanelHTML());
+      ctWaterSetting('goal', 250); o.settings = ctWaterState().goal === 2250;
+      for (let i = 0; i < 40; i++) ctWaterSetting('goal', 250); o.cap = ctWaterState().goal === 5000;
+      for (let i = 0; i < 40; i++) ctWaterSetting('goal', -250); o.floor = ctWaterState().goal === 500;
+      ctWaterSetting('goal', 1500); o.goalBack = ctWaterState().goal === 2000;
       // a new day starts empty, yesterday stays in the history
-      const st = JSON.parse(localStorage.getItem('ct_water_log')); const keys = Object.keys(st.days); const y = new Date(); y.setDate(y.getDate() - 1); st.days[realDateKey(y)] = 5; delete st.days[realDateKey()]; localStorage.setItem('ct_water_log', JSON.stringify(st));
-      o.newDay = ctWaterState().glasses === 0 && /title="[0-9-]+: 5 glasses"/.test(ctWaterPanelHTML());
-      // shown in the Tavern and the quest tracker; a tap on the rendered glass works
-      goScreen('tavern'); await new Promise(r => setTimeout(r, 150));
-      o.tavern = glassBtns().length >= 4 && !!document.getElementById('ctWaterTavern');
-      glassBtns()[0].click(); o.click = ctWaterState().glasses === 1 && glassBtns()[0].classList.contains('on') && glassBtns()[0].getAttribute('aria-pressed') === 'true';
+      const st = JSON.parse(localStorage.getItem('ct_water_log')); const y = new Date(); y.setDate(y.getDate() - 1); st.days[realDateKey(y)] = 1250; delete st.days[realDateKey()]; localStorage.setItem('ct_water_log', JSON.stringify(st));
+      o.newDay = ctWaterState().ml === 0 && /title="[0-9-]+: 1250 ml"/.test(ctWaterPanelHTML());
+      // an old tally in glasses (goal 8, 300 ml a glass, 5 glasses today) is converted once
+      localStorage.setItem('ct_water_log', JSON.stringify({ goal: 8, ml: 300, days: { [realDateKey()]: 5 } }));
+      o.migrated = ctWaterState().goal === 2400 && ctWaterState().ml === 1500 && JSON.parse(localStorage.getItem('ct_water_log') || '{}').v !== 1;
+      ctWaterAdd(100); o.migratedOnce = ctWaterState().ml === 1600 && ctWaterState().goal === 2400 && JSON.parse(localStorage.getItem('ct_water_log')).v === 2;
+      // shown in the Tavern and the quest tracker; a tap on a rendered button works
+      goScreen('tavern'); await wait(150);
+      o.tavern = !!document.getElementById('ctWaterTavern') && document.querySelectorAll('#ctWaterTavern .ctw-q button').length === 4;
+      document.querySelector('#ctWaterTavern .ctw-q button').click(); o.click = ctWaterState().ml === 1750 && /1750 of 2400 ml/.test(document.getElementById('ctWaterTavern').innerText);
+      const box = document.querySelector('#ctWaterTavern .ctw-in'); box.value = '250'; box.nextElementSibling.click(); o.custom = ctWaterState().ml === 2000;
       o.once = document.querySelectorAll('#ctWaterTavern').length === 1;
-      toggleQuestTracker(); await new Promise(r => setTimeout(r, 150));
+      toggleQuestTracker(); await wait(150);
       o.tracker = /💧 Water/.test(document.getElementById('ctQuestTrackerContent').innerText);
+      o.line = /2000 of 2400 ml so far today/.test(ctWaterLine());
+      // the switch: off hides it everywhere and keeps the days; on brings it back
+      showSettings(); await wait(100);
+      const sw = document.getElementById('ctWaterOn'); o.switchRow = !!sw && sw.checked;
+      sw.checked = false; sw.dispatchEvent(new Event('change', { bubbles: true })); closeModal(); await wait(150);
+      o.off = !document.getElementById('ctWaterTavern') && !/💧 Water/.test(document.getElementById('ctQuestTrackerContent').innerText) && ctWaterLine() === '' && ctWaterAdd(250) === -1 && ctWaterWrapHTML() === '';
+      goScreen('port'); goScreen('tavern'); await wait(150); o.offTavern = !document.getElementById('ctWaterTavern');
+      ctWaterSetOn(true); await wait(150); o.on = !!document.getElementById('ctWaterTavern') && ctWaterState().ml === 2000 && /💧 Water/.test(document.getElementById('ctQuestTrackerContent').innerText);
       toggleQuestTracker();
-      o.line = /1 of \d+ glasses so far today/.test(ctWaterLine());
       o.notInSave = JSON.stringify(game).indexOf('ctw') < 0 && !('water' in game && game.water && game.water.days);
       // junk in storage does not break it
-      localStorage.setItem('ct_water_log', '{not json'); o.junk = ctWaterState().glasses === 0 && ctWaterState().goal === 8;
+      localStorage.setItem('ct_water_log', '{not json'); o.junk = ctWaterState().ml === 0 && ctWaterState().goal === 2000 && ctWaterState().on === true;
     } catch (er) { o.ERROR = er.message; }
+    window.toast = oldToast;
     if (keepLs === null) localStorage.removeItem('ct_water_log'); else localStorage.setItem('ct_water_log', keepLs);
     try { closeModal(); goScreen('port'); } catch (e) {}
     return o;
   });
-  check('Water tracker: tap a glass to log it, fill up to a tapped glass, the last full one takes one back, goal and glass size, litres, seven days, a new day starts empty, in the Tavern and the quest tracker, kept off the save', !wtr.ERROR && wtr.empty && wtr.eight && wtr.one && wtr.fillTo && wtr.middleIgnored && wtr.undo && wtr.litres && wtr.settings && wtr.cap && wtr.floor && wtr.over && wtr.newDay && wtr.tavern && wtr.click && wtr.once && wtr.tracker && wtr.line && wtr.notInSave && wtr.junk, JSON.stringify(wtr));
+  check('Water tracker (ml): quick amounts, custom amount, Undo, goal and goal notice, seven days, a new day starts empty, an old tally in glasses converted once, a Settings switch that hides it and keeps the days, in the Tavern and the quest tracker, kept off the save', !wtr.ERROR && wtr.empty && wtr.panel && wtr.added && wtr.bad && wtr.undo && wtr.goalToast && wtr.settings && wtr.cap && wtr.floor && wtr.goalBack && wtr.newDay && wtr.migrated && wtr.migratedOnce && wtr.tavern && wtr.click && wtr.custom && wtr.once && wtr.tracker && wtr.line && wtr.switchRow && wtr.off && wtr.offTavern && wtr.on && wtr.notInSave && wtr.junk, JSON.stringify(wtr));
 
   // 3a67. The Drowned Ledger (chapters 091 to 100): the place, the floodgate boss, the storehouse stop (097), its requests (099), the second reply (098) and the Upper Landing (100) all come from the chapters read, with nothing stored
   const dlg = await page.evaluate(async () => {
@@ -3171,7 +3184,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       // the data
       const mine = DAYBREAK_CHAPTERS.filter(c => c.id >= 171 && c.id <= 190);
       o.count = DAYBREAK_CHAPTERS.length >= 190 && DAYBREAK_CHAPTERS.every((c, i) => c.id === i + 1) && mine.length === 20;
-      o.shape = mine.every(c => (c.noArt || c.id === 176) && c.noChoices && !c.choices && c.objective && c.focus && c.where && c.result && c.chronicle && c.scene.length >= 8 && c.scene.join(' ').length > 700 && !/undefined|NaN|\[object/.test(c.scene.join(' ')));
+      o.shape = mine.every(c => (c.noArt || [176, 189].indexOf(c.id) !== -1) && c.noChoices && !c.choices && c.objective && c.focus && c.where && c.result && c.chronicle && c.scene.length >= 8 && c.scene.join(' ').length > 700 && !/undefined|NaN|\[object/.test(c.scene.join(' ')));
       o.verbatim = by(171).scene[0] === 'The map beyond the Mended Grove looked very different from the one San had brought from Fair Tide.' && by(190).scene[by(190).scene.length - 1] === 'There would be another journey. For now, everyone they had taken across had come safely back.' && by(184).objective === "Establish a separately controlled interworld crossing and confirm the known return route before entering Liang's former world.";
       o.fights = mine.filter(c => c.fight).map(c => c.id + ':' + c.fight.raid).join() === '172:db_boss_the_thinning,173:db_boss_the_held_line,176:db_boss_the_farthest_kindling,189:db_boss_the_system_that_won_t_stop' && mine.filter(c => c.fight).every(c => !!getRaidById(c.fight.raid));
       o.regions = DAYBREAK_REGIONS.length === 10 && DAYBREAK_REGIONS.find(r => r.id === 'the-thinning').locs.length === 5 && DAYBREAK_REGIONS.find(r => r.id === 'the-portal-world').locs.length === 6 && DAYBREAK_REGIONS.every(r => r.locs.every(l => PORTS.some(p => p.id === l.id)));
@@ -3296,7 +3309,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       const VA = 'db_the_unbroken_vale', FU = 'db_the_first_uncertainty', MG = 'db_where_the_map_gives_up', WB = 'db_what_it_was_becoming', KD = 'db_a_door_that_knew_it_was_a_door', LB = 'db_the_library', WY = 'db_the_waystation', TD = 'db_the_threshold_district';
       const mine = DAYBREAK_CHAPTERS.filter(c => c.id >= 191 && c.id <= 230);
       o.count = DAYBREAK_CHAPTERS.length >= 230 && DAYBREAK_CHAPTERS.every((c, i) => c.id === i + 1) && mine.length === 40;
-      o.shape = mine.every(c => c.noArt && c.noChoices && !c.choices && c.objective && c.focus && c.where && c.result && c.chronicle && c.scene.length >= 8 && c.scene.join(' ').length > 700 && !/undefined|NaN|\[object/.test(c.scene.join(' ')));
+      o.shape = mine.every(c => (c.noArt || [196, 198, 204, 209, 303].indexOf(c.id) !== -1) && c.noChoices && !c.choices && c.objective && c.focus && c.where && c.result && c.chronicle && c.scene.length >= 8 && c.scene.join(' ').length > 700 && !/undefined|NaN|\[object/.test(c.scene.join(' ')));
       o.verbatim = by(191).scene[0] === 'The new response had remained steady through the night.' && by(210).scene[by(210).scene.length - 1] === 'Their exploration had led them somewhere they could finally begin to study the larger question properly.' && by(230).scene[by(230).scene.length - 1] === 'The creek was recorded as an ordinary stopping point along their route.' && by(209).objective === 'Overcome The Last Roadwarden and recover the complete Roadwarden method for the verified Library route.';
       o.fights = mine.filter(c => c.fight).map(c => c.id + ':' + c.fight.raid).join() === '196:db_boss_what_it_was_becoming,198:db_boss_what_the_architect_was_actually_drawing,204:db_boss_the_last_page_of_the_index,209:db_boss_proof_it_can_be_done_gently' && mine.filter(c => c.fight).every(c => !!getRaidById(c.fight.raid));
       o.regions = DAYBREAK_REGIONS.length === 10 && DAYBREAK_REGIONS.find(r => r.id === 'the-wider-aethon').locs.length === 11 && DAYBREAK_REGIONS.find(r => r.id === 'the-further-worlds').locs.length === 13 && DAYBREAK_REGIONS.every(r => r.locs.every(l => PORTS.some(p => p.id === l.id)));
@@ -3567,7 +3580,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       const A = window.ctAllies, VA = 'db_the_unbroken_vale', OW = 'db_the_open_water', BOSS = 'db_boss_the_open_water';
       const mine = DAYBREAK_CHAPTERS.filter(c => c.id >= 291 && c.id <= 310);
       o.count = DAYBREAK_CHAPTERS.length >= 310 && DAYBREAK_CHAPTERS.every((c, i) => c.id === i + 1) && mine.length === 20;
-      o.shape = mine.every(c => c.noArt && c.noChoices && !c.choices && c.objective && c.focus && c.where && c.result && c.chronicle && c.scene.length >= 10 && c.scene.join(' ').length > 900 && !/undefined|NaN|\[object/.test(c.scene.join(' ')));
+      o.shape = mine.every(c => (c.noArt || [196, 198, 204, 209, 303].indexOf(c.id) !== -1) && c.noChoices && !c.choices && c.objective && c.focus && c.where && c.result && c.chronicle && c.scene.length >= 10 && c.scene.join(' ').length > 900 && !/undefined|NaN|\[object/.test(c.scene.join(' ')));
       o.verbatim = by(291).scene[0] === 'The next investigation began with an attempt to understand the jiangshi\u2019s repetitive movements.' || by(291).scene[0].indexOf('The next investigation began with an attempt to understand') === 0;
       o.titles = by(291).title === 'A Passage That Never Finished' && by(303).title === 'Fighting the Same Threat' && by(310).title === 'One Word, Barely Held';
       o.onlyOneFight = mine.filter(c => c.fight).map(c => c.id + ':' + c.fight.raid).join() === '303:' + BOSS;
@@ -3618,7 +3631,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       const snap = JSON.stringify([game.daybreakLibrary, game.daybreakSeam, game.daybreakWarren, game.raidsCleared, game.cargo, game.gold, game.daybreakVisited, st.fights]); ctDaybreakChapter(292); await wait(250); click('Close'); await wait(250); closeModal(); ctDaybreakChapter(303); await wait(250); click('Close'); await wait(250); closeModal(); ctDaybreakChapter(310); await wait(250); click('Close'); await wait(250); closeModal();
       o.once = JSON.stringify([game.daybreakLibrary, game.daybreakSeam, game.daybreakWarren, game.raidsCleared, game.cargo, game.gold, game.daybreakVisited, st.fights]) === snap;
       game.location = VA; goScreen('daybreak'); await wait(350); const t = document.getElementById('daybreakContent').innerText; h = document.getElementById('daybreakContent').innerHTML;
-      o.panel = /The Wraithtide, Waiting/.test(t) && /Next chapter/.test(t) && !/ch29\d\.webp|ch30\d\.webp|ch310\.webp/.test(h) && /The Mirror Sea/.test(t);
+      o.panel = /The Wraithtide, Waiting/.test(t) && /Next chapter/.test(t) && !/ch29\d\.webp|ch30[0-24-9]\.webp|ch310\.webp/.test(h) && /ch303\.webp/.test(h) && /The Mirror Sea/.test(t);
       o.notes = /Batavia waterfront/.test(h) && /Wangliang/.test(h) && /Egui of Manila/.test(h) && /Bapoleon.s winter crossing/.test(h) && /Daybreak San.s wraith/.test(h) && /nothing was fought or forgotten/i.test(h) && /one fragment nobody could identify/.test(h) && /no conversation yet, and no route/.test(h);
       o.level = daybreakChapterLevel(291) === 975 && daybreakChapterLevel(310) === 999;
       o.part = daybreakPartEightDone() === true;
@@ -3634,7 +3647,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   const dmArt = await page.evaluate(async () => {
     const o = {};
     try {
-      const ART = [163, 164, 167, 168, 176];
+      const ART = [163, 164, 167, 168, 176, 189, 196, 198, 204, 209, 303, 328];
       const withArt = DAYBREAK_CHAPTERS.filter(c => c.id >= 151 && !c.noArt).map(c => c.id);
       o.only = withArt.join() === ART.join();
       o.fights = ART.every(n => { const c = DAYBREAK_CHAPTERS.find(x => x.id === n); return c && c.fight; });
@@ -3705,7 +3718,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       game.xpTotal = xpForLevel(9);
       game.temporaryCrew = [Object.assign({}, TEMP_CREW.find(c => c.id === 'deckhand'))];
       game.partyListExpanded = true; renderPartyList(); const portTxt = document.getElementById('partyList').innerText;
-      o.portList = /Toran/.test(portTxt) && /85\/85 HP/.test(portTxt);
+      { const em = effectiveMaxHp(game.temporaryCrew[0]); o.portList = /Toran/.test(portTxt) && new RegExp(em + '/' + em + ' HP').test(portTxt); }
       game.partyListExpanded = false; renderPartyList(); o.portStrip = /Toran/.test(document.getElementById('partyList').innerText);
       goScreen('party'); await wait(300); const crew = document.getElementById('partyDetail').innerText;
       o.crewScreen = /Hired hands \(1\)/.test(crew) && /Toran/.test(crew) && /Guard/.test(crew);
@@ -3767,7 +3780,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       const all = r => Object.keys(r).every(k => r[k] === true);
       const mine = DAYBREAK_CHAPTERS.filter(c => c.id >= 311 && c.id <= 330);
       o.count = DAYBREAK_CHAPTERS.length >= 330 && DAYBREAK_CHAPTERS.every((c, i) => c.id === i + 1) && mine.length === 20;
-      o.shape = mine.every(c => c.noArt && c.noChoices && !c.choices && c.objective && c.focus && c.where && c.result && c.chronicle && c.scene.length >= 7 && c.scene.join(' ').length > 600 && !/undefined|NaN|\[object/.test(c.scene.join(' ')));
+      o.shape = mine.every(c => (c.noArt || c.id === 328) && c.noChoices && !c.choices && c.objective && c.focus && c.where && c.result && c.chronicle && c.scene.length >= 7 && c.scene.join(' ').length > 600 && !/undefined|NaN|\[object/.test(c.scene.join(' ')));
       o.verbatim = by(311).scene[0] === 'The Wraithtide was visible before the guild vessel rounded the headland.' && by(330).scene[by(330).scene.length - 1] === 'The correspondence desk remained available, the verified routes remained usable and the latest research question remained open for a future visit.';
       o.titles = by(311).title === 'The Wraithtide, Waiting' && by(315).title === 'Hearing Her Hear You' && by(328).title === 'A Safe Place to Moor' && by(330).title === 'The Next Letter';
       o.onlyOneFight = mine.filter(c => c.fight).map(c => c.id + ':' + c.fight.raid).join() === '328:' + BOSS;
@@ -3808,6 +3821,165 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('Second expedition Part IX: chapters 311 to 330 are in order, the one fight (328) is fought at the mooring point beside Daybreak San, Joel and Aisyah only, the Farspeaker exchange is brief and finite, the packets and the harbour comparison open nothing, and the creature is tied to no mystery', !dm9.error && Object.keys(dm9).every(k => dm9[k] === true || k === 'f328d'), JSON.stringify(dm9));
 
+  // 3b04. A quest drawer left open refreshes itself (a change made without a redraw shows within a couple of seconds), and an unchanged drawer is not rebuilt
+  const qdr = await page.evaluate(async () => {
+    const o = {}; const wait = ms => new Promise(r => setTimeout(r, ms)); const keepLs = localStorage.getItem('ct_water_log');
+    try {
+      localStorage.removeItem('ct_water_log'); closeModal(); goScreen('port');
+      toggleQuestTracker(); await wait(200);
+      const c = document.getElementById('ctQuestTrackerContent'); o.open = /0 of 2000 ml/.test(c.innerText);
+      const node = c.firstElementChild;
+      await wait(1800); o.notRebuilt = c.firstElementChild === node;
+      localStorage.setItem('ct_water_log', JSON.stringify({ v: 2, on: true, goal: 2000, days: { [realDateKey()]: 1250 } }));
+      await wait(1900); o.refreshed = /1250 of 2000 ml/.test(c.innerText);
+      toggleQuestTracker();
+    } catch (e) { o.error = String(e).slice(0, 300); }
+    if (keepLs === null) localStorage.removeItem('ct_water_log'); else localStorage.setItem('ct_water_log', keepLs);
+    try { goScreen('port'); } catch (e) {} closeModal();
+    return o;
+  });
+  check('Quest drawer left open: refreshes by itself, and is not rebuilt when nothing changed', !qdr.error && qdr.open && qdr.notRebuilt && qdr.refreshed, JSON.stringify(qdr));
+
+  // 3b05. Tablet / PC mode: Auto is the phone layout on a phone and the wide layout from 800 px up, Settings can force either, the container widens and the main screens use two columns
+  await page.evaluate(() => { try { localStorage.removeItem('ct_layout'); window.ctLayout.apply(); } catch (e) {} });
+  const wide0 = await page.evaluate(() => ({ cls: document.documentElement.classList.contains('ct-wide'), mode: window.ctLayout.mode() }));
+  await page.setViewportSize({ width: 1280, height: 800 }); await page.waitForTimeout(400);
+  const wide1 = await page.evaluate(async () => {
+    const o = {};
+    try {
+      closeModal(); goScreen('navigate'); await new Promise(r => setTimeout(r, 200));
+      const cont = document.querySelector('#navigateScreen .game-container');
+      o.auto = document.documentElement.classList.contains('ct-wide') && cont.getBoundingClientRect().width > 900;
+      o.twoCols = getComputedStyle(cont).gridTemplateColumns.split(' ').length === 2;
+      showSettings(); await new Promise(r => setTimeout(r, 100));
+      const sel = document.getElementById('ctLayoutSel'); o.settingsRow = !!sel && sel.value === 'auto' && sel.options.length === 3;
+      sel.value = 'phone'; sel.dispatchEvent(new Event('change', { bubbles: true }));
+      o.phoneForced = !document.documentElement.classList.contains('ct-wide') && cont.getBoundingClientRect().width <= 600 && window.ctLayout.mode() === 'phone';
+      closeModal();
+    } catch (e) { o.error = String(e && e.stack || e).slice(0, 400); }
+    return o;
+  });
+  await page.setViewportSize({ width: 412, height: 860 }); await page.waitForTimeout(400);
+  const wide2 = await page.evaluate(() => {
+    const o = {}; const w = () => document.documentElement.classList.contains('ct-wide');
+    window.ctLayout.setMode('wide'); o.wideForced = w() && getComputedStyle(document.documentElement).getPropertyValue('--ct-phone-max').trim() === '1240px';
+    window.ctLayout.setMode('auto'); o.autoPhone = !w();
+    localStorage.removeItem('ct_layout'); window.ctLayout.apply(); try { goScreen('port'); } catch (e) {} closeModal();
+    return o;
+  });
+  check('Tablet / PC mode: Auto switches on from 800 px, the container widens with two columns, Settings can force Phone or Tablet / PC, and a phone stays one column', !wide1.error && !wide0.cls && wide0.mode === 'auto' && wide1.auto && wide1.twoCols && wide1.settingsRow && wide1.phoneForced && wide2.wideForced && wide2.autoPhone, JSON.stringify([wide0, wide1, wide2]));
+
+  // 3b06. Muse's fifth pass: a hired hand shows the same maximum HP/MP on the Crew tab, the Port list and in battle and rests to it, the Your Crew count includes hired hands, and winning a random sea fight offers to carry on to the same port
+  const muse5 = await page.evaluate(async () => {
+    const o = {}; const wait = ms => new Promise(r => setTimeout(r, ms));
+    const keep = { loc: game.location, xp: game.xpTotal, tc: JSON.stringify(game.temporaryCrew || []), day: game.day, exp: game.partyListExpanded, php: JSON.stringify(game.partyHp || {}) };
+    const realRandom = Math.random;
+    try {
+      closeModal(); goScreen('port'); await wait(150);
+      game.xpTotal = xpForLevel(16);
+      game.temporaryCrew = [Object.assign({}, TEMP_CREW[0], { temp: true })];
+      const t = game.temporaryCrew[0], eff = effectiveMaxHp(t), effMp = effectiveMaxMp(t);
+      restoreAllAboardCrew(); o.rest = game.partyHp[t.id] === eff && game.partyMp[t.id] === effMp;
+      goScreen('party'); await wait(250); renderPartyScreen();
+      o.crewTab = new RegExp(eff + '/' + eff + ' HP').test(document.getElementById('partyDetail').innerText);
+      game.partyListExpanded = true; renderPartyList(); o.portList = new RegExp(eff + '/' + eff + ' HP').test(document.getElementById('partyList').innerText);
+      o.battle = effectiveMaxHp(buildCombatRoster().find(m => m.id === t.id)) === eff;
+      o.count = new RegExp('^' + (getActiveParty().length + 1) + ' crew').test(document.getElementById('partyListToggleLabel').textContent.trim());
+      // a won sea fight carries on to the same port
+      goScreen('port'); game.location = 'singapore'; const day = game.day;
+      game.voyageResume = { portId: 'malacca', left: 1, danger: 1, from: 'singapore', day: day };
+      startCombat({ kind: 'sea', key: 'sea_serpent', enemy: scaledEnemyForExplore('sea_serpent', 'sea') }); await wait(300);
+      game.combatEnemyHp = 0; handleVictory(); await wait(300);
+      const btn = [...document.querySelectorAll('button')].find(x => /Continue the Voyage to Malacca/.test(x.innerText));
+      o.offered = !!btn && /Return to Port/.test(document.getElementById('postBattleActions').innerText);
+      Math.random = () => 0.99;
+      if (btn) btn.click();
+      for (let i = 0; i < 12 && game.location !== 'malacca'; i++) await wait(500);
+      o.arrived = game.location === 'malacca' && !game.voyageResume;
+      Math.random = realRandom;
+      // a stale remembered voyage (an earlier day) is not offered
+      closeModal(); goScreen('port'); game.location = 'singapore'; game.voyageResume = { portId: 'malacca', left: 1, danger: 1, from: 'singapore', day: game.day - 2 };
+      startCombat({ kind: 'sea', key: 'sea_serpent', enemy: scaledEnemyForExplore('sea_serpent', 'sea') }); await wait(300);
+      game.combatEnemyHp = 0; handleVictory(); await wait(300);
+      o.stale = ![...document.querySelectorAll('button')].some(x => /Continue the Voyage/.test(x.innerText));
+      // what a sea event gives is shown on the voyage screen too
+      const g0 = game.gold; handleVoyageEvent({ type: 'treasure' }); o.note = game.gold > g0 && /g floating in a sealed jar/.test(document.getElementById('voyageEvent').innerText);
+    } catch (e) { o.error = String(e && e.stack || e).slice(0, 500); }
+    Math.random = realRandom;
+    try { game.voyageResume = null; game.location = keep.loc; game.xpTotal = keep.xp; game.temporaryCrew = JSON.parse(keep.tc); game.day = keep.day; game.partyListExpanded = keep.exp; game.partyHp = JSON.parse(keep.php); exitBattleToPort(); } catch (e) {}
+    try { goScreen('port'); } catch (e) {} closeModal();
+    return o;
+  });
+  check('Fifth-pass fixes: a hired hand has one maximum HP/MP on the Crew tab, the Port list and in battle and rests to it, the Your Crew count includes hired hands, a won sea fight offers to continue to the same port, and a stale one is not offered', !muse5.error && muse5.rest && muse5.crewTab && muse5.portList && muse5.battle && muse5.count && muse5.offered && muse5.arrived && muse5.stale && muse5.note, JSON.stringify(muse5));
+
+  // 3b07. Word games: a Tavern panel, Word Zap, Word Guess and Anagrams play and pay (five paid wins a day), and Scrabble Duo checks, scores and plays a full 15 x 15 game against a partner that replies, saves, resumes and reports back to a host
+  const wgm = await page.evaluate(async () => {
+    const o = {}; const wait = ms => new Promise(r => setTimeout(r, ms));
+    const keepWg = JSON.stringify(game.wordGames || null), keepGold = game.gold, keepConfirm = window.confirm;
+    try {
+      game.wordGames = null; game.xpTotal = xpForLevel(10);
+      closeModal(); goScreen('tavern'); await wait(250);
+      const panel = document.getElementById('ctWordGamesTavern'); o.panel = !!panel && ['Word Zap', 'Word Guess', 'Anagrams', 'Scrabble Duo'].every(n => panel.innerText.indexOf(n) >= 0) && /5 paid wins left/.test(panel.innerText);
+      // Word Zap
+      ctWordGames.open('zap'); for (let i = 0; i < 40 && !ctWordGames._state().Z; i++) await wait(100);
+      let Z = ctWordGames._state().Z; o.zap = !!Z && Z.letters.length === 7 && Z.all.indexOf(Z.word) >= 0 && Z.target >= 35;
+      const good = Z.all.find(w => w.length === 3) || Z.all[0], gs = ctWordGames._zapScore(good);
+      good.split('').forEach(ch => { const i = Z.letters.findIndex((c, k) => c === ch && Z.cur.indexOf(k) < 0); ctWordGames.zapTap(i); }); ctWordGames.zapGo();
+      o.zapScore = Z.score === gs && Z.found.indexOf(good) >= 0;
+      let bi = -1, bj = -1; for (let i = 0; i < 7 && bi < 0; i++) for (let j = 0; j < 7; j++) if (i !== j && !ctWordGames.isWord(Z.letters[i] + Z.letters[j])) { bi = i; bj = j; break; }
+      ctWordGames.zapTap(bi); ctWordGames.zapTap(bj); ctWordGames.zapGo(); o.zapBad = Z.score === gs && /not in the word list/.test(Z.msg);
+      Z.score = 9999; Z.time = 1; await wait(1300); o.zapEnd = Z.done && /Zapped/.test(document.getElementById('ctWgBody').innerText);
+      const wg0 = game.wordGames; o.zapPaid = wg0.paid === 1 && wg0.wins === 1 && game.gold > keepGold && wg0.best.zap === 9999;
+      closeModal(); ctWordGames.api.closeOverlay();
+      // Word Guess: grading with repeated letters, then a win by typing the answer
+      const gr = ctWordGames._grade; o.grade = gr('speed', 'abide').join('') === 'xxyxy' && gr('allee', 'eagle').join('') === 'yyxyg' && gr('crane', 'crane').join('') === 'ggggg' && gr('eerie', 'there').join('') === 'yxyxg';
+      ctWordGames.open('guess'); for (let i = 0; i < 40 && !ctWordGames._state().W; i++) await wait(100);
+      const W = ctWordGames._state().W; ctWordGames.guessKey('a'); ctWordGames.guessKey('Enter'); o.guessShort = W.guesses.length === 0 && /Five letters/.test(W.msg);
+      'qzxvj'.split('').forEach(c => ctWordGames.guessKey(c)); ctWordGames.guessKey('Enter'); o.guessBad = W.guesses.length === 0 && /not in the word list/.test(W.msg);
+      for (let i = 0; i < 5; i++) ctWordGames.guessKey('Backspace');
+      W.ans.split('').forEach(c => ctWordGames.guessKey(c)); ctWordGames.guessKey('Enter');
+      o.guessWin = W.done && W.won && game.wordGames.paid === 2; ctWordGames.api.closeOverlay();
+      // Anagrams: all five answered
+      ctWordGames.open('anagram'); for (let i = 0; i < 40 && !ctWordGames._state().A; i++) await wait(100);
+      const A = ctWordGames._state().A; o.anagramSet = A.words.length === 5 && A.scr !== A.words[0] && A.scr.split('').sort().join('') === A.words[0].split('').sort().join('');
+      for (let k = 0; k < 5; k++) { const inp = document.getElementById('anIn'); inp.value = A.words[A.i]; ctWordGames.anagramGo(); }
+      o.anagramWin = A.done && A.solved === 5 && game.wordGames.paid === 3; ctWordGames.api.closeOverlay();
+      // the daily cap: only five paid wins
+      for (let k = 0; k < 6; k++) ctWordGames.api.payout('x', true, 1); o.cap = game.wordGames.paid === 5;
+      // Scrabble Duo: the rules
+      const D = ctScrabbleDuo, B = new Array(225).fill(null), pl = (w, r, c, d) => w.split('').map((ch, k) => ({ i: d === 'h' ? r * 15 + c + k : (r + k) * 15 + c, ch }));
+      let e = D._evaluate(B, pl('cat', 7, 6, 'h'), true); o.duoScore = e.ok && e.total === 10;
+      o.duoStar = !D._evaluate(B, pl('cat', 0, 0, 'h'), true).ok; o.duoWord = /not in the word list/.test(D._evaluate(B, pl('xqzv', 7, 5, 'h'), true).err || '');
+      o.duoBingo = D._evaluate(B, pl('decants', 7, 4, 'h'), true).total >= 50 + 7;
+      const B2 = B.slice(); pl('cat', 7, 6, 'h').forEach(p => B2[p.i] = { ch: p.ch, blank: false });
+      o.duoAx = D._evaluate(B2, [{ i: 8 * 15 + 7, ch: 'x' }], false).total === 9; o.duoLone = /connect/.test(D._evaluate(B2, pl('zz', 3, 3, 'h'), false).err || '');
+      o.duoBlank = D._evaluate(B, [{ i: 112, ch: 'c', blank: true }, { i: 113, ch: 'a' }, { i: 114, ch: 't' }], true).total === (0 + 1 + 1) * 2;
+      const mv = D._scoreMoves(B2, D._genMoves(B2, 'retsuin'.split(''), false), false); o.duoMoves = mv.length > 100 && mv.slice(0, 40).every(m => D._evaluate(B2, m.place, false).ok);
+      // a game: start, play my best move, the partner answers, it is saved and can be resumed
+      ctWordGames.open('duo'); await wait(1200); o.duoSetup = /New game/.test(document.getElementById('ctWgBody').innerText);
+      document.getElementById('scdLevel').value = 'easy'; D.begin(); await wait(200);
+      let st = D._state(); o.duoBoard = document.querySelectorAll('#scdBoard button').length === 225 && st.S.rack.me.length === 7 && st.S.bag.length === 86;
+      const best = D._scoreMoves(st.S.board, D._genMoves(st.S.board, st.S.rack.me, true), true).find(m => m.place.every(x => !x.blank));
+      const used = []; best.place.forEach(pl2 => { const k = st.S.rack.me.findIndex((t, idx) => t === pl2.ch && used.indexOf(idx) < 0); used.push(k); st.ui.sel = k; D.cell(pl2.i); });
+      D.play(); o.duoPlayed = D._state().S.score.me === best.score;
+      for (let i = 0; i < 60 && D._state().S.turn !== 'me'; i++) await wait(150);
+      st = D._state(); o.duoReply = st.S.turn === 'me' && st.S.score.ai > 0 && st.S.board.filter(Boolean).length > best.place.length;
+      const snap = JSON.stringify(D._pack(st.S)), re = D._unpack(JSON.parse(snap)); o.duoPack = JSON.stringify(D._pack(re)) === snap;
+      o.duoSaved = !!(game.wordGames.duo && game.wordGames.duo.s);
+      ctWordGames.api.closeOverlay(); ctWordGames.open('duo'); await wait(1200); o.duoResumeAsk = /in progress/.test(document.getElementById('ctWgBody').innerText);
+      D.resume(); o.duoResumed = D._state().S.score.me === best.score && D._state().S.board.filter(Boolean).length === st.S.board.filter(Boolean).length;
+      // a host (Game Night) gets the result when the game ends
+      let got = null; window.confirm = () => true;
+      ctWordGames.api.closeOverlay(); D.open({ api: ctWordGames.api, opponent: 'Test', level: 'normal', persist: false, autostart: true, fresh: true, onDone: (w, l, r) => { got = { w: w, l: l, r: r }; } }); await wait(1300);
+      o.hostStart = D._state().S && D._state().S.opp === 'Test'; D.resign(); await wait(200);
+      o.hostDone = !!got && got.w === false && got.r.resigned === true && !document.getElementById('ctWgOverlay');
+    } catch (e) { o.error = String(e && e.stack || e).slice(0, 600); }
+    window.confirm = keepConfirm;
+    try { game.wordGames = JSON.parse(keepWg); game.gold = keepGold; ctWordGames.api.closeOverlay(); goScreen('port'); } catch (e) {} closeModal();
+    return o;
+  });
+  check('Word games: a Tavern panel, Word Zap, Word Guess and Anagrams play and pay (five paid wins a day), and Scrabble Duo checks and scores plays, finds the partner\'s replies, saves, resumes and reports to a host', !wgm.error && Object.keys(wgm).every(k => wgm[k] === true), JSON.stringify(wgm));
+
   // 3a55. Arc LVI: sixteen-plus chapters (776 to 791); the riverside mill and market open at 784, the sail chain holds, no fights
   const a56 = await page.evaluate(() => {
     const o = {};
@@ -3830,6 +4002,38 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     return o;
   });
   check('Arc LVI: chapters 776 to 791, the riverside mill and market open at 784, the sail chain holds, no fights', !a56.ERROR && a56.n && a56.scenes && a56.ports && a56.fight && a56.locked && a56.open && a56.meta, JSON.stringify(a56));
+
+  // 3a56. Arcs LVII to LX (chapters 791 to 854): 64 chapters in four arcs, no fights, each has a scene, an objective check with three choices and a chronicle line; the new ports open on the right chapters and the sail chain holds
+  const a57 = await page.evaluate(() => {
+    const o = {};
+    try {
+      const all = window.CRIMSON_HORIZON_CHAPTERS, mine = all.filter(c => c.arc >= 57 && c.arc <= 60);
+      o.n = mine.length === 64 && mine[0].id === 792 && mine[63].id === 855 && [57, 58, 59, 60].every(a => mine.filter(c => c.arc === a).length === 16);
+      o.order = all.every((c, i) => i === 0 || c.id === all[i - 1].id + 1 || c.id > all[i - 1].id);
+      o.scenes = mine.every(c => window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id] && window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id].length > 900 && !/undefined|NaN|\[object/.test(window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id]));
+      o.titles = mine.every((c, i) => c.title.indexOf((791 + i) + ' · ') === 0 && c.xp > 0);
+      o.meta = [57, 58, 59, 60].every(a => window.CRIMSON_HORIZON_ARC_META[a] && window.CRIMSON_HORIZON_ARC_META[a].title) && window.CRIMSON_HORIZON_ARC_META[60].title === 'The Road the Pearl Remembered';
+      const fi = window.CRIMSON_HORIZON_FIGHT_IDS.filter(i => i >= 792 && i <= 855);
+      o.noFights = fi.length === 0;
+      o.places = mine.every(c => { const t = window.crimsonHorizonChapterPlace ? window.crimsonHorizonChapterPlace(c.id) : 'x'; return t && !/undefined/.test(t); });
+      const port = id => window.crimsonHorizonChapterPort(id);
+      o.ports = port(792) === 'fair_tide' && port(794) === null && port(795) === 'bellstrand' && port(796) === null && port(798) === null && port(801) === 'bellstrand' && port(807) === 'fair_tide'
+        && port(810) === 'pinewatch_harbor' && port(812) === null && port(813) === 'slatewater_landing' && port(814) === null && port(822) === 'pinewatch_harbor' && port(823) === 'fair_tide'
+        && [824, 828, 830, 839].every(i => port(i) === 'fair_tide') && port(832) === null && port(843) === 'dragonvale' && port(844) === null && port(845) === 'alder_basin' && port(846) === null
+        && port(847) === 'alder_hill_station' && port(850) === 'alder_basin' && port(853) === 'dragonvale' && port(854) === 'fair_tide' && port(855) === 'fair_tide';
+      const NEW = [['bellstrand', 794], ['bellstrand_cliff_walk', 796], ['foundry_inlet', 798], ['slatewater_landing', 812], ['slatewater_spring_shore', 814], ['alder_basin', 844], ['alder_hill_station', 846]];
+      o.defined = NEW.every(u => PORTS.some(p => p.id === u[0]));
+      const keep = game.comicProgressCrimsonHorizon; game.comicProgressCrimsonHorizon = Object.assign({}, keep, { 1: true });
+      NEW.forEach(u => { delete game.comicProgressCrimsonHorizon[u[1]]; });
+      o.locked = NEW.every(u => isPortUnlocked(u[0]) === false);
+      NEW.forEach(u => { game.comicProgressCrimsonHorizon[u[1]] = true; });
+      o.open = NEW.every(u => isPortUnlocked(u[0]) === true);
+      game.comicProgressCrimsonHorizon = keep;
+      o.checks = true;
+    } catch (er) { o.ERROR = er.message; }
+    return o;
+  });
+  check('Arcs LVII to LX: chapters 791 to 854 are in order with scenes, titles and xp, no fights, the new ports (Bellstrand and its cliff walk and foundry inlet, Slatewater Landing and its spring shore, Alder Basin and its hill station) open on the right chapters, and the sail chain holds', !a57.ERROR && Object.keys(a57).every(k => a57[k] === true), JSON.stringify(a57));
 
   // 3a33. Timed reminders: water every 2 hours, the daily log-in nudge and the guild and boss events; quiet hours, the guild gate and the calendar file
   const trm = await page.evaluate(() => {

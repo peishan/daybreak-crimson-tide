@@ -4,13 +4,15 @@
   //   🎲 Harbor Dice   best of three rolls, one reroll per game
   //   🃏 Tide Cards    higher or lower, build a streak and cash out
   //   🎣 Fishing Contest   stop the marker in the sweet spot; three casts against your partner
+//   🧩 Scrabble Duo      a quick two-player game on a full 15 x 15 board against your partner (scripts/scrabble-duo.js); pays double when you win
   // 5 plays a day. Playing grows a resident's bond; winning pays a little gold, Hall Fund and Fair Tide mood. State: game.gameNight.
   // -------------------------------------------------------------------
   const PLAYS_PER_DAY = 5;
   const GAMES = {
     dice:    { icon: '🎲', name: 'Harbor Dice',     text: 'Best of three rolls of two dice. You may reroll once per game.' },
     cards:   { icon: '🃏', name: 'Tide Cards',      text: 'Higher or lower. Each right call grows the prize. Cash out before a wrong one.' },
-    fishing: { icon: '🎣', name: 'Fishing Contest', text: 'Stop the marker in the sweet spot. Three casts against your partner.' }
+    fishing: { icon: '🎣', name: 'Fishing Contest', text: 'Stop the marker in the sweet spot. Three casts against your partner.' },
+    scrabble: { icon: '🧩', name: 'Scrabble Duo', text: 'A quick word game on a full 15 × 15 board: eight turns each against your partner. Pays double for a win.' }
   };
   function sequel(){ return !!(typeof game !== 'undefined' && game && game.arc42Complete); }
   function today(){ const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
@@ -144,6 +146,15 @@
       '<div style="font-size:.78rem;opacity:.85;margin-top:6px;">You: ' + (s.mine.join(' + ') || '-') + ' · ' + esc(rival()) + ': ' + (s.theirs.join(' + ') || '-') + '</div>';
   }
 
+  // ---- 🧩 Scrabble Duo: the board opens full screen (scripts/scrabble-duo.js) and reports back when the game ends ----
+  function scrabbleStart(){
+    if (!window.ctScrabbleDuo || typeof window.ctScrabbleDuo.open !== 'function') { toast('Scrabble Duo is not available.'); gn.game = null; return; }
+    gn.s = { prize: 2, board: true }; draw();
+    const who = gn.partner;
+    window.ctScrabbleDuo.open({ api: window.ctWordGames && window.ctWordGames.api, opponent: who.name, level: 'normal', quick: true, persist: false, autostart: true, fresh: true,
+      onDone: function(won, label){ if (!gn.s || gn.game !== 'scrabble') return; gn.s = { prize: won ? 2 : 1, board: true }; finish(won, label); } });
+  }
+
   // ---- the tab ----
   window.__gnPartner = function(sel){ const p = partners().find(function(x){ return x.id === sel.value; }); gn.partner = p || null; };
   window.__gnStart = function(key){
@@ -152,6 +163,7 @@
     if (!gn.partner) { toast('Pick someone to play with.'); return; }
     if (g.plays >= PLAYS_PER_DAY) { toast('Game night is over for today.'); return; }
     stopTimer(); gn.game = key;
+    if (key === 'scrabble') { scrabbleStart(); return; }
     if (key === 'dice') diceStart(); else if (key === 'cards') cardsStart(); else fishStart();
     draw();
   };
@@ -162,6 +174,7 @@
     const info = GAMES[gn.game];
     let inner;
     if (gn.s.done) inner = '<div style="margin:8px 0;">' + esc(gn.s.text) + '</div><button class="btn btn-success" onclick="__gnAgain()">Back to the games</button>';
+    else if (gn.game === 'scrabble') inner = '<div style="margin:8px 0;font-size:.85rem;">The board is open. Close it to leave the game (it does not count).</div><button class="btn btn-small" onclick="__gnStart(\'scrabble\')">Start the board again</button> <button class="btn btn-small" onclick="__gnAgain()">Back to the games</button>';
     else inner = gn.game === 'dice' ? diceDraw() : gn.game === 'cards' ? cardsDraw() : fishDraw();
     area.innerHTML = '<article class="quest-item" style="border-left-color:var(--gold);"><strong>' + info.icon + ' ' + info.name + ' with ' + esc(gn.partner.name) + '</strong>' + inner + '</article>';
   }
