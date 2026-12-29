@@ -3631,7 +3631,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       const snap = JSON.stringify([game.daybreakLibrary, game.daybreakSeam, game.daybreakWarren, game.raidsCleared, game.cargo, game.gold, game.daybreakVisited, st.fights]); ctDaybreakChapter(292); await wait(250); click('Close'); await wait(250); closeModal(); ctDaybreakChapter(303); await wait(250); click('Close'); await wait(250); closeModal(); ctDaybreakChapter(310); await wait(250); click('Close'); await wait(250); closeModal();
       o.once = JSON.stringify([game.daybreakLibrary, game.daybreakSeam, game.daybreakWarren, game.raidsCleared, game.cargo, game.gold, game.daybreakVisited, st.fights]) === snap;
       game.location = VA; goScreen('daybreak'); await wait(350); const t = document.getElementById('daybreakContent').innerText; h = document.getElementById('daybreakContent').innerHTML;
-      o.panel = /Part VIII of the second expedition/.test(t) && !/ch29\d\.webp|ch30\d\.webp|ch310\.webp/.test(h) && /The Mirror Sea/.test(t);
+      o.panel = /Part VIII of the second expedition/.test(t) && !/ch29\d\.webp|ch30[0-24-9]\.webp|ch310\.webp/.test(h) && /ch303\.webp/.test(h) && /The Mirror Sea/.test(t);
       o.notes = /Batavia waterfront/.test(h) && /Wangliang/.test(h) && /Egui of Manila/.test(h) && /Bapoleon.s winter crossing/.test(h) && /Daybreak San.s wraith/.test(h) && /nothing was fought or forgotten/i.test(h) && /one fragment nobody could identify/.test(h) && /no conversation yet, and no route/.test(h);
       o.level = daybreakChapterLevel(291) === 975 && daybreakChapterLevel(310) === 999;
       o.part = daybreakPartEightDone() === true;
