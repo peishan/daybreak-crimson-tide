@@ -3805,7 +3805,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       o.r329 = await readCh(329); o.r330 = await readCh(330);
       game.location = VA; goScreen('daybreak'); await wait(350); h = document.getElementById('daybreakContent').innerHTML; const t = document.getElementById('daybreakContent').innerText;
       o.notes = /The packets/.test(h) && /Neither went through the Farspeaker/.test(h) && /harbour comparison/.test(h) && /not proof of an opening between worlds/.test(h) && /The mooring point/.test(h) && /not tied to Kade.s storm/.test(h);
-      o.panel = /Part IX of the second expedition/.test(t) && !/ch3[123]\d\.webp/.test(h);
+      o.panel = /Part IX of the second expedition/.test(t) && !/ch3(?:1\d|2[0-79]|30|3[1-9])\.webp/.test(h) && /ch328\.webp/.test(h);
       o.onlyOneClear = Object.keys(game.raidsCleared).join() === BOSS && Object.keys(st.fights).join() === '328';
       o.noFlags = !Object.keys(game).some(k => keys0.split(',').indexOf(k) === -1 && /kade|farspeaker|mama|dossier|packet|mooring|wraith/i.test(k));
       o.dcShips = VESSELS.some(v => v.id === 'horizon_junk') && !VESSELS.some(v => /daybreak|wraith|kade/i.test(v.id));
