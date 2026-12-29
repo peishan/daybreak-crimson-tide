@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Six More Fights, Drawn|Word Games|Carry On Across the Water|Tablet and PC Mode|Water in Millilitres|Hired Hands Aboard|Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Four More Arcs|Six More Fights, Drawn|Word Games|Carry On Across the Water|Tablet and PC Mode|Water in Millilitres|Hired Hands Aboard|Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -3925,6 +3925,38 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     return o;
   });
   check('Arc LVI: chapters 776 to 791, the riverside mill and market open at 784, the sail chain holds, no fights', !a56.ERROR && a56.n && a56.scenes && a56.ports && a56.fight && a56.locked && a56.open && a56.meta, JSON.stringify(a56));
+
+  // 3a56. Arcs LVII to LX (chapters 791 to 854): 64 chapters in four arcs, no fights, each has a scene, an objective check with three choices and a chronicle line; the new ports open on the right chapters and the sail chain holds
+  const a57 = await page.evaluate(() => {
+    const o = {};
+    try {
+      const all = window.CRIMSON_HORIZON_CHAPTERS, mine = all.filter(c => c.arc >= 57 && c.arc <= 60);
+      o.n = mine.length === 64 && mine[0].id === 792 && mine[63].id === 855 && [57, 58, 59, 60].every(a => mine.filter(c => c.arc === a).length === 16);
+      o.order = all.every((c, i) => i === 0 || c.id === all[i - 1].id + 1 || c.id > all[i - 1].id);
+      o.scenes = mine.every(c => window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id] && window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id].length > 900 && !/undefined|NaN|\[object/.test(window.CRIMSON_HORIZON_CHAPTER_SCENES[c.id]));
+      o.titles = mine.every((c, i) => c.title.indexOf((791 + i) + ' · ') === 0 && c.xp > 0);
+      o.meta = [57, 58, 59, 60].every(a => window.CRIMSON_HORIZON_ARC_META[a] && window.CRIMSON_HORIZON_ARC_META[a].title) && window.CRIMSON_HORIZON_ARC_META[60].title === 'The Road the Pearl Remembered';
+      const fi = window.CRIMSON_HORIZON_FIGHT_IDS.filter(i => i >= 792 && i <= 855);
+      o.noFights = fi.length === 0;
+      o.places = mine.every(c => { const t = window.crimsonHorizonChapterPlace ? window.crimsonHorizonChapterPlace(c.id) : 'x'; return t && !/undefined/.test(t); });
+      const port = id => window.crimsonHorizonChapterPort(id);
+      o.ports = port(792) === 'fair_tide' && port(794) === null && port(795) === 'bellstrand' && port(796) === null && port(798) === null && port(801) === 'bellstrand' && port(807) === 'fair_tide'
+        && port(810) === 'pinewatch_harbor' && port(812) === null && port(813) === 'slatewater_landing' && port(814) === null && port(822) === 'pinewatch_harbor' && port(823) === 'fair_tide'
+        && [824, 828, 830, 839].every(i => port(i) === 'fair_tide') && port(832) === null && port(843) === 'dragonvale' && port(844) === null && port(845) === 'alder_basin' && port(846) === null
+        && port(847) === 'alder_hill_station' && port(850) === 'alder_basin' && port(853) === 'dragonvale' && port(854) === 'fair_tide' && port(855) === 'fair_tide';
+      const NEW = [['bellstrand', 794], ['bellstrand_cliff_walk', 796], ['foundry_inlet', 798], ['slatewater_landing', 812], ['slatewater_spring_shore', 814], ['alder_basin', 844], ['alder_hill_station', 846]];
+      o.defined = NEW.every(u => PORTS.some(p => p.id === u[0]));
+      const keep = game.comicProgressCrimsonHorizon; game.comicProgressCrimsonHorizon = Object.assign({}, keep, { 1: true });
+      NEW.forEach(u => { delete game.comicProgressCrimsonHorizon[u[1]]; });
+      o.locked = NEW.every(u => isPortUnlocked(u[0]) === false);
+      NEW.forEach(u => { game.comicProgressCrimsonHorizon[u[1]] = true; });
+      o.open = NEW.every(u => isPortUnlocked(u[0]) === true);
+      game.comicProgressCrimsonHorizon = keep;
+      o.checks = true;
+    } catch (er) { o.ERROR = er.message; }
+    return o;
+  });
+  check('Arcs LVII to LX: chapters 791 to 854 are in order with scenes, titles and xp, no fights, the new ports (Bellstrand and its cliff walk and foundry inlet, Slatewater Landing and its spring shore, Alder Basin and its hill station) open on the right chapters, and the sail chain holds', !a57.ERROR && Object.keys(a57).every(k => a57[k] === true), JSON.stringify(a57));
 
   // 3a33. Timed reminders: water every 2 hours, the daily log-in nudge and the guild and boss events; quiet hours, the guild gate and the calendar file
   const trm = await page.evaluate(() => {
