@@ -3511,7 +3511,7 @@
       chronicle: ['Reyes tells Liang about Denny and Old Mateo, whose names the survivors keep. She shows the joint expedition the emergency directive that is still running the city’s machines.', '🕯️'],
       charts: 'The System That Won’t Stop is charted.' },
     { id: 189, title: 'The Order That Never Stood Down', place: 'db_the_system_that_won_t_stop', where: '🚨 The System That Won’t Stop · The core chamber',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'A core still obeying an emergency order that nobody has renewed.',
       scene: [
         `The core chamber was still functioning.`,
@@ -3656,7 +3656,7 @@
       chronicle: ['Back in the still-forming world the hall is steadier, and a shape in the next chamber is listening. Both captains agree not to teach it that visitors arrive looking for a fight.', '🌫️'],
       charts: 'What It Was Becoming is charted.' },
     { id: 196, title: 'An Unwritten Thing', place: 'db_what_it_was_becoming', where: '🌫️ The Still-Forming World · What It Was Becoming',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'The shape answers the first defensive exchange, and the space around it grows clearer.',
       scene: [
         `The shape responded when the first defensive exchange began.`,
@@ -3698,7 +3698,7 @@
       chronicle: ['Beneath the drafting chambers Varel finds a structure whose logic he has been rediscovering. DCT Mimi says it does not make his work less his. He thinks it means more people may understand it than he believed.', '📐'],
       charts: 'What the Architect Was Actually Drawing is charted.' },
     { id: 198, title: 'The Draft That Kept Drawing', place: 'db_what_the_architect_was_actually_drawing', where: '✏️ What the Architect Was Actually Drawing',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'A line of light appears beside the familiar door and moves toward its threshold.',
       scene: [
         `A line of light appeared beside the familiar door.`,
@@ -3813,7 +3813,7 @@
       chronicle: ['At the Circle the researchers share what their one stable door really cost: abandoned experiments, spent materials, long stretches of nothing. The lesson is to put the cost in the plan.', '📒'],
       charts: 'The Last Page of the Index is charted.' },
     { id: 204, title: 'The Warning Nobody Heeded Yet', place: 'db_the_last_page_of_the_index', where: '🗝️ The Last Page of the Index',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'The final part of the Index is kept behind a guarded vault.',
       scene: [
         `The final part of the Index had been preserved behind a guarded vault.`,
@@ -3910,7 +3910,7 @@
       chronicle: ['The last working threshold still answers its controls, and Varel will not activate it to prove it. The Roadwardens’ written failures show how their method was learned.', '🛤️'],
       charts: 'Proof It Can Be Done Gently is charted.' },
     { id: 209, title: 'The Last Roadwarden', place: 'db_proof_it_can_be_done_gently', where: '🛤️ Proof It Can Be Done Gently',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'The last hall guards the method the Roadwardens completed, against careless visitors.',
       scene: [
         `The final hall protected the method the Roadwardens had completed.`,
@@ -5877,7 +5877,7 @@
       result: 'The damaged Wraithtide is assessed and the shared threat is understood. The rescue is decided on, with both ships and both crews to be protected.',
       chronicle: ['A damaged ship is sighted, and it is the Wraithtide. The crew decide to go to her aid.', '🆘'] },
     { id: 303, title: 'Fighting the Same Threat', place: 'db_the_open_water', where: '🌊 The mirror sea · The rescue',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'Fighting the same threat.',
       scene: [
         `The creature rose beside the Wraithtide, sending water across its damaged deck.`,

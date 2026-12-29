@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V865 · Word Games';
+window.__CT_BUILD__='V866 · Six More Fights, Drawn';
