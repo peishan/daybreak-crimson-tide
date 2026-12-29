@@ -2824,7 +2824,7 @@
       result: 'The established route is sailed and the Silver Inlet is the expedition’s checkpoint again. No second anchor is set and the old shield is not used up.',
       chronicle: ['The Crimson Tide follows the recorded bearing back to the Aethon headlands. The landing keeper is told the crew are looking for the Daybreak family.', '🌄'] },
     { id: 153, title: 'Two Families, Four Parents', place: 'db_the_woodland_crossing', where: '🌉 The Woodland Crossing · The Daybreak camp',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'The two families meet, and Vaeren and Joelle meet the other San and Joel.',
       scene: [
         `It was the armoured Joel who recognized them first. He waved from the road above the crossing, and the other San turned at the sound.`,
@@ -2844,7 +2844,7 @@
       result: 'The two parties are reunited at the Daybreak camp, the twins are introduced, and the Daybreak party is registered as allies for the fights ahead.',
       chronicle: ['The two parties reunite at the Daybreak camp. Vaeren and Joelle meet the other San and Joel, and the two Soels find each other first.', '🌅'] },
     { id: 154, title: 'My Sister, Your Storm', place: 'db_the_woodland_crossing', where: '🌉 The Woodland Crossing · The Daybreak camp',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'Mez meets the male stormsinger who is her counterpart.',
       scene: [
         `Mez had listened patiently through the initial greetings. Then the male stormsinger came back from scouting with Eliz.`,
@@ -2865,7 +2865,7 @@
       result: 'Mez and Mezstorm have met. Their histories are their own: his transformation belongs to his road through Aethon, and it did not happen to Mez in Veyren.',
       chronicle: ['Mez meets Mezstorm, her Daybreak counterpart. Their lives differ, and some of the family arguments are the same.', '⚡'] },
     { id: 155, title: 'The Other Woman in the Painting', place: 'db_the_woodland_crossing', where: '🌉 The Woodland Crossing · The Farseer records',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'Erynn’s portrait of a woman called Mimi, and the other Mimi who sat for it.',
       scene: [
         `Mimi had seen the two Sans already. Seeing another version of herself was different.`,
@@ -2902,7 +2902,7 @@
       chronicle: ['Daybreak San shows the crew a recovered cellphone. The traders know a mechanic who works with recovered technology, in The Static Fields.', '📱'],
       charts: 'The Static Fields are charted.' },
     { id: 157, title: 'Different World, Same Jorvin', place: 'db_the_static_fields', where: '🔧 The Static Fields · The workshop',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'Jorvin, Dudin and Wahyu, and a mechanic with a puzzle to take apart.',
       scene: [
         `The mechanic was halfway inside a piece of machinery when the group arrived.`,
@@ -2941,7 +2941,7 @@
       result: 'Zul’s transport is registered. He shows the roads the parties could not reach before, and the safe staging points, without bypassing any story or safety gate.',
       chronicle: ['Zul takes the crew on as passengers. The routes and safe staging points are marked on the shared chart, and the dangers are not waved away.', '🚐'] },
     { id: 159, title: 'A Charge Small Enough', place: 'db_the_static_fields', where: '🔧 The Static Fields · Jorvin’s workshop',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'The phone needs a very particular, very small charge.',
       scene: [
         `Jorvin returned the phone with its screen repaired and the damaged connections restored.`,
