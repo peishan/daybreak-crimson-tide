@@ -2824,7 +2824,7 @@
       result: 'The established route is sailed and the Silver Inlet is the expedition’s checkpoint again. No second anchor is set and the old shield is not used up.',
       chronicle: ['The Crimson Tide follows the recorded bearing back to the Aethon headlands. The landing keeper is told the crew are looking for the Daybreak family.', '🌄'] },
     { id: 153, title: 'Two Families, Four Parents', place: 'db_the_woodland_crossing', where: '🌉 The Woodland Crossing · The Daybreak camp',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'The two families meet, and Vaeren and Joelle meet the other San and Joel.',
       scene: [
         `It was the armoured Joel who recognized them first. He waved from the road above the crossing, and the other San turned at the sound.`,
@@ -2844,7 +2844,7 @@
       result: 'The two parties are reunited at the Daybreak camp, the twins are introduced, and the Daybreak party is registered as allies for the fights ahead.',
       chronicle: ['The two parties reunite at the Daybreak camp. Vaeren and Joelle meet the other San and Joel, and the two Soels find each other first.', '🌅'] },
     { id: 154, title: 'My Sister, Your Storm', place: 'db_the_woodland_crossing', where: '🌉 The Woodland Crossing · The Daybreak camp',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'Mez meets the male stormsinger who is her counterpart.',
       scene: [
         `Mez had listened patiently through the initial greetings. Then the male stormsinger came back from scouting with Eliz.`,
@@ -2865,7 +2865,7 @@
       result: 'Mez and Mezstorm have met. Their histories are their own: his transformation belongs to his road through Aethon, and it did not happen to Mez in Veyren.',
       chronicle: ['Mez meets Mezstorm, her Daybreak counterpart. Their lives differ, and some of the family arguments are the same.', '⚡'] },
     { id: 155, title: 'The Other Woman in the Painting', place: 'db_the_woodland_crossing', where: '🌉 The Woodland Crossing · The Farseer records',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'Erynn’s portrait of a woman called Mimi, and the other Mimi who sat for it.',
       scene: [
         `Mimi had seen the two Sans already. Seeing another version of herself was different.`,
@@ -2902,7 +2902,7 @@
       chronicle: ['Daybreak San shows the crew a recovered cellphone. The traders know a mechanic who works with recovered technology, in The Static Fields.', '📱'],
       charts: 'The Static Fields are charted.' },
     { id: 157, title: 'Different World, Same Jorvin', place: 'db_the_static_fields', where: '🔧 The Static Fields · The workshop',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'Jorvin, Dudin and Wahyu, and a mechanic with a puzzle to take apart.',
       scene: [
         `The mechanic was halfway inside a piece of machinery when the group arrived.`,
@@ -2941,7 +2941,7 @@
       result: 'Zul’s transport is registered. He shows the roads the parties could not reach before, and the safe staging points, without bypassing any story or safety gate.',
       chronicle: ['Zul takes the crew on as passengers. The routes and safe staging points are marked on the shared chart, and the dangers are not waved away.', '🚐'] },
     { id: 159, title: 'A Charge Small Enough', place: 'db_the_static_fields', where: '🔧 The Static Fields · Jorvin’s workshop',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'The phone needs a very particular, very small charge.',
       scene: [
         `Jorvin returned the phone with its screen repaired and the damaged connections restored.`,
@@ -3120,7 +3120,7 @@
       result: 'Nyxathorne is overcome, and one Unmended Thread is recovered and sealed apart from the scale.',
       chronicle: ['Nyxathorne, the Unmended Wound, is overcome and one thread of its magic is recovered and sealed separately.', '🐉'] },
     { id: 169, title: 'Their First Vision', place: 'db_the_unbroken_vale', where: '🔮 The Mended Grove · The Vision Machine',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'Varel places the two materials in the frame.',
       scene: [
         `Varel placed the two materials within the frame. Renn and Erynn confirmed that its stabilisation did not depend on any part of the Crimson Tide's return anchor. DCT Mimi watched for changes at the boundary while her counterpart learned to direct the sight.`,
@@ -3140,7 +3140,7 @@
       result: 'The Vision Machine is built, once: the Splinter and the Thread are used. Daybreak San’s family has its first glimpse of the home it left. The window is a view and nothing else.',
       chronicle: ['The Vision Machine is built. The first vision shows Daybreak San’s mother going about an ordinary task, and nobody on the other side knows they were watched.', '🔮'] },
     { id: 170, title: 'A Harbour in the Glass', place: 'db_the_unbroken_vale', where: '🔮 The Mended Grove · The Vision Machine',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'DCT’s test of the window, aimed at a harbour the crew knows well.',
       scene: [
         `When the frame was ready again, DCT San and Joel asked whether it could be directed toward a place the Crimson Tide crew knew very well.`,
@@ -3180,7 +3180,7 @@
       chronicle: ['Beyond the Mended Grove the land looks as though someone has begun erasing it. The twins stay at the grove with designated adult supervision while both parties go to look.', '🌫️'],
       charts: 'The Thinning is charted.' },
     { id: 172, title: 'The Unmade', place: 'db_the_thinning', where: '🌫️ The Thinning · The first crossing',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'The ground ahead is losing its shape, and something pale is coming out of the distortion.',
       scene: [
         `Senedra raised her hand. The sound of her warning came a moment after the gesture.`,
@@ -3200,7 +3200,7 @@
       chronicle: ['The two parties drive back the Unmade and steady the first stretch of The Thinning. Part of it is fixed, for now.', '🌫️'],
       charts: 'The Held Line is charted.' },
     { id: 173, title: 'A Line Held Too Long', place: 'db_the_held_line', where: '🛡️ The Held Line',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'Something has defended this ground for a very long time, and nearly worn itself through.',
       scene: [
         `Farther along, the landscape bore the signs of a struggle that had continued for a very long time.`,

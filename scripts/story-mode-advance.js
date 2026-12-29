@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V869 · Fire and Lamplight';
+window.__CT_BUILD__='V870 · Nine Pages, Drawn';
