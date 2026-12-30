@@ -20,6 +20,14 @@ for (const f of files) {
     if (!fs.existsSync(path.join(root, decodeURIComponent(a)))) { const k = a; if (!missing.has(k)) missing.set(k, f); }
   }
 }
+// The offline pack (offline-pack.json, made by tools/make-offline-pack.js) must only name files that exist; new art not yet in the list is fine.
+try {
+  const pk = JSON.parse(fs.readFileSync(path.join(root, 'offline-pack.json'), 'utf8'));
+  const gone = [];
+  pk.groups.forEach(g => g.files.forEach(f => { if (!fs.existsSync(path.join(root, f[0]))) gone.push(f[0]); }));
+  if (gone.length) { console.log('offline-pack.json names ' + gone.length + ' missing file(s), e.g. ' + gone.slice(0, 3).join(', ') + ' (run: node tools/make-offline-pack.js)'); process.exit(1); }
+  console.log('offline pack ok (' + pk.groups.reduce((n, g) => n + g.files.length, 0) + ' files)');
+} catch (e) { console.log('offline-pack.json is missing or unreadable: ' + e.message); process.exit(1); }
 console.log('checked ' + checked + ' asset references in ' + files.length + ' files');
 // Comic art for new chapters is supplied later by the author, so missing comic images are only counted, never a failure.
 const pendingArt = [...missing.keys()].filter(a => a.startsWith('assets/comics/') || a.startsWith('assets/storyboards/'));   // storyboards: tests/check-storyboards.js insists published ones exist

@@ -2416,6 +2416,8 @@
     return 'Day ' + s.day + ' · Level ' + s.level + ' · ' + s.gold.toLocaleString('en-US') + ' gold · ' + s.arcs + ' arc' + (s.arcs === 1 ? '' : 's') + ' complete' + (s.chapters ? ' · ' + s.chapters + ' Daybreak chapters read' : '');
   }
   const behind = function(a, b){ return a.level < b.level || a.day < b.day; };   // a is behind b
+  // a short fingerprint of a save's text, kept with the backup record so the automatic backup can tell "nothing new since the last backup"
+  const fingerprint = function(text){ let h = 5381, s = String(text || ''); for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return s.length + ':' + h; };
   const isFresh = function(s){ return s.day <= 1 && s.level <= 1 && s.arcs === 0; };
 
   // ---- the confirmation ----
@@ -2518,7 +2520,7 @@
       try { if (typeof loadGame === 'function') loadGame(); } catch (e) {}
       throw fail('RESTORE');
     }
-    try { creds.lastSync = Date.now(); saveGistCreds(creds); } catch (e) {}   // only a restore that stuck counts as a sync, and a full device must not turn a finished restore into a "failed" one
+    try { creds.lastSync = Date.now(); try { creds.lastHash = fingerprint(localStorage.getItem(SAVE_KEY)); } catch (e2) {} saveGistCreds(creds); } catch (e) {}   // only a restore that stuck counts as a sync, and a full device must not turn a finished restore into a "failed" one
     refreshUndo();
   }
 
@@ -2561,7 +2563,7 @@
       await classify(res);
       let data = null; try { data = JSON.parse(await readBody(res)); } catch (e) {}
       if (data && data.id) creds.gistId = data.id;
-      creds.lastSync = Date.now();
+      creds.lastSync = Date.now(); creds.lastHash = fingerprint(dev0.raw);
       saveGistCreds(creds);
       setGistStatus('Backed up to Gist! (' + new Date().toLocaleTimeString() + ')');
       refreshGistIdDisplay();
@@ -2595,6 +2597,67 @@
   };
   document.addEventListener('DOMContentLoaded', refreshUndo);
   window.ctGistTest = { validateSave: validateSave, summarize: summarize, scrub: scrub };
+
+  // -------------------------------------------------------------------
+  // AUTOMATIC BACKUP (opt-in, Settings > Offline & Sync). The game always saves on this device first, so a bad connection never loses
+  // progress; this only copies that save to the backup Gist when a connection is available (when the phone reconnects, when the game opens,
+  // and every 15 minutes while it is open). It is deliberately more careful than the manual Push, because nobody is there to confirm:
+  //  - it only ever UPLOADS, never restores, and only if a token and Gist ID are saved;
+  //  - it uploads only when the backup was read successfully and is not ahead of this device in anything (day, level, arcs, Daybreak chapters);
+  //    otherwise it leaves the backup alone and says so, and the manual Push / Pull (with its comparison) stays the way to choose;
+  //  - a fresh or unchanged save is never uploaded (the fingerprint of the last backed-up save is kept), and nothing is sent while offline.
+  // The result is shown in Settings and kept in 'crimson-tide-auto-backup-state'; every message is scrubbed of anything token-shaped.
+  // -------------------------------------------------------------------
+  const AUTO_KEY = 'crimson-tide-auto-backup', AUTO_STATE_KEY = 'crimson-tide-auto-backup-state';
+  let autoBusy = false, autoLast = 0;
+  const autoSafe = function(local, remote){ return !behind(local, remote) && local.arcs >= remote.arcs && local.chapters >= remote.chapters; };
+  function setAutoState(code, text){
+    const st = { code: code, text: text, at: Date.now() };
+    try { localStorage.setItem(AUTO_STATE_KEY, JSON.stringify(st)); } catch (e) {}
+    try { window.dispatchEvent(new CustomEvent('ct-auto-backup', { detail: st })); } catch (e) {}
+    return st;
+  }
+  window.ctAutoBackupEnabled = function(){ try { return localStorage.getItem(AUTO_KEY) === '1'; } catch (e) { return false; } };
+  window.ctSetAutoBackup = function(on){ try { localStorage.setItem(AUTO_KEY, on ? '1' : '0'); } catch (e) {} if (on) window.ctAutoBackup('enabled'); return window.ctAutoBackupEnabled(); };
+  window.ctAutoBackupState = function(){ try { return JSON.parse(localStorage.getItem(AUTO_STATE_KEY) || 'null'); } catch (e) { return null; } };
+  window.ctAutoBackup = async function(reason){
+    if (!window.ctAutoBackupEnabled()) return setAutoState('off', 'Automatic backup is off.');
+    if (autoBusy) return null;
+    if (navigator.onLine === false) return setAutoState('waiting', 'Offline. The backup will run when the connection is back; your game is saved on this device.');
+    const creds = loadGistCreds();
+    if (!creds.token || !creds.gistId) return setAutoState('nocreds', 'Add a token and a Gist ID above (Save Credentials, then Push once) to use automatic backup.');
+    const pushBtn = document.getElementById('gistPushBtn');
+    if (pushBtn && pushBtn.disabled) return null;                                   // a manual push or pull is running
+    const now = Date.now();
+    if (reason !== 'online' && reason !== 'enabled' && reason !== 'now' && now - autoLast < 5 * 60 * 1000) return null;
+    autoBusy = true; autoLast = now;
+    try {
+      const dev = deviceState(), local = dev.sum, fp = fingerprint(dev.raw);
+      if (isFresh(local)) return setAutoState('fresh', 'This device has no progress yet, so nothing was uploaded.');
+      if (creds.lastHash === fp) return setAutoState('ok', 'Backed up' + (creds.lastSync ? ' (' + new Date(creds.lastSync).toLocaleString() + ')' : '') + '. Nothing new to upload.');
+      let remote;
+      try {
+        const data = await fetchGist(creds);
+        remote = summarize(validateSave(await readSaveText(data, creds)));
+      } catch (e) {
+        if (e && e.code === 'NETWORK') return setAutoState('waiting', 'Could not reach GitHub. It will try again when the connection is steadier; your game is saved on this device.');
+        return setAutoState('error', 'Automatic backup stopped: ' + messageOf(e, creds).replace(' Nothing was changed.', '') + ' Open Push to check.');
+      }
+      if (!autoSafe(local, remote)) return setAutoState('ahead', 'The backup has progress this device does not. Nothing was overwritten. Open Pull to restore it, or Push to replace it after comparing.');
+      const body = { description: 'Daybreak: Crimson Tide — save backup', public: false, files: { [GIST_FILENAME]: { content: (function(){ try { return JSON.stringify(JSON.parse(dev.raw), null, 2); } catch (e) { return JSON.stringify(game, null, 2); } })() } } };
+      const res = await net('https://api.github.com/gists/' + encodeURIComponent(creds.gistId), { method: 'PATCH', headers: ghHeaders(creds), body: JSON.stringify(body) }, creds);
+      await classify(res); try { await readBody(res); } catch (e) {}
+      const fresh = loadGistCreds(); fresh.lastSync = Date.now(); fresh.lastHash = fp; saveGistCreds(fresh);
+      return setAutoState('done', 'Backed up automatically (' + new Date().toLocaleString() + ').');
+    } catch (e) {
+      if (e && e.code === 'NETWORK') return setAutoState('waiting', 'Could not reach GitHub. It will try again when the connection is steadier; your game is saved on this device.');
+      return setAutoState('error', 'Automatic backup did not finish: ' + messageOf(e, creds).replace(' Nothing was changed.', ''));
+    } finally { autoBusy = false; }
+  };
+  window.addEventListener('online', function(){ setTimeout(function(){ window.ctAutoBackup('online'); }, 4000); });
+  document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'visible') window.ctAutoBackup('visible'); });
+  window.addEventListener('load', function(){ setTimeout(function(){ window.ctAutoBackup('start'); }, 12000); });
+  setInterval(function(){ if (document.visibilityState === 'visible') window.ctAutoBackup('timer'); }, 15 * 60 * 1000);
 
   // Reflect saved Gist ID as a placeholder on load, so the field shows
   // what's already stored without the raw token ever being redisplayed.
