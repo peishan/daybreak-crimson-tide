@@ -3237,7 +3237,7 @@
       chronicle: ['The parties help two failing boundaries and find fresh footprints, a half-filled waterskin and a tended fire. Someone else is doing this work. The trail leads on.', '👣'],
       charts: 'The Farthest Kindling is charted.' },
     { id: 175, title: 'The Scout With the Fox', place: 'db_the_farthest_kindling', where: '🔥 The Farthest Kindling · The camp',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'A scout and her fox, and a threat at the boundary that has grown past what they can contain.',
       scene: [
         `The woman at the camp was checking her equipment when the two parties arrived. A fox stepped out from behind her.`,
@@ -3334,7 +3334,7 @@
       result: 'The seam leads toward a world that is not Earth, not Veyren and not Fair Tide, and is not yet identified. Its Aethon-side observation point is marked and secured. Nobody crosses.',
       chronicle: ['At the edge of the map a narrow seam comes and goes. Its far side matches no known route, so the party marks a safe observation point and withdraws. Then several rabbits fall out of it.', '🌀'] },
     { id: 180, title: 'Kaya Kaya', place: 'db_the_farthest_kindling', where: '🌀 The frontier seam · The safe camp',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'A stranger lands among a crowd of rabbits and tries to reassure them.',
       scene: [
         `The stranger landed amid a small crowd of rabbits and immediately tried to reassure them that everything was perfectly fine.`,
@@ -3374,7 +3374,7 @@
       result: 'The field outing is finished and Liang’s coordination lesson is done. Daybreak Aisyah’s glancing wound is hers alone and is tended: nothing here changes anyone on your crew.',
       chronicle: ['Liang takes an opening without checking where the others are, and Daybreak Aisyah is grazed. After a lesson in moving together, he listens first.', '🐇'] },
     { id: 182, title: 'A Place at the Table', place: 'db_the_unbroken_vale', where: '🌿 The Mended Grove · The Daybreak camp',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'Over the following visits, Liang finds his place.',
       scene: [
         `Over the following visits, Liang grew more comfortable with the Daybreak party.`,
@@ -3470,7 +3470,7 @@
       chronicle: ['Liang finds two long ears cut into a beam, and a supply cache that somebody has kept up. The route is recorded without exposing the shelter.', '🐇'],
       charts: 'The Last Warren is charted.' },
     { id: 187, title: 'The Last Warren', place: 'db_the_last_warren', where: '🐇 The Last Warren',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'Four people stand waiting at the end of the marks.',
       scene: [
         `The next set of marks drew them farther into the district.`,
