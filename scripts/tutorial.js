@@ -188,6 +188,7 @@
         '<div class="tut-bar"><span style="width:' + Math.round(doneCount / STEPS.length * 100) + '%"></span></div>' + list() +
         '<div class="tut-now"><b>' + STEPS[curIdx].icon + ' ' + STEPS[curIdx].title + '</b><br>' + STEPS[curIdx].text + '</div>' +
         '<button class="btn btn-small btn-success" onclick="tutorialGo()">👉 Show me</button> ' +
+        '<button class="btn btn-small" onclick="ctTourStart()">🔦 Tour the screen</button> ' +
         '<button class="btn btn-small" onclick="tutorialSkip()">Skip guide</button>';
     }
     mounts().forEach(function(el){ el.innerHTML = html; });
@@ -224,7 +225,7 @@
     showModal('⚓ Welcome aboard, Captain',
       'You are San, and the <b>Daybreak</b> is yours. A short checklist will walk you through the first hours: reading the story, trading, fighting and bounties, resting, the Tavern and its quests, sailing and hiring crew. Later steps open on their own when Kota Batu and Fair Tide unlock.<br><br>' +
       '<i>Tip: the yellow <b>Current Objective</b> box on the Port screen always tells you the next step of the story.</i>',
-      [ { text:'🧭 Show me the ropes', action:function(){ closeModal(); } },
+      [ { text:'🧭 Show me the ropes', action:function(){ closeModal(); if (typeof window.ctTourStart === 'function') setTimeout(window.ctTourStart, 350); } },
         { text:'I know the way', action:function(){ closeModal(); window.tutorialDismiss(); } } ]);
   }
 
