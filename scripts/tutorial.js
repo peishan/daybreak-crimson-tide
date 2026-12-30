@@ -60,7 +60,7 @@
       go:function(){ goScreen('tavern'); }, pulse:['.nav-btn[onclick*="\'tavern\'"]'] }
     ,
     { id:'joel', icon:'🛡️', title:'Bring Joel home',
-      text:'Follow the Current Objective: read Chapter 3, plan with your crew, talk to Joel, then read Chapters 4, 5 and 6. Chapter 6 tells the rescue; after it, open the ⚔️ Explore tab in Malacca and face the Wreck Warden for real.',
+      text:'Follow the Current Objective: read Chapter 3, plan with your crew, slip into the ruins with Soel to speak to Joel (a short trip with a way past the watch, the causeway and the guardian), then read Chapters 4, 5 and 6. Chapter 6 tells the rescue; after it, open the ⚔️ Explore tab in Malacca and face the Wreck Warden for real.',
       done:function(){ return !!(game.foundCompanions && game.foundCompanions.joel); },
       go:function(){ goScreen('port'); }, pulse:['#mainGoalPanel'] },
     { id:'joelch', icon:'📖', title:'Read Chapters 7 and 8',
