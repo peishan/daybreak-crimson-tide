@@ -3,8 +3,9 @@
   // WHAT'S NEW -- the recent additions in one place, so they can be found. It opens once after an update (on the first visit to the Port screen) and
   // any time from the Log screen. Add an entry to NEWS and raise NEWS_VERSION to show it again. "Seen" is a per-device note (localStorage).
   // -------------------------------------------------------------------
-  const NEWS_VERSION = 86;
+  const NEWS_VERSION = 87;
   const NEWS = [
+    ['🖼️', 'Eight More Scenes, Drawn', 'Eight more quiet pages of When Daybreak Meets Crimson Tide are drawn: chapter 175 (The Scout With the Fox), 180 (Kaya Kaya), 182 (A Place at the Table), 187 (The Last Warren), 190 (Something Noticed Us First), 194 (Every Door It Ever Drew), 205 (A Door That Knew Its Purpose) and 210 (Two Renns, One Library). Read the chapters and the pages open in the comic reader.'],
     ['🔦', 'A Tour of the Deck', 'The guide now has a spotlight tour. The screen dims, the real button is lit up, and a small card says what it does, with Back, Next and Skip tour. It starts from Show me the ropes on a new voyage, and any time from the Guide checklist (Tour the screen). The checklist stays as it was.'],
     ['🖼️', 'Nine Pages, Drawn', 'Nine more pages of When Daybreak Meets Crimson Tide are drawn. Seven are quiet scenes: chapter 153 (Two Families, Four Parents), 154 (My Sister, Your Storm), 155 (The Other Woman in the Painting), 157 (Different World, Same Jorvin), 159 (A Charge Small Enough), 169 (Their First Vision) and 170 (A Harbour in the Glass). Two are fights: chapter 172 (The Unmade) and 173 (A Line Held Too Long). Read the chapters and the pages open in the comic reader.'],
     ['🔥', 'Fire and Lamplight', 'Two Crimson Horizon pages are drawn. The Storehouse Fire, for chapters 220 (Fire at the Storehouse) and 221 (Hands Enough), and The Lamp Aboard, for chapter 226 (A Lamp for the Cabin). Read the chapters and the pages open in the comic reader.'],

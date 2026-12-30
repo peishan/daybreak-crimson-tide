@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V871 · A Tour of the Deck';
+window.__CT_BUILD__='V872 · Eight More Scenes, Drawn';
