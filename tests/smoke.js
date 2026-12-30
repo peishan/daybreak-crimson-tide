@@ -3657,9 +3657,8 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       o.total = total >= 6;
       o.noBackFirst = !q('#ctTour .back');
       // the screen behind the dim layer cannot be tapped
-      const nav = document.querySelector('#portScreen .nav-btn'); const nr = nav.getBoundingClientRect();
-      const hit = document.elementFromPoint(nr.left + nr.width / 2, nr.top + nr.height / 2);
-      o.blocks = !!hit && !!hit.closest('#ctTour');
+      const probes = [[innerWidth / 2, innerHeight / 2], [20, innerHeight - 20], [innerWidth - 20, 20]];
+      o.blocks = probes.every(pt => { const hit = document.elementFromPoint(pt[0], pt[1]); return !!hit && !!hit.closest('#ctTour'); });
       const titles = [], bad = [];
       for (let i = 0; i < total; i++) {
         await wait(380);

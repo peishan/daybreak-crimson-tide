@@ -47,7 +47,7 @@
     if (document.getElementById('ctTourStyle')) return;
     const s = document.createElement('style'); s.id = 'ctTourStyle';
     s.textContent =
-      '#ctTour{position:fixed;inset:0;z-index:10000;}' +
+      '#ctTour{position:fixed;inset:0;z-index:1000000;}' +
       '#ctTour .tour-block{position:absolute;inset:0;background:transparent;}' +
       '#ctTour .tour-spot{position:fixed;border-radius:14px;box-shadow:0 0 0 100vmax rgba(8,5,22,.76);outline:3px solid #9bd36a;outline-offset:0;pointer-events:none;transition:left .22s ease,top .22s ease,width .22s ease,height .22s ease;}' +
       '#ctTour .tour-card{position:fixed;box-sizing:border-box;width:min(360px,calc(100vw - 24px));background:#fbf6ea;color:#1b1630;border-radius:18px;padding:16px 18px 14px;box-shadow:0 10px 36px rgba(0,0,0,.5);font-family:system-ui,-apple-system,Segoe UI,sans-serif;}' +
