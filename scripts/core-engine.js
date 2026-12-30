@@ -2699,7 +2699,7 @@ function setArc1Objective(next, completedLabel=null) {
     const nextLabels = {
       begin_chapter_1:'Open Story → Chapter 1', reach_level_5:'Reach Level 5', sail_malacca:'Sail to Malacca',
       complete_chapter_2:'Open Story → Chapter 2', recruit_crew:'Go to the Tavern → recruit a crew member',
-      complete_chapter_3:'Open Story → Chapter 3', plan_with_crew:'Plan with your crew', talk_to_joel:'Talk to Joel',
+      complete_chapter_3:'Open Story → Chapter 3', plan_with_crew:'Plan with your crew', talk_to_joel:'Slip into the ruins and speak to Joel',
       change_plan:'Change the plan', complete_chapter_4:'Open Story → Chapter 4', complete_chapter_5:'Open Story → Chapter 5', complete_chapter_6:'Open Story → Chapter 6', recruit_joel:'Defeat the Wreck Warden and rescue Joel',
       continue_voyage:'Continue the Voyage'
     };
@@ -2722,7 +2722,7 @@ function renderObjectiveActionPanel() {
   const el=document.getElementById('objectiveActionPanel'); if(!el) return;
   const o=objectiveState(); let html='';
   if(o==='plan_with_crew') html='<div class="ct-goal-kicker">Objective Action</div><div class="ct-goal-title">🗺️ Plan with the Crew</div><div class="ct-goal-text">The crew is aboard. Gather everyone and decide how to approach the guardian.</div><button class="btn btn-success" onclick="planWithCrew()">🗺️ Make the Plan</button>';
-  else if(o==='talk_to_joel') html='<div class="ct-goal-kicker">Objective Action</div><div class="ct-goal-title">💬 Talk to Joel</div><div class="ct-goal-text">Joel is near the wreck. San wants to speak with him before committing the crew.</div><button class="btn btn-success" onclick="talkToJoel()">💬 Talk to Joel</button>';
+  else if(o==='talk_to_joel') html='<div class="ct-goal-kicker">Objective Action</div><div class="ct-goal-title">🛶 Slip into the ruins</div><div class="ct-goal-text">San wants to see the wreck and speak with Joel before she commits the crew. She takes Soel and a skiff.</div><button class="btn btn-success" onclick="talkToJoel()">🌊 Set out</button>';
   else if(o==='change_plan') html='<div class="ct-goal-kicker">Objective Action</div><div class="ct-goal-title">🗺️ Change the Plan</div><div class="ct-goal-text">What Joel says changes the risk. San needs to revise the crew’s approach.</div><button class="btn btn-success" onclick="changeMalaccaPlan()">🗺️ Change the Plan</button>';
   if(html){el.style.display='block';el.innerHTML=html;} else {el.style.display='none';el.innerHTML='';}
 }
@@ -2736,7 +2736,7 @@ function renderMainGoal() {
     recruit_crew:['Recruit a Crew','Go to the Tavern and hire at least one temporary crew member.'],
     complete_chapter_3:['Complete Chapter 3 — A Crew of Choice','Open Story and play Chapter 3.'],
     plan_with_crew:['Plan with Your Crew','Gather the crew and make a plan for approaching the guardian.'],
-    talk_to_joel:['Talk to Joel','Go to the wreck and speak with Joel before the final approach.'],
+    talk_to_joel:['Slip into the ruins and speak to Joel','Take the skiff to the wreck with Soel, get past the watch and the guardian, and speak with Joel. Then come home.'],
     change_plan:['Change the Plan','Return to the crew and revise the plan based on what Joel told you.'],
     complete_chapter_4:['Complete Chapter 4 — The Guardian’s Fortress','Open Story and complete the preparation chapter.'],
     recruit_joel:['Rescue Joel','The chapters have told it. Now defeat the Wreck Warden in Malacca and bring your first mate home.'],

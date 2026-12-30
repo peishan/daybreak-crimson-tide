@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Eight More Scenes, Drawn|A Tour of the Deck|Nine Pages, Drawn|Fire and Lamplight|Across the Distance|Crimson Horizon, Arcs LVII to LX|Six More Fights, Drawn|Word Games|Carry On Across the Water|Tablet and PC Mode|Water in Millilitres|Hired Hands Aboard|Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /The Ruins Run|Eight More Scenes, Drawn|A Tour of the Deck|Nine Pages, Drawn|Fire and Lamplight|Across the Distance|Crimson Horizon, Arcs LVII to LX|Six More Fights, Drawn|Word Games|Carry On Across the Water|Tablet and PC Mode|Water in Millilitres|Hired Hands Aboard|Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -3695,6 +3695,57 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     return o;
   });
   check('Guided tour: a dimmed overlay lights up the real button with an N of M card, walks every step with Back and Next, blocks the screen behind it, closes with Done, Skip tour or Escape, and starts from the Guide checklist', !tourT.ERROR && Object.keys(tourT).every(k => k === 'badWhy' || tourT[k] === true), JSON.stringify(tourT));
+
+  // 3b10. The Ruins Run: the early "Talk to Joel" objective is a six-leg trip (out, the watch, the causeway, the dusk patrol, the wall, the way back); each obstacle has three ways through (spells cost MP, Soel is free, the rough way costs HP), nothing can fail or drop HP below 1, an option she cannot pay for leaves the others open, and the objective then moves on to Change the plan
+  const rr = await page.evaluate(async () => {
+    const o = {}; const wait = ms => new Promise(r => setTimeout(r, ms));
+    const keep = JSON.stringify([game.comicProgress, game.temporaryCrew, game.location, game.malaccaPrepStep, game.foundCompanions, game.ruinsRun, game.partyMp, game.partyHp, game.xpTotal, game.chPace]);
+    const q = s => [...document.querySelectorAll('#modalButtons button')];
+    const click = re => { const b = q().find(x => re.test(x.textContent)); if (b) { b.click(); return true; } return false; };
+    try {
+      gameSessionActive = true; closeModal();
+      game.comicProgress = { 1: true, 2: true, 3: true }; game.temporaryCrew = [{ id: 'kael', name: 'Kael' }]; game.location = 'malacca'; game.foundCompanions = {};
+      game.xpTotal = Math.max(game.xpTotal || 0, xpForLevel(8));
+      game.malaccaPrepStep = 1; delete game.ruinsRun; game.partyMp = game.partyMp || {}; game.partyHp = game.partyHp || {}; game.partyMp.san = 100; game.partyHp.san = 82;
+      renderMainGoal(); await wait(100);
+      o.state = objectiveState() === 'talk_to_joel';
+      const goal = () => (document.getElementById('mainGoalPanel') || {}).innerText || '';
+      o.goal = /Slip into the ruins/.test(goal()) && /Take the skiff/.test(goal()) && !/Go to the wreck and speak/.test(goal());
+      const act = () => (document.getElementById('objectiveActionPanel') || {}).innerText || '';
+      o.panel = /Set out/.test(act());
+      // an out-of-order press does nothing
+      game.malaccaPrepStep = 2; talkToJoel(); await wait(100); o.guard = !/Out to the Wreck Coast/.test((document.getElementById('modalTitle') || {}).textContent || ''); closeModal(); game.malaccaPrepStep = 1;
+      talkToJoel(); await wait(250);
+      const title = () => (document.getElementById('modalTitle') || {}).textContent || '';
+      const mtext = () => (document.getElementById('modalText') || {}).innerText || '';
+      o.leg1 = /Out to the Wreck Coast · 1 of 6/.test(title()) && /Soel/.test(mtext());
+      click(/Push off/); await wait(250); o.res1 = /Soel’s tail/.test(mtext()); click(/Continue/); await wait(400);
+      // leg 2: cast Invisibility (10 MP)
+      o.leg2 = /Salvagers’ Watch · 2 of 6/.test(title()) && q().some(b => /Invisibility \(10 MP\)/.test(b.textContent)) && q().some(b => /Soel/.test(b.textContent)) && q().some(b => /−6 HP/.test(b.textContent));
+      const mp0 = game.partyMp.san; click(/Invisibility/); await wait(250); o.cast = game.partyMp.san === mp0 - 10 && /watchman/.test(mtext()); click(/Continue/); await wait(400);
+      // the objective panel shows where she is, and a reload mid-run resumes here
+      closeModal(); renderMainGoal(); await wait(100);
+      o.progress = /Leg 3 of 6/.test(goal()) && /Continue/.test(act()) && game.ruinsRun.leg === 2;
+      talkToJoel(); await wait(250);
+      // leg 3: the free way (Soel)
+      o.leg3 = /Drowned Causeway · 3 of 6/.test(title()); const hp0 = game.partyHp.san; click(/Follow Soel/); await wait(250); o.free = game.partyHp.san === hp0 && game.partyMp.san === mp0 - 10; click(/Continue/); await wait(400);
+      // leg 4: not enough MP leaves the others open; then the rough way costs HP and never drops below 1
+      game.partyMp.san = 5; o.leg4 = /Dusk Patrol · 4 of 6/.test(title());
+      click(/Invisibility/); await wait(200); o.poor = /Dusk Patrol/.test(title()) && game.partyMp.san === 5 && game.ruinsRun.leg === 3;
+      game.partyHp.san = 3; click(/Press into the rubble/); await wait(250); o.floor = game.partyHp.san === 1 && game.ruinsRun.leg === 4; click(/Continue/); await wait(400);
+      // leg 5: the wall
+      o.leg5 = /Voice Behind the Wall · 5 of 6/.test(title()) && /Joel/.test(mtext()) && /by the cliff/.test(mtext()); click(/I will come for you/); await wait(250); click(/Continue/); await wait(400);
+      // leg 6: the way back, then Back Aboard completes the objective
+      o.leg6 = /The Way Back · 6 of 6/.test(title()); click(/Soel/); await wait(250); click(/Continue/); await wait(400);
+      o.aboard = /Back Aboard/.test(title()) && /Wake the crew/.test(q().map(b => b.textContent).join('|')) && game.malaccaPrepStep === 1;
+      const xp0 = game.xpTotal; click(/Wake the crew/); await wait(400); closeModal();
+      o.done = game.malaccaPrepStep === 2 && game.ruinsRun.done === true && objectiveState() === 'change_plan';
+      o.xp = game.xpTotal > xp0;
+    } catch (e) { o.ERROR = String(e && e.stack || e).slice(0, 300); }
+    try { closeModal(); const k = JSON.parse(keep); game.comicProgress = k[0]; game.temporaryCrew = k[1]; game.location = k[2]; game.malaccaPrepStep = k[3]; game.foundCompanions = k[4]; if (k[5] === undefined) delete game.ruinsRun; else game.ruinsRun = k[5]; game.partyMp = k[6]; game.partyHp = k[7]; game.xpTotal = k[8]; game.chPace = k[9]; } catch (e) {}
+    return o;
+  });
+  check('The Ruins Run: the early Talk to Joel objective is a six-leg trip with three ways through each obstacle (a spell, Soel, or the rough way), HP never drops below 1, an unaffordable spell leaves the other ways open, the panel shows the leg, and the run ends on Change the plan', !rr.ERROR && Object.keys(rr).every(k => rr[k] === true), JSON.stringify(rr));
 
   // 3a99. Battle comic pages for the second expedition: only the listed fight chapters carry art, each with a real file, and the rest stay text-only
   const dmArt = await page.evaluate(async () => {
