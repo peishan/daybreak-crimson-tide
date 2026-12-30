@@ -3531,7 +3531,7 @@
       result: 'The core’s defenders are overcome and the emergency directive is cancelled, once. The essential systems and the refuge stay as they were. What the Bunnies do next is theirs to decide.',
       chronicle: ['The defenders of the core are overcome and the obsolete emergency order is shut down. The announcements stop, and the quiet is unfamiliar. The city is not destroyed, and it is not instantly restored.', '🚨'] },
     { id: 190, title: 'Something Noticed Us First', place: 'db_the_unbroken_vale', where: '🌿 The Mended Grove · The observation point',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'Everyone comes back, and the seam has begun answering something else.',
       scene: [
         `The expedition returned to the Aethon staging point through the controlled seam.`,
@@ -3612,7 +3612,7 @@
       chronicle: ['In the Architect’s old chamber, lines of light go on drawing themselves. The seal matches the fragment: something survived without its maker.', '🏛️'],
       charts: 'Every Door It Ever Drew is charted.' },
     { id: 194, title: 'Every Door It Ever Drew', place: 'db_every_door_it_ever_drew', where: '🚪 Every Door It Ever Drew',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'A hall of doorways, complete and half-drawn, and one door that Daybreak San cannot stop looking at.',
       scene: [
         `The hall stretched farther than either group could see.`,
@@ -3833,7 +3833,7 @@
       chronicle: ['The vault’s guardian is overcome and the complete Index recovered, with its last warning: a door can be possible to draw without being safe to use. Access to unverified designs is limited.', '🗝️'],
       charts: 'The Steadfast Roads are charted: a door that knew its purpose. The seam can now be set to the Roads.' },
     { id: 205, title: 'A Door That Knew Its Purpose', place: 'db_a_door_that_knew_it_was_a_door', where: '🛤️ The Steadfast Roads · The threshold and the garden',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'An intact threshold with its purpose marked, and a garden laid out so that every return path is recognisable.',
       scene: [
         `The next exploration brought them to something unexpectedly ordinary.`,
@@ -3929,7 +3929,7 @@
       chronicle: ['The Last Roadwarden is overcome without damaging what it protected, and the full method is recovered: preparation, verification and retreat, and when a passage must not be used.', '🛤️'],
       charts: 'The Library route is charted. The seam can now be set to the Library.' },
     { id: 210, title: 'Two Renns, One Library', place: 'db_the_library', where: '📚 The Library',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'A door that opens quietly, onto a library with a lamp still burning.',
       scene: [
         `Varel followed the translated method. Daybreak Mimi watched the threshold while the Crimson Tide researchers checked the return conditions.`,
