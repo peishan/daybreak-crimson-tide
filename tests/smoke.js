@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Nine Pages, Drawn|Fire and Lamplight|Across the Distance|Crimson Horizon, Arcs LVII to LX|Six More Fights, Drawn|Word Games|Carry On Across the Water|Tablet and PC Mode|Water in Millilitres|Hired Hands Aboard|Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /A Tour of the Deck|Nine Pages, Drawn|Fire and Lamplight|Across the Distance|Crimson Horizon, Arcs LVII to LX|Six More Fights, Drawn|Word Games|Carry On Across the Water|Tablet and PC Mode|Water in Millilitres|Hired Hands Aboard|Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -3642,6 +3642,59 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     return o;
   });
   check('Second expedition Part VIII: chapters 291 to 310 are in order, the one fight (303) is fought at sea beside Daybreak San, Joel and Aisyah only, the spirit stories and the wraith are settled without combat, the rescue leaves no loot, and the Farspeaker stays its own device with an unidentified first signal', !dm8.error && Object.keys(dm8).every(k => dm8[k] === true || k === 'f303d'), JSON.stringify(dm8));
+
+  // 3b09. Guided tour: a dimmed overlay with a spotlight on the real button and a card (N of M, Back, Next, Skip tour); it walks the main screen, blocks the screen behind it, closes with Done, Skip or Escape, and starts from the Guide checklist
+  const tourT = await page.evaluate(async () => {
+    const o = {}; const wait = ms => new Promise(r => setTimeout(r, ms));
+    const keep = { act: typeof gameSessionActive !== 'undefined' ? gameSessionActive : false, tut: game.tutorial, loc: game.location };
+    try {
+      gameSessionActive = true; closeModal(); goScreen('port'); await wait(250);
+      o.api = typeof window.ctTourStart === 'function' && typeof window.ctTourOpen === 'function';
+      window.ctTourStart(); await wait(450);
+      const q = s => document.querySelector(s);
+      o.open = window.ctTourOpen() && !!q('#ctTour');
+      const total = +(/of (\d+)/.exec(q('.tour-count').textContent) || [])[1];
+      o.total = total >= 6;
+      o.noBackFirst = !q('#ctTour .back');
+      // the screen behind the dim layer cannot be tapped
+      const probes = [[innerWidth / 2, innerHeight / 2], [20, innerHeight - 20], [innerWidth - 20, 20]];
+      o.blocks = probes.every(pt => { const hit = document.elementFromPoint(pt[0], pt[1]); return !!hit && !!hit.closest('#ctTour'); });
+      const titles = [], bad = [];
+      for (let i = 0; i < total; i++) {
+        await wait(380);
+        const sp = q('#ctTour .tour-spot').getBoundingClientRect(), cd = q('#ctTour .tour-card').getBoundingClientRect();
+        titles.push(q('.tour-title').textContent);
+        if (!(sp.width > 10 && sp.height > 10 && sp.bottom > 0 && sp.top < innerHeight)) bad.push('spot' + (i + 1));
+        if (!(cd.left >= 0 && cd.right <= innerWidth + 1 && cd.top >= 0 && cd.bottom <= innerHeight + 1)) bad.push('card' + (i + 1));
+        if (q('.tour-count').textContent !== (i + 1) + ' of ' + total) bad.push('count' + (i + 1));
+        if (i === total - 1) o.lastDone = q('#ctTour .next').textContent === 'Done';
+        else q('#ctTour .next').click();
+      }
+      o.steps = bad.length === 0 && new Set(titles).size === total;
+      o.badWhy = bad.join(',');
+      q('#ctTour .back').click(); await wait(300);
+      o.back = q('.tour-count').textContent === (total - 1) + ' of ' + total;
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true })); await wait(300);
+      o.keys = q('.tour-count').textContent === total + ' of ' + total;
+      q('#ctTour .next').click(); await wait(150);
+      o.done = !window.ctTourOpen() && !q('#ctTour');
+      window.ctTourStart(); await wait(350); q('#ctTour .tour-skip').click(); await wait(100);
+      o.skip = !window.ctTourOpen() && !q('#ctTour');
+      window.ctTourStart(); await wait(350); window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await wait(100);
+      o.esc = !window.ctTourOpen() && !q('#ctTour');
+      // the Guide checklist carries a Tour button that starts it
+      game.tutorial = { on: true, flags: {}, doneKeys: [], seen: true, collapsed: false };
+      updateUI(); await wait(300);
+      const tb = document.querySelector('#portScreen .ct-tut button[onclick*="ctTourStart"]');
+      o.guideBtn = !!tb;
+      if (tb) { tb.click(); await wait(400); o.fromGuide = window.ctTourOpen(); window.ctTourClose(); }
+      o.flag = game.tutorial.tourDone === true;
+    } catch (e) { o.ERROR = String(e && e.stack || e).slice(0, 300); }
+    try { if (window.ctTourOpen && window.ctTourOpen()) window.ctTourClose(); } catch (e) {}
+    game.tutorial = keep.tut; gameSessionActive = keep.act; try { goScreen('port'); } catch (e) {}
+    return o;
+  });
+  check('Guided tour: a dimmed overlay lights up the real button with an N of M card, walks every step with Back and Next, blocks the screen behind it, closes with Done, Skip tour or Escape, and starts from the Guide checklist', !tourT.ERROR && Object.keys(tourT).every(k => k === 'badWhy' || tourT[k] === true), JSON.stringify(tourT));
 
   // 3a99. Battle comic pages for the second expedition: only the listed fight chapters carry art, each with a real file, and the rest stay text-only
   const dmArt = await page.evaluate(async () => {
