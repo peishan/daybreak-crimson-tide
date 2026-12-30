@@ -296,6 +296,7 @@ const PRECACHE_URLS = [
   './scripts/rest-tip.js',
   './scripts/tutorial-tips.js',
   './scripts/ruins-run.js',
+  './scripts/guided-tour.js',
   './scripts/music-resilience.js',
   './scripts/arc-scene-modals.js',
   './scripts/early-chapter-scenes.js',
