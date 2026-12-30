@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /The Ruins Run|Eight More Scenes, Drawn|A Tour of the Deck|Nine Pages, Drawn|Fire and Lamplight|Across the Distance|Crimson Horizon, Arcs LVII to LX|Six More Fights, Drawn|Word Games|Carry On Across the Water|Tablet and PC Mode|Water in Millilitres|Hired Hands Aboard|Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Offline & Sync|The Ruins Run|Eight More Scenes, Drawn|A Tour of the Deck|Nine Pages, Drawn|Fire and Lamplight|Across the Distance|Crimson Horizon, Arcs LVII to LX|Six More Fights, Drawn|Word Games|Carry On Across the Water|Tablet and PC Mode|Water in Millilitres|Hired Hands Aboard|Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -3746,6 +3746,90 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     return o;
   });
   check('The Ruins Run: the early Talk to Joel objective is a six-leg trip with three ways through each obstacle (a spell, Soel, or the rough way), HP never drops below 1, an unaffordable spell leaves the other ways open, the panel shows the leg, and the run ends on Change the plan', !rr.ERROR && Object.keys(rr).every(k => rr[k] === true), JSON.stringify(rr));
+
+  // 3b11. Offline & Sync: a notice while offline and when back, the Offline & Sync panel (art groups with Save / Stop, one download at a time), and the automatic backup (opt-in; uploads only when that cannot lose progress; waits while offline and runs when the connection returns; never leaks the token)
+  const offT = await page.evaluate(async () => {
+    const o = {}; const wait = ms => new Promise(r => setTimeout(r, ms));
+    const keep = { creds: localStorage.getItem('crimson-tide-gist-creds'), auto: localStorage.getItem('crimson-tide-auto-backup'), st: localStorage.getItem('crimson-tide-auto-backup-state'), save: localStorage.getItem(SAVE_KEY), game: JSON.stringify(game), fetch: window.fetch };
+    const setOnline = v => Object.defineProperty(navigator, 'onLine', { value: v, configurable: true });
+    try {
+      // the panel
+      await window.ctOfflineRefresh(); await wait(900);
+      const panel = document.getElementById('ctOfflinePanel');
+      o.panel = !!panel && /Offline & Sync/.test(panel.innerText) && /Save art for offline/.test(panel.innerText);
+      o.groups = !!panel && (panel.querySelectorAll('[data-off="save"]').length + (panel.innerText.match(/All saved/g) || []).length) === 4;
+      o.beforeGist = !!panel && !!panel.nextElementSibling && !!panel.nextElementSibling.querySelector('#gistPushBtn');
+      // the connection notice
+      window.dispatchEvent(new Event('offline')); await wait(150);
+      const bn = document.getElementById('ctNetBanner');
+      o.offNotice = !!bn && bn.style.display === 'block' && /Offline/.test(bn.textContent) && bn.style.pointerEvents !== 'auto';
+      window.dispatchEvent(new Event('online')); await wait(150);
+      o.backNotice = /Back online/.test(bn.textContent); await wait(3900);
+      o.noticeGone = bn.style.display === 'none' || bn.style.opacity === '0';
+      // saving art: counts, stop, and one at a time
+      const r1 = await window.ctOfflineSave('essentials', { limit: 4 });
+      o.save = r1.done === 4 && r1.failed === 0 && !r1.cancelled;
+      const p2 = window.ctOfflineSave('essentials', { limit: 40 }); const dup = await window.ctOfflineSave('essentials', { limit: 40 });
+      o.busy = dup && dup.busy === true;
+      window.ctOfflineCancel(); const r2 = await p2;
+      o.stop = r2.cancelled === true && r2.done < 40;
+      const r3 = await window.ctOfflineSave('nope'); o.unknown = !!(r3 && r3.error);
+      // the automatic backup
+      game.day = Math.max(game.day || 1, 30);
+      const persist = () => localStorage.setItem(SAVE_KEY, JSON.stringify(game));
+      persist();
+      const mk = mut => { const g = JSON.parse(JSON.stringify(game)); mut(g); return g; };
+      let calls = [], patched = null, remoteGame = mk(g => { g.day = game.day - 5; }), netDown = false;
+      window.fetch = async (...a) => {
+        const url = String(a[0]), opts = a[1] || {};
+        if (!/api\.github\.com\/gists\//.test(url)) return keep.fetch.apply(window, a);
+        const m = opts.method || 'GET'; calls.push(m);
+        if (m === 'GET' && netDown) throw new TypeError('net down');
+        if (m === 'PATCH') { patched = JSON.parse(opts.body); return new Response(JSON.stringify({ id: 'abc123' }), { status: 200 }); }
+        return new Response(JSON.stringify({ updated_at: '2026-01-01T00:00:00Z', files: { 'crimson-tide-save.json': { content: JSON.stringify(remoteGame), truncated: false } } }), { status: 200 });
+      };
+      localStorage.setItem('crimson-tide-gist-creds', JSON.stringify({ token: 'ghp_' + 'a'.repeat(30), gistId: 'abc123', lastSync: null }));
+      window.ctSetAutoBackup(false);
+      let st = await window.ctAutoBackup('now');
+      o.off = st.code === 'off' && calls.length === 0;
+      calls = []; window.ctSetAutoBackup(true); await wait(900);
+      st = window.ctAutoBackupState();
+      o.pushed = st.code === 'done' && calls.join() === 'GET,PATCH' && !!patched && JSON.parse(patched.files['crimson-tide-save.json'].content).day === game.day;
+      o.hash = !!JSON.parse(localStorage.getItem('crimson-tide-gist-creds')).lastHash;
+      calls = []; st = await window.ctAutoBackup('now');
+      o.unchanged = st.code === 'ok' && calls.length === 0;
+      game.gold = (game.gold || 0) + 7; persist(); calls = [];
+      remoteGame = mk(g => { g.day = game.day + 9; });
+      st = await window.ctAutoBackup('now');
+      o.aheadDay = st.code === 'ahead' && calls.join() === 'GET';
+      calls = []; remoteGame = mk(g => { g.day = game.day - 1; g.daybreakStory = { read: Object.fromEntries(Array.from({ length: 900 }, (_, i) => [i + 1, true])) }; });
+      st = await window.ctAutoBackup('now');
+      o.aheadChapters = st.code === 'ahead' && calls.join() === 'GET';
+      // offline: nothing is sent; when the connection returns it runs
+      calls = []; remoteGame = mk(g => { g.day = game.day - 2; }); setOnline(false);
+      st = await window.ctAutoBackup('now');
+      o.waits = st.code === 'waiting' && calls.length === 0;
+      setOnline(true); window.dispatchEvent(new Event('online')); await wait(4800);
+      st = window.ctAutoBackupState();
+      o.onReturn = st.code === 'done' && calls.join() === 'GET,PATCH';
+      // a dropped connection part-way is not an error, and the save is untouched
+      game.gold += 1; persist(); calls = []; netDown = true;
+      st = await window.ctAutoBackup('now');
+      o.netDrop = st.code === 'waiting' && calls.join() === 'GET';
+      o.noToken = !/ghp_/.test(JSON.stringify(window.ctAutoBackupState())) && !/ghp_/.test(document.getElementById('ctOffBody').innerText);
+      window.ctOfflineRefresh(); await wait(700);
+      o.panelAuto = !!document.querySelector('#ctAutoBackupOn:checked') && /Back up now/.test(document.getElementById('ctOfflinePanel').innerText);
+    } catch (e) { o.ERROR = String(e && e.stack || e).slice(0, 300); }
+    try {
+      window.fetch = keep.fetch; delete navigator.onLine;
+      const put = (k, v) => { if (v === null || v === undefined) localStorage.removeItem(k); else localStorage.setItem(k, v); };
+      put('crimson-tide-gist-creds', keep.creds); put('crimson-tide-auto-backup', keep.auto); put('crimson-tide-auto-backup-state', keep.st); put(SAVE_KEY, keep.save);
+      Object.keys(game).forEach(k => delete game[k]); Object.assign(game, JSON.parse(keep.game));
+      document.getElementById('ctNetBanner') && (document.getElementById('ctNetBanner').style.display = 'none');
+    } catch (e) {}
+    return o;
+  });
+  check('Offline & Sync: a notice while offline and when back, a panel of art groups (Save, Stop, one at a time) above the Gist backup, and an opt-in automatic backup that uploads only when that cannot lose progress, waits while offline, runs when the connection returns and never shows the token', !offT.ERROR && Object.keys(offT).every(k => offT[k] === true), JSON.stringify(offT));
 
   // 3a99. Battle comic pages for the second expedition: only the listed fight chapters carry art, each with a real file, and the rest stay text-only
   const dmArt = await page.evaluate(async () => {
