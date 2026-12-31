@@ -17,7 +17,7 @@ function walk(dir, out) {
 const comicDirs = fs.readdirSync(path.join(root, 'assets/comics')).filter(d => fs.statSync(path.join(root, 'assets/comics', d)).isDirectory());
 const ctComics = comicDirs.filter(d => d !== 'daybreak' && d !== 'sequel');
 const groups = [
-  { id: 'essentials', label: 'Portraits, scenes and chapter art', note: 'Everything outside the comic pages that the game shows.', dirs: ['assets/portraits', 'assets/bios', 'assets/splash', 'assets/chapter-art', 'assets/game-chapters', 'assets/icons', 'assets/crew', 'assets/title', 'assets/events', 'assets/correspondence', 'assets/words', 'assets/storyboards', 'assets/daybreak'] },
+  { id: 'essentials', label: 'Portraits, scenes and chapter art', note: 'Everything outside the comic pages that the game shows.', dirs: ['assets/portraits', 'assets/bios', 'assets/splash', 'assets/chapter-art', 'assets/game-chapters', 'assets/icons', 'assets/crew', 'assets/title', 'assets/events', 'assets/correspondence', 'assets/words', 'assets/storyboards', 'assets/battle', 'assets/daybreak'] },
   { id: 'comics-ct', label: 'Crimson Tide story comics', note: 'Every arc, interlude and the memory archive.', dirs: ctComics.map(d => 'assets/comics/' + d) },
   { id: 'comics-dmct', label: 'When Daybreak Meets Crimson Tide pages', note: 'The crossover chapter art.', dirs: ['assets/comics/daybreak'] },
   { id: 'comics-ch', label: 'Crimson Horizon pages', note: 'The sequel chapter art.', dirs: ['assets/comics/sequel'] }

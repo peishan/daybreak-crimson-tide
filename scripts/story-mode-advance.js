@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V876 · Twelve More Scenes, Drawn';
+window.__CT_BUILD__='V877 · The Archive Stage';

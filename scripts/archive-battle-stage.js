@@ -1,0 +1,315 @@
+// Archive battle stage (pilot): a painted stage for ONE fight, the First Archivist (finale of "What the Archive Kept Back").
+//
+// It is presentation only. The fight itself (damage, MP, turns, Auto Battle, rewards, saves) is the normal combat engine; this reads it and
+// draws on top. It never writes to `game`, never calls a combat function, and never delays a turn.
+//
+//  - Where: only when game.inCombat, game.combatEnemy.kind === 'raid', game.raid.raidId === 'archive_depths' and game.combatEnemy.key ===
+//    'the_first_archivist' (the finale is stage 7 after the raid stage expansions; it is matched by those ids, never by stage number).
+//    Every other fight keeps the original combat screen untouched, and the stage tears itself down the moment the fight is not that one.
+//  - What: a 16:9 stage between the enemy panel and the party roster: the Archive hall behind, the acting member plus up to two eligible
+//    companions on the left facing right, the Archivist on the right. The original enemy art, party cards, actions and log stay where they
+//    were (the roster and controls are not replaced). Members without painted art are drawn as their normal portrait token, never hidden.
+//  - Poses (the engine calls window.ctCombatCue once an action has really resolved, just before endTurn; refusals never reach it):
+//      San cast a damaging spell -> san-cast with a bolt to the Archivist (fire gold/orange, shock/frost cool blue, poison green, else violet);
+//      Joel Shield Wall (taunt) -> joel-shield-wall with a translucent blue/gold barrier;
+//      Eliz healed HP -> eliz-heal with a soft green/gold glow over whoever the engine healed;
+//      Soel Lucky Pounce -> soel-pounce with a short hop (not his Nine Lives' Ward heal).
+//    Each lasts about 380 ms (Auto Battle waits 700 ms), is tied to the fight's session id, and is dropped if the fight ends, is retried or
+//    abandoned, or another fight starts. Reduced motion (Settings, or the device) keeps the pose but drops the movement.
+//  - Introduction: the encounter illustration, once per device at the finale's entry, dismissible, never per turn (a small button on the
+//    stage opens it again). It shows the example crew, not necessarily yours. Nothing is implied about the result.
+//  - If the background or the Archivist art cannot load, the stage is simply not shown. A missing crew sprite becomes that member's portrait.
+(function () {
+  'use strict';
+  const BASE = 'assets/battle/archive_depths/';
+  const RAID_ID = 'archive_depths', BOSS_KEY = 'the_first_archivist';
+  const POSE_MS = 380, INTRO_KEY = 'ct-archivist-intro-seen';
+
+  // The registry: one entry per encounter, art keyed by member id. Another encounter is another entry.
+  const ENCOUNTERS = {
+    'archive_depths:the_first_archivist': {
+      bg: 'archive-depths-background.webp',
+      boss: 'the-first-archivist.webp',
+      intro: 'first-archivist-encounter.webp',
+      members: {
+        san:  { idle: 'san-idle.webp',  cast: 'san-cast.webp' },
+        joel: { idle: 'joel-idle.webp', shield: 'joel-shield-wall.webp' },
+        eliz: { idle: 'eliz-idle.webp', heal: 'eliz-heal.webp' },
+        soel: { idle: 'soel-idle.webp', pounce: 'soel-pounce.webp' }
+      }
+    }
+  };
+  const ENC = ENCOUNTERS[RAID_ID + ':' + BOSS_KEY];
+
+  const g = function () { return (typeof game !== 'undefined') ? game : null; };   // `game` is a global binding, not a property of window
+  function active() {
+    const G = g();
+    return !!(G && G.inCombat && G.combatEnemy && G.combatEnemy.kind === 'raid' && G.combatEnemy.key === BOSS_KEY && G.raid && G.raid.raidId === RAID_ID);
+  }
+  function reduced() { return document.documentElement.getAttribute('data-motion') === 'reduce'; }
+  const esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+
+  // ---- image loading: nothing is drawn from art that has not loaded ----
+  const loaded = {};   // file -> 'ok' | 'fail' | 'wait'
+  let loadStarted = false;
+  function want() {
+    const files = [ENC.bg, ENC.boss];
+    Object.keys(ENC.members).forEach(function (id) { Object.keys(ENC.members[id]).forEach(function (k) { files.push(ENC.members[id][k]); }); });
+    return files;
+  }
+  function preload() {
+    if (loadStarted) return; loadStarted = true;
+    want().forEach(function (f) {
+      loaded[f] = 'wait';
+      const im = new Image();
+      im.onload = function () { loaded[f] = 'ok'; if (active()) update(); };
+      im.onerror = function () { loaded[f] = 'fail'; if (active()) update(); };
+      im.src = BASE + f;
+    });
+  }
+  const ok = function (f) { return loaded[f] === 'ok'; };
+  const stageReady = function () { return ok(ENC.bg) && ok(ENC.boss); };
+
+  // ---- state of the transient cue (cosmetic, never saved) ----
+  let cue = null;        // { token, sessionId, actorId, pose, fx, until }
+  let timer = null, tokenSeq = 0, slotIds = [], slotSession = null;
+  function dropCue() { cue = null; if (timer) { clearTimeout(timer); timer = null; } }
+
+  // ---- styles ----
+  function style() {
+    if (document.getElementById('ctArchStyle')) return;
+    const st = document.createElement('style'); st.id = 'ctArchStyle';
+    st.textContent =
+      '#combatEnemy.cas-on #enemyArt{display:none}' +
+      '.cas-stage{position:relative;width:100%;aspect-ratio:16/9;margin:6px 0 10px;border-radius:10px;overflow:hidden;border:1px solid rgba(232,197,71,.5);background:#0b1430 center/cover no-repeat;box-shadow:0 4px 18px rgba(0,0,0,.55);contain:layout paint;user-select:none;-webkit-user-select:none}' +
+      '.cas-stage *{box-sizing:border-box}' +
+      '.cas-crew{position:absolute;inset:0;pointer-events:none}' +
+      '.cas-slot{position:absolute;bottom:7%;height:64%;aspect-ratio:512/768;transform-origin:50% 100%;transition:filter .2s,transform .2s}' +
+      '.cas-slot .shadow{position:absolute;left:14%;right:14%;bottom:0;height:5%;background:radial-gradient(ellipse at center,rgba(0,0,0,.55),rgba(0,0,0,0) 70%);transform:translateY(40%)}' +
+      '.cas-slot img.sprite{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;display:block}' +
+      '.cas-slot.idle{filter:brightness(.86) saturate(.92)}' +
+      '.cas-slot.acting{filter:drop-shadow(0 0 7px rgba(232,197,71,.75)) brightness(1.04);z-index:3}' +
+      '.cas-slot.fallen{filter:grayscale(1) brightness(.5);opacity:.7}' +
+      '.cas-slot.pounce img.sprite{animation:casHop .38s ease-out both}' +
+      '.cas-token{position:absolute;left:50%;bottom:6%;width:62%;transform:translateX(-50%);text-align:center;color:#f3e7c2;font-size:.66rem;line-height:1.2;text-shadow:0 1px 3px #000}' +
+      '.cas-token .combat-portrait-frame{margin:0 auto 3px;width:56%!important;aspect-ratio:1;height:auto!important;display:flex;align-items:center;justify-content:center;border-radius:50%;overflow:hidden;border:2px solid rgba(232,197,71,.7);background:rgba(0,0,0,.35);font-size:1.6rem}' +
+      '.cas-token .combat-portrait-frame img{width:100%;height:100%;object-fit:cover}' +
+      '.cas-boss{position:absolute;right:2%;bottom:5%;height:90%;aspect-ratio:768/1024;pointer-events:none;transform-origin:50% 100%}' +
+      '.cas-boss img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;display:block}' +
+      '.cas-boss .shadow{position:absolute;left:8%;right:8%;bottom:1%;height:4%;background:radial-gradient(ellipse at center,rgba(0,0,0,.6),rgba(0,0,0,0) 70%)}' +
+      '.cas-boss.hit img{animation:casHit .26s ease-out both}' +
+      '.cas-fx{position:absolute;pointer-events:none;opacity:0}' +
+      '.cas-fx.bolt{left:66%;top:22%;width:46%;aspect-ratio:1;border-radius:50%;animation:casBolt .34s ease-in both;mix-blend-mode:screen;z-index:4}' +
+      '.cas-fx.bolt.fire{background:radial-gradient(circle,#fff6c8 0,#ffc94a 30%,#ff7a1a 58%,rgba(255,90,0,0) 72%)}' +
+      '.cas-fx.bolt.shock{background:radial-gradient(circle,#ffffff 0,#bfe8ff 30%,#52b6ff 58%,rgba(60,150,255,0) 72%)}' +
+      '.cas-fx.bolt.poison{background:radial-gradient(circle,#f1ffd0 0,#9be86a 30%,#3da35a 58%,rgba(40,150,70,0) 72%)}' +
+      '.cas-fx.bolt.arcane{background:radial-gradient(circle,#fff3ff 0,#d9a8ff 30%,#8a5cff 58%,rgba(120,80,255,0) 72%)}' +
+      '.cas-fx.barrier{left:50%;top:2%;width:96%;height:86%;z-index:4;border-radius:50%;border:2px solid rgba(255,214,102,.9);background:radial-gradient(ellipse at 40% 50%,rgba(120,190,255,.5),rgba(70,130,255,.22) 60%,rgba(70,130,255,0) 74%),repeating-conic-gradient(from 0deg,rgba(255,214,102,.18) 0 10deg,rgba(255,214,102,0) 10deg 20deg);box-shadow:0 0 14px rgba(120,190,255,.7),inset 0 0 16px rgba(255,214,102,.45);animation:casBarrier .38s ease-out both}' +
+      '.cas-fx.heal{left:4%;top:14%;width:92%;aspect-ratio:1;z-index:4;border-radius:50%;background:radial-gradient(circle,rgba(220,255,200,.75) 0,rgba(120,230,150,.42) 38%,rgba(255,214,102,.22) 62%,rgba(120,230,150,0) 74%);animation:casHeal .38s ease-out both;mix-blend-mode:screen}' +
+      '.cas-intro-btn{position:absolute;right:6px;top:6px;z-index:6;pointer-events:auto;padding:2px 8px;font-size:.66rem;border-radius:999px;border:1px solid rgba(232,197,71,.6);background:rgba(8,14,34,.7);color:#f3e7c2;cursor:pointer}' +
+      '.combat-party-card.cas-healed{animation:casCardHeal .38s ease-out}' +
+      '@keyframes casHop{0%{transform:translate(0,0)}45%{transform:translate(34%,-16%)}100%{transform:translate(0,0)}}' +
+      '@keyframes casHit{0%{transform:translateX(0);filter:brightness(1)}30%{transform:translateX(-1.6%);filter:brightness(1.5)}100%{transform:translateX(0);filter:brightness(1)}}' +
+      '@keyframes casBolt{0%{opacity:0;transform:scale(.5)}15%{opacity:1}100%{opacity:.95;transform:translate(var(--dx,300%),var(--dy,0)) scale(1.15)}}' +
+      '@keyframes casBarrier{0%{opacity:0;transform:scale(.6)}30%{opacity:1}100%{opacity:0;transform:scale(1.08)}}' +
+      '@keyframes casHeal{0%{opacity:0;transform:scale(.6)}35%{opacity:1}100%{opacity:0;transform:scale(1.25) translateY(-12%)}}' +
+      '@keyframes casCardHeal{0%{box-shadow:0 0 0 0 rgba(120,230,150,.0)}40%{box-shadow:0 0 14px 4px rgba(120,230,150,.7)}100%{box-shadow:0 0 0 0 rgba(120,230,150,0)}}' +
+      'html[data-motion="reduce"] .cas-slot.pounce img.sprite,html[data-motion="reduce"] .cas-boss.hit img{animation:none!important}' +
+      'html[data-motion="reduce"] .cas-fx{animation:none!important;opacity:.85}' +
+      '#ctArchIntro{position:fixed;inset:0;z-index:99995;background:rgba(3,6,16,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;gap:10px}' +
+      '#ctArchIntro img{max-width:100%;max-height:70vh;border-radius:10px;border:1px solid rgba(232,197,71,.6);box-shadow:0 6px 30px rgba(0,0,0,.7)}' +
+      '#ctArchIntro .cap{color:#f3e7c2;font-size:.8rem;text-align:center;max-width:34em;line-height:1.45}' +
+      '#ctArchIntro button{padding:8px 22px;border-radius:8px;border:1px solid rgba(232,197,71,.7);background:rgba(20,32,70,.9);color:#f3e7c2;font-size:.9rem;cursor:pointer}';
+    document.head.appendChild(st);
+  }
+
+  // ---- who is on the stage: the acting member and up to two companions, steady from turn to turn ----
+  // The acting member is always shown. While a pose is playing, its actor (and whoever a heal landed on) stay shown even though the turn has
+  // moved on. The other places go to eligible companions who have painted art first, then to the rest in party order; they only change when
+  // someone must come on (or a member falls), so the line-up does not shuffle every turn.
+  function pickSlots(party, aliveIds, actorId, session, pins) {
+    if (slotSession !== session) { slotSession = session; slotIds = []; }
+    const must = [];
+    [actorId].concat(pins || []).forEach(function (id) { if (id && aliveIds.indexOf(id) !== -1 && must.indexOf(id) === -1) must.push(id); });
+    slotIds = slotIds.filter(function (id) { return aliveIds.indexOf(id) !== -1; });
+    const prefer = aliveIds.filter(function (id) { return hasArt(id); }).concat(aliveIds.filter(function (id) { return !hasArt(id); }));
+    prefer.forEach(function (id) { if (slotIds.length < 3 && slotIds.indexOf(id) === -1) slotIds.push(id); });
+    must.slice(0, 3).forEach(function (id) {
+      if (slotIds.indexOf(id) !== -1) return;
+      for (let i = slotIds.length - 1; i >= 0; i--) { if (must.indexOf(slotIds[i]) === -1) { slotIds.splice(i, 1); break; } }
+      slotIds.push(id);
+    });
+    const order = party.map(function (m) { return m.id; });
+    return slotIds.slice().sort(function (a, b) { return order.indexOf(a) - order.indexOf(b); });
+  }
+
+  const X = [3, 22, 41];   // left edge of each crew slot, % of the stage width
+  function hasArt(id) { const a = ENC.members[id]; return !!(a && ok(a.idle)); }
+  function spriteFor(id, pose) { const a = ENC.members[id]; if (!a) return null; const f = (pose && a[pose] && ok(a[pose])) ? a[pose] : a.idle; return ok(f) ? BASE + f : null; }
+
+  function ensureStage() {
+    let st = document.getElementById('ctArchStage');
+    if (st && st.isConnected) return st;
+    const anchor = document.getElementById('combatEnemy'); if (!anchor || !anchor.parentNode) return null;
+    st = document.createElement('div'); st.id = 'ctArchStage'; st.className = 'cas-stage';
+    st.setAttribute('role', 'img'); st.setAttribute('aria-label', 'The First Archivist faces the crew in the Archive hall');
+    st.style.backgroundImage = 'url(' + BASE + ENC.bg + ')';
+    st.innerHTML = '<div class="cas-boss" id="casBoss"><div class="shadow"></div><img alt="" src="' + BASE + ENC.boss + '"></div><div class="cas-crew" id="casCrew"></div>' +
+      '<button type="button" class="cas-intro-btn" id="casIntroBtn" aria-label="Show the introduction picture">🖼️ Intro</button>';
+    anchor.parentNode.insertBefore(st, anchor.nextSibling);
+    st.querySelector('#casIntroBtn').addEventListener('click', function () { showIntro(true); });
+    anchor.classList.add('cas-on');
+    return st;
+  }
+  function teardown() {
+    dropCue();
+    const st = document.getElementById('ctArchStage'); if (st) st.remove();
+    const e = document.getElementById('combatEnemy'); if (e) e.classList.remove('cas-on');
+  }
+
+  // ---- drawing ----
+  function update() {
+    if (!active() || !stageReady()) { teardown(); return; }
+    style();
+    const G = g();
+    if (cue && (cue.sessionId !== G.combatSessionId || !G.inCombat || G.combatResolved)) dropCue();
+    let party = [];
+    try { party = (typeof getCrimsonCombatParty === 'function') ? getCrimsonCombatParty() : []; } catch (e) { party = []; }
+    const hpOf = function (m) { return (typeof partyHpOf === 'function') ? partyHpOf(m) : (m.hp || 0); };
+    const alive = party.filter(function (m) { return hpOf(m) > 0; });
+    const actor = alive[G.combatTurn] || null;
+    const st = ensureStage(); if (!st) return;
+    const crew = st.querySelector('#casCrew');
+    const pins = cue ? [cue.actorId].concat(cue.fx && cue.fx.targetId ? [cue.fx.targetId] : []) : [];
+    const ids = pickSlots(party, alive.map(function (m) { return m.id; }), actor ? actor.id : null, G.combatSessionId, pins);
+    // keep each slot's element between renders (no flicker); only change what differs
+    Array.prototype.slice.call(crew.children).forEach(function (n) { if (ids.indexOf(n.getAttribute('data-id')) === -1) n.remove(); });
+    ids.forEach(function (id, i) {
+      const m = party.find(function (x) { return x.id === id; }) || { id: id, name: id };
+      const isActor = !!actor && actor.id === id, down = hpOf(m) <= 0;
+      const pose = (cue && cue.actorId === id) ? cue.pose : null;
+      const src = hasArt(id) ? spriteFor(id, pose) : null;
+      const cls = 'cas-slot ' + (down ? 'fallen' : isActor ? 'acting' : 'idle') + (pose === 'pounce' ? ' pounce' : '');
+      let slot = crew.querySelector('.cas-slot[data-id="' + id + '"]');
+      const kind = src ? 'art' : 'token';
+      if (slot && slot.getAttribute('data-kind') !== kind) { slot.remove(); slot = null; }
+      if (!slot) {
+        slot = document.createElement('div'); slot.setAttribute('data-id', id); slot.setAttribute('data-kind', kind);
+        if (src) slot.innerHTML = '<div class="shadow"></div><img class="sprite" alt="' + esc(m.name || id) + '" src="' + src + '">';
+        else {
+          let tok = '';
+          try { tok = (typeof portraitMarkup === 'function') ? portraitMarkup(m, 'combat') : '<div class="combat-portrait-frame">' + esc(m.icon || '⚓') + '</div>'; } catch (e) { tok = ''; }
+          slot.innerHTML = '<div class="shadow"></div><div class="cas-token">' + tok + '<div>' + esc(m.name || id) + '</div></div>';
+        }
+        crew.appendChild(slot);
+      }
+      if (slot.className !== cls) {
+        const wasPounce = /\bpounce\b/.test(slot.className);
+        slot.className = cls;
+        if (pose === 'pounce' && !wasPounce) { const im = slot.querySelector('img.sprite'); if (im) { im.style.animation = 'none'; void im.offsetWidth; im.style.animation = ''; } }
+      }
+      slot.style.left = X[Math.min(i, X.length - 1)] + '%';
+      const img = slot.querySelector('img.sprite');
+      if (img && src && img.getAttribute('src') !== src) img.setAttribute('src', src);
+    });
+    const boss = st.querySelector('#casBoss');
+    boss.classList.toggle('hit', !!(cue && cue.fx && cue.fx.hitsBoss) && !reduced());
+    // effects live inside the slot they belong to, so they move with it if the line-up changes between the cue and the next render
+    st.querySelectorAll('.cas-fx').forEach(function (n) { if (!cue || !cue.fx || n.getAttribute('data-token') !== String(cue.token)) n.remove(); });
+    if (cue && cue.fx && cue.fx.type) {
+      const f = cue.fx, hostId = f.type === 'heal' ? f.targetId : cue.actorId;
+      const host = hostId ? crew.querySelector('.cas-slot[data-id="' + hostId + '"]') : null;
+      if (host && !host.querySelector('.cas-fx[data-token="' + cue.token + '"]')) {
+        const el = document.createElement('div'); el.setAttribute('data-token', String(cue.token));
+        if (f.type === 'bolt') {
+          el.className = 'cas-fx bolt ' + f.palette; host.appendChild(el);
+          const r = el.getBoundingClientRect(), b = st.querySelector('#casBoss').getBoundingClientRect();
+          const dx = (b.left + b.width * 0.42) - (r.left + r.width / 2), dy = (b.top + b.height * 0.34) - (r.top + r.height / 2);
+          el.style.setProperty('--dx', Math.round(dx / Math.max(1, r.width) * 100) + '%'); el.style.setProperty('--dy', Math.round(dy / Math.max(1, r.width) * 100) + '%');
+        } else { el.className = 'cas-fx ' + f.type; host.appendChild(el); }
+      }
+    }
+    // a heal on someone who is not on the stage still shows on their roster card
+    if (cue && cue.fx && cue.fx.type === 'heal' && cue.fx.targetId && !crew.querySelector('.cas-slot[data-id="' + cue.fx.targetId + '"]')) {
+      const idx = party.findIndex(function (m) { return m.id === cue.fx.targetId; });
+      const card = idx >= 0 ? document.querySelectorAll('#combatParty .combat-party-card')[idx] : null;
+      if (card) card.classList.add('cas-healed');
+    }
+  }
+
+  // ---- cues from the engine ----
+  function palette(sp) {
+    const n = (sp.name || '') + ' ' + (sp.icon || ''), t = sp.status || '';
+    if (t === 'burn' || /🔥|fire|flame|meteor|sunburst|incendiary/i.test(n)) return 'fire';
+    if (t === 'poison' || /☠|🥀|🧪|acid|wither|death|vampiric/i.test(n)) return 'poison';
+    if (t === 'shock' || /⚡|❄|frost|lightning|storm/i.test(n)) return 'shock';
+    return 'arcane';
+  }
+  window.ctCombatCue = function (c) {
+    try {
+      if (!active() || !c || c.sessionId !== g().combatSessionId) return;
+      let pose = null, fx = null;
+      if (c.actorId === 'san' && c.kind === 'SPELL' && c.spell && c.spell.damaging) { pose = 'cast'; fx = { type: 'bolt', palette: palette(c.spell), hitsBoss: true }; }
+      else if (c.actorId === 'joel' && c.kind === 'SKILL' && c.skill && c.skill.effect === 'taunt') { pose = 'shield'; fx = { type: 'barrier' }; }
+      else if (c.actorId === 'eliz' && c.kind === 'SPELL' && c.healTargetId) { pose = 'heal'; fx = { type: 'heal', targetId: c.healTargetId }; }
+      else if (c.actorId === 'soel' && c.kind === 'SKILL' && c.skill && c.skill.name === 'Lucky Pounce') { pose = 'pounce'; fx = { hitsBoss: true }; }
+      if (!pose) return;
+      dropCue();
+      const token = ++tokenSeq;
+      cue = { token: token, sessionId: c.sessionId, actorId: c.actorId, pose: pose, fx: fx };
+      update();
+      timer = setTimeout(function () {
+        if (!cue || cue.token !== token) return;
+        cue = null; timer = null;
+        document.querySelectorAll('#combatParty .cas-healed').forEach(function (n) { n.classList.remove('cas-healed'); });
+        if (active()) update();
+      }, POSE_MS);
+    } catch (e) { /* cosmetic only */ }
+  };
+
+  // ---- the introduction picture ----
+  function showIntro(manual) {
+    if (document.getElementById('ctArchIntro')) return;
+    let seen = false; try { seen = localStorage.getItem(INTRO_KEY) === '1'; } catch (e) {}
+    if (!manual && seen) return;
+    const im = new Image();
+    im.onload = function () {
+      if (document.getElementById('ctArchIntro') || !(manual || active())) return;
+      style();
+      const el = document.createElement('div'); el.id = 'ctArchIntro'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'The First Archivist, introduction');
+      el.innerHTML = '<img alt="The First Archivist stands at the heart of the Archive" src="' + BASE + ENC.intro + '"><div class="cap">The First Archivist. An illustration of the example crew; your own party may differ.</div><button type="button">Continue</button>';
+      const close = function () { try { localStorage.setItem(INTRO_KEY, '1'); } catch (e) {} el.remove(); document.removeEventListener('keydown', onKey, true); };
+      const onKey = function (ev) { if (ev.key === 'Escape' || ev.key === 'Enter') { ev.stopPropagation(); close(); } };
+      el.addEventListener('click', function (ev) { if (ev.target === el || ev.target.tagName === 'BUTTON') close(); });
+      document.addEventListener('keydown', onKey, true);
+      document.body.appendChild(el);
+    };
+    im.src = BASE + ENC.intro;   // if it cannot load, nothing happens and the fight goes on
+  }
+
+  // ---- hooks: draw after the normal render; start-up of a fight ----
+  const oldRender = window.renderCombat;
+  if (typeof oldRender === 'function') window.renderCombat = function () {
+    const r = oldRender.apply(this, arguments);
+    try { update(); } catch (e) { try { teardown(); } catch (e2) {} }
+    return r;
+  };
+  const oldStart = window.startCombat;
+  if (typeof oldStart === 'function') window.startCombat = function (enc) {
+    const sessionBefore = g() && g().combatSessionId;
+    dropCue();
+    const r = oldStart.apply(this, arguments);
+    try {
+      const isRaid = enc && enc.kind === 'raid' && g().raid && g().raid.raidId === RAID_ID;
+      if (isRaid) preload();                                  // any stage of this raid: have the art ready by the finale
+      if (active() && g().combatSessionId !== sessionBefore) { showIntro(false); update(); }
+      else if (!active()) teardown();
+    } catch (e) {}
+    return r;
+  };
+  // entering the raid also warms the art, so the finale never waits on it
+  const oldEnter = window.enterRaid;
+  if (typeof oldEnter === 'function') window.enterRaid = function (id) { try { if (id === RAID_ID) preload(); } catch (e) {} return oldEnter.apply(this, arguments); };
+
+  window.ctArchiveStage = { active: active, ready: stageReady, encounters: ENCOUNTERS, preload: preload, update: update };
+})();
