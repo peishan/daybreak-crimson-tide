@@ -4103,7 +4103,7 @@
       result: 'The roof is repaired, the paths cleared and the well secured (not assumed safe). It is a peaceful repair visit with no discovery in it, and nothing here repeats.',
       chronicle: ['The two Joels and Jorvin repair the roof, the paths are cleared and the well secured. The cats supervise from a comfortable distance.', '🔨'] },
     { id: 218, title: 'Four Small Feet and Eight More', place: 'db_the_waystation', where: '🐈 Soel’s world · The verified safe garden',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'The twins visit a garden full of cats.',
       scene: [
         `Once the immediate area and the return route had been verified, Captain San brought Vaeren and Joelle to the waystation for a short supervised visit.`,
@@ -4222,7 +4222,7 @@
       result: 'The Vision Machine’s historical-viewing upgrade is prepared, with observation-only operation and its safety controls kept. It is still a window: not a door, a time machine, a messenger or a way to change anything.',
       chronicle: ['Varel works out that the Vision Machine might recover views of events that have already happened. The safeguards stay as they are. It remains an instrument for observing.', '🔮'] },
     { id: 224, title: 'A Memory With Witnesses', place: 'db_the_unbroken_vale', where: '🔮 The Mended Grove · A controlled viewing',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'The first historical test is the repair of Daybreak San’s phone.',
       scene: [
         `The first historical test used a recent, documented event in the Daybreak workshop: the earlier repair of San's cellphone.`,
@@ -4240,7 +4240,7 @@
       result: 'A bounded viewing of the earlier phone repair is checked against what the witnesses remember, and closed safely. It gives no reward and no item, and it is a replay of a known event. Further viewings are optional, authored, and respect the privacy of those involved.',
       chronicle: ['The first historical viewing replays the earlier repair of Daybreak San’s phone, exactly as the witnesses remember it. Varel closes it when it begins to fade.', '🔮'] },
     { id: 225, title: 'The Woman at the Guild Hall', place: 'db_the_unbroken_vale', where: '🌿 The Mended Grove · The Guild Hall',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'A woman with a travel-worn medical bag comes in.',
       scene: [
         `Daybreak San was speaking with a guild member when she noticed a woman entering with a travel-worn medical bag.`,
@@ -4320,7 +4320,7 @@
       result: 'A return visit to Soel’s world is arranged along the verified route, with the same safe-staging arrangements. The twins and both cats stay out of any unverified area.',
       chronicle: ['Daybreak Soel keeps going to the door. A small group arranges a return to the waystation on the verified route, with Soel leading the last stretch.', '🐈'] },
     { id: 229, title: 'Tamsin, Keeper of Strays', place: 'db_the_waystation', where: '🐈 Soel’s world · The garden wall',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'Someone is waiting at the waystation this time.',
       scene: [
         `This time someone was waiting at the waystation.`,
