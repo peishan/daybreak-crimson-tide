@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Offline & Sync|The Ruins Run|Eight More Scenes, Drawn|A Tour of the Deck|Nine Pages, Drawn|Fire and Lamplight|Across the Distance|Crimson Horizon, Arcs LVII to LX|Six More Fights, Drawn|Word Games|Carry On Across the Water|Tablet and PC Mode|Water in Millilitres|Hired Hands Aboard|Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Into the Waiting Lights|Offline & Sync|The Ruins Run|Eight More Scenes, Drawn|A Tour of the Deck|Nine Pages, Drawn|Fire and Lamplight|Across the Distance|Crimson Horizon, Arcs LVII to LX|Six More Fights, Drawn|Word Games|Carry On Across the Water|Tablet and PC Mode|Water in Millilitres|Hired Hands Aboard|Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -4239,6 +4239,22 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     return o;
   });
   check('Crimson Horizon pages for chapters 220, 221 and 226 exist as real webp files and the comic reader shows them', !chArt.ERROR && chArt.files === true && chArt.reader === true, JSON.stringify(chArt));
+
+  // 3a56c. Crimson Horizon pages for chapters 234, 235 and 236 (The Water Rises, Into the Waiting Lights): real webp files, shown by the comic reader
+  const chArt2 = await page.evaluate(async () => {
+    const o = {}; const wait = ms => new Promise(r => setTimeout(r, ms));
+    try {
+      const IDS = [235, 236, 237];
+      o.files = (await Promise.all(IDS.map(async id => { const c = window.CRIMSON_HORIZON_CHAPTERS.find(x => x.id === id); if (!c || !c.image) return false; const r = await fetch(c.image, { cache: 'no-store' }); return r.ok && /image\/webp/.test(r.headers.get('content-type') || ''); }))).every(Boolean);
+      const keep = game.comicProgressCrimsonHorizon; game.comicProgressCrimsonHorizon = {}; IDS.forEach(id => { game.comicProgressCrimsonHorizon[id] = true; });
+      window.openComicReader('ch21', 235); await wait(1500);
+      const el = document.getElementById('ctComicReader');
+      o.reader = !!el && el.querySelectorAll('.cr-missing').length === 0 && [...el.querySelectorAll('figure img')].filter(i => i.naturalWidth > 200).length === 3;
+      window.closeComicReader(); game.comicProgressCrimsonHorizon = keep;
+    } catch (er) { o.ERROR = er.message; }
+    return o;
+  });
+  check('Crimson Horizon pages for chapters 234, 235 and 236 exist as real webp files and the comic reader shows them', !chArt2.ERROR && chArt2.files === true && chArt2.reader === true, JSON.stringify(chArt2));
 
   // 3a33. Timed reminders: water every 2 hours, the daily log-in nudge and the guild and boss events; quiet hours, the guild gate and the calendar file
   const trm = await page.evaluate(() => {
