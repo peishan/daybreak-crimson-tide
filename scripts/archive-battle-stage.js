@@ -2,6 +2,8 @@
 //   1. the First Archivist (finale of "What the Archive Kept Back");  2. the Tide Titan (the daily world boss at Fair Tide), tier 1 form only for now;
 //   3. the five story battles of Arc I, first time only: the Wreck Warden (Malacca), the Debt Collector (Palembang), the Plague Hulk (Batavia),
 //      the Storm Idol (Bangkok) and the Drowned Admiral (the final fight). They use the early-era crew art; a rematch keeps the original screen.
+//   4. the six Arc III "Origins" fights: the dock ambush (chapter 5, arc_story/arc3_5) and the memory chapters 22 to 26 (memory/act3_22..26), matched by
+//      exact kind and key. San and Eliz wear their Arc III outfits; everyone else reuses the Arc I art. The crew shown is always the game's real party.
 // (The Archivist notes follow; the Titan is the same stage with its own arena, its own boss art per named form, no introduction picture and a
 //  "Round X / 10" badge. A named Titan form without art yet keeps the normal combat screen.)
 //
@@ -50,6 +52,12 @@
     zaki:     { idle: A1 + 'zaki-idle.webp',     action: A1 + 'zaki-action.webp', scale: 1.1 },   // stands visibly taller than San
     soel:     { idle: CREW_DIR + 'soel-idle.webp', pounce: CREW_DIR + 'soel-pounce.webp' }
   };
+  // Arc III (the Origins chapters): San and Eliz in their Arc III outfits, everyone else from the Arc I set (no copies of those files).
+  const A3 = 'assets/battle/arc3/';
+  const ARC3_CREW = Object.assign({}, ARC1_CREW, {
+    san:  { idle: A3 + 'san-idle.webp',  action: A3 + 'san-action.webp' },
+    eliz: { idle: A3 + 'eliz-idle.webp', action: A3 + 'eliz-action.webp' }   // petite, as drawn; not resized to match the others
+  });
   // The five Arc I story fights are matched by the game's own keys, and only when the fight was a FIRST-TIME story attempt when it started
   // (the cleared state is captured in startCombat below). Rematches share the same kind and key, so they are told apart by that capture;
   // a fight whose start was not seen (or is not first-time) keeps the original screen.
@@ -61,6 +69,12 @@
     };
   }
   function arc1Warm(kind, key) { return function (enc) { return !!(enc && enc.kind === kind && enc.key === key); }; }
+  // Arc III: exact kind and key only (never by enemy name); each fight is a one-time story scene, so there is no first-time capture to make
+  function arc3(id, kind, key, name, bg, boss) {
+    return { id: id, dir: A3, crew: ARC3_CREW, attackPose: true, label: name + ' face the crew', bg: bg, bosses: { main: boss }, intro: null, rounds: 0,
+      match: function (G) { const e = G.combatEnemy; return (G.inCombat && !G.combatResolved && e && e.kind === kind && e.key === key) ? 'main' : null; },
+      warm: function (enc) { return !!(enc && enc.kind === kind && enc.key === key); } };
+  }
   function arc1(id, key, kind, name, bg, boss) {
     return { id: id, dir: A1, crew: ARC1_CREW, attackPose: true, label: name + ' faces the crew', bg: bg, bosses: { main: boss }, intro: null, rounds: 0,
       match: arc1Match(kind, key), warm: arc1Warm(kind, key) };
@@ -89,7 +103,13 @@
     'arc1:debt_collector':  arc1('debt_collector', 'debt_collector', 'guardian', 'The Debt Collector', 'debt-collector-background.webp', 'debt-collector.webp'),
     'arc1:plague_hulk':     arc1('plague_hulk', 'plague_hulk', 'guardian', 'The Plague Hulk', 'plague-hulk-background.webp', 'plague-hulk.webp'),
     'arc1:storm_idol':      arc1('storm_idol', 'storm_idol', 'guardian', 'The Storm Idol', 'storm-idol-background.webp', 'storm-idol.webp'),
-    'arc1:drowned_admiral': arc1('drowned_admiral', 'drowned_admiral', 'final', 'The Drowned Admiral', 'drowned-admiral-background.webp', 'drowned-admiral.webp')
+    'arc1:drowned_admiral': arc1('drowned_admiral', 'drowned_admiral', 'final', 'The Drowned Admiral', 'drowned-admiral-background.webp', 'drowned-admiral.webp'),
+    'arc3:arc3_5':  arc3('arc3_5',  'arc_story', 'arc3_5',  'The dock raiders',       'dock-background.webp',               'dock-raiders.webp'),
+    'arc3:act3_22': arc3('act3_22', 'memory',    'act3_22', 'The portside rogues',    'bsb-illusion-background.webp',       'portside-rogues.webp'),
+    'arc3:act3_23': arc3('act3_23', 'memory',    'act3_23', 'The market row toughs',  'meragang-background.webp',           'market-row-toughs.webp'),
+    'arc3:act3_24': arc3('act3_24', 'memory',    'act3_24', 'The quay row debt runners', 'singapore-illusion-background.webp', 'quay-row-debt-runners.webp'),
+    'arc3:act3_25': arc3('act3_25', 'memory',    'act3_25', 'The old quarter runners', 'bsb-illusion-background.webp',       'old-quarter-runners.webp'),
+    'arc3:act3_26': arc3('act3_26', 'memory',    'act3_26', 'The back lane toughs',   'singapore-illusion-background.webp', 'back-lane-toughs.webp')
   };
   const ENC_LIST = Object.keys(ENCOUNTERS).map(function (k) { return ENCOUNTERS[k]; });
   const ARCH = ENCOUNTERS['archive_depths:the_first_archivist'];
@@ -418,6 +438,14 @@
   };
   const oldFinal = window.startFinalFight;
   if (typeof oldFinal === 'function') window.startFinalFight = function () { try { preload(ENCOUNTERS['arc1:drowned_admiral']); } catch (e) {} return oldFinal.apply(this, arguments); };
+  // opening an Origins memory prompt warms that chapter's art; the chapter 5 ambush starts straight from reading the chapter, so it is warmed there
+  const oldMemory = window.startMemoryFight;
+  if (typeof oldMemory === 'function') window.startMemoryFight = function () {
+    try { const ch = (typeof currentAct3Chapter === 'function') ? currentAct3Chapter() : null; if (ch && ENCOUNTERS['arc3:act3_' + ch.id]) preload(ENCOUNTERS['arc3:act3_' + ch.id]); } catch (e) {}
+    return oldMemory.apply(this, arguments);
+  };
+  const oldMark3 = window.markArc3ChapterRead;
+  if (typeof oldMark3 === 'function') window.markArc3ChapterRead = function (id) { try { if (Number(id) === 5) preload(ENCOUNTERS['arc3:arc3_5']); } catch (e) {} return oldMark3.apply(this, arguments); };
   // opening the Tide Titan tab warms the Titan's art too, so the fight does not start on the plain screen
   const oldTab = window.switchFairTideTab;
   if (typeof oldTab === 'function') window.switchFairTideTab = function (tab) { try { if (tab === 'titan') preload(ENCOUNTERS['tide_titan:tide_titan']); } catch (e) {} return oldTab.apply(this, arguments); };
