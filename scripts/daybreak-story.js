@@ -4607,7 +4607,7 @@
       result: 'The change in the night is witnessed. The child stays with his parents and the medical team, nobody tries to interrupt an unexplained working, and the DCT party and their own Soel are not involved.',
       chronicle: ['In the night Soel watches the cradle, and the room feels unusually complete. Jovie is close by. Nobody interferes with what is happening.', '🌙'] },
     { id: 243, title: 'A Child in the Cradle', place: 'db_the_unbroken_vale', where: '🌅 The Mended Grove · The family room, morning',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'The child in the cradle is the size of a toddler.',
       scene: [
         `San looked into the cradle and did not immediately understand what she saw.`,
@@ -4627,7 +4627,7 @@
       result: 'The child’s extraordinary overnight growth is recorded and he is cared for. Jovie finds him healthy, and nobody claims to understand what happened. He is the same beloved son.',
       chronicle: ['By morning the newborn is the size of a toddler. Jovie finds him healthy and cannot explain it. The cause is left open.', '🌅'] },
     { id: 244, title: 'The Name They Chose', place: 'db_the_unbroken_vale', where: '🌊 The Mended Grove · The family quarters',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'The name takes a while.',
       scene: [
         `Choosing a name had become more difficult now that the child was looking back at them so attentively.`,
@@ -4670,7 +4670,7 @@
       result: 'Kai’s apparent sensitivity to unseen presences is noted, and not tested: his parents allow the scholars to record what happens, not to experiment on him. His ordinary life comes first.',
       chronicle: ['Kai watches an empty part of the wall and smiles at something nobody can see. The Mimis note it and do not experiment.', '👁️'] },
     { id: 246, title: 'The Spirit That Came Closer', place: 'db_the_unbroken_vale', where: '🌿 The Mended Grove · A courier’s arrival',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'A frightened spirit comes closer.',
       scene: [
         `A courier arrived with a small companion spirit that had become frightened on the journey.`,
@@ -4712,7 +4712,7 @@
       chronicle: ['Years pass in the Daybreak account. Kai speaks of something hungry that wants to stop, and Evergreen is reminded of the drowned world. Any visit will be adult-led, with a way to withdraw.', '🌊'],
       charts: 'The Drowned World’s protected observation point is charted.' },
     { id: 248, title: 'A Return to the Drowned World', place: 'db_the_drowned_world', where: '🌊 The Drowned World · The protected observation point',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'Flooded roofs, and something moving beneath the water.',
       scene: [
         `The Daybreak party returned to the flooded region with a purpose different from earlier expeditions.`,
@@ -4757,7 +4757,7 @@
       result: 'Kai’s account of the water, and its link to the creek, is heard. It is a single story revelation: the water is not an item, a repeatable effect or something to drink again. The presence is less desperate now that it has been heard.',
       chronicle: ['The presence returns and Kai listens. He says the creek water was the same water, far away. Nobody tries to use the creek, and the presence is a little less hungry for being heard.', '💧'] },
     { id: 250, title: 'A Bridge, Not a Burden', place: 'db_the_unbroken_vale', where: '🌿 The Mended Grove · The Guild Hall, the return',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'The child sleeps on the way back, and the Hall considers what it has heard.',
       scene: [
         `Kai slept on the journey back.`,
