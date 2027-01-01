@@ -19,6 +19,8 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   await page.waitForFunction(() => !!window.__CT_BUILD__, null, { timeout: 30000 }).catch(() => {});
   await page.waitForTimeout(3500);
   const build = await page.evaluate(() => window.__CT_BUILD__);
+  // achievement popups now wait for a free moment instead of replacing the open popup; in this long run that would put one in front of whatever a later step opens, so the main page drops them as they are earned (they are checked on their own in 4c)
+  await page.evaluate(() => { setInterval(() => { try { window.ctAchievementPopups.clear(); } catch (e) {} }, 250); });
   check('game loads and reports a build', !!build, build);
   check('no page errors on load', errs.length === 0, errs.slice(0, 3).join(' | '));
   check('no missing images on load', badImages.length === 0, badImages.slice(0, 3).join(' '));
@@ -1549,7 +1551,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       // the Tide Titan was worked down (nine attempts, never the final blow) and the return says so
       const rp = game.stewardReport;
       o.titan = !!rp && rp.titan && rp.titan.attempts === 9 && rp.titan.dmg > 0 && game.titan.hp > 0 && game.titan.hp < game.titan.maxHp && rp.days === 3;
-      closeModal(); await new Promise(r => setTimeout(r, 3400));
+      closeModal(); try { window.ctAchievementPopups.clear(); } catch (e) {} await new Promise(r => setTimeout(r, 3400));   // achievement popups earned earlier now wait for a free moment; drop them so this popup is the one shown
       o.popup = /While you were away/.test(document.getElementById('modalTitle').textContent) && /Ate Joy and Caelan/.test(document.getElementById('modalText').textContent) && /Guild Muster/.test(document.getElementById('modalText').textContent) && /Attempts|attempts/.test(document.getElementById('modalText').textContent) && rp.shown === true; closeModal();
       game.fairTideActiveTab = 'titan'; goScreen('fairtide'); renderFairTideHub(); await new Promise(r => setTimeout(r, 300));
       o.card = !!document.querySelector('#ft-tab-titan .ct-steward-card') && /Done while you were away/.test(document.querySelector('#ft-tab-titan .ct-steward-card').innerText);
