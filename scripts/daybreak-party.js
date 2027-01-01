@@ -5,10 +5,11 @@
   //   * The party size is the SHIP's: getShipFieldCap(), the same number that limits who is fielded on the Crew screen.
   //   * San, Joel, Aisyah and Soel are always aboard (they cannot be sent to Fair Tide), and so is the Helmsman if you sail as one. San, Joel, Soel and
   //     the Helmsman do not use a slot (as on the Crew screen); Aisyah does.
-  //   * From the second expedition (Chapter 151) Vaeren and Joelle travel with their parents as SUPERVISED STORY COMPANIONS: they are still never in the party,
-  //     never fielded and never in a fight (daybreakStoryCompanions in daybreak-story.js). Mez and Mimi are story companions too (no slot).
-  //   * Vaeren, Joelle and Sairen stay at Fair Tide (the twins write the letters home), and so do Ate Joy and Caelan, who keep the guild while the crew are away
-  //     (scripts/guild-deputy.js). None of them is in the Daybreak party or on the chooser.
+  //   * Vaeren, Joelle and Sairen go too, once they have joined the crew, and fight in the Daybreak party exactly as they do in Crimson Horizon (San's call):
+  //     always aboard, no slot (they are free-fielded), and while the twins are still growing no enemy ever targets them (isProtectedFromTargeting in the
+  //     engine). From the second expedition (Chapter 151) they are also listed as the crew's supervised story companions (daybreakStoryCompanions).
+  //   * Ate Joy and Caelan keep the guild while the crew are away (scripts/guild-deputy.js): they are not in the Daybreak party or on the chooser.
+  //     Mez and Mimi are story companions too (no slot).
   //   * Renn and Erynn are part of the story of the crossing, so they always go (whether or not Crimson Horizon has been started), take no slot and cannot be
   //     left behind. Mezstorm and Mimi stay on the ship to keep it safe: they are never in the party, never on a comic panel, and are not offered here
   //     (Mimi comes back in later chapters).
@@ -22,8 +23,9 @@
   // -------------------------------------------------------------------
   const ALWAYS = ['san', 'joel', 'aisyah', 'soel'];
   const NOT_THIS_CROSSING = ['sky', 'levi', 'sally'];
-  const STAY_AT_FAIR_TIDE = ['vaeren', 'joelle', 'sairen', 'ate_joy', 'caelan'];   // the twins write the letters; Ate Joy and Caelan keep the guild
-  const second = function(){ try { return !!(window.daybreakSecondExpedition && window.daybreakSecondExpedition()); } catch (e) { return false; } };   // Chapter 151 read: the twins travel as supervised story companions (never fielded)
+  const STAY_AT_FAIR_TIDE = ['ate_joy', 'caelan'];   // Ate Joy and Caelan keep the guild
+  const CH_CREW = ['vaeren', 'joelle', 'sairen'];     // aboard and in the fights as in Crimson Horizon, no slot
+  const second = function(){ try { return !!(window.daybreakSecondExpedition && window.daybreakSecondExpedition()); } catch (e) { return false; } };   // 
   const STORY_PAIR = ['renn', 'erynn'];                // always go, no slot
   const STAY_ON_SHIP = ['mezstorm', 'mimi'];           // guard the ship, never in the Daybreak party
   const OPTIONAL_PAIR = ['jade', 'devon'];             // may be taken along, never by default
@@ -33,7 +35,7 @@
   const helmsman = function(){ try { return typeof window.helmsmanActive === 'function' && window.helmsmanActive(); } catch (e) { return false; } };
   const cap = function(){ try { return window.getShipFieldCap(); } catch (e) { return 4; } };
   const nameOf = function(m){ const n = String(m.name || m.id); return n.charAt(0).toUpperCase() + n.slice(1).toLowerCase(); };
-  const locked = function(){ return ALWAYS.concat(helmsman() ? ['helmsman'] : [], STORY_PAIR); };
+  const locked = function(){ return ALWAYS.concat(helmsman() ? ['helmsman'] : [], STORY_PAIR, CH_CREW); };
 
   // Who can be chosen on top of the locked crew.
   function pool(){

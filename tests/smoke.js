@@ -1956,9 +1956,10 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       const txt = document.getElementById('daybreakContent').innerText;
       o.journal = /first expedition is complete/.test(txt) && !/More are on the way/.test(txt);
       o.voyage = !!window.daybreakVoyageOpen() && !!window.daybreakOpen() && daybreakPlaceOpen(IN) && daybreakPlaceOpen('db_the_woodland_crossing');
-      // the Daybreak party stays restricted after the homecoming
-      const full = window.daybreakPartyFull(['vaeren', 'joelle', 'sairen', 'ate_joy', 'caelan', 'mezstorm', 'mimi', 'senedra']);
-      o.party = ['vaeren', 'joelle', 'sairen', 'ate_joy', 'caelan', 'mezstorm', 'mimi'].every(i => full.indexOf(i) === -1) && ['renn', 'erynn', 'senedra'].every(i => full.indexOf(i) !== -1);
+      // the Daybreak party stays restricted after the homecoming (the twins and Sairen are aboard, as in Crimson Horizon, once they have joined)
+      const full = window.daybreakPartyFull(['ate_joy', 'caelan', 'mezstorm', 'mimi', 'senedra']);
+      const joinedCH = ['vaeren', 'joelle', 'sairen'].filter(i => getActiveParty().some(m => m.id === i));
+      o.party = ['ate_joy', 'caelan', 'mezstorm', 'mimi'].every(i => full.indexOf(i) === -1) && ['renn', 'erynn', 'senedra'].every(i => full.indexOf(i) !== -1) && joinedCH.every(i => full.indexOf(i) !== -1);
     } catch (er) { o.ERROR = er.message + ' ' + (er.stack || '').split('\n')[1]; }
     game.xpTotal = keep.xp; game.horizonShipAcquired = keep.ship; game.shipTier = keep.tier; game.location = keep.loc; game.daybreakVisited = keep.vis; game.daybreakStory = keep.story; game.fieldedIds = JSON.parse(keep.fielded); game.foundCompanions = keep.found; game.arc42Complete = keep.arc; game.daybreakTrip = keep.trip; game.daybreakDeparture = keep.dep;
     try { closeModal(); goScreen('port'); } catch (e) {}
@@ -2958,7 +2959,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       const readCh = async (n, loc) => { closeModal(); await wait(100); game.location = loc || by(n).place; ctDaybreakChapter(n); await wait(250); click('Continue'); await wait(450); click('Continue'); await wait(1300); closeModal(); await wait(150); return read[n] === true; };
       o.noComicBtn = true;
       o.r151 = await readCh(151); o.comp = daybreakStoryCompanions().map(c => c.id).join() === 'vaeren,joelle,mezstorm,mimi' && daybreakSecondExpedition() === true;
-      o.neverFielded = daybreakPartyFull(['senedra', 'eliz']).every(i => ['vaeren', 'joelle', 'mezstorm', 'mimi', 'sairen', 'ate_joy', 'caelan'].indexOf(i) === -1);
+      o.neverFielded = daybreakPartyFull(['senedra', 'eliz']).every(i => ['mezstorm', 'mimi', 'ate_joy', 'caelan'].indexOf(i) === -1) && ['vaeren', 'joelle', 'sairen'].filter(i => getActiveParty().some(m => m.id === i)).every(i => daybreakPartyFull(['senedra']).indexOf(i) !== -1);
       // 152 is read at the Silver Inlet (the established route), and the checkpoint is the inlet
       game.location = 'fair_tide'; o.notAtInlet = /Be at/.test(why(152)); game.daybreakCheckpoint = { location: 'db_the_woodland_crossing', day: 1 };
       o.r152 = await readCh(152, 'db_silver_inlet'); o.checkpoint = game.daybreakCheckpoint && game.daybreakCheckpoint.location === 'db_silver_inlet';
