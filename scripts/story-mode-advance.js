@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V877 · The Archive Stage';
+window.__CT_BUILD__='V878 · Home Again, Put Right';

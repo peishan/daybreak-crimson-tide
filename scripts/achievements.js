@@ -669,13 +669,24 @@
       reg[a.id] = { day: game.day || 0 };
       toast('🏆 Achievement unlocked: ' + a.name, 4200);
       logEvent('🏆 Achievement unlocked: ' + a.icon + ' ' + a.name + ' — ' + a.desc, 'gold');
-      if (typeof showStoryModal === 'function') {
-        setTimeout(function(){
-          showStoryModal({ title: '🏆 ' + a.name, blurb: a.desc });
-        }, 400);
-      }
+      if (typeof showStoryModal === 'function') { achQueue.push({ title: '🏆 ' + a.name, blurb: a.desc }); pumpAchievements(400); }
     });
   };
+  // An achievement popup waits its turn: it used to replace whatever was open (a raid's Rest here / Press on prompt, or the achievement before it),
+  // so the prompt vanished and the raid could not go on. Now it is shown only when no popup is open, one at a time.
+  const achQueue = []; let achTimer = null;
+  window.ctAchievementPopups = { pending: function(){ return achQueue.length; }, clear: function(){ achQueue.length = 0; } };   // (the smoke tests clear what earlier steps left waiting)
+  function modalIsOpen(){ const o = document.getElementById('modalOverlay'); return !!(o && o.classList.contains('active')); }
+  function pumpAchievements(delay){
+    if (achTimer) return;
+    achTimer = setTimeout(function(){
+      achTimer = null;
+      if (!achQueue.length) return;
+      if (modalIsOpen()) { pumpAchievements(700); return; }
+      showStoryModal(achQueue.shift());
+      if (achQueue.length) pumpAchievements(900);
+    }, delay);
+  }
 
   const oldRenderMainGoalForAchievements = window.renderMainGoal;
   window.renderMainGoal = function(){

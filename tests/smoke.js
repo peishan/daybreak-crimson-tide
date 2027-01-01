@@ -19,6 +19,8 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   await page.waitForFunction(() => !!window.__CT_BUILD__, null, { timeout: 30000 }).catch(() => {});
   await page.waitForTimeout(3500);
   const build = await page.evaluate(() => window.__CT_BUILD__);
+  // achievement popups now wait for a free moment instead of replacing the open popup; in this long run that would put one in front of whatever a later step opens, so the main page drops them as they are earned (they are checked on their own in 4c)
+  await page.evaluate(() => { setInterval(() => { try { window.ctAchievementPopups.clear(); } catch (e) {} }, 250); });
   check('game loads and reports a build', !!build, build);
   check('no page errors on load', errs.length === 0, errs.slice(0, 3).join(' | '));
   check('no missing images on load', badImages.length === 0, badImages.slice(0, 3).join(' '));
@@ -565,7 +567,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /The Archive Stage|Twelve More Scenes, Drawn|Into the Waiting Lights|Offline & Sync|The Ruins Run|Eight More Scenes, Drawn|A Tour of the Deck|Nine Pages, Drawn|Fire and Lamplight|Across the Distance|Crimson Horizon, Arcs LVII to LX|Six More Fights, Drawn|Word Games|Carry On Across the Water|Tablet and PC Mode|Water in Millilitres|Hired Hands Aboard|Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Home Again, Put Right|The Archive Stage|Twelve More Scenes, Drawn|Into the Waiting Lights|Offline & Sync|The Ruins Run|Eight More Scenes, Drawn|A Tour of the Deck|Nine Pages, Drawn|Fire and Lamplight|Across the Distance|Crimson Horizon, Arcs LVII to LX|Six More Fights, Drawn|Word Games|Carry On Across the Water|Tablet and PC Mode|Water in Millilitres|Hired Hands Aboard|Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -578,7 +580,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const keep = { loc: game.location, aq: game.activeQuests, cargo: game.cargo, pe: game.portEvents, inCombat: game.inCombat, queue: game.storyModalQueue };
     try {
       const wait = ms => new Promise(r => setTimeout(r, ms));
-      try { closeModal(); } catch (e) {}
+      try { closeModal(); } catch (e) {} try { window.ctAchievementPopups.clear(); } catch (e) {}   // popups earned earlier in this run wait for a free moment now, so drop the ones left waiting
       game.inCombat = false; game.storyModalQueue = []; game.location = 'singapore'; game.portEvents = { done: {} };
       game.activeQuests = [{ id: 'smoke_q', type: 'deliver', good: 'rice', portId: 'singapore', need: 10, c: 2, done: false, icon: '🍚', name: 'Deliver Rice to Singapore', rw: { xp: 1, gold: 1 } }];
       game.cargo = Object.assign({}, game.cargo, { rice: 4 });
@@ -1168,7 +1170,8 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       o.cap = getShipFieldCap() >= 12;
       delete game.daybreakPartyPref; sailTo('db_whispering_woods'); await new Promise(r => setTimeout(r, 100));
       const box = document.getElementById('dbPartyChoose');
-      o.chooser = !!box && /Helmsman|Kael/i.test(box.innerText) && box.querySelectorAll('.dbp-row[disabled]').length === 7 && ['vaeren', 'joelle', 'sairen', 'ate_joy', 'caelan'].every(i => !box.querySelector('.dbp-row[data-id="' + i + '"]')) && /write the letters/.test(box.innerText) && !box.querySelector('.dbp-row[data-id="levi"]') && !box.querySelector('.dbp-row[data-id="sally"]') && !box.querySelector('.dbp-row[data-id="sky"]') && box.querySelector('.dbp-row[data-id="jade"]').getAttribute('aria-pressed') !== 'true' && box.querySelector('.dbp-row[data-id="renn"]').getAttribute('aria-pressed') === 'true';
+      const joinedCH = ['vaeren', 'joelle', 'sairen'].filter(i => getActiveParty().some(m => m.id === i));   // aboard as in Crimson Horizon once they have joined
+      o.chooser = !!box && /Helmsman|Kael/i.test(box.innerText) && box.querySelectorAll('.dbp-row[disabled]').length === 7 + joinedCH.length && ['ate_joy', 'caelan'].every(i => !box.querySelector('.dbp-row[data-id="' + i + '"]')) && joinedCH.every(i => { const b = box.querySelector('.dbp-row[data-id="' + i + '"]'); return b && b.disabled && /no slot/.test(b.innerText); }) && /as in Crimson Horizon/.test(box.innerText) && !box.querySelector('.dbp-row[data-id="levi"]') && !box.querySelector('.dbp-row[data-id="sally"]') && !box.querySelector('.dbp-row[data-id="sky"]') && box.querySelector('.dbp-row[data-id="jade"]').getAttribute('aria-pressed') !== 'true' && box.querySelector('.dbp-row[data-id="renn"]').getAttribute('aria-pressed') === 'true';
       o.trio = ['renn', 'erynn'].every(i => { const b = box.querySelector('.dbp-row[data-id="' + i + '"]'); return b && b.disabled && /no slot/.test(b.innerText) && /always aboard/.test(b.innerText); }) && !box.querySelector('.dbp-row[data-id="mimi"]') && !box.querySelector('.dbp-row[data-id="mezstorm"]');
       const pick = box.querySelector('.dbp-row[data-id="senedra"]'); if (pick && pick.getAttribute('aria-pressed') !== 'true') pick.click();
       document.querySelectorAll('#dbPartyChoose .dbp-row:not([disabled])').forEach(b => { if (b.getAttribute('data-id') !== 'senedra' && b.getAttribute('aria-pressed') === 'true') b.click(); });
@@ -1178,7 +1181,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       doVoyage('db_whispering_woods', 1, 1); await new Promise(r => setTimeout(r, 2200));
       o.arrived = game.location === 'db_whispering_woods';
       const ids = getFieldedIds();
-      o.party = ['san', 'joel', 'aisyah', 'soel', 'helmsman', 'senedra', 'renn', 'erynn'].every(i => ids.indexOf(i) !== -1) && ids.length === 8 && ['jade', 'devon', 'sky', 'levi', 'sally', 'zaki', 'eliz', 'mezstorm', 'mimi', 'vaeren', 'joelle', 'sairen', 'ate_joy', 'caelan'].every(i => ids.indexOf(i) === -1);
+      o.party = ['san', 'joel', 'aisyah', 'soel', 'helmsman', 'senedra', 'renn', 'erynn'].every(i => ids.indexOf(i) !== -1) && joinedCH.every(i => ids.indexOf(i) !== -1) && ids.length === 8 + joinedCH.length && ['jade', 'devon', 'sky', 'levi', 'sally', 'zaki', 'eliz', 'mezstorm', 'mimi', 'ate_joy', 'caelan'].every(i => ids.indexOf(i) === -1);
       let said = ''; const ot = window.toast; window.toast = function (m) { said = String(m); }; toggleFielded('zaki'); window.toast = ot;
       o.locked = /Daybreak party/.test(said) && getFieldedIds().indexOf('zaki') === -1;
       game.daybreakVisited = { db_whispering_woods: true, db_cursed_catacombs: true, db_crystal_caverns: true, db_ember_peak: true };
@@ -1549,7 +1552,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       // the Tide Titan was worked down (nine attempts, never the final blow) and the return says so
       const rp = game.stewardReport;
       o.titan = !!rp && rp.titan && rp.titan.attempts === 9 && rp.titan.dmg > 0 && game.titan.hp > 0 && game.titan.hp < game.titan.maxHp && rp.days === 3;
-      closeModal(); await new Promise(r => setTimeout(r, 3400));
+      closeModal(); try { window.ctAchievementPopups.clear(); } catch (e) {} await new Promise(r => setTimeout(r, 3400));   // achievement popups earned earlier now wait for a free moment; drop them so this popup is the one shown
       o.popup = /While you were away/.test(document.getElementById('modalTitle').textContent) && /Ate Joy and Caelan/.test(document.getElementById('modalText').textContent) && /Guild Muster/.test(document.getElementById('modalText').textContent) && /Attempts|attempts/.test(document.getElementById('modalText').textContent) && rp.shown === true; closeModal();
       game.fairTideActiveTab = 'titan'; goScreen('fairtide'); renderFairTideHub(); await new Promise(r => setTimeout(r, 300));
       o.card = !!document.querySelector('#ft-tab-titan .ct-steward-card') && /Done while you were away/.test(document.querySelector('#ft-tab-titan .ct-steward-card').innerText);
@@ -1954,9 +1957,10 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       const txt = document.getElementById('daybreakContent').innerText;
       o.journal = /first expedition is complete/.test(txt) && !/More are on the way/.test(txt);
       o.voyage = !!window.daybreakVoyageOpen() && !!window.daybreakOpen() && daybreakPlaceOpen(IN) && daybreakPlaceOpen('db_the_woodland_crossing');
-      // the Daybreak party stays restricted after the homecoming
-      const full = window.daybreakPartyFull(['vaeren', 'joelle', 'sairen', 'ate_joy', 'caelan', 'mezstorm', 'mimi', 'senedra']);
-      o.party = ['vaeren', 'joelle', 'sairen', 'ate_joy', 'caelan', 'mezstorm', 'mimi'].every(i => full.indexOf(i) === -1) && ['renn', 'erynn', 'senedra'].every(i => full.indexOf(i) !== -1);
+      // the Daybreak party stays restricted after the homecoming (the twins and Sairen are aboard, as in Crimson Horizon, once they have joined)
+      const full = window.daybreakPartyFull(['ate_joy', 'caelan', 'mezstorm', 'mimi', 'senedra']);
+      const joinedCH = ['vaeren', 'joelle', 'sairen'].filter(i => getActiveParty().some(m => m.id === i));
+      o.party = ['ate_joy', 'caelan', 'mezstorm', 'mimi'].every(i => full.indexOf(i) === -1) && ['renn', 'erynn', 'senedra'].every(i => full.indexOf(i) !== -1) && joinedCH.every(i => full.indexOf(i) !== -1);
     } catch (er) { o.ERROR = er.message + ' ' + (er.stack || '').split('\n')[1]; }
     game.xpTotal = keep.xp; game.horizonShipAcquired = keep.ship; game.shipTier = keep.tier; game.location = keep.loc; game.daybreakVisited = keep.vis; game.daybreakStory = keep.story; game.fieldedIds = JSON.parse(keep.fielded); game.foundCompanions = keep.found; game.arc42Complete = keep.arc; game.daybreakTrip = keep.trip; game.daybreakDeparture = keep.dep;
     try { closeModal(); goScreen('port'); } catch (e) {}
@@ -2956,7 +2960,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       const readCh = async (n, loc) => { closeModal(); await wait(100); game.location = loc || by(n).place; ctDaybreakChapter(n); await wait(250); click('Continue'); await wait(450); click('Continue'); await wait(1300); closeModal(); await wait(150); return read[n] === true; };
       o.noComicBtn = true;
       o.r151 = await readCh(151); o.comp = daybreakStoryCompanions().map(c => c.id).join() === 'vaeren,joelle,mezstorm,mimi' && daybreakSecondExpedition() === true;
-      o.neverFielded = daybreakPartyFull(['senedra', 'eliz']).every(i => ['vaeren', 'joelle', 'mezstorm', 'mimi', 'sairen', 'ate_joy', 'caelan'].indexOf(i) === -1);
+      o.neverFielded = daybreakPartyFull(['senedra', 'eliz']).every(i => ['mezstorm', 'mimi', 'ate_joy', 'caelan'].indexOf(i) === -1) && ['vaeren', 'joelle', 'sairen'].filter(i => getActiveParty().some(m => m.id === i)).every(i => daybreakPartyFull(['senedra']).indexOf(i) !== -1);
       // 152 is read at the Silver Inlet (the established route), and the checkpoint is the inlet
       game.location = 'fair_tide'; o.notAtInlet = /Be at/.test(why(152)); game.daybreakCheckpoint = { location: 'db_the_woodland_crossing', day: 1 };
       o.r152 = await readCh(152, 'db_silver_inlet'); o.checkpoint = game.daybreakCheckpoint && game.daybreakCheckpoint.location === 'db_silver_inlet';
@@ -4464,6 +4468,36 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('the Archivist finale gets the painted stage; the first stage does not; poses follow real actions and a refused cast does not pose', !arch.ERROR && arch.firstStage && arch.stage && arch.wall && arch.refused && arch.pounce && arch.retryClears && aerrs.length === 0, JSON.stringify(arch) + ' ' + aerrs.join('|'));
   await actx.close();
+
+  // 4c. coming home from Daybreak restores the crew as the story left it; an achievement popup never replaces another popup (a fresh context)
+  const bctx = await browser.newContext({ viewport: { width: 412, height: 860 }, serviceWorkers: 'block' }); const bp = await bctx.newPage(); const berrs = [];
+  bp.on('pageerror', e => { if (!/reading 'update'/.test(e.message)) berrs.push(e.message.slice(0, 120)); });
+  await bp.goto(BASE + '/index.html', { waitUntil: 'load' }); await bp.waitForFunction(() => !!window.__CT_BUILD__, null, { timeout: 30000 }).catch(() => {}); await bp.waitForTimeout(2500);
+  const homeTrip = await bp.evaluate(async () => {
+    const o = {}; const w = ms => new Promise(r => setTimeout(r, ms));
+    try {
+      gameSessionActive = true; game.xpTotal = xpForLevel(2400); game.chLevelBase = null; window.sequelRenown = () => 1e9;
+      const base = ['joel', 'eliz', 'soel', 'aisyah', 'mezstorm', 'mimi', 'renn', 'erynn', 'jade', 'devon', 'sky', 'levi', 'sally', 'senedra', 'zaki', 'ate_joy', 'caelan'];
+      game.foundCompanions = {}; base.forEach(i => { game.foundCompanions[i] = true; });
+      ['jade', 'devon', 'sky', 'levi', 'sally', 'vaeren', 'joelle', 'sairen'].forEach(id => { if (!ALL_PARTY.some(m => m.id === id)) ALL_PARTY.push(Object.assign({}, ALL_PARTY.find(m => m.id === 'aisyah'), { id: id, name: id.toUpperCase() })); });
+      game.fieldedIds = ['san', 'joel', 'soel', 'aisyah', 'eliz', 'renn', 'erynn', 'mimi']; game.fieldingDecided = ['san'].concat(base); game.location = 'fair_tide'; game.arc42Complete = false;
+      window.daybreakStartTrip(['zaki']); game.location = 'db_silver_inlet'; getFieldedIds();
+      ['vaeren', 'joelle', 'sairen'].forEach(i => { game.foundCompanions[i] = true; }); game.arc42Complete = true; game.comicProgressCrimsonHorizon = { 1: true }; getFieldedIds();
+      game.location = 'fair_tide'; const ids = getFieldedIds();
+      o.ids = ids.join(); o.twins = ['vaeren', 'joelle', 'sairen'].every(i => ids.indexOf(i) !== -1); o.trio = ['renn', 'erynn', 'mimi'].every(i => ids.indexOf(i) === -1);
+      // a save that already came home the old way is put right once
+      game.fieldedIds = ['san', 'joel', 'soel', 'aisyah', 'mezstorm', 'jade', 'devon', 'sky', 'levi', 'sally', 'renn', 'erynn', 'mimi']; game.daybreakReturnRepaired = false; game.daybreakPartyPref = ['zaki'];
+      const fixed = getFieldedIds(); o.repaired = ['vaeren', 'joelle', 'sairen'].every(i => fixed.indexOf(i) !== -1) && ['renn', 'erynn', 'mimi'].every(i => fixed.indexOf(i) === -1);
+      // popups: an achievement waits for an open prompt instead of replacing it
+      showModal('Checkpoint test', 'Rest here or press on', [{ text: 'Rest here', action: closeModal }]);
+      game.achievementsUnlocked = {}; checkAchievements(); await w(1600);
+      o.kept = document.getElementById('modalTitle').textContent === 'Checkpoint test';
+      closeModal(); await w(1600); o.thenShown = /🏆/.test(document.getElementById('modalTitle').textContent);
+    } catch (er) { o.ERROR = er.message; }
+    return o;
+  });
+  check('home from Daybreak: the twins and Sairen are aboard, the arcane trio stay home; an old stale save is repaired once; an achievement popup waits for an open prompt', !homeTrip.ERROR && homeTrip.twins && homeTrip.trio && homeTrip.repaired && homeTrip.kept && homeTrip.thenShown && berrs.length === 0, JSON.stringify(homeTrip) + ' ' + berrs.join('|'));
+  await bctx.close();
 
   // 5. the series page loads (it is behind a key, so only the gate is checked)
   const sp = await ctx.newPage(); const serrs = [];

@@ -5,10 +5,11 @@
   //   * The party size is the SHIP's: getShipFieldCap(), the same number that limits who is fielded on the Crew screen.
   //   * San, Joel, Aisyah and Soel are always aboard (they cannot be sent to Fair Tide), and so is the Helmsman if you sail as one. San, Joel, Soel and
   //     the Helmsman do not use a slot (as on the Crew screen); Aisyah does.
-  //   * From the second expedition (Chapter 151) Vaeren and Joelle travel with their parents as SUPERVISED STORY COMPANIONS: they are still never in the party,
-  //     never fielded and never in a fight (daybreakStoryCompanions in daybreak-story.js). Mez and Mimi are story companions too (no slot).
-  //   * Vaeren, Joelle and Sairen stay at Fair Tide (the twins write the letters home), and so do Ate Joy and Caelan, who keep the guild while the crew are away
-  //     (scripts/guild-deputy.js). None of them is in the Daybreak party or on the chooser.
+  //   * Vaeren, Joelle and Sairen go too, once they have joined the crew, and fight in the Daybreak party exactly as they do in Crimson Horizon (San's call):
+  //     always aboard, no slot (they are free-fielded), and while the twins are still growing no enemy ever targets them (isProtectedFromTargeting in the
+  //     engine). From the second expedition (Chapter 151) they are also listed as the crew's supervised story companions (daybreakStoryCompanions).
+  //   * Ate Joy and Caelan keep the guild while the crew are away (scripts/guild-deputy.js): they are not in the Daybreak party or on the chooser.
+  //     Mez and Mimi are story companions too (no slot).
   //   * Renn and Erynn are part of the story of the crossing, so they always go (whether or not Crimson Horizon has been started), take no slot and cannot be
   //     left behind. Mezstorm and Mimi stay on the ship to keep it safe: they are never in the party, never on a comic panel, and are not offered here
   //     (Mimi comes back in later chapters).
@@ -22,8 +23,9 @@
   // -------------------------------------------------------------------
   const ALWAYS = ['san', 'joel', 'aisyah', 'soel'];
   const NOT_THIS_CROSSING = ['sky', 'levi', 'sally'];
-  const STAY_AT_FAIR_TIDE = ['vaeren', 'joelle', 'sairen', 'ate_joy', 'caelan'];   // the twins write the letters; Ate Joy and Caelan keep the guild
-  const second = function(){ try { return !!(window.daybreakSecondExpedition && window.daybreakSecondExpedition()); } catch (e) { return false; } };   // Chapter 151 read: the twins travel as supervised story companions (never fielded)
+  const STAY_AT_FAIR_TIDE = ['ate_joy', 'caelan'];   // Ate Joy and Caelan keep the guild
+  const CH_CREW = ['vaeren', 'joelle', 'sairen'];     // aboard and in the fights as in Crimson Horizon, no slot
+  const second = function(){ try { return !!(window.daybreakSecondExpedition && window.daybreakSecondExpedition()); } catch (e) { return false; } };   // 
   const STORY_PAIR = ['renn', 'erynn'];                // always go, no slot
   const STAY_ON_SHIP = ['mezstorm', 'mimi'];           // guard the ship, never in the Daybreak party
   const OPTIONAL_PAIR = ['jade', 'devon'];             // may be taken along, never by default
@@ -33,7 +35,7 @@
   const helmsman = function(){ try { return typeof window.helmsmanActive === 'function' && window.helmsmanActive(); } catch (e) { return false; } };
   const cap = function(){ try { return window.getShipFieldCap(); } catch (e) { return 4; } };
   const nameOf = function(m){ const n = String(m.name || m.id); return n.charAt(0).toUpperCase() + n.slice(1).toLowerCase(); };
-  const locked = function(){ return ALWAYS.concat(helmsman() ? ['helmsman'] : [], STORY_PAIR); };
+  const locked = function(){ return ALWAYS.concat(helmsman() ? ['helmsman'] : [], STORY_PAIR, CH_CREW); };
 
   // Who can be chosen on top of the locked crew.
   function pool(){
@@ -70,6 +72,37 @@
     const t = game.daybreakTrip; if (!t) return;
     game.fieldedIds = (t.backup && t.backup.length ? t.backup : ['san']).slice();
     delete game.daybreakTrip; game.daybreakSailing = false;
+    try { reconcileAfterTrip(t); } catch (e) {}
+  }
+  // The backup is a snapshot from the day the trip started, but the story carries on while the crew are away: the twins and Sairen can join, the
+  // sequel crew can be set. Fielding decisions made in those days were made on the trip party (which stands in for the crew and is overwritten on every
+  // read), so they were lost, and the old snapshot came back with the old crew (the arcane trio) and without the new arrivals. Put the changes back.
+  function reconcileAfterTrip(t){
+    game.fieldingDecided = game.fieldingDecided || ['san'];
+    // Anyone who joined while away has had no real decision yet: let the normal auto-fill field them (the twins and Sairen take no slot).
+    if (t.decided) {
+      unlocked().forEach(function(m){
+        if (t.decided.indexOf(m.id) !== -1 || m.id === 'san') return;
+        game.fieldingDecided = game.fieldingDecided.filter(function(x){ return x !== m.id; });
+      });
+    }
+    // The sequel crew was set while away: apply it to the crew that came home.
+    if (game.sequelCrewApplied && t.sequel === false && typeof window.applySequelParty === 'function') window.applySequelParty(true);
+  }
+  // One-time repair for a save that already came home from a trip with the old snapshot: the twins and Sairen (who join the sequel crew and take no slot)
+  // are put back aboard, and the arcane trio (Renn, Erynn, Mimi), who stay with the research team in the sequel, go back to Fair Tide.
+  function repairReturnOnce(){
+    if (game.daybreakReturnRepaired || !game.sequelCrewApplied || game.daybreakTrip || !game.daybreakPartyPref) return;   // only a save that has made the crossing
+    game.daybreakReturnRepaired = true;
+    game.fieldedIds = game.fieldedIds || ['san']; game.fieldingDecided = game.fieldingDecided || ['san'];
+    const nm = function(id){ const m = unlocked().find(function(x){ return x.id === id; }); return m ? nameOf(m) : id; };
+    const back = ['vaeren', 'joelle', 'sairen'].filter(function(id){ return unlocked().some(function(m){ return m.id === id; }) && game.fieldedIds.indexOf(id) === -1; });
+    const home = ['renn', 'erynn', 'mimi'].filter(function(id){ return game.fieldedIds.indexOf(id) !== -1; });
+    back.forEach(function(id){ game.fieldedIds.push(id); if (game.fieldingDecided.indexOf(id) === -1) game.fieldingDecided.push(id); });
+    home.forEach(function(id){ game.fieldingDecided.indexOf(id) === -1 && game.fieldingDecided.push(id); });
+    game.fieldedIds = game.fieldedIds.filter(function(id){ return home.indexOf(id) === -1; });
+    const msg = (back.length ? back.map(nm).join(', ') + (back.length > 1 ? ' are' : ' is') + ' back aboard. ' : '') + (home.length ? home.map(nm).join(', ') + (home.length > 1 ? ' go' : ' goes') + ' back to Fair Tide with the research team.' : '');
+    if (msg) { if (typeof window.notify === 'function') window.notify({ icon: '⚓', title: 'The crew is put right', text: msg.trim(), kind: 'info', duration: 7000 }); else if (typeof toast === 'function') toast('⚓ ' + msg, 5200); }
   }
   function sync(){
     try {
@@ -82,7 +115,7 @@
   window.syncDaybreakTrip = sync;
   function startTrip(extras){
     sync();
-    if (!game.daybreakTrip) game.daybreakTrip = { party: [], backup: (game.fieldedIds || ['san']).slice() };
+    if (!game.daybreakTrip) game.daybreakTrip = { party: [], backup: (game.fieldedIds || ['san']).slice(), decided: (game.fieldingDecided || ['san']).slice(), sequel: !!game.sequelCrewApplied };
     game.daybreakTrip.party = (extras || []).slice();
     game.daybreakPartyPref = (extras || []).slice();
     game.fieldedIds = fullParty(game.daybreakTrip.party);
@@ -94,6 +127,7 @@
     sync();
     const r = oldGetFielded.apply(this, arguments);
     if (tripApplies()) { game.fieldedIds = fullParty(game.daybreakTrip.party); return game.fieldedIds; }
+    try { if (!game.daybreakReturnRepaired && game.sequelCrewApplied && game.daybreakPartyPref) { repairReturnOnce(); return game.fieldedIds; } } catch (e) {}
     return r;
   };
   if (typeof getFieldedIds !== 'undefined') { try { getFieldedIds = window.getFieldedIds; } catch (e) {} }
@@ -178,7 +212,7 @@
       const pick = pool().map(function(m){ return row(m, false, sel.indexOf(m.id) !== -1); }).join('') || '<div style="font-size:.84rem;opacity:.75;">Nobody else has joined the crew yet.</div>';
       o.innerHTML = '<div style="max-width:440px;width:100%;max-height:92vh;overflow:auto;background:#101826;border:1px solid #c9a24a;border-radius:12px;padding:16px;color:#f2ead7;">' +
         '<div style="font-size:1.1rem;font-weight:700;margin-bottom:4px;">' + (opts.title || '🌄 Daybreak party') + '</div>' +
-        '<p style="font-size:.82rem;opacity:.85;margin:0 0 10px;line-height:1.45;">Your ship takes <strong>' + max + '</strong> in the fielded party (' + ((typeof currentVessel === 'function' && currentVessel()) ? currentVessel().name : 'your ship') + '). San, Joel, Aisyah and Soel always go, and so does the Helmsman if you sail as one. Renn and Erynn always come along too (story), and take no slot. ' + (second() ? 'Vaeren and Joelle travel with their parents as supervised story companions: they are never in the party or a fight, and a responsible adult stays with them at every halt. Mez and Mimi are story companions too and take no slot. Sairen, Ate Joy and Caelan stay at Fair Tide.' : 'Mezstorm and Mimi stay on the ship to guard it. Vaeren, Joelle and Sairen stay at Fair Tide (the twins write the letters), and so do Ate Joy and Caelan, who keep the guild.') + ' Jade and Devon are optional; Sky, Levi and Sally stay home. The Crew screen returns when you sail home.</p>' +
+        '<p style="font-size:.82rem;opacity:.85;margin:0 0 10px;line-height:1.45;">Your ship takes <strong>' + max + '</strong> in the fielded party (' + ((typeof currentVessel === 'function' && currentVessel()) ? currentVessel().name : 'your ship') + '). San, Joel, Aisyah and Soel always go, and so does the Helmsman if you sail as one. Renn and Erynn always come along too (story), and take no slot. ' + (second() ? 'Vaeren and Joelle travel with their parents, and a responsible adult stays with them at every halt. They and Sairen fight in the party as in Crimson Horizon, and take no slot. Mez and Mimi are story companions too and take no slot. Ate Joy and Caelan stay at Fair Tide.' : 'Mezstorm and Mimi stay on the ship to guard it. Vaeren, Joelle and Sairen come along and fight in the party as in Crimson Horizon (no slot). Ate Joy and Caelan stay at Fair Tide, keeping the guild.') + ' Jade and Devon are optional; Sky, Levi and Sally stay home. The Crew screen returns when you sail home.</p>' +
         (opts.crossing ? '<p style="font-size:.8rem;line-height:1.45;margin:0 0 10px;padding:8px;border-radius:8px;border:1px solid rgba(232,197,71,.5);">⚠️ <strong>Crossing into Aethon.</strong> While the crew are there, Fair Tide, every place of Veyren' + (game.daybreakDeparture ? '' : ', the main campaign and Crimson Horizon') + ' are out of reach' + (game.daybreakDeparture ? '' : ' until the crew find the way back (a chapter in the Daybreak tab)') + '. You return by sailing home to Fair Tide. Saving and loading in Aethon keeps you there.</p>' : '') +
         '<div style="font-size:.8rem;margin-bottom:6px;"><strong>Party slots: ' + used + ' / ' + max + '</strong></div>' +
         '<div style="font-size:.76rem;opacity:.75;margin:6px 0 4px;">Always aboard</div>' + lockRows +

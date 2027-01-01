@@ -6521,8 +6521,8 @@
   // ---- The second expedition, Part I (chapters 151 to 170) ----
   // Everything here is derived from the chapters read, or marked once when a chapter is first read (complete() never runs twice for a chapter), so a replay,
   // a reload or a retried fight cannot grant it again. Nothing needs any art.
-  //   * Vaeren and Joelle travel as SUPERVISED STORY COMPANIONS (from 151): they are never fielded, never in a fight, never a recruit, and have no
-  //     class, skill or gear here. Mez (mezstorm) and Mimi are story companions too. The party chooser says so (daybreak-party.js).
+  //   * Vaeren and Joelle travel as SUPERVISED STORY COMPANIONS (from 151), and are in the Daybreak party as in Crimson Horizon (free slot, never targeted
+  //     while still growing; daybreak-party.js). Mez (mezstorm) and Mimi are story companions too.
   //   * The phone (156 to 160) is Daybreak San's own recovered cellphone: one physical copy, never in the crew's inventory, and no service afterwards.
   //   * The Vision Machine (169) is a window and nothing else: no travel, no messages. It is built once, using the Horizon Splinter and the Unmended
   //     Thread (marked as used in game.daybreakVision), and shows two scripted views: Daybreak San's family (169) and Fair Tide (170).
@@ -6531,8 +6531,8 @@
   window.daybreakStoryCompanions = function(){
     if (!read(151)) return [];
     return [
-      { id: 'vaeren', name: 'Vaeren', note: 'with his parents, supervised at every halt, never in a fight' },
-      { id: 'joelle', name: 'Joelle', note: 'with her parents, supervised at every halt, never in a fight' },
+      { id: 'vaeren', name: 'Vaeren', note: 'with his parents, supervised at every halt, and in the party as in Crimson Horizon' },
+      { id: 'joelle', name: 'Joelle', note: 'with her parents, supervised at every halt, and in the party as in Crimson Horizon' },
       { id: 'mezstorm', name: 'Mez', note: 'a story companion; she does not take a party slot' },
       { id: 'mimi', name: 'Mimi', note: 'leaves the ship for the Daybreak meeting and the research' }
     ];
