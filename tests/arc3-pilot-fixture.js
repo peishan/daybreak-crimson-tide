@@ -30,7 +30,7 @@ const CREW = ['san', 'joel', 'aisyah', 'eliz', 'mezstorm', 'senedra', 'zaki', 's
 
 // the disposable save, in the state where the given fight is the next thing the story offers
 const OPEN = async (a) => {
-  const F = a.F, w = ms => new Promise(r => setTimeout(r, ms));
+  const F = a.F, w = ms => new Promise(r => setTimeout(r, ms)), CREW = ['san', 'joel', 'aisyah', 'eliz', 'mezstorm', 'senedra', 'zaki', 'soel'];
   try { closeModal(); } catch (e) {}
   gameSessionActive = true; game.inCombat = false; game.combatResolved = true; try { exitBattleToPort(); } catch (e) {} await w(150);
   game.xpTotal = xpForLevel(40); game.location = 'singapore'; game.foundCompanions = {}; CREW.forEach(i => { if (i !== 'san' && i !== 'soel') game.foundCompanions[i] = true; });
@@ -189,7 +189,7 @@ const SEED = () => { let s = 20270101; Math.random = () => { s = (s * 1664525 + 
 
   // ================= 5. poses (the ambush has the whole crew), scale, KO, unsupported actor =================
   const Pz = await mk(); allErrs.push(Pz.errs);
-  await Pz.page.evaluate(OPEN, { F: FIGHTS.arc3_5, temp: true }); await Pz.page.evaluate(START, { F: FIGHTS.arc3_5 });
+  await Pz.page.evaluate(OPEN, { F: FIGHTS.arc3_5, temp: true }); await Pz.page.evaluate(SEED); await Pz.page.evaluate(START, { F: FIGHTS.arc3_5 });
   const poses = await Pz.page.evaluate(async () => {
     const o = {}; const w = ms => new Promise(r => setTimeout(r, ms));
     const party = () => getCrimsonCombatParty().filter(m => partyHpOf(m) > 0);
@@ -197,7 +197,7 @@ const SEED = () => { let s = 20270101; Math.random = () => { s = (s * 1664525 + 
     const img = id => { const el = document.querySelector('#casCrew .cas-slot[data-id="' + id + '"] img.sprite'); return el ? el.getAttribute('src') : null; };
     const fx = () => { const f = document.querySelector('#casCrew .cas-fx'); return f ? f.className : ''; };
     const si = (id, n) => kitSpellList(kitFor(id)).filter(s => (s.levelReq || 1) <= level()).findIndex(s => s.name === n);
-    const full = () => { ALL_PARTY.forEach(m => { game.partyHp[m.id] = effectiveMaxHp(m); game.partyMp[m.id] = effectiveMaxMp(m); }); game.combatEnemyHp = game.combatEnemy.hp; };   // (the raiders would run at 35%; keep them up)
+    const full = () => { ALL_PARTY.concat(getCrimsonCombatParty()).forEach(m => { game.partyHp[m.id] = effectiveMaxHp(m); game.partyMp[m.id] = effectiveMaxMp(m); }); game.combatEnemyHp = game.combatEnemy.hp; };   // (the raiders would run at 35%; keep them up)
     const isAct = (id, f) => { const s = img(id); return !!s && s.indexOf(f) !== -1; };
     const back = async () => { await w(520); };
     full(); turnTo('san'); const e0 = game.combatEnemyHp; castSpell(si('san', 'Magic Missile') >= 0 ? si('san', 'Magic Missile') : 0); o.san = isAct('san', 'arc3/san-action') && /bolt/.test(fx()) && game.combatEnemyHp < e0; await back();
@@ -207,7 +207,7 @@ const SEED = () => { let s = 20270101; Math.random = () => { s = (s * 1664525 + 
     full(); turnTo('aisyah'); combatAction('SKILL'); o.aisyah = isAct('aisyah', 'arc1/aisyah-action'); await back();
     full(); game.partyHp.joel = 5; turnTo('eliz'); let tgt = null; const oc = window.ctCombatCue; window.ctCombatCue = function (c) { if (c && c.actorId === 'eliz') tgt = c.healTargetId; return oc.apply(this, arguments); };
     castSpell(si('eliz', 'Heal')); window.ctCombatCue = oc; const glow = document.querySelector('#casCrew .cas-fx.heal'), slot = tgt && document.querySelector('#casCrew .cas-slot[data-id="' + tgt + '"]');
-    o.eliz = isAct('eliz', 'arc3/eliz-action') && tgt === 'joel' && !!glow && !!slot && slot.contains(glow); await back();
+    o.eliz = isAct('eliz', 'arc3/eliz-action') && tgt === 'joel' && !!glow && !!slot && slot.contains(glow); o.elizDbg = { pose: isAct('eliz', 'arc3/eliz-action'), src: img('eliz'), tgt: tgt, glow: !!glow, inSlot: !!(slot && glow && slot.contains(glow)) }; await back();
     full(); turnTo('mezstorm'); const ms = kitSpellList(kitFor('mezstorm')).filter(s => (s.levelReq || 1) <= level()).findIndex(s => s.dice); castSpell(ms >= 0 ? ms : 0); o.mezSpell = isAct('mezstorm', 'arc1/mezstorm-action'); await back();
     full(); turnTo('mezstorm'); combatAction('SKILL'); o.mezClap = isAct('mezstorm', 'arc1/mezstorm-action'); await back();
     full(); turnTo('senedra'); combatAction('ATTACK'); o.senAtk = isAct('senedra', 'arc1/senedra-action'); await back();
