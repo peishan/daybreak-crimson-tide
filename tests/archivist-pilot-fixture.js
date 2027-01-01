@@ -120,9 +120,11 @@ const TO_FINALE = async () => {
     o.joelWall = sprite('joel') === 'joel-shield-wall.webp' && /barrier/.test(fxNow());
     await w(520); o.joelBack = sprite('joel') === 'joel-idle.webp';
     // Eliz: heal lands on the member the engine chose, not on the enemy
-    await w(100); full(); game.partyHp.joel = 5; game.partyHp.san = effectiveMaxHp(ALL_PARTY.find(m => m.id === 'san')); turnTo('eliz'); const before = {}; ALL_PARTY.forEach(m => { before[m.id] = game.partyHp[m.id]; });
-    const ehp = game.combatEnemyHp; castSpell(spellIdx('eliz', 'Heal'));
-    const healed = ALL_PARTY.filter(m => game.partyHp[m.id] > before[m.id]).map(m => m.id);
+    // (the enemy's counter-attack follows the heal and may hit the healed member, so the recipient is read from the engine's own cue, not from HP afterwards)
+    await w(100); full(); game.partyHp.joel = 100; game.partyHp.san = effectiveMaxHp(ALL_PARTY.find(m => m.id === 'san')); turnTo('eliz');
+    let seenTarget = null; const oldCue = window.ctCombatCue; window.ctCombatCue = function (c) { if (c && c.actorId === 'eliz') seenTarget = c.healTargetId || null; return oldCue.apply(this, arguments); };
+    const ehp = game.combatEnemyHp; castSpell(spellIdx('eliz', 'Heal')); window.ctCombatCue = oldCue;
+    const healed = seenTarget ? [seenTarget] : [];
     const glow = document.querySelector('#casCrew .cas-fx.heal'); const tgt = document.querySelector('#casCrew .cas-slot[data-id="' + healed[0] + '"]');
     let overTarget = false; if (glow && tgt) { overTarget = tgt.contains(glow); }
     o.elizHeal = sprite('eliz') === 'eliz-heal.webp' && healed.length === 1 && healed[0] === 'joel' && overTarget && game.combatEnemyHp === ehp;
@@ -236,11 +238,11 @@ const TO_FINALE = async () => {
     const party = () => getCrimsonCombatParty().filter(m => partyHpOf(m) > 0);
     const full = () => ALL_PARTY.forEach(m => { game.partyHp[m.id] = effectiveMaxHp(m); game.partyMp[m.id] = effectiveMaxMp(m); });
     full(); renderCombat(); await w(100);
-    const noArt0 = party().find(m => !window.ctArchiveStage.encounters['archive_depths:the_first_archivist'].members[m.id]);
+    const noArt0 = party().find(m => !window.ctArchiveStage.crew[m.id]);
     const ids = [...document.querySelectorAll('#casCrew .cas-slot')].map(s => s.getAttribute('data-id') + ':' + s.getAttribute('data-kind'));
     o.slots = ids.join(); o.artFirst = ids.every(x => /:art$/.test(x));
     o.rosterKept = document.querySelectorAll('#combatParty .combat-party-card').length === getCrimsonCombatParty().length && !!noArt0 && document.getElementById('combatParty').innerText.indexOf(noArt0.name) !== -1;
-    const noArt = party().find(m => !window.ctArchiveStage.encounters['archive_depths:the_first_archivist'].members[m.id]);
+    const noArt = party().find(m => !window.ctArchiveStage.crew[m.id]);
     o.noArtMember = noArt ? noArt.id : 'none';
     game.combatTurn = party().findIndex(m => m.id === o.noArtMember); renderCombat(); await w(60);
     const ai = document.querySelector('#casCrew .cas-slot[data-id="' + o.noArtMember + '"]');
@@ -277,9 +279,10 @@ const TO_FINALE = async () => {
   // ---------- 4. the Offline & Sync pack carries every stage asset ----------
   const E = await mk(); const pk = await E.page.evaluate(async () => {
     const p = await (await fetch('offline-pack.json')).json(); const all = new Set(); p.groups.forEach(g => g.files.forEach(f => all.add(f[0])));
-    const enc = window.ctArchiveStage.encounters['archive_depths:the_first_archivist']; const need = [enc.bg, enc.boss, enc.intro];
-    Object.keys(enc.members).forEach(id => Object.keys(enc.members[id]).forEach(k => need.push(enc.members[id][k])));
-    return { need: need.length, missing: need.filter(f => !all.has('assets/battle/archive_depths/' + f)) };
+    const enc = window.ctArchiveStage.encounters['archive_depths:the_first_archivist']; const crew = window.ctArchiveStage.crew;
+    const need = [enc.dir + enc.bg, enc.dir + enc.bosses.main, enc.dir + enc.intro];
+    Object.keys(crew).forEach(id => Object.keys(crew[id]).forEach(k => need.push('assets/battle/archive_depths/' + crew[id][k])));
+    return { need: need.length, missing: need.filter(f => !all.has(f)) };
   });
   check('every runtime image of the stage is listed in the offline pack (Offline & Sync > portraits, scenes and chapter art)', pk.need === 11 && pk.missing.length === 0, JSON.stringify(pk));
 

@@ -567,7 +567,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Home Again, Put Right|The Archive Stage|Twelve More Scenes, Drawn|Into the Waiting Lights|Offline & Sync|The Ruins Run|Eight More Scenes, Drawn|A Tour of the Deck|Nine Pages, Drawn|Fire and Lamplight|Across the Distance|Crimson Horizon, Arcs LVII to LX|Six More Fights, Drawn|Word Games|Carry On Across the Water|Tablet and PC Mode|Water in Millilitres|Hired Hands Aboard|Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /The Tide Titan Stage|Home Again, Put Right|The Archive Stage|Twelve More Scenes, Drawn|Into the Waiting Lights|Offline & Sync|The Ruins Run|Eight More Scenes, Drawn|A Tour of the Deck|Nine Pages, Drawn|Fire and Lamplight|Across the Distance|Crimson Horizon, Arcs LVII to LX|Six More Fights, Drawn|Word Games|Carry On Across the Water|Tablet and PC Mode|Water in Millilitres|Hired Hands Aboard|Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -4498,6 +4498,31 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('home from Daybreak: the twins and Sairen are aboard, the arcane trio stay home; an old stale save is repaired once; an achievement popup waits for an open prompt', !homeTrip.ERROR && homeTrip.twins && homeTrip.trio && homeTrip.repaired && homeTrip.kept && homeTrip.thenShown && berrs.length === 0, JSON.stringify(homeTrip) + ' ' + berrs.join('|'));
   await bctx.close();
+
+  // 4d. the Tide Titan battle stage (a fresh context); the full set is tests/tide-titan-pilot-fixture.js
+  const tctx = await browser.newContext({ viewport: { width: 412, height: 860 }, serviceWorkers: 'block' }); const tp = await tctx.newPage(); const terrs = [];
+  tp.on('pageerror', e => { if (!/reading 'update'/.test(e.message)) terrs.push(e.message.slice(0, 120)); });
+  await tp.goto(BASE + '/index.html', { waitUntil: 'load' }); await tp.waitForFunction(() => !!window.__CT_BUILD__, null, { timeout: 30000 }).catch(() => {}); await tp.waitForTimeout(2500);
+  const tt = await tp.evaluate(async () => {
+    const o = {}; const w = ms => new Promise(r => setTimeout(r, ms));
+    try {
+      gameSessionActive = true; game.xpTotal = xpForLevel(400); game.arc42Complete = true; game.foundCompanions = { joel: true, eliz: true, soel: true }; game.fieldedIds = ['san', 'joel', 'eliz', 'soel'];
+      ALL_PARTY.forEach(m => { game.partyHp[m.id] = effectiveMaxHp(m); game.partyMp[m.id] = effectiveMaxMp(m); });
+      window.__ctTitanGo(); await w(1200);
+      o.stage = !!document.getElementById('ctArchStage') && game.combatEnemy.name === 'The Tide Titan' && !document.getElementById('casIntroBtn') && /Round 1 \/ 10/.test((document.getElementById('casRound') || {}).textContent || '') && document.querySelectorAll('#combatActions button').length >= 5;
+      const party = () => getCrimsonCombatParty().filter(m => partyHpOf(m) > 0);
+      game.combatTurn = party().findIndex(m => m.id === 'joel'); combatAction('SKILL');
+      const im = document.querySelector('#casCrew .cas-slot[data-id="joel"] img.sprite'); o.wall = !!im && /joel-shield-wall/.test(im.getAttribute('src'));
+      fleeCombat(); await w(300); o.gone = !document.getElementById('ctArchStage') && !game.inCombat && game.titan.used === 1;
+      // another named form has no painted art yet: the normal screen
+      game.titan.tier = 2; game.titan.hp = game.titan.maxHp; exitBattleToPort(); await w(100); window.__ctTitanGo(); await w(900);
+      o.otherForm = game.inCombat && game.combatEnemy.name !== 'The Tide Titan' && !document.getElementById('ctArchStage') && !!document.getElementById('enemyArt');
+      fleeCombat(); await w(100);
+    } catch (er) { o.ERROR = er.message; }
+    return o;
+  });
+  check('the Tide Titan fight gets the painted stage with a Round 1 / 10 badge and no intro; a pose follows a real action; it leaves at the end; a later named form keeps the normal screen', !tt.ERROR && tt.stage && tt.wall && tt.gone && tt.otherForm && terrs.length === 0, JSON.stringify(tt) + ' ' + terrs.join('|'));
+  await tctx.close();
 
   // 5. the series page loads (it is behind a key, so only the gate is checked)
   const sp = await ctx.newPage(); const serrs = [];
