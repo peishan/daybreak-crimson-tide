@@ -578,7 +578,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const keep = { loc: game.location, aq: game.activeQuests, cargo: game.cargo, pe: game.portEvents, inCombat: game.inCombat, queue: game.storyModalQueue };
     try {
       const wait = ms => new Promise(r => setTimeout(r, ms));
-      try { closeModal(); } catch (e) {}
+      try { closeModal(); } catch (e) {} try { window.ctAchievementPopups.clear(); } catch (e) {}   // popups earned earlier in this run wait for a free moment now, so drop the ones left waiting
       game.inCombat = false; game.storyModalQueue = []; game.location = 'singapore'; game.portEvents = { done: {} };
       game.activeQuests = [{ id: 'smoke_q', type: 'deliver', good: 'rice', portId: 'singapore', need: 10, c: 2, done: false, icon: '🍚', name: 'Deliver Rice to Singapore', rw: { xp: 1, gold: 1 } }];
       game.cargo = Object.assign({}, game.cargo, { rice: 4 });

@@ -675,6 +675,7 @@
   // An achievement popup waits its turn: it used to replace whatever was open (a raid's Rest here / Press on prompt, or the achievement before it),
   // so the prompt vanished and the raid could not go on. Now it is shown only when no popup is open, one at a time.
   const achQueue = []; let achTimer = null;
+  window.ctAchievementPopups = { pending: function(){ return achQueue.length; }, clear: function(){ achQueue.length = 0; } };   // (the smoke tests clear what earlier steps left waiting)
   function modalIsOpen(){ const o = document.getElementById('modalOverlay'); return !!(o && o.classList.contains('active')); }
   function pumpAchievements(delay){
     if (achTimer) return;
