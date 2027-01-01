@@ -567,7 +567,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Three More Scenes, Drawn|Five Scenes of the Little Family, Drawn|The Tide Titan Stage|Five More Scenes, Drawn|Home Again, Put Right|The Archive Stage|Twelve More Scenes, Drawn|Into the Waiting Lights|Offline & Sync|The Ruins Run|Eight More Scenes, Drawn|A Tour of the Deck|Nine Pages, Drawn|Fire and Lamplight|Across the Distance|Crimson Horizon, Arcs LVII to LX|Six More Fights, Drawn|Word Games|Carry On Across the Water|Tablet and PC Mode|Water in Millilitres|Hired Hands Aboard|Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /The First Voyage Stages|Three More Scenes, Drawn|Five Scenes of the Little Family, Drawn|The Tide Titan Stage|Five More Scenes, Drawn|Home Again, Put Right|The Archive Stage|Twelve More Scenes, Drawn|Into the Waiting Lights|Offline & Sync|The Ruins Run|Eight More Scenes, Drawn|A Tour of the Deck|Nine Pages, Drawn|Fire and Lamplight|Across the Distance|Crimson Horizon, Arcs LVII to LX|Six More Fights, Drawn|Word Games|Carry On Across the Water|Tablet and PC Mode|Water in Millilitres|Hired Hands Aboard|Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -4523,6 +4523,33 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('the Tide Titan fight gets the painted stage with a Round 1 / 10 badge and no intro; a pose follows a real action; it leaves at the end; a later named form keeps the normal screen', !tt.ERROR && tt.stage && tt.wall && tt.gone && tt.otherForm && terrs.length === 0, JSON.stringify(tt) + ' ' + terrs.join('|'));
   await tctx.close();
+
+  // 4e. the Arc I story fights (first time only); a fresh context; the full set is tests/arc1-pilot-fixture.js
+  const a1ctx = await browser.newContext({ viewport: { width: 412, height: 860 }, serviceWorkers: 'block' }); const a1p = await a1ctx.newPage(); const a1errs = [];
+  a1p.on('pageerror', e => { if (!/reading 'update'/.test(e.message)) a1errs.push(e.message.slice(0, 120)); });
+  await a1p.goto(BASE + '/index.html', { waitUntil: 'load' }); await a1p.waitForFunction(() => !!window.__CT_BUILD__, null, { timeout: 30000 }).catch(() => {}); await a1p.waitForTimeout(2500);
+  const a1 = await a1p.evaluate(async () => {
+    const o = {}; const w = ms => new Promise(r => setTimeout(r, ms));
+    try {
+      gameSessionActive = true; game.xpTotal = xpForLevel(5); game.location = 'malacca'; game.foundCompanions = {}; game.comicProgress = { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true };
+      game.temporaryCrew = [{ id: 't1', name: 'Hired Hand' }]; game.malaccaPrepStep = 3; game.fieldedIds = ['san']; game.clearedGuardians = {};
+      ALL_PARTY.forEach(m => { game.partyHp[m.id] = effectiveMaxHp(m); game.partyMp[m.id] = effectiveMaxMp(m); });
+      startGuardianFight('malacca'); await w(300);
+      const go = () => [...document.querySelectorAll('#modalButtons button')].find(b => /Challenge/.test(b.textContent));
+      go().click(); await w(1500);
+      const ids = () => [...document.querySelectorAll('#casCrew .cas-slot')].map(s => s.dataset.id).join();
+      o.first = !!document.getElementById('ctArchStage') && game.combatEnemy.key === 'wreck_warden' && getCrimsonCombatParty().every(m => m.id !== 'joel') && ids().indexOf('joel') === -1 && document.querySelectorAll('#combatActions button').length >= 5;
+      // a rematch (same kind and key, already cleared) keeps the original screen
+      game.inCombat = false; game.combatResolved = true; try { exitBattleToPort(); } catch (e) {} await w(150);
+      game.clearedGuardians = { wreck_warden: true }; game.foundCompanions = { joel: true }; game.location = 'malacca'; startGuardianRematch('malacca'); await w(300);
+      [...document.querySelectorAll('#modalButtons button')].find(b => /Challenge/.test(b.textContent)).click(); await w(1200);
+      o.rematch = game.inCombat && game.combatEnemy.key === 'wreck_warden' && !document.getElementById('ctArchStage') && getComputedStyle(document.getElementById('enemyArt')).display !== 'none';
+      game.inCombat = false; game.combatResolved = true; await w(100);
+    } catch (er) { o.ERROR = er.message; }
+    return o;
+  });
+  check('the first-time Wreck Warden fight gets the painted Arc I stage (Joel is not on it before the win); a rematch of the same guardian keeps the original screen', !a1.ERROR && a1.first && a1.rematch && a1errs.length === 0, JSON.stringify(a1) + ' ' + a1errs.join('|'));
+  await a1ctx.close();
 
   // 5. the series page loads (it is behind a key, so only the gate is checked)
   const sp = await ctx.newPage(); const serrs = [];
