@@ -1,4 +1,8 @@
-// Archive battle stage (pilot): a painted stage for ONE fight, the First Archivist (finale of "What the Archive Kept Back").
+// Painted battle stage (pilot): a painted stage for a short list of fights, each an entry in the registry below:
+//   1. the First Archivist (finale of "What the Archive Kept Back");  2. the Tide Titan (the daily world boss at Fair Tide), tier 1 form only for now.
+// (The Archivist notes follow; the Titan is the same stage with its own arena, its own boss art per named form, no introduction picture and a
+//  "Round X / 10" badge. A named Titan form without art yet keeps the normal combat screen.)
+//
 //
 // It is presentation only. The fight itself (damage, MP, turns, Auto Battle, rewards, saves) is the normal combat engine; this reads it and
 // draws on top. It never writes to `game`, never calls a combat function, and never delays a turn.
@@ -21,54 +25,75 @@
 //  - If the background or the Archivist art cannot load, the stage is simply not shown. A missing crew sprite becomes that member's portrait.
 (function () {
   'use strict';
-  const BASE = 'assets/battle/archive_depths/';
-  const RAID_ID = 'archive_depths', BOSS_KEY = 'the_first_archivist';
-  const POSE_MS = 380, INTRO_KEY = 'ct-archivist-intro-seen';
+  const CREW_DIR = 'assets/battle/archive_depths/';   // the crew's battle art, shared by every encounter
+  const POSE_MS = 380;
 
-  // The registry: one entry per encounter, art keyed by member id. Another encounter is another entry.
+  // The crew (art keyed by member id). Anyone not listed is drawn as their normal portrait token.
+  const CREW = {
+    san:  { idle: 'san-idle.webp',  cast: 'san-cast.webp' },
+    joel: { idle: 'joel-idle.webp', shield: 'joel-shield-wall.webp' },
+    eliz: { idle: 'eliz-idle.webp', heal: 'eliz-heal.webp' },
+    soel: { idle: 'soel-idle.webp', pounce: 'soel-pounce.webp' }
+  };
+  // The registry: one entry per encounter. match(game) says whether this fight is it and returns the boss's named form (or null);
+  // `bosses` maps a named form to its art, so another form is an asset plus one line. A form with no art keeps the original screen.
   const ENCOUNTERS = {
     'archive_depths:the_first_archivist': {
-      bg: 'archive-depths-background.webp',
-      boss: 'the-first-archivist.webp',
-      intro: 'first-archivist-encounter.webp',
-      members: {
-        san:  { idle: 'san-idle.webp',  cast: 'san-cast.webp' },
-        joel: { idle: 'joel-idle.webp', shield: 'joel-shield-wall.webp' },
-        eliz: { idle: 'eliz-idle.webp', heal: 'eliz-heal.webp' },
-        soel: { idle: 'soel-idle.webp', pounce: 'soel-pounce.webp' }
-      }
+      id: 'archivist', dir: 'assets/battle/archive_depths/', label: 'The First Archivist faces the crew in the Archive hall',
+      bg: 'archive-depths-background.webp', bosses: { main: 'the-first-archivist.webp' },
+      intro: 'first-archivist-encounter.webp', introKey: 'ct-archivist-intro-seen', introCaption: 'The First Archivist', introAlt: 'The First Archivist stands at the heart of the Archive',
+      match: function (G) { return (G.inCombat && G.combatEnemy && G.combatEnemy.kind === 'raid' && G.combatEnemy.key === 'the_first_archivist' && G.raid && G.raid.raidId === 'archive_depths') ? 'main' : null; },
+      warm: function (enc) { return !!(enc && enc.kind === 'raid' && g().raid && g().raid.raidId === 'archive_depths'); },
+      rounds: 0
+    },
+    'tide_titan:tide_titan': {
+      id: 'titan', dir: 'assets/battle/tide_titan/', label: 'The Tide Titan rises from the sea before the crew',
+      bg: 'fair-tide-titan-background.webp',
+      // keyed by the name the fight was created with (fair-tide-titan-dailies.js startAttempt), never by a later tier
+      bosses: { 'The Tide Titan': 'tide-titan.webp' },
+      intro: null, rounds: 10,
+      match: function (G) { return (G.inCombat && !G.combatResolved && G.combatEnemy && G.combatEnemy.kind === 'tide_titan' && G.combatEnemy.key === 'tide_titan') ? String(G.combatEnemy.name || '') : null; },
+      warm: function (enc) { return !!(enc && enc.kind === 'tide_titan'); }
     }
   };
-  const ENC = ENCOUNTERS[RAID_ID + ':' + BOSS_KEY];
+  const ENC_LIST = Object.keys(ENCOUNTERS).map(function (k) { return ENCOUNTERS[k]; });
+  const ARCH = ENCOUNTERS['archive_depths:the_first_archivist'];
 
   const g = function () { return (typeof game !== 'undefined') ? game : null; };   // `game` is a global binding, not a property of window
-  function active() {
-    const G = g();
-    return !!(G && G.inCombat && G.combatEnemy && G.combatEnemy.kind === 'raid' && G.combatEnemy.key === BOSS_KEY && G.raid && G.raid.raidId === RAID_ID);
+  // the encounter being fought right now, with its boss form and art ({enc, form, boss}), or null
+  function current() {
+    const G = g(); if (!G) return null;
+    for (let i = 0; i < ENC_LIST.length; i++) {
+      const enc = ENC_LIST[i], form = enc.match(G);
+      if (form !== null && form !== undefined && enc.bosses[form]) return { enc: enc, form: form, boss: enc.bosses[form] };
+    }
+    return null;
   }
+  function active() { return !!current(); }
   function reduced() { return document.documentElement.getAttribute('data-motion') === 'reduce'; }
   const esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 
   // ---- image loading: nothing is drawn from art that has not loaded ----
-  const loaded = {};   // file -> 'ok' | 'fail' | 'wait'
-  let loadStarted = false;
-  function want() {
-    const files = [ENC.bg, ENC.boss];
-    Object.keys(ENC.members).forEach(function (id) { Object.keys(ENC.members[id]).forEach(function (k) { files.push(ENC.members[id][k]); }); });
-    return files;
-  }
-  function preload() {
-    if (loadStarted) return; loadStarted = true;
-    want().forEach(function (f) {
-      loaded[f] = 'wait';
+  const loaded = {};   // url -> 'ok' | 'fail' | 'wait'
+  function urlOf(dir, f) { return dir + f; }
+  function crewFiles() { const l = []; Object.keys(CREW).forEach(function (id) { Object.keys(CREW[id]).forEach(function (k) { l.push(CREW_DIR + CREW[id][k]); }); }); return l; }
+  function preload(enc) {
+    enc = enc || ARCH;
+    const files = [urlOf(enc.dir, enc.bg)].concat(Object.keys(enc.bosses).map(function (k) { return urlOf(enc.dir, enc.bosses[k]); }), crewFiles());
+    files.forEach(function (u) {
+      if (loaded[u]) return;
+      loaded[u] = 'wait';
       const im = new Image();
-      im.onload = function () { loaded[f] = 'ok'; if (active()) update(); };
-      im.onerror = function () { loaded[f] = 'fail'; if (active()) update(); };
-      im.src = BASE + f;
+      im.onload = function () { loaded[u] = 'ok'; if (active()) update(); };
+      im.onerror = function () { loaded[u] = 'fail'; if (active()) update(); };
+      im.src = u;
     });
   }
-  const ok = function (f) { return loaded[f] === 'ok'; };
-  const stageReady = function () { return ok(ENC.bg) && ok(ENC.boss); };
+  const ok = function (u) { return loaded[u] === 'ok'; };
+  // Ready when the arena and the boss are in, and every crew sprite has either loaded or failed (so who stands where is decided with the art known, not
+  // while it is still arriving; a failed one is simply drawn as that member's portrait).
+  function crewSettled() { return Object.keys(CREW).every(function (id) { const l = loaded[CREW_DIR + CREW[id].idle]; return l === 'ok' || l === 'fail'; }); }
+  function stageReady(c) { c = c || current(); return !!c && ok(urlOf(c.enc.dir, c.enc.bg)) && ok(urlOf(c.enc.dir, c.boss)) && crewSettled(); }
 
   // ---- state of the transient cue (cosmetic, never saved) ----
   let cue = null;        // { token, sessionId, actorId, pose, fx, until }
@@ -106,6 +131,8 @@
       '.cas-fx.bolt.arcane{background:radial-gradient(circle,#fff3ff 0,#d9a8ff 30%,#8a5cff 58%,rgba(120,80,255,0) 72%)}' +
       '.cas-fx.barrier{left:50%;top:2%;width:96%;height:86%;z-index:4;border-radius:50%;border:2px solid rgba(255,214,102,.9);background:radial-gradient(ellipse at 40% 50%,rgba(120,190,255,.5),rgba(70,130,255,.22) 60%,rgba(70,130,255,0) 74%),repeating-conic-gradient(from 0deg,rgba(255,214,102,.18) 0 10deg,rgba(255,214,102,0) 10deg 20deg);box-shadow:0 0 14px rgba(120,190,255,.7),inset 0 0 16px rgba(255,214,102,.45);animation:casBarrier .38s ease-out both}' +
       '.cas-fx.heal{left:4%;top:14%;width:92%;aspect-ratio:1;z-index:4;border-radius:50%;background:radial-gradient(circle,rgba(220,255,200,.75) 0,rgba(120,230,150,.42) 38%,rgba(255,214,102,.22) 62%,rgba(120,230,150,0) 74%);animation:casHeal .38s ease-out both;mix-blend-mode:screen}' +
+      '.cas-round{position:absolute;left:6px;top:6px;z-index:6;padding:2px 9px;font-size:.68rem;border-radius:999px;border:1px solid rgba(120,200,220,.6);background:rgba(6,16,34,.72);color:#d7f1f5;pointer-events:none}' +
+      '.cas-surge{position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(to top,rgba(30,170,200,.55),rgba(30,170,200,0) 70%);opacity:0;transition:opacity .4s}' +
       '.cas-intro-btn{position:absolute;right:6px;top:6px;z-index:6;pointer-events:auto;padding:2px 8px;font-size:.66rem;border-radius:999px;border:1px solid rgba(232,197,71,.6);background:rgba(8,14,34,.7);color:#f3e7c2;cursor:pointer}' +
       '.combat-party-card.cas-healed{animation:casCardHeal .38s ease-out}' +
       '@keyframes casHop{0%{transform:translate(0,0)}45%{transform:translate(34%,-16%)}100%{transform:translate(0,0)}}' +
@@ -144,20 +171,23 @@
   }
 
   const X = [3, 22, 41];   // left edge of each crew slot, % of the stage width
-  function hasArt(id) { const a = ENC.members[id]; return !!(a && ok(a.idle)); }
-  function spriteFor(id, pose) { const a = ENC.members[id]; if (!a) return null; const f = (pose && a[pose] && ok(a[pose])) ? a[pose] : a.idle; return ok(f) ? BASE + f : null; }
+  function hasArt(id) { const a = CREW[id]; return !!(a && ok(CREW_DIR + a.idle)); }
+  function spriteFor(id, pose) { const a = CREW[id]; if (!a) return null; const f = (pose && a[pose] && ok(CREW_DIR + a[pose])) ? a[pose] : a.idle; return ok(CREW_DIR + f) ? CREW_DIR + f : null; }
 
-  function ensureStage() {
+  function ensureStage(c) {
+    const key = c.enc.id + ':' + c.form;
     let st = document.getElementById('ctArchStage');
-    if (st && st.isConnected) return st;
+    if (st && st.isConnected && st.getAttribute('data-enc') === key) return st;
+    if (st) st.remove();
     const anchor = document.getElementById('combatEnemy'); if (!anchor || !anchor.parentNode) return null;
-    st = document.createElement('div'); st.id = 'ctArchStage'; st.className = 'cas-stage';
-    st.setAttribute('role', 'img'); st.setAttribute('aria-label', 'The First Archivist faces the crew in the Archive hall');
-    st.style.backgroundImage = 'url(' + BASE + ENC.bg + ')';
-    st.innerHTML = '<div class="cas-boss" id="casBoss"><div class="shadow"></div><img alt="" src="' + BASE + ENC.boss + '"></div><div class="cas-crew" id="casCrew"></div>' +
-      '<button type="button" class="cas-intro-btn" id="casIntroBtn" aria-label="Show the introduction picture">🖼️ Intro</button>';
+    st = document.createElement('div'); st.id = 'ctArchStage'; st.className = 'cas-stage'; st.setAttribute('data-enc', key);
+    st.setAttribute('role', 'img'); st.setAttribute('aria-label', c.enc.label);
+    st.style.backgroundImage = 'url(' + urlOf(c.enc.dir, c.enc.bg) + ')';
+    st.innerHTML = '<div class="cas-boss" id="casBoss"><div class="shadow"></div><img alt="" src="' + urlOf(c.enc.dir, c.boss) + '"></div><div class="cas-surge" id="casSurge"></div><div class="cas-crew" id="casCrew"></div>' +
+      (c.enc.rounds ? '<div class="cas-round" id="casRound"></div>' : '') +
+      (c.enc.intro ? '<button type="button" class="cas-intro-btn" id="casIntroBtn" aria-label="Show the introduction picture">🖼️ Intro</button>' : '');
     anchor.parentNode.insertBefore(st, anchor.nextSibling);
-    st.querySelector('#casIntroBtn').addEventListener('click', function () { showIntro(true); });
+    const ib = st.querySelector('#casIntroBtn'); if (ib) ib.addEventListener('click', function () { showIntro(c.enc, true); });
     anchor.classList.add('cas-on');
     return st;
   }
@@ -169,7 +199,8 @@
 
   // ---- drawing ----
   function update() {
-    if (!active() || !stageReady()) { teardown(); return; }
+    const c = current();
+    if (!c || !stageReady(c)) { teardown(); return; }
     style();
     const G = g();
     if (cue && (cue.sessionId !== G.combatSessionId || !G.inCombat || G.combatResolved)) dropCue();
@@ -178,7 +209,7 @@
     const hpOf = function (m) { return (typeof partyHpOf === 'function') ? partyHpOf(m) : (m.hp || 0); };
     const alive = party.filter(function (m) { return hpOf(m) > 0; });
     const actor = alive[G.combatTurn] || null;
-    const st = ensureStage(); if (!st) return;
+    const st = ensureStage(c); if (!st) return;
     const crew = st.querySelector('#casCrew');
     const pins = cue ? [cue.actorId].concat(cue.fx && cue.fx.targetId ? [cue.fx.targetId] : []) : [];
     const ids = pickSlots(party, alive.map(function (m) { return m.id; }), actor ? actor.id : null, G.combatSessionId, pins);
@@ -212,6 +243,12 @@
       const img = slot.querySelector('img.sprite');
       if (img && src && img.getAttribute('src') !== src) img.setAttribute('src', src);
     });
+    // the Titan's fight is up to 10 rounds: show the round, clamped at 10, and a quiet rising tide tint (no flashing, no motion)
+    if (c.enc.rounds) {
+      const r = Math.min(c.enc.rounds, Math.max(1, G.combatRound || 1));
+      const rb = st.querySelector('#casRound'); if (rb) { const t = 'Round ' + r + ' / ' + c.enc.rounds; if (rb.textContent !== t) rb.textContent = t; }
+      const sg = st.querySelector('#casSurge'); if (sg) sg.style.opacity = String(((r - 1) / (c.enc.rounds - 1) * 0.42).toFixed(2));
+    }
     const boss = st.querySelector('#casBoss');
     boss.classList.toggle('hit', !!(cue && cue.fx && cue.fx.hitsBoss) && !reduced());
     // effects live inside the slot they belong to, so they move with it if the line-up changes between the cue and the next render
@@ -267,24 +304,24 @@
     } catch (e) { /* cosmetic only */ }
   };
 
-  // ---- the introduction picture ----
-  function showIntro(manual) {
-    if (document.getElementById('ctArchIntro')) return;
-    let seen = false; try { seen = localStorage.getItem(INTRO_KEY) === '1'; } catch (e) {}
+  // ---- the introduction picture (the encounters that have one) ----
+  function showIntro(enc, manual) {
+    if (!enc || !enc.intro || document.getElementById('ctArchIntro')) return;
+    let seen = false; try { seen = localStorage.getItem(enc.introKey) === '1'; } catch (e) {}
     if (!manual && seen) return;
     const im = new Image();
     im.onload = function () {
       if (document.getElementById('ctArchIntro') || !(manual || active())) return;
       style();
-      const el = document.createElement('div'); el.id = 'ctArchIntro'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'The First Archivist, introduction');
-      el.innerHTML = '<img alt="The First Archivist stands at the heart of the Archive" src="' + BASE + ENC.intro + '"><div class="cap">The First Archivist. An illustration of the example crew; your own party may differ.</div><button type="button">Continue</button>';
-      const close = function () { try { localStorage.setItem(INTRO_KEY, '1'); } catch (e) {} el.remove(); document.removeEventListener('keydown', onKey, true); };
+      const el = document.createElement('div'); el.id = 'ctArchIntro'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', enc.introCaption + ', introduction');
+      el.innerHTML = '<img alt="' + esc(enc.introAlt) + '" src="' + urlOf(enc.dir, enc.intro) + '"><div class="cap">' + esc(enc.introCaption) + '. An illustration of the example crew; your own party may differ.</div><button type="button">Continue</button>';
+      const close = function () { try { localStorage.setItem(enc.introKey, '1'); } catch (e) {} el.remove(); document.removeEventListener('keydown', onKey, true); };
       const onKey = function (ev) { if (ev.key === 'Escape' || ev.key === 'Enter') { ev.stopPropagation(); close(); } };
       el.addEventListener('click', function (ev) { if (ev.target === el || ev.target.tagName === 'BUTTON') close(); });
       document.addEventListener('keydown', onKey, true);
       document.body.appendChild(el);
     };
-    im.src = BASE + ENC.intro;   // if it cannot load, nothing happens and the fight goes on
+    im.src = urlOf(enc.dir, enc.intro);   // if it cannot load, nothing happens and the fight goes on
   }
 
   // ---- hooks: draw after the normal render; start-up of a fight ----
@@ -300,16 +337,19 @@
     dropCue();
     const r = oldStart.apply(this, arguments);
     try {
-      const isRaid = enc && enc.kind === 'raid' && g().raid && g().raid.raidId === RAID_ID;
-      if (isRaid) preload();                                  // any stage of this raid: have the art ready by the finale
-      if (active() && g().combatSessionId !== sessionBefore) { showIntro(false); update(); }
-      else if (!active()) teardown();
+      ENC_LIST.forEach(function (e) { if (e.warm(enc)) preload(e); });   // any fight of an encounter: have its art ready (the Archivist raid: by its finale)
+      const c = current();
+      if (c && g().combatSessionId !== sessionBefore) { showIntro(c.enc, false); update(); }
+      else if (!c) teardown();
     } catch (e) {}
     return r;
   };
   // entering the raid also warms the art, so the finale never waits on it
   const oldEnter = window.enterRaid;
-  if (typeof oldEnter === 'function') window.enterRaid = function (id) { try { if (id === RAID_ID) preload(); } catch (e) {} return oldEnter.apply(this, arguments); };
+  if (typeof oldEnter === 'function') window.enterRaid = function (id) { try { if (id === 'archive_depths') preload(ARCH); } catch (e) {} return oldEnter.apply(this, arguments); };
+  // opening the Tide Titan tab warms the Titan's art too, so the fight does not start on the plain screen
+  const oldTab = window.switchFairTideTab;
+  if (typeof oldTab === 'function') window.switchFairTideTab = function (tab) { try { if (tab === 'titan') preload(ENCOUNTERS['tide_titan:tide_titan']); } catch (e) {} return oldTab.apply(this, arguments); };
 
-  window.ctArchiveStage = { active: active, ready: stageReady, encounters: ENCOUNTERS, preload: preload, update: update };
+  window.ctArchiveStage = { active: active, current: current, ready: function () { return stageReady(); }, encounters: ENCOUNTERS, crew: CREW, preload: preload, update: update };
 })();
