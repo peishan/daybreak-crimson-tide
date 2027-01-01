@@ -1,5 +1,7 @@
 // Painted battle stage (pilot): a painted stage for a short list of fights, each an entry in the registry below:
-//   1. the First Archivist (finale of "What the Archive Kept Back");  2. the Tide Titan (the daily world boss at Fair Tide), tier 1 form only for now.
+//   1. the First Archivist (finale of "What the Archive Kept Back");  2. the Tide Titan (the daily world boss at Fair Tide), tier 1 form only for now;
+//   3. the five story battles of Arc I, first time only: the Wreck Warden (Malacca), the Debt Collector (Palembang), the Plague Hulk (Batavia),
+//      the Storm Idol (Bangkok) and the Drowned Admiral (the final fight). They use the early-era crew art; a rematch keeps the original screen.
 // (The Archivist notes follow; the Titan is the same stage with its own arena, its own boss art per named form, no introduction picture and a
 //  "Round X / 10" badge. A named Titan form without art yet keeps the normal combat screen.)
 //
@@ -35,6 +37,34 @@
     eliz: { idle: 'eliz-idle.webp', heal: 'eliz-heal.webp' },
     soel: { idle: 'soel-idle.webp', pounce: 'soel-pounce.webp' }
   };
+  // Arc I (the first voyage) uses the early-era crew art. An entry's file is a name inside CREW_DIR, or a full path when it lives elsewhere.
+  // `action` is the one pose these characters have; `scale` stands a member taller or shorter on the common bottom line (never stretched).
+  const A1 = 'assets/battle/arc1/';
+  const ARC1_CREW = {
+    san:      { idle: A1 + 'san-idle.webp',      action: A1 + 'san-action.webp' },
+    joel:     { idle: CREW_DIR + 'joel-idle.webp', action: A1 + 'joel-action.webp' },   // Joel's idle is the shared art, by reference
+    aisyah:   { idle: A1 + 'aisyah-idle.webp',   action: A1 + 'aisyah-action.webp' },
+    eliz:     { idle: A1 + 'eliz-idle.webp',     action: A1 + 'eliz-action.webp' },     // drawn shorter than the others, so left at her own size
+    mezstorm: { idle: A1 + 'mezstorm-idle.webp', action: A1 + 'mezstorm-action.webp' },
+    senedra:  { idle: A1 + 'senedra-idle.webp',  action: A1 + 'senedra-action.webp' },
+    zaki:     { idle: A1 + 'zaki-idle.webp',     action: A1 + 'zaki-action.webp', scale: 1.1 },   // stands visibly taller than San
+    soel:     { idle: CREW_DIR + 'soel-idle.webp', pounce: CREW_DIR + 'soel-pounce.webp' }
+  };
+  // The five Arc I story fights are matched by the game's own keys, and only when the fight was a FIRST-TIME story attempt when it started
+  // (the cleared state is captured in startCombat below). Rematches share the same kind and key, so they are told apart by that capture;
+  // a fight whose start was not seen (or is not first-time) keeps the original screen.
+  let firstFight = { id: null, first: false };
+  function arc1Match(kind, key) {
+    return function (G) {
+      const e = G.combatEnemy;
+      return (G.inCombat && !G.combatResolved && e && e.kind === kind && e.key === key && firstFight.id === G.combatSessionId && firstFight.first) ? 'main' : null;
+    };
+  }
+  function arc1Warm(kind, key) { return function (enc) { return !!(enc && enc.kind === kind && enc.key === key); }; }
+  function arc1(id, key, kind, name, bg, boss) {
+    return { id: id, dir: A1, crew: ARC1_CREW, attackPose: true, label: name + ' faces the crew', bg: bg, bosses: { main: boss }, intro: null, rounds: 0,
+      match: arc1Match(kind, key), warm: arc1Warm(kind, key) };
+  }
   // The registry: one entry per encounter. match(game) says whether this fight is it and returns the boss's named form (or null);
   // `bosses` maps a named form to its art, so another form is an asset plus one line. A form with no art keeps the original screen.
   const ENCOUNTERS = {
@@ -54,7 +84,12 @@
       intro: null, rounds: 10,
       match: function (G) { return (G.inCombat && !G.combatResolved && G.combatEnemy && G.combatEnemy.kind === 'tide_titan' && G.combatEnemy.key === 'tide_titan') ? String(G.combatEnemy.name || '') : null; },
       warm: function (enc) { return !!(enc && enc.kind === 'tide_titan'); }
-    }
+    },
+    'arc1:wreck_warden':    arc1('wreck_warden', 'wreck_warden', 'guardian', 'The Wreck Warden', 'wreck-warden-background.webp', 'wreck-warden.webp'),
+    'arc1:debt_collector':  arc1('debt_collector', 'debt_collector', 'guardian', 'The Debt Collector', 'debt-collector-background.webp', 'debt-collector.webp'),
+    'arc1:plague_hulk':     arc1('plague_hulk', 'plague_hulk', 'guardian', 'The Plague Hulk', 'plague-hulk-background.webp', 'plague-hulk.webp'),
+    'arc1:storm_idol':      arc1('storm_idol', 'storm_idol', 'guardian', 'The Storm Idol', 'storm-idol-background.webp', 'storm-idol.webp'),
+    'arc1:drowned_admiral': arc1('drowned_admiral', 'drowned_admiral', 'final', 'The Drowned Admiral', 'drowned-admiral-background.webp', 'drowned-admiral.webp')
   };
   const ENC_LIST = Object.keys(ENCOUNTERS).map(function (k) { return ENCOUNTERS[k]; });
   const ARCH = ENCOUNTERS['archive_depths:the_first_archivist'];
@@ -76,10 +111,13 @@
   // ---- image loading: nothing is drawn from art that has not loaded ----
   const loaded = {};   // url -> 'ok' | 'fail' | 'wait'
   function urlOf(dir, f) { return dir + f; }
-  function crewFiles() { const l = []; Object.keys(CREW).forEach(function (id) { Object.keys(CREW[id]).forEach(function (k) { l.push(CREW_DIR + CREW[id][k]); }); }); return l; }
+  // a crew entry's file is a name inside CREW_DIR, or a full path
+  const crewUrl = function (f) { return (typeof f === 'string' && f.indexOf('/') !== -1) ? f : CREW_DIR + f; };
+  const crewOf = function (enc) { return (enc && enc.crew) || CREW; };
+  function crewFiles(enc) { const t = crewOf(enc), l = []; Object.keys(t).forEach(function (id) { Object.keys(t[id]).forEach(function (k) { if (typeof t[id][k] === 'string') l.push(crewUrl(t[id][k])); }); }); return l; }
   function preload(enc) {
     enc = enc || ARCH;
-    const files = [urlOf(enc.dir, enc.bg)].concat(Object.keys(enc.bosses).map(function (k) { return urlOf(enc.dir, enc.bosses[k]); }), crewFiles());
+    const files = [urlOf(enc.dir, enc.bg)].concat(Object.keys(enc.bosses).map(function (k) { return urlOf(enc.dir, enc.bosses[k]); }), crewFiles(enc));
     files.forEach(function (u) {
       if (loaded[u]) return;
       loaded[u] = 'wait';
@@ -92,8 +130,8 @@
   const ok = function (u) { return loaded[u] === 'ok'; };
   // Ready when the arena and the boss are in, and every crew sprite has either loaded or failed (so who stands where is decided with the art known, not
   // while it is still arriving; a failed one is simply drawn as that member's portrait).
-  function crewSettled() { return Object.keys(CREW).every(function (id) { const l = loaded[CREW_DIR + CREW[id].idle]; return l === 'ok' || l === 'fail'; }); }
-  function stageReady(c) { c = c || current(); return !!c && ok(urlOf(c.enc.dir, c.enc.bg)) && ok(urlOf(c.enc.dir, c.boss)) && crewSettled(); }
+  function crewSettled(enc) { const t = crewOf(enc); return Object.keys(t).every(function (id) { const l = loaded[crewUrl(t[id].idle)]; return l === 'ok' || l === 'fail'; }); }
+  function stageReady(c) { c = c || current(); return !!c && ok(urlOf(c.enc.dir, c.enc.bg)) && ok(urlOf(c.enc.dir, c.boss)) && crewSettled(c.enc); }
 
   // ---- state of the transient cue (cosmetic, never saved) ----
   let cue = null;        // { token, sessionId, actorId, pose, fx, until }
@@ -155,11 +193,13 @@
   // moved on. The other places go to eligible companions who have painted art first, then to the rest in party order; they only change when
   // someone must come on (or a member falls), so the line-up does not shuffle every turn.
   function pickSlots(party, aliveIds, actorId, session, pins) {
+    const partyById = {}; party.forEach(function (m) { partyById[m.id] = m; });
     if (slotSession !== session) { slotSession = session; slotIds = []; }
     const must = [];
     [actorId].concat(pins || []).forEach(function (id) { if (id && aliveIds.indexOf(id) !== -1 && must.indexOf(id) === -1) must.push(id); });
     slotIds = slotIds.filter(function (id) { return aliveIds.indexOf(id) !== -1; });
-    const prefer = aliveIds.filter(function (id) { return hasArt(id); }).concat(aliveIds.filter(function (id) { return !hasArt(id); }));
+    const has = function (id) { return hasArt(id, partyById[id]); };
+    const prefer = aliveIds.filter(has).concat(aliveIds.filter(function (id) { return !has(id); }));
     prefer.forEach(function (id) { if (slotIds.length < 3 && slotIds.indexOf(id) === -1) slotIds.push(id); });
     must.slice(0, 3).forEach(function (id) {
       if (slotIds.indexOf(id) !== -1) return;
@@ -171,8 +211,12 @@
   }
 
   const X = [3, 22, 41];   // left edge of each crew slot, % of the stage width
-  function hasArt(id) { const a = CREW[id]; return !!(a && ok(CREW_DIR + a.idle)); }
-  function spriteFor(id, pose) { const a = CREW[id]; if (!a) return null; const f = (pose && a[pose] && ok(CREW_DIR + a[pose])) ? a[pose] : a.idle; return ok(CREW_DIR + f) ? CREW_DIR + f : null; }
+  let CUR = null;   // the encounter being drawn (set by update), so the lookups below use its crew table
+  const LATER_FORM = /\/sequel\//;
+  // a member is drawn from the art only if that art is this character in this era: not a temporary hand, and not a later-era form (their live portrait says so)
+  function eraOk(m) { return !!m && !m.temp && !(CUR && CUR.attackPose && LATER_FORM.test(String(m.portraitAsset || ''))); }
+  function hasArt(id, m) { const a = crewOf(CUR)[id]; return !!(a && ok(crewUrl(a.idle)) && (m === undefined || eraOk(m))); }
+  function spriteFor(id, pose) { const a = crewOf(CUR)[id]; if (!a) return null; const f = (pose && (a[pose] || a.action) && ok(crewUrl(a[pose] || a.action))) ? (a[pose] || a.action) : a.idle; return ok(crewUrl(f)) ? crewUrl(f) : null; }
 
   function ensureStage(c) {
     const key = c.enc.id + ':' + c.form;
@@ -202,6 +246,7 @@
     const c = current();
     if (!c || !stageReady(c)) { teardown(); return; }
     style();
+    CUR = c.enc;
     const G = g();
     if (cue && (cue.sessionId !== G.combatSessionId || !G.inCombat || G.combatResolved)) dropCue();
     let party = [];
@@ -219,7 +264,7 @@
       const m = party.find(function (x) { return x.id === id; }) || { id: id, name: id };
       const isActor = !!actor && actor.id === id, down = hpOf(m) <= 0;
       const pose = (cue && cue.actorId === id) ? cue.pose : null;
-      const src = hasArt(id) ? spriteFor(id, pose) : null;
+      const src = hasArt(id, m) ? spriteFor(id, pose) : null;
       const cls = 'cas-slot ' + (down ? 'fallen' : isActor ? 'acting' : 'idle') + (pose === 'pounce' ? ' pounce' : '');
       let slot = crew.querySelector('.cas-slot[data-id="' + id + '"]');
       const kind = src ? 'art' : 'token';
@@ -240,6 +285,7 @@
         if (pose === 'pounce' && !wasPounce) { const im = slot.querySelector('img.sprite'); if (im) { im.style.animation = 'none'; void im.offsetWidth; im.style.animation = ''; } }
       }
       slot.style.left = X[Math.min(i, X.length - 1)] + '%';
+      const sc = (crewOf(c.enc)[id] || {}).scale; slot.style.transform = (src && sc && sc !== 1) ? 'scale(' + sc + ')' : '';
       const img = slot.querySelector('img.sprite');
       if (img && src && img.getAttribute('src') !== src) img.setAttribute('src', src);
     });
@@ -282,14 +328,27 @@
     if (t === 'shock' || /⚡|❄|frost|lightning|storm/i.test(n)) return 'shock';
     return 'arcane';
   }
+  function liveMember(id) { try { return getCrimsonCombatParty().find(function (m) { return m.id === id; }) || { id: id }; } catch (e) { return { id: id }; } }
   window.ctCombatCue = function (c) {
     try {
-      if (!active() || !c || c.sessionId !== g().combatSessionId) return;
+      const cc = current();
+      if (!cc || !c || c.sessionId !== g().combatSessionId) return;
+      CUR = cc.enc;
       let pose = null, fx = null;
       if (c.actorId === 'san' && c.kind === 'SPELL' && c.spell && c.spell.damaging) { pose = 'cast'; fx = { type: 'bolt', palette: palette(c.spell), hitsBoss: true }; }
       else if (c.actorId === 'joel' && c.kind === 'SKILL' && c.skill && c.skill.effect === 'taunt') { pose = 'shield'; fx = { type: 'barrier' }; }
       else if (c.actorId === 'eliz' && c.kind === 'SPELL' && c.healTargetId) { pose = 'heal'; fx = { type: 'heal', targetId: c.healTargetId }; }
       else if (c.actorId === 'soel' && c.kind === 'SKILL' && c.skill && c.skill.name === 'Lucky Pounce') { pose = 'pounce'; fx = { hitsBoss: true }; }
+      else if (CUR.attackPose && hasArt(c.actorId, liveMember(c.actorId))) {
+        // Arc I crew: a pose only for an action that really resolved, with nothing invented (no effect that the engine did not make)
+        const k = c.kind, nm = (c.skill && c.skill.name) || '';
+        if (c.actorId === 'mezstorm' && k === 'SPELL' && c.spell && c.spell.damaging) { pose = 'action'; fx = { type: 'bolt', palette: palette(c.spell), hitsBoss: true }; }
+        else if (c.actorId === 'mezstorm' && k === 'SKILL' && nm === 'Thunderclap') pose = 'action';
+        else if (c.actorId === 'senedra' && k === 'SKILL') pose = null;   // Hunter's Mark marks; it does not strike
+        else if (c.actorId === 'aisyah' && k === 'SKILL' && nm === 'Coup de Grace') { pose = 'action'; fx = { hitsBoss: true }; }
+        else if (c.actorId === 'zaki' && k === 'SKILL' && nm === 'Power Strike') { pose = 'action'; fx = { hitsBoss: true }; }
+        else if (k === 'ATTACK' && /^(joel|aisyah|senedra|zaki)$/.test(c.actorId)) { pose = 'action'; fx = { hitsBoss: true }; }   // a plain attack, by those whose action art is a strike
+      }
       if (!pose) return;
       dropCue();
       const token = ++tokenSeq;
@@ -334,9 +393,13 @@
   const oldStart = window.startCombat;
   if (typeof oldStart === 'function') window.startCombat = function (enc) {
     const sessionBefore = g() && g().combatSessionId;
+    // Arc I story fights: was this the first-time story attempt? (read before the fight can change anything)
+    let first = false;
+    try { const G0 = g(); if (enc && enc.kind === 'guardian') first = !(G0.clearedGuardians && G0.clearedGuardians[enc.key]); else if (enc && enc.kind === 'final') first = !G0.finalCleared; } catch (e0) {}
     dropCue();
     const r = oldStart.apply(this, arguments);
     try {
+      firstFight = { id: g().combatSessionId, first: first && g().combatSessionId !== sessionBefore };
       ENC_LIST.forEach(function (e) { if (e.warm(enc)) preload(e); });   // any fight of an encounter: have its art ready (the Archivist raid: by its finale)
       const c = current();
       if (c && g().combatSessionId !== sessionBefore) { showIntro(c.enc, false); update(); }
@@ -347,6 +410,14 @@
   // entering the raid also warms the art, so the finale never waits on it
   const oldEnter = window.enterRaid;
   if (typeof oldEnter === 'function') window.enterRaid = function (id) { try { if (id === 'archive_depths') preload(ARCH); } catch (e) {} return oldEnter.apply(this, arguments); };
+  // opening a story fight's Challenge prompt warms its art as well (the guardian of a port, or the final fight), so the fight does not begin on the plain screen
+  const oldGuard = window.startGuardianFight;
+  if (typeof oldGuard === 'function') window.startGuardianFight = function (portId) {
+    try { const port = (typeof PORTS !== 'undefined') ? PORTS.find(function (p) { return p.id === portId; }) : null; if (port && ENCOUNTERS['arc1:' + port.guardian]) preload(ENCOUNTERS['arc1:' + port.guardian]); } catch (e) {}
+    return oldGuard.apply(this, arguments);
+  };
+  const oldFinal = window.startFinalFight;
+  if (typeof oldFinal === 'function') window.startFinalFight = function () { try { preload(ENCOUNTERS['arc1:drowned_admiral']); } catch (e) {} return oldFinal.apply(this, arguments); };
   // opening the Tide Titan tab warms the Titan's art too, so the fight does not start on the plain screen
   const oldTab = window.switchFairTideTab;
   if (typeof oldTab === 'function') window.switchFairTideTab = function (tab) { try { if (tab === 'titan') preload(ENCOUNTERS['tide_titan:tide_titan']); } catch (e) {} return oldTab.apply(this, arguments); };
