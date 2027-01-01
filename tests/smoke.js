@@ -3451,7 +3451,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       const snap = JSON.stringify([game.daybreakLibrary, game.daybreakSeam, game.daybreakWarren, game.daybreakVision, game.raidsCleared]); ctDaybreakChapter(240); await wait(250); click('Close'); await wait(250); closeModal(); ctDaybreakChapter(249); await wait(250); click('Close'); await wait(250); closeModal();
       o.once = JSON.stringify([game.daybreakLibrary, game.daybreakSeam, game.daybreakWarren, game.daybreakVision, game.raidsCleared]) === snap;
       const pend = await panelText(); const h = document.getElementById('daybreakContent').innerHTML;
-      o.panel = /251 · The Empty Column/.test(pend) && /Drowned World/.test(h) && /not cleared, nothing was defeated/.test(h) && /twins stay away/.test(h) && !/ch231\.webp|ch250\.webp/.test(h);
+      o.panel = /251 · The Empty Column/.test(pend) && /Drowned World/.test(h) && /not cleared, nothing was defeated/.test(h) && /twins stay away/.test(h) && !/ch231\.webp|ch249\.webp/.test(h) && /ch250\.webp/.test(h);   // (231 and 249 stay text-only; 250 is drawn, so its page is offered)
       o.part = daybreakPartFiveDone() === true && PORTS.filter(p => p.daybreak).length === 118;
       o.level = daybreakChapterLevel(231) === 900 && daybreakChapterLevel(250) === 924;
     } catch (e) { o.error = String(e && e.stack || e).slice(0, 700); }
@@ -3460,7 +3460,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     try { goScreen('port'); } catch (e) {} closeModal();
     return o;
   });
-  check('Second expedition Part V: chapters 231 to 250 are text-only and in order, nothing is named or shown early (no Kai before 244, no toddler before 243), the drowned world is a protected observation point with no kill and no cleared region, nothing is stored or repeatable, and the twins stay out of it', !dm5.error && Object.keys(dm5).every(k => dm5[k] === true), JSON.stringify(dm5));
+  check('Second expedition Part V: chapters 231 to 250 are in order and text-only apart from the drawn pages, nothing is named or shown early (no Kai before 244, no toddler before 243), the drowned world is a protected observation point with no kill and no cleared region, nothing is stored or repeatable, and the twins stay out of it', !dm5.error && Object.keys(dm5).every(k => dm5[k] === true), JSON.stringify(dm5));
 
   // 3a96. The second expedition, Part VI (chapters 251 to 270): 20 text chapters, no fights; the Daybreak guild's ship is the host's own and never touches the Lodestar or the Crimson Tide; the mirror ports are echoes with ids and names of their own, opened one step at a time and never routes to Earth; Batavia is not visited; the relief, the spirits and the water link are recorded once and rewarded with nothing
   const dm6 = await page.evaluate(async () => {
