@@ -567,7 +567,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /The Tide Titan Stage|Five More Scenes, Drawn|Home Again, Put Right|The Archive Stage|Twelve More Scenes, Drawn|Into the Waiting Lights|Offline & Sync|The Ruins Run|Eight More Scenes, Drawn|A Tour of the Deck|Nine Pages, Drawn|Fire and Lamplight|Across the Distance|Crimson Horizon, Arcs LVII to LX|Six More Fights, Drawn|Word Games|Carry On Across the Water|Tablet and PC Mode|Water in Millilitres|Hired Hands Aboard|Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Five Scenes of the Little Family, Drawn|The Tide Titan Stage|Five More Scenes, Drawn|Home Again, Put Right|The Archive Stage|Twelve More Scenes, Drawn|Into the Waiting Lights|Offline & Sync|The Ruins Run|Eight More Scenes, Drawn|A Tour of the Deck|Nine Pages, Drawn|Fire and Lamplight|Across the Distance|Crimson Horizon, Arcs LVII to LX|Six More Fights, Drawn|Word Games|Carry On Across the Water|Tablet and PC Mode|Water in Millilitres|Hired Hands Aboard|Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -3423,7 +3423,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       const VA = 'db_the_unbroken_vale', DW = 'db_the_drowned_world';
       const mine = DAYBREAK_CHAPTERS.filter(c => c.id >= 231 && c.id <= 250);
       o.count = DAYBREAK_CHAPTERS.length >= 250 && DAYBREAK_CHAPTERS.every((c, i) => c.id === i + 1) && mine.length === 20;
-      o.shape = mine.every(c => (c.noArt || [233, 234, 237, 240, 241].indexOf(c.id) !== -1) && c.noChoices && !c.choices && !c.fight && c.objective && c.focus && c.where && c.result && c.chronicle && c.scene.length >= 9 && c.scene.join(' ').length > 800 && !/undefined|NaN|\[object/.test(c.scene.join(' ')));
+      o.shape = mine.every(c => (c.noArt || [233, 234, 237, 240, 241, 243, 244, 246, 248, 250].indexOf(c.id) !== -1) && c.noChoices && !c.choices && !c.fight && c.objective && c.focus && c.where && c.result && c.chronicle && c.scene.length >= 9 && c.scene.join(' ').length > 800 && !/undefined|NaN|\[object/.test(c.scene.join(' ')));
       o.verbatim = by(231).scene[0] === 'At first, Daybreak San thought the recent journeys had caught up with her.' && by(250).scene[by(250).scene.length - 1] === 'For that evening, there was nothing he was required to explain.' && by(249).objective === "Learn of the drowned world's connection to the earlier creek through Kai's account; document the singular story revelation without turning the water into a usable item or repeatable effect.";
       o.places = mine.map(c => c.place).join() === Array(17).fill(VA).concat([DW, DW, VA]).join().replace(/^/, '') || mine.map(c => c.place).slice(0, 17).every(p => p === VA) && mine[17].place === DW && mine[18].place === DW && mine[19].place === VA;
       // nothing is named or shown early
@@ -3451,7 +3451,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       const snap = JSON.stringify([game.daybreakLibrary, game.daybreakSeam, game.daybreakWarren, game.daybreakVision, game.raidsCleared]); ctDaybreakChapter(240); await wait(250); click('Close'); await wait(250); closeModal(); ctDaybreakChapter(249); await wait(250); click('Close'); await wait(250); closeModal();
       o.once = JSON.stringify([game.daybreakLibrary, game.daybreakSeam, game.daybreakWarren, game.daybreakVision, game.raidsCleared]) === snap;
       const pend = await panelText(); const h = document.getElementById('daybreakContent').innerHTML;
-      o.panel = /251 · The Empty Column/.test(pend) && /Drowned World/.test(h) && /not cleared, nothing was defeated/.test(h) && /twins stay away/.test(h) && !/ch231\.webp|ch250\.webp/.test(h);
+      o.panel = /251 · The Empty Column/.test(pend) && /Drowned World/.test(h) && /not cleared, nothing was defeated/.test(h) && /twins stay away/.test(h) && !/ch231\.webp|ch249\.webp/.test(h) && /ch250\.webp/.test(h);   // (231 and 249 stay text-only; 250 is drawn, so its page is offered)
       o.part = daybreakPartFiveDone() === true && PORTS.filter(p => p.daybreak).length === 118;
       o.level = daybreakChapterLevel(231) === 900 && daybreakChapterLevel(250) === 924;
     } catch (e) { o.error = String(e && e.stack || e).slice(0, 700); }
@@ -3460,7 +3460,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     try { goScreen('port'); } catch (e) {} closeModal();
     return o;
   });
-  check('Second expedition Part V: chapters 231 to 250 are text-only and in order, nothing is named or shown early (no Kai before 244, no toddler before 243), the drowned world is a protected observation point with no kill and no cleared region, nothing is stored or repeatable, and the twins stay out of it', !dm5.error && Object.keys(dm5).every(k => dm5[k] === true), JSON.stringify(dm5));
+  check('Second expedition Part V: chapters 231 to 250 are in order and text-only apart from the drawn pages, nothing is named or shown early (no Kai before 244, no toddler before 243), the drowned world is a protected observation point with no kill and no cleared region, nothing is stored or repeatable, and the twins stay out of it', !dm5.error && Object.keys(dm5).every(k => dm5[k] === true), JSON.stringify(dm5));
 
   // 3a96. The second expedition, Part VI (chapters 251 to 270): 20 text chapters, no fights; the Daybreak guild's ship is the host's own and never touches the Lodestar or the Crimson Tide; the mirror ports are echoes with ids and names of their own, opened one step at a time and never routes to Earth; Batavia is not visited; the relief, the spirits and the water link are recorded once and rewarded with nothing
   const dm6 = await page.evaluate(async () => {
@@ -3839,7 +3839,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   const dmArt = await page.evaluate(async () => {
     const o = {};
     try {
-      const STORY = [153, 154, 155, 157, 159, 169, 170, 175, 180, 182, 187, 190, 194, 205, 210, 218, 224, 225, 229, 233, 234, 237, 240, 241];   // scene pages drawn for chapters that are not fights
+      const STORY = [153, 154, 155, 157, 159, 169, 170, 175, 180, 182, 187, 190, 194, 205, 210, 218, 224, 225, 229, 233, 234, 237, 240, 241, 243, 244, 246, 248, 250];   // scene pages drawn for chapters that are not fights
       const ART = [163, 164, 167, 168, 172, 173, 176, 189, 196, 198, 204, 209, 303, 328];
       const withArt = DAYBREAK_CHAPTERS.filter(c => c.id >= 151 && !c.noArt).map(c => c.id);
       o.only = withArt.join() === STORY.concat(ART).sort((a, b) => a - b).join();
@@ -3848,7 +3848,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     } catch (e) { o.error = String(e && e.stack || e).slice(0, 400); }
     return o;
   });
-  check('Second expedition art: only the fight chapters and the twenty-four drawn story chapters (153, 154, 155, 157, 159, 169, 170, 175, 180, 182, 187, 190, 194, 205, 210, 218, 224, 225, 229, 233, 234, 237, 240, 241) carry art, each page is a real image, and every other chapter stays text-only', !dmArt.error && Object.keys(dmArt).every(k => dmArt[k] === true), JSON.stringify(dmArt));
+  check('Second expedition art: only the fight chapters and the twenty-nine drawn story chapters (153, 154, 155, 157, 159, 169, 170, 175, 180, 182, 187, 190, 194, 205, 210, 218, 224, 225, 229, 233, 234, 237, 240, 241, 243, 244, 246, 248, 250) carry art, each page is a real image, and every other chapter stays text-only', !dmArt.error && Object.keys(dmArt).every(k => dmArt[k] === true), JSON.stringify(dmArt));
 
   // 3b01. Fresh-start playtest fixes: the guide's "Win a harbour fight" and "Sell goods at a new port" tick on the real thing, a locked port explains itself, the top bar says Hull and keeps the level in step, and "1 unit" is singular
   const muse = await page.evaluate(async () => {
