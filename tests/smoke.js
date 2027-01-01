@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Twelve More Scenes, Drawn|Into the Waiting Lights|Offline & Sync|The Ruins Run|Eight More Scenes, Drawn|A Tour of the Deck|Nine Pages, Drawn|Fire and Lamplight|Across the Distance|Crimson Horizon, Arcs LVII to LX|Six More Fights, Drawn|Word Games|Carry On Across the Water|Tablet and PC Mode|Water in Millilitres|Hired Hands Aboard|Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /The Archive Stage|Twelve More Scenes, Drawn|Into the Waiting Lights|Offline & Sync|The Ruins Run|Eight More Scenes, Drawn|A Tour of the Deck|Nine Pages, Drawn|Fire and Lamplight|Across the Distance|Crimson Horizon, Arcs LVII to LX|Six More Fights, Drawn|Word Games|Carry On Across the Water|Tablet and PC Mode|Water in Millilitres|Hired Hands Aboard|Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -4437,6 +4437,33 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   const reloaded = await page.evaluate(() => { try { return { build: !!window.__CT_BUILD__, hasSave: !!localStorage.getItem('daybreak_crimson_tide_v2') }; } catch (e) { return {}; } });
   check('the game reloads with the save in place', reloaded.build && reloaded.hasSave);
   check('no page errors through fight, save and reload', errs.length === errsAfter && errs.length === 0, errs.slice(0, 3).join(' | '));
+
+  // 4b. the First Archivist battle stage (a fresh context, so nothing here touches the save above); the full set is tests/archivist-pilot-fixture.js
+  const actx = await browser.newContext({ viewport: { width: 412, height: 860 }, serviceWorkers: 'block' }); const ap = await actx.newPage(); const aerrs = [];
+  ap.on('pageerror', e => aerrs.push(e.message.slice(0, 120)));
+  await ap.goto(BASE + '/index.html', { waitUntil: 'load' }); await ap.waitForFunction(() => !!window.__CT_BUILD__, null, { timeout: 30000 }).catch(() => {}); await ap.waitForTimeout(2500);
+  const arch = await ap.evaluate(async () => {
+    const o = {}; const w = ms => new Promise(r => setTimeout(r, ms));
+    try {
+      gameSessionActive = true; game.xpTotal = xpForLevel(400); game.arc42Complete = true; game.foundCompanions = { joel: true, eliz: true, soel: true }; game.fieldedIds = ['san', 'joel', 'eliz', 'soel'];
+      const full = () => ALL_PARTY.forEach(m => { game.partyHp[m.id] = effectiveMaxHp(m); game.partyMp[m.id] = effectiveMaxMp(m); });
+      full(); enterRaid('archive_depths'); await w(300);
+      o.firstStage = !document.getElementById('ctArchStage') && game.combatEnemy.key !== 'the_first_archivist';
+      game.raid.stageIndex = getRaidById('archive_depths').stages.findIndex(s => s.key === 'the_first_archivist'); startRaidStage(); await w(900);
+      try { document.getElementById('ctArchIntro').remove(); } catch (e) {}
+      o.stage = !!document.getElementById('ctArchStage') && !!document.getElementById('enemyArt') && document.querySelectorAll('#combatActions button').length >= 5;
+      const sprite = id => { const el = document.querySelector('#casCrew .cas-slot[data-id="' + id + '"] img.sprite'); return el ? el.getAttribute('src').split('/').pop() : null; };
+      const party = () => getCrimsonCombatParty().filter(m => partyHpOf(m) > 0);
+      game.combatTurn = party().findIndex(m => m.id === 'joel'); combatAction('SKILL'); o.wall = sprite('joel') === 'joel-shield-wall.webp';
+      await w(520); full(); game.combatTurn = party().findIndex(m => m.id === 'san'); game.partyMp.san = 0; castSpell(0); o.refused = sprite('san') === 'san-idle.webp';
+      full(); game.combatTurn = party().findIndex(m => m.id === 'soel'); combatAction('SKILL'); o.pounce = sprite('soel') === 'soel-pounce.webp';
+      startRaidStage(); await w(60); o.retryClears = sprite('soel') === 'soel-idle.webp' || sprite('soel') === null;
+      game.inCombat = false; game.combatResolved = true; await w(100);
+    } catch (er) { o.ERROR = er.message; }
+    return o;
+  });
+  check('the Archivist finale gets the painted stage; the first stage does not; poses follow real actions and a refused cast does not pose', !arch.ERROR && arch.firstStage && arch.stage && arch.wall && arch.refused && arch.pounce && arch.retryClears && aerrs.length === 0, JSON.stringify(arch) + ' ' + aerrs.join('|'));
+  await actx.close();
 
   // 5. the series page loads (it is behind a key, so only the gate is checked)
   const sp = await ctx.newPage(); const serrs = [];

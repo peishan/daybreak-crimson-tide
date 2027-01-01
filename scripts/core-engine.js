@@ -5760,6 +5760,9 @@ function combatAction(action) {
   game.spellMenuOpen = false;
   game.itemMenuOpen = false;
   game.skillMenuOpen = false;
+  // Cosmetic cue only (battle stage art): every refusal above returned already, so reaching here means the action resolved. It changes
+  // nothing in the fight and is ignored unless a presentation layer is listening.
+  if (typeof window.ctCombatCue === 'function') { try { const cueSkill = (action === 'HIGHSKILL') ? kit.highSkill : kit.skill; window.ctCombatCue({ actorId: actor.id, kind: action, skill: cueSkill ? { name: cueSkill.name, effect: cueSkill.effect || null } : null, sessionId: game.combatSessionId }); } catch (e) {} }
   endTurn();
 }
 
@@ -5835,6 +5838,7 @@ function castSpell(spellIndex) {
   const spells = kitSpellList(kit).filter(s => (s.levelReq || 1) <= level());
   const spell = spells[spellIndex];
   if (!spell) return;
+  let cueHealTargetId = null;   // cosmetic only: who a heal landed on, for the battle stage art
 
   const mp = game.partyMp[actor.id] || 0;
   if (mp < spell.mp) { toast('Not enough MP!'); return; }
@@ -5903,6 +5907,7 @@ function castSpell(spellIndex) {
     const healAmt = Math.round(25 * spell.healMult * (1 + (game.ship.hull * 0.1)));
     const curHp = partyHpOf(healTarget);
     game.partyHp[healTarget.id] = Math.min(effectiveMaxHp(healTarget), curHp + healAmt);
+    cueHealTargetId = healTarget.id;
     logCombat(esc(actor.name) + ' casts ' + spell.icon + ' ' + spell.name + '! ' + esc(healTarget.name) + ' recovers <span class="heal">' + healAmt + '</span> HP.');
   } else if (spell.effect === 'restoreMp' || spell.effect === 'shareMp') {
     const target = spell.effect === 'restoreMp' ? (party.find(m => m.id === 'san') || actor) : (party.find(m => m.id !== actor.id && effectiveMaxMp(m) > 0 && (game.partyMp[m.id] || 0) < effectiveMaxMp(m)) || actor);
@@ -5946,6 +5951,8 @@ function castSpell(spellIndex) {
 
   game.spellMenuOpen = false;
   game.skillMenuOpen = false;
+  // Cosmetic cue only (battle stage art); every refusal above returned already, so the spell resolved. Changes nothing in the fight.
+  if (typeof window.ctCombatCue === 'function') { try { window.ctCombatCue({ actorId: actor.id, kind: 'SPELL', spell: { name: spell.name, icon: spell.icon || '', damaging: !!spell.dice, status: spell.status ? spell.status.type : null }, healTargetId: cueHealTargetId, sessionId: game.combatSessionId }); } catch (e) {} }
   endTurn();
 }
 
