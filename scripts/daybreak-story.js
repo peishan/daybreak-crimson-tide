@@ -4405,7 +4405,7 @@
       result: 'Daybreak San tells Joel privately what she suspects. They agree to ask Jovie, and promise nothing until they know.',
       chronicle: ['Daybreak San tells Joel, privately, what she suspects. They had been careful. They agree to ask Jovie.', '🏠'] },
     { id: 233, title: 'Jovie\'s Confirmation', place: 'db_the_unbroken_vale', where: '🩺 The Mended Grove · The Guild Hall infirmary',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'Jovie sees Daybreak San without drawing attention.',
       scene: [
         `Jovie welcomed San into the infirmary without drawing unnecessary attention.`,
@@ -4426,7 +4426,7 @@
       result: 'Jovie confirms the news privately and the couple’s follow-up care at the infirmary is arranged with Dr AA. It is not announced to the Hall.',
       chronicle: ['Jovie confirms it, quietly. Joel is waiting by the noticeboard, and the couple leave the infirmary knowing they are expecting a child.', '🩺'] },
     { id: 234, title: 'Telling the People Who Matter', place: 'db_the_unbroken_vale', where: '🌿 The Mended Grove · The Guild Hall',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'Daybreak San chooses whom to tell.',
       scene: [
         `Daybreak San chose whom to tell.`,
@@ -4483,7 +4483,7 @@
       result: 'The guest expedition’s field duties are settled: Captain San leads the visiting party, Daybreak San stays involved and chooses what she takes on, and the researchers carry material to her. Nobody is replaced.',
       chronicle: ['Captain San leads the visiting party while Daybreak San questions the Library’s results from the reading table. Nobody is replaced; the work is shared.', '📋'] },
     { id: 237, title: 'Making Room', place: 'db_the_unbroken_vale', where: '🛏️ The Mended Grove · The Hall, making room',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'A corner of the Hall is becoming a nursery.',
       scene: [
         `Over the following period, an unused corner of the Hall began to acquire a new purpose.`,
@@ -4543,7 +4543,7 @@
       result: 'The Hall’s arrangements are carried out and the couple’s privacy respected. The medical details stay with the people caring for Daybreak San. The children and visitors are kept well outside the medical area, and the twins are in their supervised quarters.',
       chronicle: ['Labour begins on an ordinary evening. The Hall rearranges itself around the infirmary, and the Crimson Tide helps with ordinary duties outside it.', '🩺'] },
     { id: 240, title: 'Their Son', place: 'db_the_unbroken_vale', where: '🩺 The Mended Grove · The Guild Hall infirmary',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'Jovie tells them they have a healthy boy.',
       scene: [
         `Jovie told them that they had welcomed a healthy boy.`,
@@ -4566,7 +4566,7 @@
       result: 'Daybreak San and Joel’s one son is born, healthy and ordinary. He has no name yet, and nothing unusual has happened.',
       chronicle: ['A healthy boy is born to Daybreak San and Joel. He is an ordinary newborn, and they have not decided on a name.', '👶'] },
     { id: 241, title: 'The First Congratulations', place: 'db_the_unbroken_vale', where: '🌿 The Mended Grove · A short family visit',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'A brief visit, and then rest.',
       scene: [
         `When Jovie said the couple were ready for a short visit, Captain San and First Mate Joel were among those permitted to congratulate them.`,
