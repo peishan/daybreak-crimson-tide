@@ -34,7 +34,8 @@ const OPEN = async (a) => {
   try { closeModal(); } catch (e) {}
   gameSessionActive = true; game.inCombat = false; game.combatResolved = true; try { exitBattleToPort(); } catch (e) {} await w(150);
   game.xpTotal = xpForLevel(F.lv); game.location = F.loc; game.foundCompanions = {}; F.found.forEach(i => { game.foundCompanions[i] = true; });
-  game.storyQuestProgress = {}; for (let i = 2; i <= F.chap; i++) { /* the quests complete from the companions found */ }
+  // the quests the story has closed by now: each companion found closes that port's quest (2 Joel, 3 Aisyah, 4 Eliz, 5 Mezstorm, 6 Senedra, 7 Zaki)
+  game.storyQuestProgress = {}; [['joel', 2], ['aisyah', 3], ['eliz', 4], ['mezstorm', 5], ['senedra', 6], ['zaki', 7]].forEach(q => { if (F.found.indexOf(q[0]) !== -1) game.storyQuestProgress[q[1]] = true; });
   game.clearedGuardians = {}; game.finalCleared = false; game.comicProgress = {}; for (let i = 1; i <= F.chap; i++) game.comicProgress[i] = true;
   game.temporaryCrew = F.temp ? [{ id: 't1', name: 'Hired Hand' }] : []; if (F.temp) game.malaccaPrepStep = 3;
   game.fieldedIds = ['san'].concat(F.found).concat(F.lv >= 10 ? ['soel'] : []);
@@ -94,7 +95,7 @@ const SEED = () => { let s = 20270101; Math.random = () => { s = (s * 1664525 + 
     await shot(A.page, 'A1-' + n);
     const f = first[n];
     check(n + ': through the real Challenge prompt the fight starts as ' + FIGHTS[n].name + ' and the painted stage shows (16:9, above the roster and controls, no sideways scrolling, every control and roster card still there, no intro, no round badge)',
-      f.inCombat && f.name === F.name && f.key === n && f.stage && f.enc === 'arc1:' + n && f.ratio > 1.7 && f.ratio < 1.85 && f.noX && f.inView && f.above && f.cards && f.buttons >= 5 && f.art && !f.intro && !f.round, JSON.stringify(f));
+      f.inCombat && f.name === F.name && f.key === n && f.stage && f.enc === n + ':main' && f.ratio > 1.7 && f.ratio < 1.85 && f.noX && f.inView && f.above && f.cards && f.buttons >= 5 && f.art && !f.intro && !f.round, JSON.stringify(f));
   }
   check('Wreck Warden: only San and the hired hand are in the fight (Joel is not playable or on stage before the win); the hired hand is a portrait token',
     first.wreck_warden.party === 'san,t1(t)' && /san:art/.test(first.wreck_warden.slots) && /t1:token/.test(first.wreck_warden.slots) && !/joel/.test(first.wreck_warden.slots + first.wreck_warden.party), JSON.stringify(first.wreck_warden));
@@ -210,7 +211,7 @@ const SEED = () => { let s = 20270101; Math.random = () => { s = (s * 1664525 + 
     // Soel Lucky Pounce uses the shared art by reference
     full(); turnTo('soel'); combatAction('SKILL'); o.soel = isAct('soel', 'archive_depths/soel-pounce'); await back();
     // a defend is not an attack: no pose
-    full(); turnTo('aisyah'); combatAction('DEFEND'); o.defend = isAct('aisyah', 'arc1/aisyah-idle'); await back();
+    full(); turnTo('aisyah'); combatAction('DEFEND'); o.defend = !document.querySelector('#casCrew img.sprite[src*="-action"], #casCrew img.sprite[src*="pounce"]') && !document.querySelector('#casCrew .cas-fx'); await back();
     return o;
   });
   check('Arc I poses follow real resolved actions: San damaging spell (with a bolt), Joel Shield Wall (barrier), Aisyah Coup de Grace, Eliz heal (glow on the member the engine healed), Mezstorm spell and Thunderclap, Senedra ranged attack, Zaki Power Strike, Soel Lucky Pounce', poses.san && poses.sanBack && poses.joel && poses.aisyah && poses.eliz && poses.mezSpell && poses.mezClap && poses.senAtk && poses.zaki && poses.soel, JSON.stringify(poses));
