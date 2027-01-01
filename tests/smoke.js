@@ -565,7 +565,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /The Archive Stage|Twelve More Scenes, Drawn|Into the Waiting Lights|Offline & Sync|The Ruins Run|Eight More Scenes, Drawn|A Tour of the Deck|Nine Pages, Drawn|Fire and Lamplight|Across the Distance|Crimson Horizon, Arcs LVII to LX|Six More Fights, Drawn|Word Games|Carry On Across the Water|Tablet and PC Mode|Water in Millilitres|Hired Hands Aboard|Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Home Again, Put Right|The Archive Stage|Twelve More Scenes, Drawn|Into the Waiting Lights|Offline & Sync|The Ruins Run|Eight More Scenes, Drawn|A Tour of the Deck|Nine Pages, Drawn|Fire and Lamplight|Across the Distance|Crimson Horizon, Arcs LVII to LX|Six More Fights, Drawn|Word Games|Carry On Across the Water|Tablet and PC Mode|Water in Millilitres|Hired Hands Aboard|Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -4464,6 +4464,36 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('the Archivist finale gets the painted stage; the first stage does not; poses follow real actions and a refused cast does not pose', !arch.ERROR && arch.firstStage && arch.stage && arch.wall && arch.refused && arch.pounce && arch.retryClears && aerrs.length === 0, JSON.stringify(arch) + ' ' + aerrs.join('|'));
   await actx.close();
+
+  // 4c. coming home from Daybreak restores the crew as the story left it; an achievement popup never replaces another popup (a fresh context)
+  const bctx = await browser.newContext({ viewport: { width: 412, height: 860 }, serviceWorkers: 'block' }); const bp = await bctx.newPage(); const berrs = [];
+  bp.on('pageerror', e => { if (!/reading 'update'/.test(e.message)) berrs.push(e.message.slice(0, 120)); });
+  await bp.goto(BASE + '/index.html', { waitUntil: 'load' }); await bp.waitForFunction(() => !!window.__CT_BUILD__, null, { timeout: 30000 }).catch(() => {}); await bp.waitForTimeout(2500);
+  const homeTrip = await bp.evaluate(async () => {
+    const o = {}; const w = ms => new Promise(r => setTimeout(r, ms));
+    try {
+      gameSessionActive = true; game.xpTotal = xpForLevel(2400); game.chLevelBase = null; window.sequelRenown = () => 1e9;
+      const base = ['joel', 'eliz', 'soel', 'aisyah', 'mezstorm', 'mimi', 'renn', 'erynn', 'jade', 'devon', 'sky', 'levi', 'sally', 'senedra', 'zaki', 'ate_joy', 'caelan'];
+      game.foundCompanions = {}; base.forEach(i => { game.foundCompanions[i] = true; });
+      ['jade', 'devon', 'sky', 'levi', 'sally', 'vaeren', 'joelle', 'sairen'].forEach(id => { if (!ALL_PARTY.some(m => m.id === id)) ALL_PARTY.push(Object.assign({}, ALL_PARTY.find(m => m.id === 'aisyah'), { id: id, name: id.toUpperCase() })); });
+      game.fieldedIds = ['san', 'joel', 'soel', 'aisyah', 'eliz', 'renn', 'erynn', 'mimi']; game.fieldingDecided = ['san'].concat(base); game.location = 'fair_tide'; game.arc42Complete = false;
+      window.daybreakStartTrip(['zaki']); game.location = 'db_silver_inlet'; getFieldedIds();
+      ['vaeren', 'joelle', 'sairen'].forEach(i => { game.foundCompanions[i] = true; }); game.arc42Complete = true; game.comicProgressCrimsonHorizon = { 1: true }; getFieldedIds();
+      game.location = 'fair_tide'; const ids = getFieldedIds();
+      o.ids = ids.join(); o.twins = ['vaeren', 'joelle', 'sairen'].every(i => ids.indexOf(i) !== -1); o.trio = ['renn', 'erynn', 'mimi'].every(i => ids.indexOf(i) === -1);
+      // a save that already came home the old way is put right once
+      game.fieldedIds = ['san', 'joel', 'soel', 'aisyah', 'mezstorm', 'jade', 'devon', 'sky', 'levi', 'sally', 'renn', 'erynn', 'mimi']; game.daybreakReturnRepaired = false; game.daybreakPartyPref = ['zaki'];
+      const fixed = getFieldedIds(); o.repaired = ['vaeren', 'joelle', 'sairen'].every(i => fixed.indexOf(i) !== -1) && ['renn', 'erynn', 'mimi'].every(i => fixed.indexOf(i) === -1);
+      // popups: an achievement waits for an open prompt instead of replacing it
+      showModal('Checkpoint test', 'Rest here or press on', [{ text: 'Rest here', action: closeModal }]);
+      game.achievementsUnlocked = {}; checkAchievements(); await w(1600);
+      o.kept = document.getElementById('modalTitle').textContent === 'Checkpoint test';
+      closeModal(); await w(1600); o.thenShown = /🏆/.test(document.getElementById('modalTitle').textContent);
+    } catch (er) { o.ERROR = er.message; }
+    return o;
+  });
+  check('home from Daybreak: the twins and Sairen are aboard, the arcane trio stay home; an old stale save is repaired once; an achievement popup waits for an open prompt', !homeTrip.ERROR && homeTrip.twins && homeTrip.trio && homeTrip.repaired && homeTrip.kept && homeTrip.thenShown && berrs.length === 0, JSON.stringify(homeTrip) + ' ' + berrs.join('|'));
+  await bctx.close();
 
   // 5. the series page loads (it is behind a key, so only the gate is checked)
   const sp = await ctx.newPage(); const serrs = [];

@@ -20,6 +20,11 @@ for (const [name, list] of [['index.html', inIdx], ['sw.js', inSw]]) {
 }
 if (!/window\.__CT_BUILD__='V\d+ · [^']+';/.test(fs.readFileSync(path.join(root, 'scripts/story-mode-advance.js'), 'utf8'))) problems.push("scripts/story-mode-advance.js should end with window.__CT_BUILD__='V### · ...';");
 if (!/const CACHE_VERSION = 'crimson-tide-v\d+';/.test(sw)) problems.push('sw.js has no CACHE_VERSION');
+// a merge that was committed with its conflict markers still in the file shows as stray text on screen (this happened to index.html once)
+for (const f of ['index.html', 'sw.js', 'offline-pack.json', ...files, ...fs.readdirSync(path.join(root, 'tests')).filter(x => x.endsWith('.js')).map(x => 'tests/' + x)]) {
+  const t = fs.readFileSync(path.join(root, f), 'utf8');
+  if (/^(<{7} |={7}$|>{7} )/m.test(t)) problems.push(f + ' still has merge conflict markers');
+}
 console.log('scripts: ' + files.length + ' files, ' + inIdx.length + ' in index.html, ' + inSw.length + ' in sw.js');
 if (problems.length) { console.log('PROBLEMS:\n' + problems.join('\n')); process.exit(1); }
 console.log('ok');
