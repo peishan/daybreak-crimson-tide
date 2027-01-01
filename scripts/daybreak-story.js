@@ -4822,7 +4822,7 @@
       chronicle: ['Bren builds the Daybreak guild’s ship in four stages while the Crimson Tide’s sailors inspect. Elian asks his questions from a safe viewing area.', '🔨'],
       charts: 'The mirror sea is open: Singapore is charted.' },
     { id: 253, title: 'A Skyline That Felt Familiar', place: 'db_mirror_singapore', where: '🌆 The mirror sea · Singapore',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'A skyline that feels familiar, in a sea that is not the one they know.',
       scene: [
         `The first voyage carried the new crew towards a busy port.`,
@@ -5384,7 +5384,7 @@
       result: 'The authored fictional working is carried out and succeeds. It is personal to Daybreak San’s sibling alone, and it is not a general spell, a medical procedure or something for anyone else.',
       chronicle: ['In the protected chamber the long-awaited working is made, led by Evergreen and Eliz. It is personal to one person and it succeeds.', '⚡'] },
     { id: 280, title: 'One Long Breath', place: 'db_the_unbroken_vale', where: '🌿 The Mended Grove · After the working',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'One long breath.',
       scene: [
         `The first thing Mez did was let out a long breath.`,
@@ -6132,7 +6132,7 @@
       result: 'A second bounded Farspeaker test is made. Daybreak San recognises a familiar voice, and no clear words are made out.',
       chronicle: ['In the chamber a longer signal comes through. There are no words, but Daybreak San knows the voice.', '📡'] },
     { id: 315, title: 'Hearing Her Hear You', place: 'db_the_library', where: '📡 The Library · The Farspeaker chamber',
-      noChoices: true, noArt: true,
+      noChoices: true,
       focus: 'Hearing her hear you.',
       scene: [
         `The next usable connection began as a thin interruption of ordinary static.`,
