@@ -6,6 +6,12 @@ const problems = [];
 const reg = read('series/registry.json'), intros = read('series/intros.json'), cfg = read('series/config.json');
 const ids = new Set(), nums = new Set();
 if (!cfg.access || cfg.access.required !== true) problems.push('config.access.required should stay true');
+const pz = cfg.access && cfg.access.puzzle;
+if (pz) {   // optional puzzle lock (series/README.md): at least 3 questions, and the parts the player needs to decrypt it
+  if (!Array.isArray(pz.questions) || pz.questions.length < 3 || !pz.questions.every(x => x && typeof x.q === 'string' && x.q.trim())) problems.push('access.puzzle needs at least 3 questions, each with a "q"');
+  for (const f of ['salt', 'iv', 'blob']) if (typeof pz[f] !== 'string' || !/^[A-Za-z0-9+/]+=*$/.test(pz[f])) problems.push('access.puzzle.' + f + ' should be a base64 string');
+  if (!(Number(pz.iter) >= 100000)) problems.push('access.puzzle.iter should be at least 100000');
+}
 for (const e of reg.episodes) {
   if (nums.has(e.number)) problems.push('duplicate episode number ' + e.number); nums.add(e.number);
   if (!e.title) problems.push('episode ' + e.number + ' has no title');

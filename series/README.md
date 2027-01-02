@@ -130,3 +130,14 @@ Upload the new file over the old one (same name) and bump that clip's `version` 
 Clips play in order from two video elements: the next clip is loaded in the background and swapped in without a gap (the old frame stays on screen until the new one is playing). One progress bar spans the whole episode, with a mark at each clip boundary. Play and pause, seek, volume, fullscreen (landscape is requested on phones), and skip between clips. Progress is saved on the device and offered as Resume. The episode opens with the series title, number and name, and ends with the tagline over the held last frame, a fade, and Next episode, Replay and Episode list.
 
 Keys: space or K play and pause, left and right 5 seconds, Shift plus left or right previous or next clip, F fullscreen, M mute.
+
+## Letting friends in with a puzzle instead of a password
+
+The access key stays exactly as it is (same key, same hash, same storage check). The puzzle is a second way to *receive* that key: friends answer a few questions and the answers open a locked copy of it.
+
+1. Open the series page, and in **Owner: make a puzzle lock for config.json** type your real key in the Access key box above it.
+2. Write at least 3 lines, one question per line, as `question => answer`. Maths or riddles both work, for example `What is 12 times 7? => 84`. Answers ignore capitals, spaces and punctuation, so keep them to words or numbers with one clear spelling.
+3. Press **Make the lock** and paste the result as `"puzzle": { ... }` inside `"access"` in `series/config.json`, then commit. Friends now see **Solve the puzzle instead** under Unlock.
+4. Share the questions' location (the page), not the answers. Anyone who solves it gets the real key, and could pass it on, just as with a password.
+
+**Why 3 or more questions.** The locked copy is public in the repository, so a stranger could try guesses against it offline. The answers are joined and stretched (PBKDF2, 600,000 rounds), which slows each guess, but a single short answer such as `42` would still fall quickly. Several answers together are far harder. To change the questions, make a new lock the same way. To revoke the puzzle, delete `access.puzzle` (to revoke *access*, change the key and its hash as before).
