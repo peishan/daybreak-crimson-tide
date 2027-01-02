@@ -3,8 +3,9 @@
   // WHAT'S NEW -- the recent additions in one place, so they can be found. It opens once after an update (on the first visit to the Port screen) and
   // any time from the Log screen. Add an entry to NEWS and raise NEWS_VERSION to show it again. "Seen" is a per-device note (localStorage).
   // -------------------------------------------------------------------
-  const NEWS_VERSION = 98;
+  const NEWS_VERSION = 101;
   const NEWS = [
+    ['🌊', 'The Whole Titan Family, Painted', 'Every form of the Tide Titan now appears on the painted Fair Tide stage: The Abyssal Warden, The Drowned Colossus, The Leviathan Mother and The Sunken Sovereign join the original Tide Titan. The Sunken Sovereign is the last form, so tier 5 and every tier after it (including tier 17 and beyond) use its painting. Nothing about the fights, attempts, rewards or tiers has changed.'],
     ['🏴‍☠️', 'The First Voyage Stages', 'The five story battles of the first voyage now fight on painted stages: the Wreck Warden at Malacca, the Debt Collector at Palembang, the Plague Hulk at Batavia, the Storm Idol at Bangkok and the Drowned Admiral at the last passage. The crew stand in their early-voyage looks and strike poses on the actions they really take. Only your first time through each story battle is painted; optional rematches keep the usual battle screen. Nothing about the fights themselves has changed, and only the crew who are really aboard at that point are ever shown.'],
     ['🖼️', 'Three More Scenes, Drawn', 'Three more pages of When Daybreak Meets Crimson Tide are drawn: chapter 253 (A Skyline That Felt Familiar), 280 (One Long Breath) and 315 (Hearing Her Hear You). Read the chapters and the pages open in the comic reader.'],
     ['🖼️', 'Five Scenes of the Little Family, Drawn', 'Five more pages of When Daybreak Meets Crimson Tide are drawn: chapter 243 (A Child in the Cradle), 244 (The Name They Chose), 246 (The Spirit That Came Closer), 248 (A Return to the Drowned World) and 250 (A Bridge, Not a Burden). Read the chapters and the pages open in the comic reader.'],

@@ -205,16 +205,95 @@ const SNAP = () => {
     for (let i = 0; i < 12 && game.inCombat && !game.combatResolved; i++) { const p2 = getCrimsonCombatParty().filter(m => partyHpOf(m) > 0); game.combatTurn = p2.findIndex(m => m.id === 'san'); ALL_PARTY.forEach(m => { game.partyHp[m.id] = effectiveMaxHp(m); game.partyMp[m.id] = effectiveMaxMp(m); }); castSpell(spellIdx('san', 'Fireball')); await w(30); }
     await w(600);
     o.fell = game.titan.tier === 2 && game.titan.kills === 1; o.stageGone = !document.getElementById('ctArchStage'); o.goldOnce = game.titanTrophies && game.titanTrophies[1] === true;
-    // the next attempt is the next named form: The Abyssal Warden, which has no painted art yet
+    // the next attempt is the next named form: The Abyssal Warden, which now has its own painted form (and the tier 1 sprite must not linger)
     try { closeModal(); } catch (e) {}
     exitBattleToPort(); await w(200);
     window.__ctTitanGo(); await w(1200);
-    o.nextName = game.combatEnemy && game.combatEnemy.name; o.nextStage = !!document.getElementById('ctArchStage'); o.nextArt = getComputedStyle(document.getElementById('enemyArt')).display !== 'none'; o.fighting = game.inCombat === true;
+    o.nextName = game.combatEnemy && game.combatEnemy.name; o.nextStage = !!document.getElementById('ctArchStage'); o.bossImgs = [...document.querySelectorAll('#casBoss img')].map(i => i.src.split('/').pop()); o.nextArt = getComputedStyle(document.getElementById('enemyArt')).display !== 'none'; o.fighting = game.inCombat === true;
     o.enemyPanelName = document.getElementById('enemyName').textContent;
     return o;
   });
-  check('an early kill spawns the next tier; the next attempt is The Abyssal Warden: no stage (no old sprite), the original enemy panel and controls, named as itself, and the fight runs', kill.fell && kill.stageGone && kill.nextName === 'The Abyssal Warden' && !kill.nextStage && kill.nextArt && kill.fighting && /Abyssal Warden/.test(kill.enemyPanelName), JSON.stringify(kill));
+  check('an early kill spawns the next tier; the next attempt is The Abyssal Warden on the Titan stage with its own painting (exactly one boss image, and it is not the tier 1 sprite), and the fight runs', kill.fell && kill.stageGone && kill.nextName === 'The Abyssal Warden' && kill.nextStage && kill.bossImgs.length === 1 && kill.bossImgs[0] === 'abyssal-warden.webp' && kill.fighting, JSON.stringify(kill));
   await K.ctx.close();
+
+  // ================= 5b. every named form through the normal entry: tiers 1, 2, 3, 4, 5, 17 and a higher one =================
+  const TS = await mk(); allErrs.push(TS.errs);
+  const forms = { 1: ['The Tide Titan', 'tide-titan.webp'], 2: ['The Abyssal Warden', 'abyssal-warden.webp'], 3: ['The Drowned Colossus', 'drowned-colossus.webp'], 4: ['The Leviathan Mother', 'leviathan-mother.webp'],
+    5: ['The Sunken Sovereign', 'sunken-sovereign.webp'], 17: ['The Sunken Sovereign', 'sunken-sovereign.webp'], 40: ['The Sunken Sovereign', 'sunken-sovereign.webp'] };
+  const sweep = {};
+  for (const T of Object.keys(forms)) {
+    await TS.page.evaluate(SETUP);
+    sweep[T] = await TS.page.evaluate(async (T) => {
+      const w = ms => new Promise(r => setTimeout(r, ms)); const o = {};
+      try { exitBattleToPort(); } catch (e) {} await w(150);
+      // a disposable save that has reached this tier (the same fields a kill sets up); the fight starts through the game's own entry
+      const D = 2000; game.titan = { tier: Number(T), D: D, maxHp: Math.round(D * 15 * (1 + 0.3 * (Number(T) - 1))), kills: Number(T) - 1, youTotal: 0, log: [], lastIdle: Date.now(), milestones: {} }; game.titan.hp = game.titan.maxHp;
+      window.__ctTitanGo(); await w(1400);
+      const st = document.getElementById('ctArchStage'), e = game.combatEnemy || {};
+      o.name = e.name; o.kind = e.kind; o.key = e.key; o.tier = game.titan.tier; o.stage = !!st; o.enc = st && st.getAttribute('data-enc');
+      o.bossImgs = [...document.querySelectorAll('#casBoss img')].map(i => i.src.split('/').pop()); o.bossLoaded = !!document.querySelector('#casBoss img') && document.querySelector('#casBoss img').naturalWidth > 100;
+      o.round = (document.getElementById('casRound') || {}).textContent; o.intro = !!document.getElementById('casIntroBtn') || !!document.getElementById('ctArchIntro');
+      o.slots = document.querySelectorAll('#casCrew .cas-slot').length; o.cards = document.querySelectorAll('#combatParty .combat-party-card').length === getCrimsonCombatParty().length; o.buttons = document.querySelectorAll('#combatActions button').length;
+      const de = document.documentElement; o.noX = de.scrollWidth <= window.innerWidth;
+      return o;
+    }, T);
+    if (T === '17') await shot(TS.page, 'T5b-tier-17');
+    try { await TS.page.evaluate(() => { game.inCombat = false; game.combatResolved = true; try { exitBattleToPort(); } catch (e) {} }); } catch (e) {}
+  }
+  Object.keys(forms).forEach(T => {
+    const f = sweep[T], want = forms[T];
+    check('tier ' + T + ': the normal entry starts ' + want[0] + ', the Titan stage shows with ' + want[1] + ' (one boss image, loaded), "Round 1 / 10", no intro, the crew, every roster card and control, no sideways scroll',
+      f.kind === 'tide_titan' && f.key === 'tide_titan' && f.name === want[0] && f.tier === Number(T) && f.stage && f.enc === 'titan:' + want[0] && f.bossImgs.length === 1 && f.bossImgs[0] === want[1] && f.bossLoaded && f.round === 'Round 1 / 10' && !f.intro && f.slots >= 1 && f.cards && f.buttons >= 5 && f.noX, JSON.stringify(f));
+  });
+  await TS.ctx.close();
+  // tier 4 -> 5 by a kill, and repeated tier 17 attempts (and a kill at 17): the numeric tier is never capped, the art follows the name the fight started with
+  const TK = await mk(); allErrs.push(TK.errs);
+  await TK.page.evaluate(SETUP);
+  const tk = await TK.page.evaluate(async () => {
+    const w = ms => new Promise(r => setTimeout(r, ms)); const o = {};
+    const go = async () => { try { closeModal(); } catch (e) {} try { exitBattleToPort(); } catch (e) {} await w(200); window.__ctTitanGo(); await w(1300); return { name: game.combatEnemy && game.combatEnemy.name, img: (document.querySelector('#casBoss img') || {}).src ? document.querySelector('#casBoss img').src.split('/').pop() : null, stage: !!document.getElementById('ctArchStage'), tier: game.titan.tier, n: document.querySelectorAll('#casBoss img').length }; };
+    const killIt = async () => {
+      game.titan.hp = 60; game.titan.attemptStart = 60; game.combatEnemyHp = 60;
+      const si = (id, n) => kitSpellList(kitFor(id)).filter(s => (s.levelReq || 1) <= level()).findIndex(s => s.name === n);
+      for (let i = 0; i < 12 && game.inCombat && !game.combatResolved; i++) { const p2 = getCrimsonCombatParty().filter(m => partyHpOf(m) > 0); game.combatTurn = p2.findIndex(m => m.id === 'san'); ALL_PARTY.forEach(m => { game.partyHp[m.id] = effectiveMaxHp(m); game.partyMp[m.id] = effectiveMaxMp(m); }); castSpell(si('san', 'Fireball')); await w(250); }
+      await w(700);
+    };
+    const D = 2000, mk4 = T => { game.titan = { tier: T, D: D, maxHp: D * 15, kills: T - 1, youTotal: 0, log: [], lastIdle: Date.now(), milestones: {} }; game.titan.hp = game.titan.maxHp; };
+    mk4(4); o.t4 = await go(); await killIt(); o.after4 = { tier: game.titan.tier, kills: game.titan.kills }; o.t5 = await go();
+    mk4(17); o.a17 = await go(); game.inCombat = false; game.combatResolved = true; game.titan.used = 0; o.b17 = await go(); o.still17 = game.titan.tier;
+    game.titan.used = 0; await killIt(); o.after17 = { tier: game.titan.tier }; o.t18 = await go();
+    return o;
+  });
+  check('a kill at tier 4 moves to tier 5: the next fight is The Sunken Sovereign with its own painting (no lingering Leviathan Mother)', tk.t4.name === 'The Leviathan Mother' && tk.t4.img === 'leviathan-mother.webp' && tk.after4.tier === 5 && tk.t5.name === 'The Sunken Sovereign' && tk.t5.img === 'sunken-sovereign.webp' && tk.t5.n === 1 && tk.t5.stage, JSON.stringify([tk.t4, tk.after4, tk.t5]));
+  check('repeated attempts at tier 17 stay tier 17 with the Sovereign art; a kill there moves to tier 18 (the numeric tier is not capped) and the next fight is still the Sovereign', tk.a17.name === 'The Sunken Sovereign' && tk.a17.img === 'sunken-sovereign.webp' && tk.b17.img === 'sunken-sovereign.webp' && tk.still17 === 17 && tk.after17.tier === 18 && tk.t18.tier === 18 && tk.t18.name === 'The Sunken Sovereign' && tk.t18.img === 'sunken-sovereign.webp' && tk.t18.n === 1, JSON.stringify([tk.a17, tk.b17, tk.still17, tk.after17, tk.t18]));
+  await TK.ctx.close();
+  // Auto Battle on a later form: to the timeout, settles once, the stage leaves
+  const TA = await mk(); allErrs.push(TA.errs);
+  await TA.page.evaluate(SETUP);
+  const ta = await TA.page.evaluate(async () => {
+    const w = ms => new Promise(r => setTimeout(r, ms)); const o = {};
+    const D = 2000; game.titan = { tier: 17, D: D, maxHp: D * 15 * 6, kills: 16, youTotal: 0, log: [], lastIdle: Date.now(), milestones: {} }; game.titan.hp = game.titan.maxHp;
+    window.__ctTitanGo(); await w(1300); o.start = document.querySelector('#casBoss img') ? document.querySelector('#casBoss img').src.split('/').pop() : null;
+    game.autoBattle = true; renderCombat();
+    for (let i = 0; i < 200 && game.inCombat && !game.combatResolved; i++) { ALL_PARTY.forEach(m => { game.partyHp[m.id] = Math.max(game.partyHp[m.id], Math.round(effectiveMaxHp(m) * 0.9)); }); await w(250); }
+    await w(800);
+    o.ended = !game.inCombat && game.combatResolved; o.gone = !document.getElementById('ctArchStage'); o.used = game.titan.used; o.tier = game.titan.tier; o.round = game.combatRound;
+    return o;
+  });
+  check('Auto Battle at tier 17 plays the attempt to the end on the Sovereign stage: it settles once (one attempt used), the stage leaves, the tier is still 17', ta.start === 'sunken-sovereign.webp' && ta.ended && ta.gone && ta.used === 1 && ta.tier === 17, JSON.stringify(ta));
+  await TA.ctx.close();
+  // a later form whose image is missing: the original enemy panel and controls, the fight runs; the other forms are unaffected
+  const TM = await mk({}, '**/tide_titan/drowned-colossus.webp'); allErrs.push(TM.errs);
+  await TM.page.evaluate(SETUP);
+  const tm = await TM.page.evaluate(async () => {
+    const w = ms => new Promise(r => setTimeout(r, ms)); const o = {}; const D = 2000;
+    const at = async T => { try { exitBattleToPort(); } catch (e) {} await w(150); game.titan = { tier: T, D: D, maxHp: D * 15, kills: T - 1, youTotal: 0, log: [], lastIdle: Date.now(), milestones: {} }; game.titan.hp = game.titan.maxHp; window.__ctTitanGo(); await w(1300);
+      return { stage: !!document.getElementById('ctArchStage'), art: getComputedStyle(document.getElementById('enemyArt')).display !== 'none', fighting: game.inCombat === true, buttons: document.querySelectorAll('#combatActions button').length >= 5 }; };
+    o.t3 = await at(3); o.t2 = await at(2);
+    return o;
+  });
+  check('if one form\'s image is missing (the Drowned Colossus), that tier keeps the original enemy panel and controls and the fight runs; another form (tier 2) still shows its stage', !tm.t3.stage && tm.t3.art && tm.t3.fighting && tm.t3.buttons && tm.t2.stage && tm.t2.fighting, JSON.stringify(tm));
+  await TM.ctx.close();
 
   // ================= 6. retreat, defeat, daily maximum and bonus, payout once, reload =================
   const R = await mk(); allErrs.push(R.errs);
@@ -322,7 +401,7 @@ const SNAP = () => {
     Object.keys(crew).forEach(id => Object.keys(crew[id]).forEach(k => need.push('assets/battle/archive_depths/' + crew[id][k])));
     return { need: need.length, missing: need.filter(f => !all.has(f)) };
   });
-  check('every image the Titan stage uses is in the Offline & Sync pack (the essentials group)', pk.need === 10 && pk.missing.length === 0, JSON.stringify(pk));
+  check('every image the Titan stage uses is in the Offline & Sync pack (the essentials group)', pk.need === 14 && pk.missing.length === 0, JSON.stringify(pk));
   await Pk.ctx.close();
   const F = await mk({ serviceWorkers: 'allow' }); allErrs.push(F.errs);
   await F.page.reload({ waitUntil: 'load' }); await F.page.waitForTimeout(3500);

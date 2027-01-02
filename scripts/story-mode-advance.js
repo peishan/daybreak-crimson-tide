@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V883 · The First Voyage Stages';
+window.__CT_BUILD__='V886 · The Whole Titan Family, Painted';

@@ -80,7 +80,13 @@
       id: 'titan', dir: 'assets/battle/tide_titan/', label: 'The Tide Titan rises from the sea before the crew',
       bg: 'fair-tide-titan-background.webp',
       // keyed by the name the fight was created with (fair-tide-titan-dailies.js startAttempt), never by a later tier
-      bosses: { 'The Tide Titan': 'tide-titan.webp' },
+      bosses: {
+        'The Tide Titan': 'tide-titan.webp',               // tier 1
+        'The Abyssal Warden': 'abyssal-warden.webp',       // tier 2
+        'The Drowned Colossus': 'drowned-colossus.webp',   // tier 3
+        'The Leviathan Mother': 'leviathan-mother.webp',   // tier 4
+        'The Sunken Sovereign': 'sunken-sovereign.webp'    // tier 5 and every tier after it (the game's nameFor() holds the last name from tier 5 on)
+      },
       intro: null, rounds: 10,
       match: function (G) { return (G.inCombat && !G.combatResolved && G.combatEnemy && G.combatEnemy.kind === 'tide_titan' && G.combatEnemy.key === 'tide_titan') ? String(G.combatEnemy.name || '') : null; },
       warm: function (enc) { return !!(enc && enc.kind === 'tide_titan'); }
