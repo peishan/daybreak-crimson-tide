@@ -567,7 +567,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /The Crimson Horizon Crew at the Titan|Eliz Stands Taller|Carry On Across the Water, Fixed|The Guardian's Trial, Painted|The Whole Titan Family, Painted|Painted Stages on Rematches|Arc Nine and the Expedition, Painted|Arcs Four to Six, Painted|Arc III Fights, Painted|The First Voyage Stages|Three More Scenes, Drawn|Five Scenes of the Little Family, Drawn|The Tide Titan Stage|Five More Scenes, Drawn|Home Again, Put Right|The Archive Stage|Twelve More Scenes, Drawn|Into the Waiting Lights|Offline & Sync|The Ruins Run|Eight More Scenes, Drawn|A Tour of the Deck|Nine Pages, Drawn|Fire and Lamplight|Across the Distance|Crimson Horizon, Arcs LVII to LX|Six More Fights, Drawn|Word Games|Carry On Across the Water|Tablet and PC Mode|Water in Millilitres|Hired Hands Aboard|Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /The Crossing Fights, Painted|The Crimson Horizon Crew at the Titan|Eliz Stands Taller|Carry On Across the Water, Fixed|The Guardian's Trial, Painted|The Whole Titan Family, Painted|Painted Stages on Rematches|Arc Nine and the Expedition, Painted|Arcs Four to Six, Painted|Arc III Fights, Painted|The First Voyage Stages|Three More Scenes, Drawn|Five Scenes of the Little Family, Drawn|The Tide Titan Stage|Five More Scenes, Drawn|Home Again, Put Right|The Archive Stage|Twelve More Scenes, Drawn|Into the Waiting Lights|Offline & Sync|The Ruins Run|Eight More Scenes, Drawn|A Tour of the Deck|Nine Pages, Drawn|Fire and Lamplight|Across the Distance|Crimson Horizon, Arcs LVII to LX|Six More Fights, Drawn|Word Games|Carry On Across the Water|Tablet and PC Mode|Water in Millilitres|Hired Hands Aboard|Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -4597,6 +4597,48 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   const hvals = Object.values(hy.ratios);
   check('Eliz is drawn a little shorter than San (93% to 100% of her height) in every painted crew set (early, Arc III, Arc IV, Arc VI and the late-era default)', hvals.length >= 4 && hvals.every(r => r != null && r >= 0.93 && r <= 1.0), JSON.stringify(hy.ratios));
   await hctx.close();
+
+  // 4m. The original Daybreak crossing's story fights (chapters 9 and 134): each painted from the chapter's own fight button, the allies strip at 134 only, a repeat and a near miss keep the original screen; the full set is tests/dmct-stage-fixture.js
+  const dbctx = await browser.newContext({ viewport: { width: 412, height: 860 }, serviceWorkers: 'block' }); const dbp = await dbctx.newPage(); const dberrs = [];
+  dbp.on('pageerror', e => { if (!/reading 'update'/.test(e.message)) dberrs.push(e.message.slice(0, 120)); });
+  await dbp.goto(BASE + '/index.html', { waitUntil: 'load' }); await dbp.waitForFunction(() => !!window.__CT_BUILD__, null, { timeout: 30000 }).catch(() => {}); await dbp.waitForTimeout(2500);
+  const dbr = await dbp.evaluate(async () => {
+    const o = {}; const w = ms => new Promise(r => setTimeout(r, ms));
+    try {
+      localStorage.setItem('ct_cinematics_auto', '0'); localStorage.setItem('ct_news_seen', '99999'); localStorage.setItem('ct_painted_rematches', '0');
+      const enter = async (ch, raidId) => {
+        gameSessionActive = true; try { closeModal(); } catch (e) {} game.inCombat = false; game.combatResolved = true; try { exitRaid(); } catch (e) {}
+        game.horizonShipAcquired = true; game.arc42Complete = true; game.xpTotal = xpForLevel(750); game.shipTier = VESSELS.findIndex(v => v.id === 'horizon_junk');
+        game.foundCompanions = {}; ['joel', 'eliz', 'soel', 'aisyah', 'senedra', 'zaki', 'renn', 'erynn'].forEach(i => { game.foundCompanions[i] = true; }); try { window.restoreLateRecruits(); } catch (e) {}
+        const lair = getRaidById(raidId).lair; game.daybreakStory = { read: {}, seen: {}, choice: {}, checked: {}, fights: {}, crossed: true, legacy: 'all' };
+        for (let i = 1; i < ch; i++) { game.daybreakStory.read[i] = true; game.daybreakStory.seen[i] = true; } game.daybreakStory.seen[ch] = true;
+        game.daybreakVisited = { db_silver_inlet: true }; game.daybreakVisited[lair] = true; delete game.daybreakTrip; window.daybreakStartTrip(['senedra', 'eliz', 'zaki']);
+        game.location = lair; game.storyModalQueue = []; game.temporaryCrew = []; try { window.ctAchievementPopups.clear(); } catch (e) {}
+        ALL_PARTY.forEach(m => { game.partyHp[m.id] = effectiveMaxHp(m); game.partyMp[m.id] = effectiveMaxMp(m); });
+        daybreakResumeChapter(ch); await w(700);
+        const c = DAYBREAK_CHAPTERS.find(x => x.id === ch), b = [...document.querySelectorAll('#modalButtons button')].find(x => x.textContent === c.fight.label);
+        if (!b) return false; b.click(); await w(1700); return true;
+      };
+      const view = () => { const st = document.getElementById('ctArchStage'); return { stage: !!st, enc: st && st.getAttribute('data-enc'), boss: (document.querySelector('#casBoss img') || {}).src || '', strip: [...document.querySelectorAll('#ctAllyStrip img')].map(i => i.src.split('/').pop()).join(), cards: document.querySelectorAll('#combatParty .combat-party-card').length, party: getCrimsonCombatParty().map(m => m.id).join() }; };
+      o.e9 = await enter(9, 'db_boss_cursed_catacombs'); o.v9 = view();
+      o.ch9 = o.e9 && game.combatEnemy.key === 'db_boss_cursed_catacombs' && o.v9.enc === 'db_cursed_catacombs:main' && /bone-tyrant\.webp$/.test(o.v9.boss) && !o.v9.strip && o.v9.cards === o.v9.party.split(',').length;
+      game.combatEnemyHp = 0; handleVictory(); await w(300); o.win9 = daybreakStoryState().fights[9] === true && !document.getElementById('ctArchStage');
+      game.inCombat = false; game.combatResolved = true; exitRaidBattleToArchive(); await w(600); try { closeModal(); } catch (e) {}
+      enterRaid('db_boss_cursed_catacombs'); await w(1500); o.repeat = game.inCombat && game.combatEnemy.key === 'db_boss_cursed_catacombs' && !document.getElementById('ctArchStage');
+      game.inCombat = false; game.combatResolved = true; try { exitRaid(); } catch (e) {} try { exitBattleToPort(); } catch (e) {}
+      o.e134 = await enter(134, 'db_boss_the_woodland_crossing'); o.v134 = view();
+      o.ch134 = o.e134 && o.v134.enc === 'db_woodland_crossing:main' && /river-guardian\.webp$/.test(o.v134.boss) && o.v134.strip === 'lod_san-idle.webp,lod_joel-idle.webp' && o.v134.cards === o.v134.party.split(',').length && !/lod_/.test(o.v134.party) && !Object.keys(game.partyHp).some(k => /^lod_/.test(k));
+      game.inCombat = false; game.combatResolved = true; try { exitRaid(); } catch (e) {} try { exitBattleToPort(); } catch (e) {} await w(150);
+      // a near miss: the chapter 9 key under another raid, with a story fight open, keeps the original screen
+      daybreakStoryState().fightOpen = 'db_cursed_catacombs'; game.raid = { active: true, raidId: 'db_trial_of_fangs', stageIndex: 3, participants: [] };
+      startCombat({ kind: 'raid', key: 'db_trial_of_fangs_4', enemy: { name: 'Bone Tyrant', icon: '💀', hp: 300, dmg: 9, xp: 5, gold: 5, desc: 'x' } }); await w(900);
+      o.miss = game.inCombat && !document.getElementById('ctArchStage') && !document.getElementById('ctAllyStrip');
+      game.inCombat = false; game.combatResolved = true; await w(100);
+    } catch (er) { o.ERROR = er.message; }
+    return o;
+  });
+  check('the crossing\'s story fights are painted from their chapter button (Bone Tyrant, and the River Guardian with the labelled original San and Joel strip, never in the party), a repeat and a same-named stage of another raid keep the original screen', !dbr.ERROR && dbr.ch9 && dbr.win9 && dbr.repeat && dbr.ch134 && dbr.miss && dberrs.length === 0, JSON.stringify(dbr).slice(0, 700) + ' ' + dberrs.join('|'));
+  await dbctx.close();
 
   // 4f. the Arc III fights (the chapter 5 ambush and the Origins memories); a fresh context; the full set is tests/arc3-pilot-fixture.js
   const a3ctx = await browser.newContext({ viewport: { width: 412, height: 860 }, serviceWorkers: 'block' }); const a3p = await a3ctx.newPage(); const a3errs = [];
