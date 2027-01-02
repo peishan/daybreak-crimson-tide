@@ -567,7 +567,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Painted Stages on Rematches|Arc Nine and the Expedition, Painted|Arcs Four to Six, Painted|Arc III Fights, Painted|The First Voyage Stages|Three More Scenes, Drawn|Five Scenes of the Little Family, Drawn|The Tide Titan Stage|Five More Scenes, Drawn|Home Again, Put Right|The Archive Stage|Twelve More Scenes, Drawn|Into the Waiting Lights|Offline & Sync|The Ruins Run|Eight More Scenes, Drawn|A Tour of the Deck|Nine Pages, Drawn|Fire and Lamplight|Across the Distance|Crimson Horizon, Arcs LVII to LX|Six More Fights, Drawn|Word Games|Carry On Across the Water|Tablet and PC Mode|Water in Millilitres|Hired Hands Aboard|Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /One Time Memories|Painted Stages on Rematches|Arc Nine and the Expedition, Painted|Arcs Four to Six, Painted|Arc III Fights, Painted|The First Voyage Stages|Three More Scenes, Drawn|Five Scenes of the Little Family, Drawn|The Tide Titan Stage|Five More Scenes, Drawn|Home Again, Put Right|The Archive Stage|Twelve More Scenes, Drawn|Into the Waiting Lights|Offline & Sync|The Ruins Run|Eight More Scenes, Drawn|A Tour of the Deck|Nine Pages, Drawn|Fire and Lamplight|Across the Distance|Crimson Horizon, Arcs LVII to LX|Six More Fights, Drawn|Word Games|Carry On Across the Water|Tablet and PC Mode|Water in Millilitres|Hired Hands Aboard|Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -4550,6 +4550,29 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('the first-time Wreck Warden fight gets the painted Arc I stage (Joel is not on it before the win); a rematch of the same guardian keeps the original screen', !a1.ERROR && a1.first && a1.rematch && a1errs.length === 0, JSON.stringify(a1) + ' ' + a1errs.join('|'));
   await a1ctx.close();
+
+  // 4k. Arc III memory fights (chapters 22-26) are one-time: no "Challenge Again" after the win
+  const mctx = await browser.newContext({ viewport: { width: 412, height: 860 }, serviceWorkers: 'block' }); const mp = await mctx.newPage(); const merrs = [];
+  mp.on('pageerror', e => { if (!/reading 'update'/.test(e.message)) merrs.push(e.message.slice(0, 120)); });
+  await mp.goto(BASE + '/index.html', { waitUntil: 'load' }); await mp.waitForFunction(() => !!window.__CT_BUILD__, null, { timeout: 30000 }).catch(() => {}); await mp.waitForTimeout(2500);
+  const my = await mp.evaluate(async () => {
+    const o = {}; const w = ms => new Promise(r => setTimeout(r, ms));
+    try {
+      gameSessionActive = true; game.xpTotal = xpForLevel(58); game.fieldedIds = ['san', 'soel']; game.foundCompanions = {};
+      ALL_PARTY.forEach(m => { game.partyHp[m.id] = effectiveMaxHp(m); game.partyMp[m.id] = effectiveMaxMp(m); });
+      const ch = currentAct3Chapter(); o.ch = ch && ch.id;
+      startCombat({ kind: 'memory', key: 'act3_' + ch.id, enemy: ch.enemy }); await w(900);
+      const si = n => kitSpellList(kitFor('san')).filter(s => (s.levelReq || 1) <= level()).findIndex(s => s.name === n);
+      for (let t = 0; t < 10 && game.inCombat && !game.combatResolved; t++) { game.combatTurn = getCrimsonCombatParty().filter(m => partyHpOf(m) > 0).findIndex(m => m.id === 'san'); game.partyMp.san = effectiveMaxMp(ALL_PARTY.find(m => m.id === 'san')); game.combatEnemyHp = 1; castSpell(si('Fireball') >= 0 ? si('Fireball') : 0); await w(250); }
+      await w(600);
+      const labels = [...document.querySelectorAll('#combatScreen button, .screen.active button')].map(x => x.textContent.trim());
+      o.labels = labels.filter(l => /Return to Port|Challenge Again/.test(l));
+      o.storyMoved = game.act3Index > 0;
+    } catch (er) { o.ERROR = er.message; }
+    return o;
+  });
+  check('after an Arc III memory fight is won, Return to Port is offered and Challenge Again is not (one-time battle)', !my.ERROR && my.labels.includes('🏛️ Return to Port') && !my.labels.some(l => /Challenge Again/.test(l)) && my.storyMoved && merrs.length === 0, JSON.stringify(my) + ' ' + merrs.join('|'));
+  await mctx.close();
 
   // 4f. the Arc III fights (the chapter 5 ambush and the Origins memories); a fresh context; the full set is tests/arc3-pilot-fixture.js
   const a3ctx = await browser.newContext({ viewport: { width: 412, height: 860 }, serviceWorkers: 'block' }); const a3p = await a3ctx.newPage(); const a3errs = [];
