@@ -274,8 +274,9 @@ const SNAP = () => {
     const w = ms => new Promise(r => setTimeout(r, ms)); const o = {};
     const D = 2000; game.titan = { tier: 17, D: D, maxHp: D * 15 * 6, kills: 16, youTotal: 0, log: [], lastIdle: Date.now(), milestones: {} }; game.titan.hp = game.titan.maxHp;
     window.__ctTitanGo(); await w(1300); o.start = document.querySelector('#casBoss img') ? document.querySelector('#casBoss img').src.split('/').pop() : null;
-    game.autoBattle = true; renderCombat();
-    for (let i = 0; i < 200 && game.inCombat && !game.combatResolved; i++) { ALL_PARTY.forEach(m => { game.partyHp[m.id] = Math.max(game.partyHp[m.id], Math.round(effectiveMaxHp(m) * 0.9)); }); await w(250); }
+    // the harness keeps the crew standing by lowering the enemy's damage (this check is about the stage and the settlement, not the fight's difficulty; reviving fallen members mid-round would disturb the turn order)
+    game.combatEnemy.dmg = 1; game.autoBattle = true; renderCombat();
+    for (let i = 0; i < 300 && game.inCombat && !game.combatResolved; i++) { await w(250); }
     await w(800);
     o.ended = !game.inCombat && game.combatResolved; o.gone = !document.getElementById('ctArchStage'); o.used = game.titan.used; o.tier = game.titan.tier; o.round = game.combatRound;
     return o;
