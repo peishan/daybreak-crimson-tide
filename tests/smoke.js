@@ -567,7 +567,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Eliz Stands Taller|The Whole Titan Family, Painted|Painted Stages on Rematches|Arc Nine and the Expedition, Painted|Arcs Four to Six, Painted|Arc III Fights, Painted|The First Voyage Stages|Three More Scenes, Drawn|Five Scenes of the Little Family, Drawn|The Tide Titan Stage|Five More Scenes, Drawn|Home Again, Put Right|The Archive Stage|Twelve More Scenes, Drawn|Into the Waiting Lights|Offline & Sync|The Ruins Run|Eight More Scenes, Drawn|A Tour of the Deck|Nine Pages, Drawn|Fire and Lamplight|Across the Distance|Crimson Horizon, Arcs LVII to LX|Six More Fights, Drawn|Word Games|Carry On Across the Water|Tablet and PC Mode|Water in Millilitres|Hired Hands Aboard|Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Eliz Stands Taller|Carry On Across the Water, Fixed|The Guardian's Trial, Painted|The Whole Titan Family, Painted|Painted Stages on Rematches|Arc Nine and the Expedition, Painted|Arcs Four to Six, Painted|Arc III Fights, Painted|The First Voyage Stages|Three More Scenes, Drawn|Five Scenes of the Little Family, Drawn|The Tide Titan Stage|Five More Scenes, Drawn|Home Again, Put Right|The Archive Stage|Twelve More Scenes, Drawn|Into the Waiting Lights|Offline & Sync|The Ruins Run|Eight More Scenes, Drawn|A Tour of the Deck|Nine Pages, Drawn|Fire and Lamplight|Across the Distance|Crimson Horizon, Arcs LVII to LX|Six More Fights, Drawn|Word Games|Carry On Across the Water|Tablet and PC Mode|Water in Millilitres|Hired Hands Aboard|Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -4551,6 +4551,33 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   check('the first-time Wreck Warden fight gets the painted Arc I stage (Joel is not on it before the win); a rematch of the same guardian keeps the original screen', !a1.ERROR && a1.first && a1.rematch && a1errs.length === 0, JSON.stringify(a1) + ' ' + a1errs.join('|'));
   await a1ctx.close();
 
+  // 4j. a sea fight interrupts a crossing; winning and pressing Continue the Voyage carries on (it used to be refused with "Already underway")
+  const vctx = await browser.newContext({ viewport: { width: 412, height: 860 }, serviceWorkers: 'block' }); const vp = await vctx.newPage(); const verrs = [];
+  vp.on('pageerror', e => { if (!/reading 'update'/.test(e.message)) verrs.push(e.message.slice(0, 120)); });
+  await vp.goto(BASE + '/index.html', { waitUntil: 'load' }); await vp.waitForFunction(() => !!window.__CT_BUILD__, null, { timeout: 30000 }).catch(() => {}); await vp.waitForTimeout(2500);
+  const vy = await vp.evaluate(async () => {
+    const o = {}; const w = ms => new Promise(r => setTimeout(r, ms));
+    try {
+      gameSessionActive = true; game.xpTotal = xpForLevel(58); game.location = 'singapore'; game.fieldedIds = ['san', 'soel']; game.foundCompanions = {};
+      ALL_PARTY.forEach(m => { game.partyHp[m.id] = effectiveMaxHp(m); game.partyMp[m.id] = effectiveMaxMp(m); });
+      const realRandom = Math.random; Math.random = () => 0.999; const ids = []; const osi = window.setInterval; window.setInterval = function () { const id = osi.apply(this, arguments); ids.push(id); return id; };
+      doVoyage('palembang', 4, 2); window.setInterval = osi; ids.forEach(clearInterval); await w(100); Math.random = realRandom;
+      game.voyageResume = { portId: 'palembang', left: 2, danger: 2, from: game.location, day: game.day };   // what doVoyage records when a sea fight interrupts the crossing
+      startCombat({ kind: 'sea', key: 'sea_serpent', enemy: scaledEnemyForExplore(Object.keys(HARBOR_ENEMIES)[0] || 'bilge_rat', 'sea') }); await w(900);
+      const si = n => kitSpellList(kitFor('san')).filter(s => (s.levelReq || 1) <= level()).findIndex(s => s.name === n);
+      for (let t = 0; t < 10 && game.inCombat && !game.combatResolved; t++) { game.combatTurn = getCrimsonCombatParty().filter(m => partyHpOf(m) > 0).findIndex(m => m.id === 'san'); game.partyMp.san = effectiveMaxMp(ALL_PARTY.find(m => m.id === 'san')); game.combatEnemyHp = 1; castSpell(si('Fireball') >= 0 ? si('Fireball') : 0); await w(250); }
+      await w(500);
+      const btn = [...document.querySelectorAll('button')].find(x => /Continue the Voyage/.test(x.textContent));
+      o.button = !!btn; o.toasts = []; const ot = window.toast; window.toast = function (m) { o.toasts.push(String(m)); return ot.apply(this, arguments); };
+      if (btn) btn.click(); await w(800);
+      o.underway = document.getElementById('voyageScreen').classList.contains('active') && /Palembang/.test(document.getElementById('voyageDest').textContent);
+      o.refused = o.toasts.some(t => /Already underway/.test(t));
+    } catch (er) { o.ERROR = er.message; }
+    return o;
+  });
+  check('after a sea fight interrupts a crossing, Continue the Voyage carries on to the same port (the crossing resumes; it is not refused with "Already underway")', !vy.ERROR && vy.button && vy.underway && !vy.refused && verrs.length === 0, JSON.stringify(vy) + ' ' + verrs.join('|'));
+  await vctx.close();
+
   // 4l. Eliz stands a little shorter than San (about 5'3" against 5'5", so 0.93 to 1.0 of her height) on every painted crew table
   const hctx = await browser.newContext({ viewport: { width: 412, height: 860 }, serviceWorkers: 'block' }); const hp = await hctx.newPage();
   await hp.goto(BASE + '/index.html', { waitUntil: 'load' }); await hp.waitForFunction(() => !!(window.ctArchiveStage && window.__CT_BUILD__), null, { timeout: 30000 }).catch(() => {});
@@ -4650,6 +4677,31 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('the Arc IX battle and a Research Expedition wave (Storm Wyvern, wyvern trail) get their painted stages, Retreat takes the stage down, and the same enemy under another kind keeps the original screen', !a9.ERROR && a9.arc9 && a9.exp && a9.gone && a9.other && a9errs.length === 0, JSON.stringify(a9) + ' ' + a9errs.join('|'));
   await a9ctx.close();
+
+  // 4i. the Guardian's Trial raid (Level 235): every stage gets its painting from its own key; a fresh context; the full set is tests/guardian-trial-pilot-fixture.js
+  const gtctx = await browser.newContext({ viewport: { width: 412, height: 860 }, serviceWorkers: 'block' }); const gtp = await gtctx.newPage(); const gterrs = [];
+  gtp.on('pageerror', e => { if (!/reading 'update'/.test(e.message)) gterrs.push(e.message.slice(0, 120)); });
+  await gtp.goto(BASE + '/index.html', { waitUntil: 'load' }); await gtp.waitForFunction(() => !!window.__CT_BUILD__, null, { timeout: 30000 }).catch(() => {}); await gtp.waitForTimeout(2500);
+  const gt = await gtp.evaluate(async () => {
+    const o = {}; const w = ms => new Promise(r => setTimeout(r, ms));
+    try {
+      gameSessionActive = true; game.xpTotal = xpForLevel(234); game.location = 'fair_tide'; game.fieldedIds = ['san', 'joel', 'eliz', 'soel']; game.foundCompanions = { joel: true, eliz: true };
+      ALL_PARTY.forEach(m => { game.partyHp[m.id] = effectiveMaxHp(m); game.partyMp[m.id] = effectiveMaxMp(m); });
+      game.raidsCleared = {}; enterRaid('guardian_trial'); await w(400); o.locked = !(game.raid && game.raid.active) && !game.inCombat;
+      game.xpTotal = xpForLevel(235); enterRaid('guardian_trial'); await w(1600);
+      o.ward = !!document.getElementById('ctArchStage') && game.combatEnemy.key === 'guardians_ward' && document.querySelector('#casBoss img').src.indexOf('guardians-ward') !== -1;
+      game.raid.stageIndex = 6; startRaidStage(); await w(1600);
+      o.boss = !!document.getElementById('ctArchStage') && game.combatEnemy.key === 'the_guardian' && document.querySelectorAll('#casBoss img').length === 1 && document.querySelector('#casBoss img').src.indexOf('the-guardian') !== -1;
+      const base = Math.random; Math.random = () => 0.1; fleeCombat(); await w(400); Math.random = base; o.gone = !document.getElementById('ctArchStage');
+      game.raid = { active: true, raidId: 'captains_unending', stageIndex: 0, participants: [] };
+      startCombat({ kind: 'raid', key: 'guardians_ward', enemy: { name: "The Guardian's Ward", icon: '⏳', hp: 100, dmg: 5, xp: 1, gold: 1, desc: 'x' } }); await w(900);
+      o.other = game.inCombat && !document.getElementById('ctArchStage');
+      game.inCombat = false; game.combatResolved = true; game.raid = { active: false, raidId: null, stageIndex: 0, participants: [] }; await w(100);
+    } catch (er) { o.ERROR = er.message; }
+    return o;
+  });
+  check('the Guardian\'s Trial is locked at Level 234, paints stage 1 and the final stage at 235 by their own keys, a flee takes the stage down, and the same key under another raid keeps the original screen', !gt.ERROR && gt.locked && gt.ward && gt.boss && gt.gone && gt.other && gterrs.length === 0, JSON.stringify(gt) + ' ' + gterrs.join('|'));
+  await gtctx.close();
 
   // 5. the series page loads (it is behind a key, so only the gate is checked)
   const sp = await ctx.newPage(); const serrs = [];

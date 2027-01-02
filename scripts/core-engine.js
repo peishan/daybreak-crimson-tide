@@ -5192,6 +5192,9 @@ function continueVoyage() {
   game.pendingPostBattle = null;
   hidePostBattleAction();
   game.voyageResume = null;
+  // BUG FIX: the fight interrupted a crossing that was still marked as underway (scripts/arc15-and-voyage-fixes.js locks doVoyage until the ship reaches a port),
+  // so carrying on was refused with "Already underway - finish this crossing first" and the only way out was Return to Port. This IS the same crossing carrying on.
+  game.voyageInProgress = false;
   doVoyage(vr.portId, Math.max(1, vr.left), vr.danger);
 }
 window.continueVoyage = continueVoyage;
