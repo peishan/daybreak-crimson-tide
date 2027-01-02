@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V885 · Arcs Four to Six, Painted';
+window.__CT_BUILD__='V887 · Arc Nine and the Expedition, Painted';

@@ -567,7 +567,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /Arcs Four to Six, Painted|Arc III Fights, Painted|The First Voyage Stages|Three More Scenes, Drawn|Five Scenes of the Little Family, Drawn|The Tide Titan Stage|Five More Scenes, Drawn|Home Again, Put Right|The Archive Stage|Twelve More Scenes, Drawn|Into the Waiting Lights|Offline & Sync|The Ruins Run|Eight More Scenes, Drawn|A Tour of the Deck|Nine Pages, Drawn|Fire and Lamplight|Across the Distance|Crimson Horizon, Arcs LVII to LX|Six More Fights, Drawn|Word Games|Carry On Across the Water|Tablet and PC Mode|Water in Millilitres|Hired Hands Aboard|Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /Arc Nine and the Expedition, Painted|Arcs Four to Six, Painted|Arc III Fights, Painted|The First Voyage Stages|Three More Scenes, Drawn|Five Scenes of the Little Family, Drawn|The Tide Titan Stage|Five More Scenes, Drawn|Home Again, Put Right|The Archive Stage|Twelve More Scenes, Drawn|Into the Waiting Lights|Offline & Sync|The Ruins Run|Eight More Scenes, Drawn|A Tour of the Deck|Nine Pages, Drawn|Fire and Lamplight|Across the Distance|Crimson Horizon, Arcs LVII to LX|Six More Fights, Drawn|Word Games|Carry On Across the Water|Tablet and PC Mode|Water in Millilitres|Hired Hands Aboard|Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -4601,6 +4601,35 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('an Arc V duo battle (Defend the Pass) gets its painted stage with San and Joel only; the repeatable Robin challenge keeps the original screen', !a4.ERROR && a4.duo && a4.repeat && a4errs.length === 0, JSON.stringify(a4) + ' ' + a4errs.join('|'));
   await a4ctx.close();
+
+  // 4h. the Arc IX story fight and the Research Expedition enemies; a fresh context; the full set is tests/arc9-10-pilot-fixture.js
+  const a9ctx = await browser.newContext({ viewport: { width: 412, height: 860 }, serviceWorkers: 'block' }); const a9p = await a9ctx.newPage(); const a9errs = [];
+  a9p.on('pageerror', e => { if (!/reading 'update'/.test(e.message)) a9errs.push(e.message.slice(0, 120)); });
+  await a9p.goto(BASE + '/index.html', { waitUntil: 'load' }); await a9p.waitForFunction(() => !!window.__CT_BUILD__, null, { timeout: 30000 }).catch(() => {}); await a9p.waitForTimeout(2500);
+  const a9 = await a9p.evaluate(async () => {
+    const o = {}; const w = ms => new Promise(r => setTimeout(r, ms));
+    try {
+      localStorage.setItem('ct_cinematics_auto', '0');
+      gameSessionActive = true; game.xpTotal = xpForLevel(130); game.location = 'fair_tide'; game.foundCompanions = { joel: true, aisyah: true, eliz: true, mezstorm: true, senedra: true, zaki: true, renn: true, erynn: true, mimi: true };
+      game.fieldedIds = ['san', 'joel', 'aisyah', 'eliz', 'renn', 'erynn', 'mimi', 'soel']; game.temporaryCrew = []; game.arc8Complete = true; game.arc12Complete = false;
+      game.comicProgress9 = {}; ARC9_CHAPTERS.forEach(c => { if (c.id < 12) game.comicProgress9[c.id] = true; });
+      ALL_PARTY.forEach(m => { game.partyHp[m.id] = effectiveMaxHp(m); game.partyMp[m.id] = effectiveMaxMp(m); });
+      startArc9Ch12Battle(); await w(1500);
+      o.arc9 = !!document.getElementById('ctArchStage') && game.combatEnemy.kind === 'arc9_ch12' && document.querySelector('#casBoss img').src.indexOf('tide-worn-remnants') !== -1 && !document.getElementById('casRound');
+      game.inCombat = false; game.combatResolved = true; try { exitBattleToPort(); } catch (e) {} await w(150);
+      game.dragonBloodDiscovered = true; window.syncWyvernPoolGating(); const base = Math.random; let first = true; const pool = Object.keys(window.EXPEDITION_ENEMIES);
+      Math.random = () => { if (first) { first = false; return (pool.indexOf('storm_wyvern') + 0.5) / pool.length; } return base(); };
+      enterResearchExpedition(); await w(1500); Math.random = base;
+      o.exp = !!document.getElementById('ctArchStage') && game.combatEnemy.key === 'storm_wyvern' && document.querySelector('#casBoss img').src.indexOf('storm-wyvern') !== -1 && document.getElementById('ctArchStage').style.backgroundImage.indexOf('wyvern-trail-background') !== -1;
+      retreatResearchExpedition(); await w(300); o.gone = !document.getElementById('ctArchStage');
+      startCombat({ kind: 'harbor', key: 'boundary_wisp', enemy: { name: 'Boundary Wisp', icon: '✨', hp: 100, dmg: 5, xp: 1, gold: 1, desc: 'x' } }); await w(900);
+      o.other = game.inCombat && !document.getElementById('ctArchStage');
+      game.inCombat = false; game.combatResolved = true; await w(100);
+    } catch (er) { o.ERROR = er.message; }
+    return o;
+  });
+  check('the Arc IX battle and a Research Expedition wave (Storm Wyvern, wyvern trail) get their painted stages, Retreat takes the stage down, and the same enemy under another kind keeps the original screen', !a9.ERROR && a9.arc9 && a9.exp && a9.gone && a9.other && a9errs.length === 0, JSON.stringify(a9) + ' ' + a9errs.join('|'));
+  await a9ctx.close();
 
   // 5. the series page loads (it is behind a key, so only the gate is checked)
   const sp = await ctx.newPage(); const serrs = [];
