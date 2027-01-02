@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V892 · Eliz Stands Taller';
+window.__CT_BUILD__='V893 · The Crimson Horizon Crew at the Titan';

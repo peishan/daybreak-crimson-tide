@@ -332,22 +332,22 @@ const SNAP = () => {
 
   // ================= 7. KO / Soel alone, off-stage heal recipient, unsupported actor, reduced motion =================
   const M = await mk(); allErrs.push(M.errs);
-  await M.page.evaluate(SETUP, { fielded: ['san', 'joel', 'eliz', 'soel', 'aisyah'] });
+  await M.page.evaluate(SETUP, { fielded: ['san', 'joel', 'eliz', 'soel', 'senedra'], extra: ['senedra'] });
   await M.page.evaluate(() => { window.__ctTitanGo(); }); await M.page.waitForTimeout(1200);
   const misc = await M.page.evaluate(async () => {
     const w = ms => new Promise(r => setTimeout(r, ms)); const o = {};
     const party = () => getCrimsonCombatParty().filter(m => partyHpOf(m) > 0);
     const full = () => ALL_PARTY.forEach(m => { game.partyHp[m.id] = effectiveMaxHp(m); game.partyMp[m.id] = effectiveMaxMp(m); });
     const si = (id, n) => kitSpellList(kitFor(id)).filter(s => (s.levelReq || 1) <= level()).findIndex(s => s.name === n);
-    // unsupported actor: Aisyah has no painted art, so she is her portrait token when she acts
-    full(); game.combatTurn = party().findIndex(m => m.id === 'aisyah'); renderCombat(); await w(60);
-    const ai = document.querySelector('#casCrew .cas-slot[data-id="aisyah"]'); o.token = !!ai && ai.getAttribute('data-kind') === 'token' && /acting/.test(ai.className) && ai.innerText.trim().length > 0;
+    // unsupported actor: Senedra has no Titan art (Aisyah has, in the sequel era), so she is her portrait token when she acts
+    full(); game.combatTurn = party().findIndex(m => m.id === 'senedra'); renderCombat(); await w(60);
+    const ai = document.querySelector('#casCrew .cas-slot[data-id="senedra"]'); o.token = !!ai && ai.getAttribute('data-kind') === 'token' && /acting/.test(ai.className) && ai.innerText.trim().length > 0;
     // an off-stage heal recipient: Aisyah is hurt most, Eliz heals her, and she shows (glow on her slot or her roster card)
-    full(); game.partyHp.san = effectiveMaxHp(ALL_PARTY.find(m => m.id === 'san')); game.partyHp.aisyah = 50; game.combatTurn = party().findIndex(m => m.id === 'eliz'); renderCombat(); await w(60);
+    full(); game.partyHp.san = effectiveMaxHp(ALL_PARTY.find(m => m.id === 'san')); game.partyHp.senedra = 50; game.combatTurn = party().findIndex(m => m.id === 'eliz'); renderCombat(); await w(60);
     let tgt = null; const oc = window.ctCombatCue; window.ctCombatCue = function (c) { if (c && c.actorId === 'eliz') tgt = c.healTargetId; return oc.apply(this, arguments); };
     castSpell(si('eliz', 'Heal')); window.ctCombatCue = oc;
     const onStage = !!document.querySelector('#casCrew .cas-slot[data-id="' + tgt + '"] .cas-fx.heal'), onCard = !!document.querySelector('#combatParty .cas-healed');
-    o.heal = tgt === 'aisyah' && (onStage || onCard); o.healWhere = onStage ? 'stage' : onCard ? 'card' : 'none';
+    o.heal = tgt === 'senedra' && (onStage || onCard); o.healWhere = onStage ? 'stage' : onCard ? 'card' : 'none';
     await w(520);
     // KO: everyone but Soel is down; the fight and stage carry on with Soel, who cannot fall
     full(); ALL_PARTY.forEach(m => { if (m.id !== 'soel') game.partyHp[m.id] = 0; }); renderCombat(); await w(100);
@@ -358,7 +358,7 @@ const SNAP = () => {
     game.partyHp.san = 200; renderCombat(); await w(60); o.revived = !!document.querySelector('#casCrew .cas-slot[data-id="san"]');
     return o;
   });
-  check('an unpainted actor (Aisyah) is a portrait token; a heal on a member who was not on the stage shows (' + misc.healWhere + '); with everyone but Soel down the stage and fight carry on and Soel is never below 1; a revived member returns to the stage', misc.token && misc.heal && misc.soelAlone && misc.soelStays && misc.revived, JSON.stringify(misc));
+  check('an unpainted actor (Senedra) is a portrait token; a heal on a member who was not on the stage shows (' + misc.healWhere + '); with everyone but Soel down the stage and fight carry on and Soel is never below 1; a revived member returns to the stage', misc.token && misc.heal && misc.soelAlone && misc.soelStays && misc.revived, JSON.stringify(misc));
   await M.page.evaluate(() => { window.ctSetMotion('reduce'); ALL_PARTY.forEach(m => { game.partyHp[m.id] = effectiveMaxHp(m); game.partyMp[m.id] = effectiveMaxMp(m); }); });
   const rm = await M.page.evaluate(async () => {
     const w = ms => new Promise(r => setTimeout(r, ms)); const o = {};

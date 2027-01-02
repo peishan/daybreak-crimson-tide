@@ -3,8 +3,9 @@
   // WHAT'S NEW -- the recent additions in one place, so they can be found. It opens once after an update (on the first visit to the Port screen) and
   // any time from the Log screen. Add an entry to NEWS and raise NEWS_VERSION to show it again. "Seen" is a per-device note (localStorage).
   // -------------------------------------------------------------------
-  const NEWS_VERSION = 107;
+  const NEWS_VERSION = 108;
   const NEWS = [
+    ['🌊', 'The Crimson Horizon Crew at the Titan', 'The Tide Titan fight now paints the sequel crew as well: Aisyah, Mezstorm, Sairen, Vaeren, Joelle, Jade, Devon, Sky, Levi and Sally each have a pose for their real moves, drawn with the twins younger and smaller than the adults. Nothing about the fight has changed.'],
     ['🧑‍⚕️', 'Eliz Stands Taller', 'On the painted battle stages Eliz was drawn much smaller than San. She now stands a little shorter than San, about 5 foot 3 to San\'s 5 foot 5, in every era. Only her size on the stage changes.'],
     ['⛵', 'Carry On Across the Water, Fixed', 'After winning a sea fight, Continue the Voyage now really carries on to the port you were sailing to. It was being refused with Already underway, which left Return to Port as the only way out, and that sent the ship back to where the crossing began.'],
     ['⏳', 'The Guardian\'s Trial, Painted', 'The Level 235 raid at the Fountain of Youth now plays out on a painted arena, with each of its seven stages shown as its own painting: The Guardian\'s Ward, Trial of Vitality, Trial of Restraint, Trial of Patience, Trial of Resolve, Trial of Memory and The Guardian. Stages, checkpoints, rewards and the Fountain\'s effects are unchanged.'],
