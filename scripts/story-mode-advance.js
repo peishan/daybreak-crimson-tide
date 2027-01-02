@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V893 · The Crimson Horizon Crew at the Titan';
+window.__CT_BUILD__='V894 · The Crossing Fights, Painted';

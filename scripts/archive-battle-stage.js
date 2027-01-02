@@ -11,6 +11,12 @@
 //      challenges against Robin and Jeff (the same art as their story fights). By default the story fights are painted the first time only.
 //   6. Arc IX's one story battle (arc9_ch12/arc9_ch12, the Tide-Worn Remnants) and the repeatable Research Expedition: one entry per wave enemy, matched by
 //      kind 'expedition' and the enemy's own key (the six base enemies on the boundary site, Young and Storm Wyvern on the wyvern trail).
+//   8. The eleven story fights of the original Daybreak crossing (chapters 9, 22, 31, 37, 43, 48, 59, 67, 96, 107, 134), the area bosses of "When Daybreak Meets Crimson Tide":
+//      matched by the exact raid id AND the same enemy key while that raid is really running (never by name, chapter or another raid's stage). They are painted when the
+//      journal's own story fight is on (the lair is open), and on a repeat only with painted rematches on. Optional bosses and hardened rematches are not mapped.
+//      The crew is the game's real crossing party (the late-era set, the sequel ensemble, Senedra/Zaki, Renn/Erynn); nobody else is invented. Chapter 134 also shows the
+//      original Legends San and Joel in a small labelled strip beside the stage, only while scripts/daybreak-allies.js says they are there, with a brief cosmetic pose
+//      when its resolver really applies their strike or guard (window.ctAllyCue). They are never in the roster, the party or the HP table.
 // (The Archivist notes follow; the Titan is the same stage with its own arena, its own boss art per named form, no introduction picture and a
 //  "Round X / 10" badge. A named Titan form without art yet keeps the normal combat screen.)
 //
@@ -132,6 +138,32 @@
     aisyah: sq('aisyah', { later: true }), mezstorm: sq('mezstorm', { later: true }), sairen: sq('sairen'), vaeren: sq('vaeren'), joelle: sq('joelle'),
     jade: sq('jade'), devon: sq('devon'), sky: sq('sky'), levi: sq('levi'), sally: sq('sally')
   });
+  // When Daybreak Meets Crimson Tide: the eleven story fights of the original crossing (the area bosses of chapters 9 to 134). The crossing is sailed in the Lodestar, so it
+  // is always the sequel era: the late-era crew art and the sequel-era ensemble (Aisyah, Vaeren, Joelle, Sairen, Jade, Devon) as on the Titan stage, Senedra and Zaki from
+  // the Arc I art, Renn and Erynn from Arc VI and IX. Mezstorm and Mimi guard the ship and Sky, Levi and Sally stay home, so none of them has art here; anyone else
+  // the game really fields is drawn as their portrait token.
+  const DB = 'assets/battle/daybreak/';
+  const DB_CREW = Object.assign({}, CH_CREW, { senedra: ARC1_CREW.senedra, zaki: ARC1_CREW.zaki, renn: ARC6_CREW.renn, erynn: ARC9_CREW.erynn });
+  ['mezstorm', 'mimi', 'sky', 'levi', 'sally'].forEach(function (id) { delete DB_CREW[id]; });
+  // The original Legends San and Joel: a labelled cameo beside the stage for chapter 134 only, drawn only while the allies engine (scripts/daybreak-allies.js) says they are there
+  const DB_ALLIES = {
+    lod_san:  { idle: DB + 'allies/lod_san-idle.webp',  action: DB + 'allies/lod_san-action.webp' },
+    lod_joel: { idle: DB + 'allies/lod_joel-idle.webp', action: DB + 'allies/lod_joel-action.webp' }
+  };
+  const DB_ALLY_FILES = Object.keys(DB_ALLIES).reduce(function (l, id) { return l.concat([DB_ALLIES[id].idle, DB_ALLIES[id].action]); }, []);
+  // the story fight is running when the journal has opened this boss's lair (it is cleared on a win, a defeat and an exit); otherwise it is an ordinary repeat
+  function dbStoryFight(raidId) {
+    try { const r = window.getRaidById && window.getRaidById(raidId), st = window.daybreakStoryState && window.daybreakStoryState(); return !!(r && r.lair && st && st.fightOpen === r.lair); } catch (e) { return false; }
+  }
+  // exact raid id AND exact enemy key (never a name, a chapter number or a later stage of another raid). The story fight is painted; a repeat only when the player asked for painted rematches.
+  function dbBoss(id, raidId, label, bg, boss, allies) {
+    return { id: id, dir: DB, crew: DB_CREW, dbCrew: true, raidId: raidId, allies: !!allies, extra: allies ? DB_ALLY_FILES : [], label: label, bg: bg, bosses: { main: boss }, intro: null, rounds: 0,
+      match: function (G) {
+        if (!(G.inCombat && !G.combatResolved && G.combatEnemy && G.combatEnemy.kind === 'raid' && G.raid && G.raid.active && G.raid.raidId === raidId && G.combatEnemy.key === raidId)) return null;
+        return (dbStoryFight(raidId) || rematchOn()) ? 'main' : null;
+      },
+      warm: function (enc) { return !!(enc && enc.kind === 'raid' && enc.key === raidId && g().raid && g().raid.raidId === raidId && (dbStoryFight(raidId) || rematchOn())); } };
+  }
   const ENCOUNTERS = {
     'archive_depths:the_first_archivist': {
       id: 'archivist', dir: 'assets/battle/archive_depths/', label: 'The First Archivist faces the crew in the Archive hall',
@@ -202,7 +234,19 @@
     'exp:marker_guardian':   story(AX, ARC9_CREW, 'exp_marker_guardian',   'expedition', 'marker_guardian',   'A Marker Guardian on the boundary site',   'boundary-site-background.webp', 'marker-guardian.webp'),
     'exp:young_wyvern':      story(AX, ARC9_CREW, 'exp_young_wyvern',      'expedition', 'young_wyvern',      'A Young Wyvern on the wyvern trail',       'wyvern-trail-background.webp', 'young-wyvern.webp'),
     'exp:storm_wyvern':      story(AX, ARC9_CREW, 'exp_storm_wyvern',      'expedition', 'storm_wyvern',      'A Storm Wyvern on the wyvern trail',       'wyvern-trail-background.webp', 'storm-wyvern.webp'),
-    'arc6:capture': story(A6, ARC6_CREW, 'arc6_capture', 'arc6capture', 'arc6_ch1_capture', "Robin and Jeff's fleet on the boarding deck", 'capture-fleet-background.webp', 'robin-jeff-fleet.webp')
+    'arc6:capture': story(A6, ARC6_CREW, 'arc6_capture', 'arc6capture', 'arc6_ch1_capture', "Robin and Jeff's fleet on the boarding deck", 'capture-fleet-background.webp', 'robin-jeff-fleet.webp'),
+    // the original crossing (Daybreak): chapters 9, 22, 31, 37 / 43, 48, 59, 67 / 96, 107, 134
+    'db:cursed_catacombs':  dbBoss('db_cursed_catacombs',  'db_boss_cursed_catacombs',        'The Bone Tyrant holds the platform in the Cursed Catacombs',   'catacombs-background.webp',             'bone-tyrant.webp'),
+    'db:abyssal_depths':    dbBoss('db_abyssal_depths',    'db_boss_abyssal_depths',          'The Abyssal Leviathan fights its chain in the Abyssal Depths', 'abyssal-depths-background.webp',        'abyssal-leviathan.webp'),
+    'db:astral_maelstrom':  dbBoss('db_astral_maelstrom',  'db_boss_the_astral_maelstrom',    'The Astral Devourer crosses the Astral Verge',                 'astral-verge-background.webp',          'astral-devourer.webp'),
+    'db:infernal_crucible': dbBoss('db_infernal_crucible', 'db_boss_infernal_crucible',       'The Infernal Tyrant at the Infernal Crucible',                 'crucible-background.webp',              'infernal-tyrant.webp'),
+    'db:shattered_veil':    dbBoss('db_shattered_veil',    'db_boss_the_shattered_veil',      'The Veilshaper in the Shattered Veil',                         'shattered-veil-background.webp',        'veilshaper.webp'),
+    'db:dragons_maw':       dbBoss('db_dragons_maw',       'db_boss_dragon_s_maw',            "The Elder Dragon on the ledge of the Dragon's Maw",            'dragons-maw-background.webp',           'elder-dragon.webp'),
+    'db:gatehouse':         dbBoss('db_gatehouse',         'db_boss_gatehouse_stronghold',    'The Last Guard at the Gatehouse Stronghold',                   'gatehouse-background.webp',             'last-guard.webp'),
+    'db:ashfall_market':    dbBoss('db_ashfall_market',    'db_boss_ashfall_market',          'The Scavenger King in the Ashfall Market',                     'ashfall-market-background.webp',        'scavenger-king.webp'),
+    'db:drowned_ledger':    dbBoss('db_drowned_ledger',    'db_boss_the_drowned_ledger',      'The Pale Lurker at the Drowned Ledger',                        'drowned-ledger-background.webp',        'pale-lurker.webp'),
+    'db:stonecutters':      dbBoss('db_stonecutters',      'db_boss_the_stonecutters_terrace', "The Terrace Guardian on the Stonecutter's Terrace",         'stonecutters-terrace-background.webp',  'terrace-guardian.webp'),
+    'db:woodland_crossing': dbBoss('db_woodland_crossing', 'db_boss_the_woodland_crossing',   'The River Guardian floods the Woodland Crossing',              'woodland-crossing-background.webp',     'river-guardian.webp', true)
   };
   const ENC_LIST = Object.keys(ENCOUNTERS).map(function (k) { return ENCOUNTERS[k]; });
   const ARCH = ENCOUNTERS['archive_depths:the_first_archivist'];
@@ -230,7 +274,7 @@
   function crewFiles(enc) { const t = crewOf(enc), l = []; Object.keys(t).forEach(function (id) { Object.keys(t[id]).forEach(function (k) { if (typeof t[id][k] === 'string') l.push(crewUrl(t[id][k])); }); }); return l; }
   function preload(enc) {
     enc = enc || ARCH;
-    const files = [urlOf(enc.dir, enc.bg)].concat(Object.keys(enc.bosses).map(function (k) { return urlOf(enc.dir, enc.bosses[k]); }), crewFiles(enc));
+    const files = [urlOf(enc.dir, enc.bg)].concat(Object.keys(enc.bosses).map(function (k) { return urlOf(enc.dir, enc.bosses[k]); }), crewFiles(enc), enc.extra || []);
     files.forEach(function (u) {
       if (loaded[u]) return;
       loaded[u] = 'wait';
@@ -248,8 +292,9 @@
 
   // ---- state of the transient cue (cosmetic, never saved) ----
   let cue = null;        // { token, sessionId, actorId, pose, fx, until }
+  let allyCue = null, allyTimer = null;   // the chapter 134 allies' cosmetic pose: { token, sessionId, ids: { allyId: true } } (every ally that acted in the enemy's turn)
   let timer = null, tokenSeq = 0, slotIds = [], slotSession = null;
-  function dropCue() { cue = null; if (timer) { clearTimeout(timer); timer = null; } }
+  function dropCue() { cue = null; if (timer) { clearTimeout(timer); timer = null; } allyCue = null; if (allyTimer) { clearTimeout(allyTimer); allyTimer = null; } }
 
   // ---- styles ----
   function style() {
@@ -285,6 +330,12 @@
       '.cas-round{position:absolute;left:6px;top:6px;z-index:6;padding:2px 9px;font-size:.68rem;border-radius:999px;border:1px solid rgba(120,200,220,.6);background:rgba(6,16,34,.72);color:#d7f1f5;pointer-events:none}' +
       '.cas-surge{position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(to top,rgba(30,170,200,.55),rgba(30,170,200,0) 70%);opacity:0;transition:opacity .4s}' +
       '.cas-intro-btn{position:absolute;right:6px;top:6px;z-index:6;pointer-events:auto;padding:2px 8px;font-size:.66rem;border-radius:999px;border:1px solid rgba(232,197,71,.6);background:rgba(8,14,34,.7);color:#f3e7c2;cursor:pointer}' +
+      '.cas-allies{display:flex;align-items:flex-end;gap:10px;margin:-4px 0 10px;padding:5px 9px;border:1px solid rgba(232,197,71,.35);border-radius:8px;background:rgba(8,14,34,.6);color:#f3e7c2;font-size:.68rem;line-height:1.3}' +
+      '.cas-allies .lab{flex:1 1 auto;align-self:center;opacity:.9}' +
+      '.cas-allies .lab b{display:block;font-size:.72rem;color:#e8c547}' +
+      '.cas-ally{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}' +
+      '.cas-ally img{height:58px;width:auto;display:block;filter:brightness(.9)}' +
+      '.cas-ally.acting img{filter:drop-shadow(0 0 6px rgba(232,197,71,.85)) brightness(1.06)}' +
       '.combat-party-card.cas-healed{animation:casCardHeal .38s ease-out}' +
       '@keyframes casHop{0%{transform:translate(0,0)}45%{transform:translate(34%,-16%)}100%{transform:translate(0,0)}}' +
       '@keyframes casHit{0%{transform:translateX(0);filter:brightness(1)}30%{transform:translateX(-1.6%);filter:brightness(1.5)}100%{transform:translateX(0);filter:brightness(1)}}' +
@@ -351,6 +402,7 @@
   function teardown() {
     dropCue();
     const st = document.getElementById('ctArchStage'); if (st) st.remove();
+    const al = document.getElementById('ctAllyStrip'); if (al) al.remove();
     const e = document.getElementById('combatEnemy'); if (e) e.classList.remove('cas-on');
   }
 
@@ -433,7 +485,49 @@
       const card = idx >= 0 ? document.querySelectorAll('#combatParty .combat-party-card')[idx] : null;
       if (card) card.classList.add('cas-healed');
     }
+    allyStrip(c, st, G);
   }
+  // Chapter 134: the original Legends San and Joel stand beside your crew for this fight only. They are drawn here, apart from the stage and the crew slots,
+  // and only while the allies engine reports its group active for this raid; they are never in the roster. Static idle art, with a brief action pose when the
+  // engine's own ally resolver reports a strike or a guard (ctAllyCue below). Nothing here changes who acts or what happens.
+  function allyStrip(c, st, G) {
+    let el = document.getElementById('ctAllyStrip');
+    let enc = null, grp = null;
+    try { if (c.enc.allies && window.ctAllies && G.raid && G.raid.active) { enc = window.ctAllies.active(G.raid.raidId); grp = enc ? window.ctAllies.groups[enc.group] : null; } } catch (e) { enc = null; }
+    const list = (enc && grp) ? enc.members.filter(function (id) { return DB_ALLIES[id] && grp.members[id] && ok(DB_ALLIES[id].idle); }) : [];
+    if (!list.length) { if (el) el.remove(); return; }
+    if (!el || !el.isConnected) {
+      el = document.createElement('div'); el.id = 'ctAllyStrip'; el.className = 'cas-allies'; el.setAttribute('role', 'group');
+      el.setAttribute('aria-label', 'Allies from the original Daybreak party, with your crew for this fight only');
+      st.parentNode.insertBefore(el, st.nextSibling);
+    } else if (el.previousSibling !== st) st.parentNode.insertBefore(el, st.nextSibling);
+    const key = list.join(',');
+    if (el.getAttribute('data-ids') !== key) {
+      el.setAttribute('data-ids', key);
+      el.innerHTML = '<div class="lab"><b>Allied for this fight</b>The original Daybreak party. Not in your crew or roster.</div>' +
+        list.map(function (id) { return '<div class="cas-ally" data-ally="' + esc(id) + '"><img alt="' + esc(grp.members[id].name) + '" src="' + DB_ALLIES[id].idle + '"><span>' + esc(grp.members[id].name) + '</span></div>'; }).join('');
+    }
+    list.forEach(function (id) {
+      const node = el.querySelector('.cas-ally[data-ally="' + id + '"]'), im = node && node.querySelector('img'); if (!node) return;
+      const acting = !!(allyCue && allyCue.sessionId === G.combatSessionId && allyCue.ids[id]);
+      const f = (acting && ok(DB_ALLIES[id].action)) ? DB_ALLIES[id].action : DB_ALLIES[id].idle;
+      node.classList.toggle('acting', acting);
+      if (im && im.getAttribute('src') !== f) im.setAttribute('src', f);
+    });
+  }
+  // the allies engine calls this after its own resolver has really applied an ally's strike or guard (cosmetic only, tied to the fight's session, never saved)
+  window.ctAllyCue = function (c) {
+    try {
+      const cc = current();
+      if (!cc || !cc.enc.allies || !c || !DB_ALLIES[c.allyId] || c.sessionId !== g().combatSessionId) return;
+      if (allyTimer) clearTimeout(allyTimer);
+      const token = ++tokenSeq;
+      if (!allyCue || allyCue.sessionId !== c.sessionId) allyCue = { token: token, sessionId: c.sessionId, ids: {} };
+      allyCue.token = token; allyCue.ids[c.allyId] = true;   // San's strike and Joel's guard come in the same enemy turn: both show
+      update();
+      allyTimer = setTimeout(function () { if (!allyCue || allyCue.token !== token) return; allyCue = null; allyTimer = null; if (active()) update(); }, POSE_MS);
+    } catch (e) { /* cosmetic only */ }
+  };
 
   // ---- cues from the engine ----
   function palette(sp) {
@@ -467,6 +561,21 @@
     }
     return null;
   }
+  // The crossing's crew: the sequel ensemble as on the Titan stage, plus Renn, Erynn, Senedra and Zaki. A pose only for an action that really resolved.
+  function dbCue(c) {
+    const r = chCue(c); if (r) return r;
+    const id = c.actorId, k = c.kind, nm = (c.skill && c.skill.name) || '', a = crewOf(CUR)[id];
+    if (!a || !a.action || !hasArt(id, liveMember(id))) return null;
+    const P = function (fx) { return { pose: 'action', fx: fx || null }; }, hit = { hitsBoss: true };
+    if (id === 'renn') return (k === 'SPELL' && c.spell && c.spell.damaging) ? P({ type: 'bolt', palette: palette(c.spell), hitsBoss: true }) : null;
+    if (id === 'erynn') {
+      const def = k === 'SPELL' && c.spell ? spellDef('erynn', c.spell.name) : null;   // supports rather than strikes: a resolved expose spell, his MP restoration or his expose skill
+      return ((def && (def.buffType === 'expose' || def.effect === 'restoreMp')) || (k === 'SKILL' && c.skill && c.skill.effect === 'exposeTrio')) ? P(null) : null;
+    }
+    if (id === 'zaki') return ((k === 'SKILL' && nm === 'Power Strike') || k === 'ATTACK') ? P(hit) : null;
+    if (id === 'senedra') return k === 'ATTACK' ? P(hit) : null;   // Hunter's Mark marks; it does not strike
+    return null;
+  }
   window.ctCombatCue = function (c) {
     try {
       const cc = current();
@@ -480,6 +589,7 @@
       else if (c.actorId === 'soel' && c.kind === 'SKILL' && c.skill && c.skill.name === 'Lucky Pounce') { pose = 'pounce'; fx = { hitsBoss: true }; }
       else if (c.actorId === 'soel' && c.kind === 'SPELL' && c.healTargetId && crewOf(CUR).soel && crewOf(CUR).soel.ward) { pose = 'ward'; fx = { type: 'heal', targetId: c.healTargetId }; }   // Nine Lives' Ward, only when it really healed someone, and only where the art exists
       else if (CUR.chCrew && chCue(c)) { const r = chCue(c); pose = r.pose; fx = r.fx; }
+      else if (CUR.dbCrew) { const r = dbCue(c); if (r) { pose = r.pose; fx = r.fx; } }
       else if (CUR.attackPose && hasArt(c.actorId, liveMember(c.actorId))) {
         // Arc I crew: a pose only for an action that really resolved, with nothing invented (no effect that the engine did not make)
         const k = c.kind, nm = (c.skill && c.skill.name) || '';
@@ -568,7 +678,7 @@
         const sel = document.createElement('select'); sel.id = 'ctPaintedStageSelect'; sel.style.cssText = anchor.style.cssText;
         [['0', 'First time only (story fights)'], ['1', 'Also on rematches']].forEach(function (o) { const op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; if ((rematchOn() ? '1' : '0') === o[0]) op.selected = true; sel.appendChild(op); });
         sel.onchange = function () { window.ctSetPaintedRematches(sel.value === '1'); };
-        const note = document.createElement('div'); note.style.cssText = 'font-size:.72rem;opacity:.75;margin:2px 0 8px;'; note.textContent = 'Rematches: the Arc I guardians and the final fight, and the Robin and Jeff rival challenges. Only changes how the fight looks, on this device.';
+        const note = document.createElement('div'); note.style.cssText = 'font-size:.72rem;opacity:.75;margin:2px 0 8px;'; note.textContent = 'Rematches: the Arc I guardians and the final fight, the Robin and Jeff rival challenges, and the Daybreak crossing\'s area bosses. Only changes how the fight looks, on this device.';
         anchor.insertAdjacentElement('afterend', note); anchor.insertAdjacentElement('afterend', sel); anchor.insertAdjacentElement('afterend', lab);
       }
     } catch (e) {}
@@ -579,7 +689,7 @@
   if (typeof oldRetreat === 'function') window.retreatResearchExpedition = function () { const r = oldRetreat.apply(this, arguments); try { teardown(); } catch (e) {} return r; };
   // entering the raid also warms the art, so the finale never waits on it
   const oldEnter = window.enterRaid;
-  if (typeof oldEnter === 'function') window.enterRaid = function (id) { try { if (id === 'archive_depths') preload(ARCH); else if (id === 'guardian_trial') preload(ENCOUNTERS.guardian_trial); } catch (e) {} return oldEnter.apply(this, arguments); };
+  if (typeof oldEnter === 'function') window.enterRaid = function (id) { try { if (id === 'archive_depths') preload(ARCH); else if (id === 'guardian_trial') preload(ENCOUNTERS.guardian_trial); else ENC_LIST.forEach(function (e) { if (e.raidId === id && (dbStoryFight(id) || rematchOn())) preload(e); }); } catch (e) {} return oldEnter.apply(this, arguments); };
   // opening a story fight's Challenge prompt warms its art as well (the guardian of a port, or the final fight), so the fight does not begin on the plain screen
   const oldGuard = window.startGuardianFight;
   if (typeof oldGuard === 'function') window.startGuardianFight = function (portId) {

@@ -121,12 +121,13 @@
     if (!who.length) return;
     const maxHp = e.hp || game.combatEnemyHp || 1;
     let pct = 0;   // share of the enemy's health struck this round
+    const acted = [];   // allies whose strike or guard really resolved this round (reported to the painted stage at the end, cosmetic only)
     if (!a.intro) { a.intro = true; log('🤝 <b>' + esc(g.name) + '</b> stand with the crew for this fight: ' + who.map(function(w){ return esc(w.def.name); }).join(', ') + '.'); }
     who.forEach(function(w){
       const r = w.def.role;
-      if (r === 'striker') { pct += STRIKE; log(w.def.icon + ' ' + esc(w.def.name) + ' holds its attention with a burst of magic.'); }
+      if (r === 'striker') { pct += STRIKE; acted.push(w.id); log(w.def.icon + ' ' + esc(w.def.name) + ' holds its attention with a burst of magic.'); }
       else if (r === 'rogue') { pct += ROGUE; log(w.def.icon + ' ' + esc(w.def.name) + ' slips in and cuts it.'); }
-      else if (r === 'guard') { const n = heal(GUARD); if (n) log(w.def.icon + ' ' + esc(w.def.name) + ' braces behind his shield and covers the crew: +' + Math.round(GUARD * 1000) / 10 + '% health.'); else log(w.def.icon + ' ' + esc(w.def.name) + ' braces behind his shield and keeps the way clear.'); }
+      else if (r === 'guard') { const n = heal(GUARD); acted.push(w.id); if (n) log(w.def.icon + ' ' + esc(w.def.name) + ' braces behind his shield and covers the crew: +' + Math.round(GUARD * 1000) / 10 + '% health.'); else log(w.def.icon + ' ' + esc(w.def.name) + ' braces behind his shield and keeps the way clear.'); }
       else if (r === 'familiar') {
         let low = null, lowPct = 2; crewAlive().forEach(function(m){ const cur = game.partyHp[m.id], mx = effectiveMaxHp(m); if (cur != null && cur / mx < lowPct) { lowPct = cur / mx; low = m; } });
         if (low && lowPct < 1) { const mx = effectiveMaxHp(low); game.partyHp[low.id] = Math.min(mx, game.partyHp[low.id] + Math.round(mx * MEND)); log(w.def.icon + ' ' + esc(w.def.name) + ' goes to ' + esc(low.name || low.id) + ': +' + Math.round(MEND * 1000) / 10 + '% health.'); }
@@ -160,6 +161,8 @@
       game.combatEnemyHp = Math.max(0, game.combatEnemyHp - hit);
       log('🤝 The allies strike ' + esc(e.name) + ' for <span class="damage">' + hit.toLocaleString() + '</span>.');
     }
+    // tell the painted stage (scripts/archive-battle-stage.js), after the real resolution: a pose only, with the ally's id and this fight's session; it changes nothing
+    try { if (typeof window.ctAllyCue === 'function') acted.forEach(function (id) { window.ctAllyCue({ allyId: id, sessionId: sid }); }); } catch (er) {}
   }
   const prevCounter = window.enemyCounterAttack;
   if (typeof prevCounter === 'function') window.enemyCounterAttack = function(){

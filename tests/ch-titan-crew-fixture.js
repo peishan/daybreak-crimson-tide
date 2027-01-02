@@ -167,8 +167,8 @@ const HELPERS = () => {
   check('a fallen member stays on the stage greyed and is drawn normally again once restored', g3.ko && g3.koArt && g3.restored, JSON.stringify([g3.ko, g3.koArt, g3.restored]));
   check('Aisyah and Mezstorm use the sequel art only while their live portrait is the sequel one; with the earlier looks they fall back to the portrait token',
     g3.aisyahSeq === 'art' && g3.mezSeq === 'art' && /^token:/.test(g3.aisyahEarly) && g3.mezEarly === 'token', JSON.stringify([g3.aisyahSeq, g3.mezSeq, g3.aisyahEarly, g3.mezEarly]));
-  check('no other fight can reach the sequel art: only the Titan\'s crew table names assets/battle/sequel/',
-    await G3.page.evaluate(() => { const E = window.ctArchiveStage.encounters; const has = t => JSON.stringify(t || {}).indexOf('battle/sequel/') >= 0; return Object.keys(E).filter(k => has(E[k].crew)).join(',') === 'tide_titan:tide_titan' && !has(window.ctArchiveStage.crew); }));
+  check('no earlier-era fight can reach the sequel art: only the Titan\'s crew table and the eleven crossing fights (the Lodestar\'s crossing is always the sequel era) name assets/battle/sequel/',
+    await G3.page.evaluate(() => { const E = window.ctArchiveStage.encounters; const has = t => JSON.stringify(t || {}).indexOf('battle/sequel/') >= 0; const users = Object.keys(E).filter(k => has(E[k].crew)); return users.filter(k => !/^db:/.test(k)).join(',') === 'tide_titan:tide_titan' && users.filter(k => /^db:/.test(k)).length === 11 && !has(window.ctArchiveStage.crew); }));
   await G3.ctx.close();
 
   // ================= 4. tier 17, the whole fight: art vs no art, identical outcome; offline =================
