@@ -233,12 +233,12 @@ const SEED = () => { let s = 20270101; Math.random = () => { s = (s * 1664525 + 
     turn('zaki'); await w(80); const z = rect('zaki'), s = rect('san'); turn('eliz'); await w(80); const e = rect('eliz');
     o.ids = [...document.querySelectorAll('#casCrew .cas-slot')].map(x => x.dataset.id).join();
     if (z && s) { o.taller = z.height > s.height * 1.05; o.bottom = Math.abs(z.bottom - s.bottom) < 3; }
-    const ez = document.querySelector('#casCrew .cas-slot[data-id="eliz"]'); o.elizPlain = !!ez && !ez.style.transform;
+    const ez = document.querySelector('#casCrew .cas-slot[data-id="eliz"]'); o.elizScaled = !!ez && /scale\(1\.\d+\)/.test(ez.style.transform);
     ALL_PARTY.forEach(m => { game.partyHp[m.id] = effectiveMaxHp(m); }); game.partyHp.san = 0; renderCombat(); await w(80);
     o.ko = !!document.getElementById('ctArchStage') && game.inCombat && !document.querySelector('#casCrew .cas-slot[data-id="san"]:not(.fallen)');
     return o;
   });
-  check('Zaki stands visibly taller than San on the same bottom line; Eliz keeps her own petite size (not resized); a fallen member drops off art and the fight and stage carry on', sz.taller && sz.bottom && sz.elizPlain && sz.ko, JSON.stringify(sz));
+  check('Zaki stands visibly taller than San on the same bottom line; Eliz is scaled up so she stands a little shorter than San (about 5 foot 3 against 5 foot 5); a fallen member drops off art and the fight and stage carry on', sz.taller && sz.bottom && sz.elizScaled && sz.ko, JSON.stringify(sz));
   await Sz.ctx.close();
 
   // ================= 6. Auto Battle =================

@@ -281,7 +281,7 @@ const TO_FINALE = async () => {
     const p = await (await fetch('offline-pack.json')).json(); const all = new Set(); p.groups.forEach(g => g.files.forEach(f => all.add(f[0])));
     const enc = window.ctArchiveStage.encounters['archive_depths:the_first_archivist']; const crew = window.ctArchiveStage.crew;
     const need = [enc.dir + enc.bg, enc.dir + enc.bosses.main, enc.dir + enc.intro];
-    Object.keys(crew).forEach(id => Object.keys(crew[id]).forEach(k => need.push('assets/battle/archive_depths/' + crew[id][k])));
+    Object.keys(crew).forEach(id => Object.keys(crew[id]).forEach(k => { if (typeof crew[id][k] === 'string') need.push('assets/battle/archive_depths/' + crew[id][k]); }));
     return { need: need.length, missing: need.filter(f => !all.has(f)) };
   });
   check('every runtime image of the stage is listed in the offline pack (Offline & Sync > portraits, scenes and chapter art)', pk.need === 11 && pk.missing.length === 0, JSON.stringify(pk));
