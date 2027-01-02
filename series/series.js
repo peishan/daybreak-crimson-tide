@@ -109,6 +109,33 @@
     return arcReached(ep.arc) ? null : { hint: 'Reach Arc ' + ep.arc + ' in the game to unlock this episode.' };
   }
 
+  // ---------- puzzle lock ----------
+  // An optional way in: instead of being given the key, a friend answers a few questions (maths, riddles) and the answers open a locked copy of the real key
+  // kept in config.access.puzzle. The key, its hash and the storage check are unchanged; the puzzle only hands over the same key. Answers are
+  // lower-cased with everything except letters and digits dropped ("Forty-Two" = "forty two" = "fortytwo"), joined with "|", stretched with
+  // PBKDF2 (SHA-256) and used as an AES-GCM key. Nothing secret is stored in the page: wrong answers simply fail to decrypt.
+  function normAnswer(x){ return String(x == null ? '' : x).normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+  function b64(bytes){ let t = ''; bytes.forEach(function(b){ t += String.fromCharCode(b); }); return btoa(t); }
+  function unb64(t){ const r = atob(String(t)), o = new Uint8Array(r.length); for (let i = 0; i < r.length; i++) o[i] = r.charCodeAt(i); return o; }
+  async function puzzleKey(answers, salt, iter){
+    const enc = new TextEncoder(), base = await crypto.subtle.importKey('raw', enc.encode(answers.map(normAnswer).join('|')), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: salt, iterations: iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  }
+  async function puzzleOpen(pz, answers){   // the real key, or null when the answers are wrong
+    try {
+      const k = await puzzleKey(answers, unb64(pz.salt), Number(pz.iter) || 600000);
+      const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(pz.iv) }, k, unb64(pz.blob));
+      return new TextDecoder().decode(plain);
+    } catch (e) { return null; }
+  }
+  async function puzzleMake(key, pairs){    // pairs: [{ q, a }] -> the object that goes in config.access.puzzle
+    const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)), iter = 600000;
+    const k = await puzzleKey(pairs.map(function(x){ return x.a; }), salt, iter);
+    const blob = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, k, new TextEncoder().encode(key)));
+    return { questions: pairs.map(function(x){ return { q: x.q }; }), iter: iter, salt: b64(salt), iv: b64(iv), blob: b64(blob) };
+  }
+  window.ctSeriesPuzzle = { normAnswer: normAnswer, open: puzzleOpen, make: puzzleMake };   // used by the checks in tests/smoke.js
+
   // ---------- access ----------
   async function authorised(){
     const acc = config.access || {};
@@ -121,14 +148,20 @@
   }
   function renderGate(msg){
     const acc = config.access || {}, setup = !acc.keyHash && !acc.checkUrl && !lsGet(LS.local, '');
+    const hasPuzzle = !!(acc.puzzle && Array.isArray(acc.puzzle.questions) && acc.puzzle.questions.length && acc.puzzle.blob && window.crypto && crypto.subtle);
     lockBtn.hidden = true;
     app.innerHTML = '<div class="sr-panel sr-gate"><h1 class="sr-h1">Private series</h1>' +
       '<p class="sr-sub">' + (setup ? 'No owner key is configured yet. Choose a key for this device.' : 'Enter your access key to watch.') + '</p>' +
       '<input id="srKey" type="password" autocomplete="off" placeholder="Access key"><div class="sr-err" id="srErr">' + esc(msg || '') + '</div>' +
       '<button class="sr-btn" id="srGo" type="button">' + (setup ? 'Set key and continue' : 'Unlock') + '</button>' +
+      (hasPuzzle ? ' <button class="sr-btn ghost" id="srPz" type="button">Solve the puzzle instead</button>' : '') +
       '<p class="sr-small" style="margin-top:14px">This key is stored only on this device. It is also sent to your video storage to authorise each clip, so keep it private. ' +
       'Real protection comes from the storage rejecting requests without a valid key; the page itself only holds the player.</p>' +
-      '<details class="sr-small"><summary>Owner: key hash for config.json</summary><p id="srHash">Type a key above to see its SHA-256.</p></details></div>';
+      '<details class="sr-small"><summary>Owner: key hash for config.json</summary><p id="srHash">Type a key above to see its SHA-256.</p></details>' +
+      '<details class="sr-small"><summary>Owner: make a puzzle lock for config.json</summary>' +
+      '<p>Type your real key in the Access key box above first. Then write one question per line as <code>question =&gt; answer</code> (maths or riddles; use at least 3 so the answers cannot be guessed). Answers ignore capitals, spaces and punctuation. Nothing leaves this device.</p>' +
+      '<textarea id="srPzIn" rows="6" placeholder="What is 12 times 7? =&gt; 84"></textarea><button class="sr-btn ghost" id="srPzMake" type="button">Make the lock</button>' +
+      '<p id="srPzOut">Paste the result into <code>access.puzzle</code> in series/config.json.</p></details></div>';
     const input = document.getElementById('srKey');
     input.addEventListener('input', function(){ sha256(input.value).then(function(h){ document.getElementById('srHash').innerHTML = input.value ? '<code>' + h + '</code>' : 'Type a key above to see its SHA-256.'; }); });
     const go = async function(){
@@ -138,8 +171,40 @@
       if (await authorised()) start(); else { lsSet(LS.key, ''); document.getElementById('srErr').textContent = 'That key was not accepted.'; }
     };
     document.getElementById('srGo').addEventListener('click', go);
+    if (hasPuzzle) document.getElementById('srPz').addEventListener('click', function(){ renderPuzzle(''); });
+    document.getElementById('srPzMake').addEventListener('click', async function(){
+      const out = document.getElementById('srPzOut'), key = input.value.trim();
+      const pairs = document.getElementById('srPzIn').value.split('\n').map(function(l){ const i = l.indexOf('=>'); return i < 0 ? null : { q: l.slice(0, i).trim(), a: l.slice(i + 2).trim() }; }).filter(function(x){ return x && x.q && normAnswer(x.a); });
+      if (!key) { out.textContent = 'Type your real key in the Access key box first.'; return; }
+      if (pairs.length < 3) { out.textContent = 'Write at least 3 lines of the form question => answer.'; return; }
+      if (!(window.crypto && crypto.subtle)) { out.textContent = 'This needs a secure page (https).'; return; }
+      out.textContent = 'Working...';
+      const pz = await puzzleMake(key, pairs);
+      out.innerHTML = 'Paste this as <code>"puzzle"</code> inside <code>"access"</code> in series/config.json:<br><code>' + esc(JSON.stringify(pz)) + '</code>';
+    });
     input.addEventListener('keydown', function(e){ if (e.key === 'Enter') go(); });
     input.focus();
+  }
+  function renderPuzzle(msg){
+    const pz = (config.access || {}).puzzle; lockBtn.hidden = true;
+    app.innerHTML = '<div class="sr-panel sr-gate"><h1 class="sr-h1">Solve the puzzle</h1><p class="sr-sub">Answer every question to open the series. Capitals, spaces and punctuation do not matter.</p>' +
+      pz.questions.map(function(x, i){ return '<label class="sr-q" for="srA' + i + '">' + (i + 1) + '. ' + esc(x.q) + '</label><input id="srA' + i + '" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">'; }).join('') +
+      '<div class="sr-err" id="srErr" role="alert">' + esc(msg || '') + '</div>' +
+      '<button class="sr-btn" id="srPzGo" type="button">Open</button> <button class="sr-btn ghost" id="srPzBack" type="button">Use a key instead</button></div>';
+    const inputs = pz.questions.map(function(x, i){ return document.getElementById('srA' + i); });
+    const go = async function(){
+      const answers = inputs.map(function(x){ return x.value; });
+      if (answers.some(function(a){ return !normAnswer(a); })) { document.getElementById('srErr').textContent = 'Answer every question first.'; return; }
+      const btn = document.getElementById('srPzGo'); btn.disabled = true; document.getElementById('srErr').textContent = 'Checking...';
+      const key = await puzzleOpen(pz, answers);
+      btn.disabled = false;
+      if (key) { lsSet(LS.key, key); if (await authorised()) { start(); return; } lsSet(LS.key, ''); }
+      document.getElementById('srErr').textContent = 'Those answers do not open it. Check each one and try again.';
+    };
+    document.getElementById('srPzGo').addEventListener('click', go);
+    document.getElementById('srPzBack').addEventListener('click', function(){ renderGate(''); });
+    inputs.forEach(function(x){ x.addEventListener('keydown', function(e){ if (e.key === 'Enter') go(); }); });
+    inputs[0].focus();
   }
   lockBtn.addEventListener('click', function(){ if (player) player.destroy(); lsSet(LS.key, ''); renderGate(''); });
 

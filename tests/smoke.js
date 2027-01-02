@@ -4638,6 +4638,31 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   const gate = await sp.evaluate(() => (document.querySelector('#srApp') || {}).innerText || '');
   check('the series page loads and asks for the key', /key/i.test(gate) && serrs.length === 0, serrs.join(' | ') || gate.slice(0, 60));
 
+  // 5b. the series page can also be opened by solving a puzzle: the answers unlock a locked copy of the real key (test key and questions only; nothing real)
+  const pctx = await browser.newContext({ viewport: { width: 412, height: 860 }, serviceWorkers: 'block' }); const pp = await pctx.newPage(); const perrs = [];
+  pp.on('pageerror', e => perrs.push(e.message.slice(0, 120)));
+  const TESTKEY = 'test-only-key-not-real-' + Date.now();
+  await pp.goto(BASE + '/series.html', { waitUntil: 'load' }); await pp.waitForTimeout(1200);
+  const made = await pp.evaluate(async k => ({ pz: await window.ctSeriesPuzzle.make(k, [{ q: 'What is 12 times 7?', a: '84' }, { q: 'Solve 3x + 5 = 20. What is x?', a: '5' }, { q: 'The day after Tuesday?', a: 'Wednesday' }]), h: Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(k)))).map(x => x.toString(16).padStart(2, '0')).join('') }), TESTKEY);
+  await pp.route('**/series/config.json*', async route => { const r = await route.fetch(); const j = await r.json(); j.access = Object.assign({}, j.access, { required: true, keyHash: made.h, puzzle: made.pz }); await route.fulfill({ response: r, json: j }); });
+  await pp.route('**/series/registry.json*', async route => { const r = await route.fetch(); await route.continue(); });
+  await pp.evaluate(() => localStorage.clear());
+  await pp.goto(BASE + '/series.html', { waitUntil: 'load' }); await pp.waitForTimeout(1500);
+  const pz = {};
+  pz.button = await pp.$('#srPz') !== null;
+  const nopuzzle = await pp.evaluate(() => /key/i.test(document.querySelector('#srApp').innerText));
+  await pp.click('#srPz'); await pp.waitForTimeout(300);
+  pz.qs = await pp.$$eval('.sr-q', e => e.length);
+  const fill = async (a) => { for (let i = 0; i < a.length; i++) await pp.fill('#srA' + i, a[i]); await pp.click('#srPzGo'); await pp.waitForTimeout(2500); };
+  await fill(['84', '5', 'thursday']);
+  pz.wrongMsg = /do not open it/.test(await pp.evaluate(() => document.querySelector('#srErr').innerText)); pz.noKeyAfterWrong = await pp.evaluate(() => !localStorage.getItem('ct_series_key'));
+  await fill(['84', '', 'wednesday']); pz.needAll = /every question/.test(await pp.evaluate(() => (document.querySelector('#srErr') || {}).innerText || ''));
+  await fill(['  84 ', '5.', 'WEDNESDAY!']);
+  pz.unlocked = await pp.evaluate(() => !document.querySelector('.sr-gate') && JSON.parse(localStorage.getItem('ct_series_key') || '""') !== '');
+  pz.keyIsReal = await pp.evaluate(k => JSON.parse(localStorage.getItem('ct_series_key') || '""') === k, TESTKEY);
+  check('a puzzle lock opens the series: right answers (any capitals, spaces, punctuation) unlock with the real key; a wrong or missing answer does not, and stores nothing', nopuzzle && pz.button && pz.qs === 3 && pz.wrongMsg && pz.noKeyAfterWrong && pz.needAll && pz.unlocked && pz.keyIsReal && perrs.length === 0, JSON.stringify(pz) + ' ' + perrs.join('|'));
+  await pctx.close();
+
   await browser.close();
   console.log(results.join('\n'));
   console.log(failed ? '\n' + failed + ' check(s) FAILED' : '\nall checks passed');
