@@ -567,7 +567,7 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
     const o = {};
     try {
       window.ctWhatsNew(); const title = document.getElementById('modalTitle').textContent, text = document.getElementById('modalText').textContent;
-      o.modal = /What/.test(title) && /The Guardian's Trial, Painted|The First Voyage Stages|Three More Scenes, Drawn|Five Scenes of the Little Family, Drawn|The Tide Titan Stage|Five More Scenes, Drawn|Home Again, Put Right|The Archive Stage|Twelve More Scenes, Drawn|Into the Waiting Lights|Offline & Sync|The Ruins Run|Eight More Scenes, Drawn|A Tour of the Deck|Nine Pages, Drawn|Fire and Lamplight|Across the Distance|Crimson Horizon, Arcs LVII to LX|Six More Fights, Drawn|Word Games|Carry On Across the Water|Tablet and PC Mode|Water in Millilitres|Hired Hands Aboard|Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
+      o.modal = /What/.test(title) && /The Guardian's Trial, Painted|The Whole Titan Family, Painted|Painted Stages on Rematches|Arc Nine and the Expedition, Painted|Arcs Four to Six, Painted|Arc III Fights, Painted|The First Voyage Stages|Three More Scenes, Drawn|Five Scenes of the Little Family, Drawn|The Tide Titan Stage|Five More Scenes, Drawn|Home Again, Put Right|The Archive Stage|Twelve More Scenes, Drawn|Into the Waiting Lights|Offline & Sync|The Ruins Run|Eight More Scenes, Drawn|A Tour of the Deck|Nine Pages, Drawn|Fire and Lamplight|Across the Distance|Crimson Horizon, Arcs LVII to LX|Six More Fights, Drawn|Word Games|Carry On Across the Water|Tablet and PC Mode|Water in Millilitres|Hired Hands Aboard|Checklist and Sail Fixes|The Line, Drawn|Four Fights, Drawn|The Things That Answer|Whatever Shape We Take|Underwriters|Port at a glance|Reading days|Trade categories|Daybreak crossover|Daybreak raids|Aethon keeps|When Daybreak meets|Aethon: strongholds|Weekly check-in|Guild deputy|Daybreak chapter 001 clip|Daybreak chapter 002 clip|Update banner|Check-in popup|Water tracker|Locked area-boss slots|More Daybreak clips|The Drowned Ledger|Road to the Breaking|Daybreak opens earlier|Market: sell price|Renn and Erynn always cross|Two Paths, One Aethon|Ate Joy and Caelan keep the guild|The Bearing Home|Choices at sea|Daybreak chapter levels|Sea risk and smarter choices|Daybreak in Known Worlds|Winter Solstice|Correspondence|The Window Between Worlds|The Roads That Held|The Child Who Listens|The Same Current|Safer Gist backup|A Door Opened on Purpose|Level gates for the return to Daybreak|Dailies count every sale|Clearer load errors|The whole Daybreak party fights beside you|Aethon keeps its own company|Daybreak zones open by area bosses|Safer Gist restore/.test(text) && (document.getElementById('modalButtons') || document).textContent.length > 0; closeModal();
       goScreen('log'); o.button = !!document.getElementById('ctNewsBtn');
     } catch (e) { o.ERROR = e.message; }
     return o;
@@ -4514,14 +4514,14 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
       game.combatTurn = party().findIndex(m => m.id === 'joel'); combatAction('SKILL');
       const im = document.querySelector('#casCrew .cas-slot[data-id="joel"] img.sprite'); o.wall = !!im && /joel-shield-wall/.test(im.getAttribute('src'));
       fleeCombat(); await w(300); o.gone = !document.getElementById('ctArchStage') && !game.inCombat && game.titan.used === 1;
-      // another named form has no painted art yet: the normal screen
+      // the next named form has its own painting now (and not the tier 1 sprite)
       game.titan.tier = 2; game.titan.hp = game.titan.maxHp; exitBattleToPort(); await w(100); window.__ctTitanGo(); await w(900);
-      o.otherForm = game.inCombat && game.combatEnemy.name !== 'The Tide Titan' && !document.getElementById('ctArchStage') && !!document.getElementById('enemyArt');
+      o.otherForm = game.inCombat && game.combatEnemy.name === 'The Abyssal Warden' && !!document.getElementById('ctArchStage') && document.querySelectorAll('#casBoss img').length === 1 && /abyssal-warden\.webp/.test(document.querySelector('#casBoss img').src);
       fleeCombat(); await w(100);
     } catch (er) { o.ERROR = er.message; }
     return o;
   });
-  check('the Tide Titan fight gets the painted stage with a Round 1 / 10 badge and no intro; a pose follows a real action; it leaves at the end; a later named form keeps the normal screen', !tt.ERROR && tt.stage && tt.wall && tt.gone && tt.otherForm && terrs.length === 0, JSON.stringify(tt) + ' ' + terrs.join('|'));
+  check('the Tide Titan fight gets the painted stage with a Round 1 / 10 badge and no intro; a pose follows a real action; it leaves at the end; the next named form (The Abyssal Warden) shows its own painting', !tt.ERROR && tt.stage && tt.wall && tt.gone && tt.otherForm && terrs.length === 0, JSON.stringify(tt) + ' ' + terrs.join('|'));
   await tctx.close();
 
   // 4e. the Arc I story fights (first time only); a fresh context; the full set is tests/arc1-pilot-fixture.js
@@ -4550,6 +4550,86 @@ function check(name, ok, detail) { results.push((ok ? 'PASS ' : 'FAIL ') + name 
   });
   check('the first-time Wreck Warden fight gets the painted Arc I stage (Joel is not on it before the win); a rematch of the same guardian keeps the original screen', !a1.ERROR && a1.first && a1.rematch && a1errs.length === 0, JSON.stringify(a1) + ' ' + a1errs.join('|'));
   await a1ctx.close();
+
+  // 4f. the Arc III fights (the chapter 5 ambush and the Origins memories); a fresh context; the full set is tests/arc3-pilot-fixture.js
+  const a3ctx = await browser.newContext({ viewport: { width: 412, height: 860 }, serviceWorkers: 'block' }); const a3p = await a3ctx.newPage(); const a3errs = [];
+  a3p.on('pageerror', e => { if (!/reading 'update'/.test(e.message)) a3errs.push(e.message.slice(0, 120)); });
+  await a3p.goto(BASE + '/index.html', { waitUntil: 'load' }); await a3p.waitForFunction(() => !!window.__CT_BUILD__, null, { timeout: 30000 }).catch(() => {}); await a3p.waitForTimeout(2500);
+  const a3 = await a3p.evaluate(async () => {
+    const o = {}; const w = ms => new Promise(r => setTimeout(r, ms));
+    try {
+      gameSessionActive = true; game.xpTotal = xpForLevel(40); game.location = 'singapore'; game.foundCompanions = { joel: true, aisyah: true, eliz: true, mezstorm: true, senedra: true, zaki: true };
+      game.fieldedIds = ['san', 'joel', 'aisyah', 'eliz', 'mezstorm', 'senedra', 'zaki', 'soel']; game.temporaryCrew = []; window.arc2ObjectiveState = () => 'arc2_complete';
+      ALL_PARTY.forEach(m => { game.partyHp[m.id] = effectiveMaxHp(m); game.partyMp[m.id] = effectiveMaxMp(m); });
+      game.comicProgress3 = {}; ARC3_CHAPTERS.forEach(c => { if (c.id < 22) game.comicProgress3[c.id] = true; }); game.act3Index = 1;
+      startMemoryFight(); await w(300);
+      [...document.querySelectorAll('#modalButtons button')].find(b => /Go Together/.test(b.textContent)).click(); await w(1500);
+      o.memory = !!document.getElementById('ctArchStage') && game.combatEnemy.kind === 'memory' && game.combatEnemy.key === 'act3_23' && document.querySelector('#casBoss img').src.indexOf('market-row-toughs') !== -1 && document.querySelectorAll('#combatActions button').length >= 5;
+      game.inCombat = false; game.combatResolved = true; try { exitBattleToPort(); } catch (e) {} await w(150);
+      // the same name and icon in a generic fight keeps the original screen: matching is by exact kind and key
+      startCombat({ kind: 'harbor', key: 'dock_thief', enemy: { name: 'Dock Raiders', icon: '🏴‍☠️', hp: 150, dmg: 9, xp: 60, gold: 40, desc: 'x' } }); await w(900);
+      o.generic = game.inCombat && !document.getElementById('ctArchStage');
+      game.inCombat = false; game.combatResolved = true; await w(100);
+    } catch (er) { o.ERROR = er.message; }
+    return o;
+  });
+  check('an Origins memory fight (chapter 23) gets its painted Arc III stage with the real party; a generic fight named "Dock Raiders" keeps the original screen', !a3.ERROR && a3.memory && a3.generic && a3errs.length === 0, JSON.stringify(a3) + ' ' + a3errs.join('|'));
+  await a3ctx.close();
+
+  // 4g. the Arc IV, V and VI story fights; a fresh context; the full set is tests/arc456-pilot-fixture.js
+  const a4ctx = await browser.newContext({ viewport: { width: 412, height: 860 }, serviceWorkers: 'block' }); const a4p = await a4ctx.newPage(); const a4errs = [];
+  a4p.on('pageerror', e => { if (!/reading 'update'/.test(e.message)) a4errs.push(e.message.slice(0, 120)); });
+  await a4p.goto(BASE + '/index.html', { waitUntil: 'load' }); await a4p.waitForFunction(() => !!window.__CT_BUILD__, null, { timeout: 30000 }).catch(() => {}); await a4p.waitForTimeout(2500);
+  const a4 = await a4p.evaluate(async () => {
+    const o = {}; const w = ms => new Promise(r => setTimeout(r, ms));
+    try {
+      localStorage.setItem('ct_cinematics_auto', '0');
+      gameSessionActive = true; game.xpTotal = xpForLevel(76); game.location = 'fair_tide'; game.foundCompanions = { joel: true, aisyah: true, eliz: true, mezstorm: true, senedra: true, zaki: true };
+      game.temporaryCrew = []; window.arc3ObjectiveState = () => 'arc3_chapters_complete_for_now';
+      ALL_PARTY.forEach(m => { game.partyHp[m.id] = effectiveMaxHp(m); game.partyMp[m.id] = effectiveMaxMp(m); });
+      game.comicProgress4 = {}; ARC4_CHAPTERS.forEach(c => { game.comicProgress4[c.id] = true; }); game.comicProgress5 = { 1: true, 2: true }; game.comicProgress6 = {};
+      startArc5ChapterFight(3); await w(1500);
+      o.duo = !!document.getElementById('ctArchStage') && game.combatEnemy.kind === 'arc5_story' && game.combatEnemy.key === 'arc5_ch3' && game.combatPartyOverride && game.combatPartyOverride.join() === 'san,joel'
+        && [...document.querySelectorAll('#casCrew .cas-slot')].every(s => /^(san|joel)$/.test(s.dataset.id)) && document.querySelector('#casBoss img').src.indexOf('shadow-tide-marauders') !== -1;
+      game.inCombat = false; game.combatResolved = true; game.combatPartyOverride = null; try { exitBattleToPort(); } catch (e) {} await w(150);
+      // the repeatable Robin challenge (a harbor fight on the same stat block) keeps the original screen: matching is by exact kind and key
+      startCombat({ kind: 'harbor', key: 'robin', enemy: (typeof scaleCrimsonEnemy === 'function') ? scaleCrimsonEnemy(HARBOR_ENEMIES.robin, 'harbor') : HARBOR_ENEMIES.robin }); await w(900);
+      o.repeat = game.inCombat && !document.getElementById('ctArchStage');
+      game.inCombat = false; game.combatResolved = true; await w(100);
+    } catch (er) { o.ERROR = er.message; }
+    return o;
+  });
+  check('an Arc V duo battle (Defend the Pass) gets its painted stage with San and Joel only; the repeatable Robin challenge keeps the original screen', !a4.ERROR && a4.duo && a4.repeat && a4errs.length === 0, JSON.stringify(a4) + ' ' + a4errs.join('|'));
+  await a4ctx.close();
+
+  // 4h. the Arc IX story fight and the Research Expedition enemies; a fresh context; the full set is tests/arc9-10-pilot-fixture.js
+  const a9ctx = await browser.newContext({ viewport: { width: 412, height: 860 }, serviceWorkers: 'block' }); const a9p = await a9ctx.newPage(); const a9errs = [];
+  a9p.on('pageerror', e => { if (!/reading 'update'/.test(e.message)) a9errs.push(e.message.slice(0, 120)); });
+  await a9p.goto(BASE + '/index.html', { waitUntil: 'load' }); await a9p.waitForFunction(() => !!window.__CT_BUILD__, null, { timeout: 30000 }).catch(() => {}); await a9p.waitForTimeout(2500);
+  const a9 = await a9p.evaluate(async () => {
+    const o = {}; const w = ms => new Promise(r => setTimeout(r, ms));
+    try {
+      localStorage.setItem('ct_cinematics_auto', '0');
+      gameSessionActive = true; game.xpTotal = xpForLevel(130); game.location = 'fair_tide'; game.foundCompanions = { joel: true, aisyah: true, eliz: true, mezstorm: true, senedra: true, zaki: true, renn: true, erynn: true, mimi: true };
+      game.fieldedIds = ['san', 'joel', 'aisyah', 'eliz', 'renn', 'erynn', 'mimi', 'soel']; game.temporaryCrew = []; game.arc8Complete = true; game.arc12Complete = false;
+      game.comicProgress9 = {}; ARC9_CHAPTERS.forEach(c => { if (c.id < 12) game.comicProgress9[c.id] = true; });
+      ALL_PARTY.forEach(m => { game.partyHp[m.id] = effectiveMaxHp(m); game.partyMp[m.id] = effectiveMaxMp(m); });
+      startArc9Ch12Battle(); await w(1500);
+      o.arc9 = !!document.getElementById('ctArchStage') && game.combatEnemy.kind === 'arc9_ch12' && document.querySelector('#casBoss img').src.indexOf('tide-worn-remnants') !== -1 && !document.getElementById('casRound');
+      game.inCombat = false; game.combatResolved = true; try { exitBattleToPort(); } catch (e) {} await w(150);
+      game.dragonBloodDiscovered = true; window.syncWyvernPoolGating(); const base = Math.random; let first = true; const pool = Object.keys(window.EXPEDITION_ENEMIES);
+      Math.random = () => { if (first) { first = false; return (pool.indexOf('storm_wyvern') + 0.5) / pool.length; } return base(); };
+      enterResearchExpedition(); await w(1500); Math.random = base;
+      o.exp = !!document.getElementById('ctArchStage') && game.combatEnemy.key === 'storm_wyvern' && document.querySelector('#casBoss img').src.indexOf('storm-wyvern') !== -1 && document.getElementById('ctArchStage').style.backgroundImage.indexOf('wyvern-trail-background') !== -1;
+      retreatResearchExpedition(); await w(300); o.gone = !document.getElementById('ctArchStage');
+      startCombat({ kind: 'harbor', key: 'boundary_wisp', enemy: { name: 'Boundary Wisp', icon: '✨', hp: 100, dmg: 5, xp: 1, gold: 1, desc: 'x' } }); await w(900);
+      o.other = game.inCombat && !document.getElementById('ctArchStage');
+      game.inCombat = false; game.combatResolved = true; await w(100);
+    } catch (er) { o.ERROR = er.message; }
+    return o;
+  });
+  check('the Arc IX battle and a Research Expedition wave (Storm Wyvern, wyvern trail) get their painted stages, Retreat takes the stage down, and the same enemy under another kind keeps the original screen', !a9.ERROR && a9.arc9 && a9.exp && a9.gone && a9.other && a9errs.length === 0, JSON.stringify(a9) + ' ' + a9errs.join('|'));
+  await a9ctx.close();
 
   // 4i. the Guardian's Trial raid (Level 235): every stage gets its painting from its own key; a fresh context; the full set is tests/guardian-trial-pilot-fixture.js
   const gtctx = await browser.newContext({ viewport: { width: 412, height: 860 }, serviceWorkers: 'block' }); const gtp = await gtctx.newPage(); const gterrs = [];
