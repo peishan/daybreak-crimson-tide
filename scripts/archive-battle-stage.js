@@ -122,6 +122,16 @@
   }
   // The registry: one entry per encounter. match(game) says whether this fight is it and returns the boss's named form (or null);
   // `bosses` maps a named form to its art, so another form is an asset plus one line. A form with no art keeps the original screen.
+  // The Tide Titan in the Crimson Horizon (Arc XLII onward): the late-era crew plus the sequel-era ensemble, in assets/battle/sequel/. Only the Titan uses it, so no
+  // early encounter and no ordinary Archive fight can reach this art. All figures are drawn at one shared scale on a common foot line and are NOT resized
+  // here (the twins are drawn younger and shorter on purpose; do not enlarge them by their outline). `later` art is drawn only while the member's live portrait is
+  // the sequel one (Aisyah and Mezstorm also have earlier looks, see scripts/sequel-portraits.js).
+  const SQ = 'assets/battle/sequel/';
+  const sq = function (id, extra) { return Object.assign({ idle: SQ + id + '-idle.webp', action: SQ + id + '-action.webp' }, extra || {}); };
+  const CH_CREW = Object.assign({}, CREW, {
+    aisyah: sq('aisyah', { later: true }), mezstorm: sq('mezstorm', { later: true }), sairen: sq('sairen'), vaeren: sq('vaeren'), joelle: sq('joelle'),
+    jade: sq('jade'), devon: sq('devon'), sky: sq('sky'), levi: sq('levi'), sally: sq('sally')
+  });
   const ENCOUNTERS = {
     'archive_depths:the_first_archivist': {
       id: 'archivist', dir: 'assets/battle/archive_depths/', label: 'The First Archivist faces the crew in the Archive hall',
@@ -159,6 +169,7 @@
         'The Leviathan Mother': 'leviathan-mother.webp',   // tier 4
         'The Sunken Sovereign': 'sunken-sovereign.webp'    // tier 5 and every tier after it (the game's nameFor() holds the last name from tier 5 on)
       },
+      crew: CH_CREW, chCrew: true,   // the sequel-era ensemble on top of the late-era crew; their poses are read from real cues by chCue() below
       intro: null, rounds: 10,
       match: function (G) { return (G.inCombat && !G.combatResolved && G.combatEnemy && G.combatEnemy.kind === 'tide_titan' && G.combatEnemy.key === 'tide_titan') ? String(G.combatEnemy.name || '') : null; },
       warm: function (enc) { return !!(enc && enc.kind === 'tide_titan'); }
@@ -317,7 +328,7 @@
   const LATER_FORM = /\/sequel\//;
   // a member is drawn from the art only if that art is this character in this era: not a temporary hand, and not a later-era form (their live portrait says so)
   function eraOk(m) { return !!m && !m.temp && !(CUR && CUR.attackPose && LATER_FORM.test(String(m.portraitAsset || ''))); }
-  function hasArt(id, m) { const a = crewOf(CUR)[id]; return !!(a && ok(crewUrl(a.idle)) && (m === undefined || eraOk(m))); }
+  function hasArt(id, m) { const a = crewOf(CUR)[id]; return !!(a && ok(crewUrl(a.idle)) && (m === undefined || eraOk(m)) && (!a.later || (!!m && LATER_FORM.test(String(m.portraitAsset || ''))))); }
   function spriteFor(id, pose) { const a = crewOf(CUR)[id]; if (!a) return null; const f = (pose && (a[pose] || a.action) && ok(crewUrl(a[pose] || a.action))) ? (a[pose] || a.action) : a.idle; return ok(crewUrl(f)) ? crewUrl(f) : null; }
 
   function ensureStage(c) {
@@ -434,6 +445,28 @@
   }
   function spellDef(id, name) { try { return kitSpellList(kitFor(id)).find(function (s) { return s.name === name; }) || null; } catch (e) { return null; } }
   function liveMember(id) { try { return getCrimsonCombatParty().find(function (m) { return m.id === id; }) || { id: id }; } catch (e) { return { id: id }; } }
+  // The Crimson Horizon ensemble: one action pose each, drawn only for an action the engine really resolved (its cue is sent after every refusal has returned), named exactly.
+  // Anything else (a different skill, a buff, a denied or failed move) stays idle; no effect is invented (a shield shows no target because the cue names none).
+  function chCue(c) {
+    const id = c.actorId, k = c.kind, nm = (c.skill && c.skill.name) || '', ef = (c.skill && c.skill.effect) || '', a = crewOf(CUR)[id];
+    if (!a || !a.action || !hasArt(id, liveMember(id))) return null;
+    const hit = { hitsBoss: true }, dmg = k === 'SPELL' && c.spell && c.spell.damaging, spell = c.spell || {};
+    const bolt = function () { return { type: 'bolt', palette: palette(spell), hitsBoss: true }; };
+    const P = function (fx) { return { pose: 'action', fx: fx || null }; };
+    switch (id) {
+      case 'aisyah':   return ((k === 'SKILL' && nm === 'Coup de Grace') || k === 'ATTACK') ? P(hit) : null;                        // a basic attack always deals damage
+      case 'mezstorm': return dmg ? P(bolt()) : (k === 'SKILL' && nm === 'Thunderclap') ? P(hit) : null;
+      case 'sairen':   return (k === 'ATTACK' || (k === 'HIGHSKILL' && nm === 'Nameless Execution')) ? P(hit) : null;               // Silent Cut is his basic attack; not Weakness Exposed or Vanishing Step
+      case 'vaeren':   return (k === 'SKILL' && ef === 'guardAlly') ? P(null) : null;                                              // Guardian's Current: no enemy hit, no invented target
+      case 'joelle':   return dmg ? P(bolt()) : (k === 'SKILL' && ef === 'guardAlly') ? P(null) : null;                            // a damaging spell, or a Celestial Veil guard (no boss hit)
+      case 'jade':     return (k === 'SKILL' && nm === 'Lunar Lash') ? P(hit) : null;
+      case 'devon':    return (k === 'SKILL' && nm === 'Veiled Blade') ? P(hit) : null;
+      case 'sky':      return (k === 'SPELL' && c.healTargetId && /^(Healing Arts|Purification|Spirit Flow)$/.test(spell.name || '')) ? P({ type: 'heal', targetId: c.healTargetId }) : null;
+      case 'levi':     return ((k === 'SKILL' && nm === 'Aimed Shot') || (dmg && /^(Poisoned Arrow|Pinning Arrow|Ricochet Shot|Silencing Arrow)$/.test(spell.name || ''))) ? P(hit) : null;
+      case 'sally':    return ((k === 'SKILL' && nm === 'Hidden Rib') || (k === 'HIGHSKILL' && nm === 'A Quiet End')) ? P(hit) : null;
+    }
+    return null;
+  }
   window.ctCombatCue = function (c) {
     try {
       const cc = current();
@@ -446,6 +479,7 @@
       else if (c.actorId === 'eliz' && c.kind === 'SPELL' && c.healTargetId) { pose = 'heal'; fx = { type: 'heal', targetId: c.healTargetId }; }
       else if (c.actorId === 'soel' && c.kind === 'SKILL' && c.skill && c.skill.name === 'Lucky Pounce') { pose = 'pounce'; fx = { hitsBoss: true }; }
       else if (c.actorId === 'soel' && c.kind === 'SPELL' && c.healTargetId && crewOf(CUR).soel && crewOf(CUR).soel.ward) { pose = 'ward'; fx = { type: 'heal', targetId: c.healTargetId }; }   // Nine Lives' Ward, only when it really healed someone, and only where the art exists
+      else if (CUR.chCrew && chCue(c)) { const r = chCue(c); pose = r.pose; fx = r.fx; }
       else if (CUR.attackPose && hasArt(c.actorId, liveMember(c.actorId))) {
         // Arc I crew: a pose only for an action that really resolved, with nothing invented (no effect that the engine did not make)
         const k = c.kind, nm = (c.skill && c.skill.name) || '';
