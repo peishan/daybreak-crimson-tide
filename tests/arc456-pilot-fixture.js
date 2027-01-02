@@ -35,6 +35,8 @@ const FIGHTS = {
 const OPEN = async (a) => {
   const F = a.F, w = ms => new Promise(r => setTimeout(r, ms)), ALLC = ['san', 'joel', 'aisyah', 'eliz', 'mezstorm', 'senedra', 'zaki', 'soel'];
   try { closeModal(); } catch (e) {}
+  // the player's own setting: automatic clips and splash screens off, so these tests are about the battle (one check below runs Arc VI with them on)
+  try { localStorage.setItem('ct_cinematics_auto', a.cin ? '1' : '0'); } catch (e) {}
   gameSessionActive = true; game.inCombat = false; game.combatResolved = true; game.combatPartyOverride = null; try { exitBattleToPort(); } catch (e) {} await w(150);
   game.xpTotal = xpForLevel(a.lvl || F.lvl); game.location = 'fair_tide'; game.foundCompanions = {};
   ALLC.concat(a.extraFound || []).forEach(i => { if (i !== 'san' && i !== 'soel') game.foundCompanions[i] = true; });
@@ -55,7 +57,7 @@ const START = async (a) => {
   const F = a.F, w = ms => new Promise(r => setTimeout(r, ms));
   if (F.id === 'arc4_robin') startArc4RobinFight(); else if (F.id === 'arc4_jeff') startArc4JeffFight();
   else if (F.arc === 5) startArc5ChapterFight(F.ch); else startArc6CaptureFight();
-  await w(1500);
+  if (a.cin) { for (let i = 0; i < 40 && !game.inCombat; i++) await w(1000); await w(1500); } else await w(1500);
   try { window.ctAchievementPopups && window.ctAchievementPopups.clear(); closeModal(); } catch (e) {}
   return { inCombat: game.inCombat };
 };
@@ -335,6 +337,19 @@ const SEED = () => { let s = 20270102; Math.random = () => { s = (s * 1664525 + 
   const rennMissing = await P6c.page.evaluate(() => { const s = document.querySelector('#casCrew .cas-slot[data-id="renn"]'); return { stage: !!document.getElementById('ctArchStage'), kind: s && s.getAttribute('data-kind'), fighting: game.inCombat === true }; });
   check('if Renn\'s sprite is missing, he is a portrait token (or not shown as art) and the stage and fight carry on', rennMissing.stage && rennMissing.fighting && rennMissing.kind !== 'art', JSON.stringify(rennMissing));
   await P6c.ctx.close();
+
+  // Arc VI with the game's automatic clip and splash on: the clip plays, then the splash, then the fight starts and the stage shows (nothing changed in that order)
+  const Cn = await mk(); allErrs.push(Cn.errs);
+  await Cn.page.evaluate(OPEN, { F: FIGHTS.capture, cin: true, extraFound: ['renn'], extraFielded: ['renn'] });
+  const before = await Cn.page.evaluate(() => { startArc6CaptureFight(); return { inCombat: game.inCombat, stage: !!document.getElementById('ctArchStage') }; });
+  const cin = await Cn.page.evaluate(async () => {
+    const w = ms => new Promise(r => setTimeout(r, ms)); const o = { saw: [] };
+    for (let i = 0; i < 45 && !game.inCombat; i++) { await w(1000); const ov = ['ctCinema', 'ctSplash'].filter(id => document.getElementById(id)); if (ov.length && o.saw.indexOf(ov[0]) === -1) o.saw.push(ov[0]); }
+    await w(1500); o.inCombat = game.inCombat; o.key = game.combatEnemy && game.combatEnemy.key; o.stage = !!document.getElementById('ctArchStage'); o.enc = (document.getElementById('ctArchStage') || { getAttribute: () => null }).getAttribute('data-enc');
+    return o;
+  });
+  check('Arc VI with the automatic clip and splash on: nothing is staged while they play, then the fight starts and the painted stage shows', !before.inCombat && !before.stage && cin.saw.length >= 1 && cin.inCombat && cin.key === 'arc6_ch1_capture' && cin.stage && cin.enc === 'arc6_capture:main', JSON.stringify([before, cin]));
+  await Cn.ctx.close();
 
   // ================= 8. Auto Battle, reduced motion =================
   const Au = await mk(); allErrs.push(Au.errs);
