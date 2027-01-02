@@ -3,8 +3,9 @@
   // WHAT'S NEW -- the recent additions in one place, so they can be found. It opens once after an update (on the first visit to the Port screen) and
   // any time from the Log screen. Add an entry to NEWS and raise NEWS_VERSION to show it again. "Seen" is a per-device note (localStorage).
   // -------------------------------------------------------------------
-  const NEWS_VERSION = 104;
+  const NEWS_VERSION = 105;
   const NEWS = [
+    ['⏳', 'The Guardian\'s Trial, Painted', 'The Level 235 raid at the Fountain of Youth now plays out on a painted arena, with each of its seven stages shown as its own painting: The Guardian\'s Ward, Trial of Vitality, Trial of Restraint, Trial of Patience, Trial of Resolve, Trial of Memory and The Guardian. Stages, checkpoints, rewards and the Fountain\'s effects are unchanged.'],
     ['🌊', 'The Whole Titan Family, Painted', 'Every form of the Tide Titan now appears on the painted Fair Tide stage: The Abyssal Warden, The Drowned Colossus, The Leviathan Mother and The Sunken Sovereign join the original Tide Titan. The Sunken Sovereign is the last form, so tier 5 and every tier after it (including tier 17 and beyond) use its painting. Nothing about the fights, attempts, rewards or tiers has changed.'],
     ['🎨', 'Painted Stages on Rematches', 'New in Settings: Painted battle stages. By default the story fights are painted the first time only. Choose Also on rematches and the painted stage also appears when you fight the Arc I guardians and the Drowned Admiral again, and the Robin and Jeff rival challenges. It is a choice for this device only; it changes how the fight looks, nothing else.'],
     ['🔭', 'Arc Nine and the Expedition, Painted', 'The Price of a Blessing (Arc IX chapter 12) now fights on a painted ruined coast, with Erynn, Mimi and Soel\'s Nine Lives\' Ward posed on the real casts. The Research Expedition has a painted stage for each of its enemies: the six base ones on the boundary site, and the Young and Storm Wyverns on the wyvern trail once Dragon Blood is discovered. Rewards, waves, Continue and Retreat are unchanged.'],
