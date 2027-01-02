@@ -131,11 +131,34 @@
       warm: function (enc) { return !!(enc && enc.kind === 'raid' && g().raid && g().raid.raidId === 'archive_depths'); },
       rounds: 0
     },
+    // The Guardian's Trial (raid, Level 235): seven stages, one arena. The stage's own key (not its place in the run, not its name) picks the painting,
+    // and only while the raid is really running (game.raid.active and raidId) so nothing else that carries one of these keys is ever matched.
+    'guardian_trial': {
+      id: 'guardian_trial', dir: 'assets/battle/guardian_trial/', label: "The Guardian's Trial at the Fountain",
+      bg: 'fountain-trial-background.webp',
+      bosses: {
+        guardians_ward: 'guardians-ward.webp', trial_of_vitality: 'trial-of-vitality.webp', trial_of_restraint: 'trial-of-restraint.webp', trial_of_patience: 'trial-of-patience.webp',
+        trial_of_resolve: 'trial-of-resolve.webp', trial_of_memory: 'trial-of-memory.webp', the_guardian: 'the-guardian.webp'
+      },
+      intro: null, rounds: 0,
+      match: function (G) {
+        if (!(G.inCombat && !G.combatResolved && G.combatEnemy && G.combatEnemy.kind === 'raid' && G.raid && G.raid.active && G.raid.raidId === 'guardian_trial')) return null;
+        const k = String(G.combatEnemy.key || '');
+        return Object.prototype.hasOwnProperty.call(ENCOUNTERS.guardian_trial.bosses, k) ? k : null;
+      },
+      warm: function (enc) { return !!(enc && enc.kind === 'raid' && g().raid && g().raid.raidId === 'guardian_trial'); }
+    },
     'tide_titan:tide_titan': {
       id: 'titan', dir: 'assets/battle/tide_titan/', label: 'The Tide Titan rises from the sea before the crew',
       bg: 'fair-tide-titan-background.webp',
       // keyed by the name the fight was created with (fair-tide-titan-dailies.js startAttempt), never by a later tier
-      bosses: { 'The Tide Titan': 'tide-titan.webp' },
+      bosses: {
+        'The Tide Titan': 'tide-titan.webp',               // tier 1
+        'The Abyssal Warden': 'abyssal-warden.webp',       // tier 2
+        'The Drowned Colossus': 'drowned-colossus.webp',   // tier 3
+        'The Leviathan Mother': 'leviathan-mother.webp',   // tier 4
+        'The Sunken Sovereign': 'sunken-sovereign.webp'    // tier 5 and every tier after it (the game's nameFor() holds the last name from tier 5 on)
+      },
       intro: null, rounds: 10,
       match: function (G) { return (G.inCombat && !G.combatResolved && G.combatEnemy && G.combatEnemy.kind === 'tide_titan' && G.combatEnemy.key === 'tide_titan') ? String(G.combatEnemy.name || '') : null; },
       warm: function (enc) { return !!(enc && enc.kind === 'tide_titan'); }
@@ -497,6 +520,9 @@
     } catch (e) {}
     return r;
   };
+  // leaving the combat screen for any other screen (a successful flee goes straight to the port without drawing combat again) takes the stage down with the fight
+  const oldGo = window.goScreen;
+  if (typeof oldGo === 'function') window.goScreen = function () { const r = oldGo.apply(this, arguments); try { if (!active()) teardown(); } catch (e) {} return r; };
   // Settings: the painted-stage choice, under the Motion picker
   const oldSettings = window.showSettings;
   if (typeof oldSettings === 'function') window.showSettings = function () {
@@ -519,7 +545,7 @@
   if (typeof oldRetreat === 'function') window.retreatResearchExpedition = function () { const r = oldRetreat.apply(this, arguments); try { teardown(); } catch (e) {} return r; };
   // entering the raid also warms the art, so the finale never waits on it
   const oldEnter = window.enterRaid;
-  if (typeof oldEnter === 'function') window.enterRaid = function (id) { try { if (id === 'archive_depths') preload(ARCH); } catch (e) {} return oldEnter.apply(this, arguments); };
+  if (typeof oldEnter === 'function') window.enterRaid = function (id) { try { if (id === 'archive_depths') preload(ARCH); else if (id === 'guardian_trial') preload(ENCOUNTERS.guardian_trial); } catch (e) {} return oldEnter.apply(this, arguments); };
   // opening a story fight's Challenge prompt warms its art as well (the guardian of a port, or the final fight), so the fight does not begin on the plain screen
   const oldGuard = window.startGuardianFight;
   if (typeof oldGuard === 'function') window.startGuardianFight = function (portId) {
