@@ -26,4 +26,4 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire, {once:true}); else wire();
 })();
 
-window.__CT_BUILD__='V887 · Arc Nine and the Expedition, Painted';
+window.__CT_BUILD__='V888 · Painted Stages on Rematches';
