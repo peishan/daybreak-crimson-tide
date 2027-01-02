@@ -43,7 +43,7 @@
   const CREW = {
     san:  { idle: 'san-idle.webp',  cast: 'san-cast.webp' },
     joel: { idle: 'joel-idle.webp', shield: 'joel-shield-wall.webp' },
-    eliz: { idle: 'eliz-idle.webp', heal: 'eliz-heal.webp' },
+    eliz: { idle: 'eliz-idle.webp', heal: 'eliz-heal.webp', scale: 1.11 },   // drawn a little short of San; 1.11 stands her at about 5'3" against San's 5'5" (0.97)
     soel: { idle: 'soel-idle.webp', pounce: 'soel-pounce.webp' }
   };
   // Arc I (the first voyage) uses the early-era crew art. An entry's file is a name inside CREW_DIR, or a full path when it lives elsewhere.
@@ -53,7 +53,7 @@
     san:      { idle: A1 + 'san-idle.webp',      action: A1 + 'san-action.webp' },
     joel:     { idle: CREW_DIR + 'joel-idle.webp', action: A1 + 'joel-action.webp' },   // Joel's idle is the shared art, by reference
     aisyah:   { idle: A1 + 'aisyah-idle.webp',   action: A1 + 'aisyah-action.webp' },
-    eliz:     { idle: A1 + 'eliz-idle.webp',     action: A1 + 'eliz-action.webp' },     // drawn shorter than the others, so left at her own size
+    eliz:     { idle: A1 + 'eliz-idle.webp',     action: A1 + 'eliz-action.webp', scale: 1.25 },   // drawn small; 1.25 stands her at about 5'3" against San's 5'5"
     mezstorm: { idle: A1 + 'mezstorm-idle.webp', action: A1 + 'mezstorm-action.webp' },
     senedra:  { idle: A1 + 'senedra-idle.webp',  action: A1 + 'senedra-action.webp' },
     zaki:     { idle: A1 + 'zaki-idle.webp',     action: A1 + 'zaki-action.webp', scale: 1.1 },   // stands visibly taller than San
@@ -63,12 +63,12 @@
   const A3 = 'assets/battle/arc3/';
   const ARC3_CREW = Object.assign({}, ARC1_CREW, {
     san:  { idle: A3 + 'san-idle.webp',  action: A3 + 'san-action.webp' },
-    eliz: { idle: A3 + 'eliz-idle.webp', action: A3 + 'eliz-action.webp' }   // petite, as drawn; not resized to match the others
+    eliz: { idle: A3 + 'eliz-idle.webp', action: A3 + 'eliz-action.webp', scale: 1.35 }   // drawn small; 1.35 stands her at about 5'3" against San's 5'5" (San just draws taller here)
   });
   // Arc IV: Arc III's San, Eliz in her Arc IV look, the rest as in Arc I. (Mezstorm is drawn as the game declares her, PARTY_GENDER says female; the optional
   // male-form sprites from the chapter 8 comic are not used, as nothing in the live game says she has that form.)
   const A4 = 'assets/battle/arc4/';
-  const ARC4_CREW = Object.assign({}, ARC3_CREW, { eliz: { idle: A4 + 'eliz-idle.webp', action: A4 + 'eliz-action.webp' } });
+  const ARC4_CREW = Object.assign({}, ARC3_CREW, { eliz: { idle: A4 + 'eliz-idle.webp', action: A4 + 'eliz-action.webp', scale: 1.4 } });   // 1.4 beside Arc III's San (same 5'3" against 5'5")
   // Arc V (The Bond): San and Joel only. Joel's shield pose is the Shield Wall cue; the Aegis art is only ever used on the engine's own real activation.
   const A5 = 'assets/battle/arc5/';
   const ARC5_CREW = {
@@ -77,7 +77,7 @@
   };
   // Arc VI (The Captives): Arc V's San and Joel, Eliz from Arc IV, Renn (only if he is really in the fight), the family from Arc I, Soel from the Archive
   const A6 = 'assets/battle/arc6/';
-  const ARC6_CREW = Object.assign({}, ARC1_CREW, { san: ARC5_CREW.san, joel: ARC5_CREW.joel, eliz: ARC4_CREW.eliz, renn: { idle: A6 + 'renn-idle.webp', action: A6 + 'renn-action.webp' } });
+  const ARC6_CREW = Object.assign({}, ARC1_CREW, { san: ARC5_CREW.san, joel: ARC5_CREW.joel, eliz: Object.assign({}, ARC4_CREW.eliz, { scale: 1.32 }), renn: { idle: A6 + 'renn-idle.webp', action: A6 + 'renn-action.webp' } });
   // Arc IX (the price of a blessing) and the Research Expedition: the Arc VI crew plus Erynn and Mimi (Arc IX art) and Soel's Nine Lives' Ward pose
   const A9 = 'assets/battle/arc9/';
   const ARC9_CREW = Object.assign({}, ARC6_CREW, {
