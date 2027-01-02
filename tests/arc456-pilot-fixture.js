@@ -235,7 +235,7 @@ const SEED = () => { let s = 20270102; Math.random = () => { s = (s * 1664525 + 
     // a newer ally (Ser Aldric) has no painted art: a portrait token when they are on stage
     full(); turnTo('ser_aldric'); renderCombat(); await w(80); const t = document.querySelector('#casCrew .cas-slot[data-id="ser_aldric"]'); o.ally = !!t && t.getAttribute('data-kind') === 'token';
     o.noMale = ![...document.querySelectorAll('#casCrew img')].some(i => /male/.test(i.src));
-    return o;})()`)());
+    return o;})()`));
   check('Arc IV poses follow real resolved actions: San (Arc III art) damaging spell with a bolt, Joel Shield Wall (early defensive pose, no Bond or Aegis effect), Aisyah, Eliz heal in her Arc IV look (glow on the member the engine healed), Mezstorm as the game declares her, Senedra ranged attack, Zaki, Soel Lucky Pounce',
     p4.san && p4.sanBack && p4.joel && p4.aisyah && p4.eliz && p4.mez && p4.senAtk && p4.zaki && p4.soel, JSON.stringify(p4));
   check('a refused cast (no MP), Hunter\'s Mark and Defend show no pose; a newer ally with no art is a portrait token; no male-form Mezstorm art is ever used', p4.refused && p4.senMark && p4.defend && p4.ally && p4.noMale, JSON.stringify(p4));
@@ -280,7 +280,7 @@ const SEED = () => { let s = 20270102; Math.random = () => { s = (s * 1664525 + 
     o.aegisBack = !aegisImg() && isAct('joel', 'arc5/joel-idle');
     game.aegisArmed = false; full(); turnTo('joel'); useFirstMatesAegis(); o.aegisSecondRefused = !aegisImg(); await back();
     game.comicProgress5[5] = false;
-    return o;})()`)());
+    return o;})()`));
   check('Arc V poses: San\'s blue cast (with a bolt) only on a real damaging spell; Joel\'s braced Shield Wall pose only on the real taunt (no mark, no glow); Joel\'s plain attack and Defend show no pose; a refused cast shows none', p5.san && p5.sanBack && p5.refused && p5.shield && p5.joelBack && p5.attackNoPose && p5.defend, JSON.stringify(p5));
   check('First Mate\'s Aegis: not offered or drawn before it is unlocked (the engine refuses and nothing is cued); after unlock a real activation shows the gold art once; a second try the same day is refused and not drawn', p5.aegisEarly && p5.aegisUnlockedOffered && p5.aegisDrawn && p5.aegisBack && p5.aegisSecondRefused, JSON.stringify(p5));
   await P5.ctx.close();
@@ -322,7 +322,7 @@ const SEED = () => { let s = 20270102; Math.random = () => { s = (s * 1664525 + 
     full(); turnTo('eliz'); renderCombat(); await w(80); o.elizArt = !!img('eliz') && img('eliz').indexOf('arc4/eliz-idle') !== -1 || !ids().some(s => /^eliz:/.test(s));
     full(); turnTo('aisyah'); combatAction('SKILL'); o.aisyah = isAct('aisyah', 'arc1/aisyah-action'); await back();
     o.noAegisEarly = !document.querySelector('#casCrew img[src*="joel-aegis"]');
-    return o;})()`)());
+    return o;})()`));
   check('Arc VI: Renn is drawn when he is really in the fight and it is his turn; his pose shows only on a resolved damaging cast (Gale Dart, with a bolt), not on a defensive spell, a refused cast or a turn he does not take',
     p6.rennInParty && p6.rennOnStage && p6.gale && p6.rennBack && p6.defSpell !== false && p6.refused, JSON.stringify(p6));
   check('Arc VI reuses the right art: Arc V San and Joel (Shield Wall pose), Eliz from Arc IV, the family from Arc I; nothing Aegis is drawn', p6.san && p6.joel && p6.elizArt && p6.aisyah && p6.noAegisEarly, JSON.stringify(p6));
