@@ -389,7 +389,7 @@ self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
       .then(keys => Promise.all(
-        keys.filter(k => k !== PRECACHE && k !== RUNTIME).map(k => caches.delete(k))
+        keys.filter(k => k.indexOf('crimson-tide-') === 0 && k !== PRECACHE && k !== RUNTIME).map(k => caches.delete(k))   // only this app's own old caches: other apps on this origin keep theirs
       ))
       // STALE-SCRIPT FIX: the runtime cache outlives every version bump (on purpose, for images), and
       // any script that was ever fetched while it was NOT in PRECACHE_URLS was stored there cache-first

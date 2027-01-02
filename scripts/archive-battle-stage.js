@@ -4,6 +4,9 @@
 //      the Storm Idol (Bangkok) and the Drowned Admiral (the final fight). They use the early-era crew art; a rematch keeps the original screen.
 //   4. the six Arc III "Origins" fights: the dock ambush (chapter 5, arc_story/arc3_5) and the memory chapters 22 to 26 (memory/act3_22..26), matched by
 //      exact kind and key. San and Eliz wear their Arc III outfits; everyone else reuses the Arc I art. The crew shown is always the game's real party.
+//   5. Arc IV: the two story rivals, Robin (arc4_robin_story/robin) and Jeff (arc4_jeff_story/jeff). Arc V: the three duo battles (arc5_story/arc5_ch3,
+//      ch4, ch5), fought by the game's own San-and-Joel override, drawn from the party that override leaves. Arc VI: the capture of Robin and Jeff's fleet
+//      (arc6capture/arc6_ch1_capture). All matched by exact kind and key; the repeatable rival challenges, sea fights and everything else keep the original screen.
 // (The Archivist notes follow; the Titan is the same stage with its own arena, its own boss art per named form, no introduction picture and a
 //  "Round X / 10" badge. A named Titan form without art yet keeps the normal combat screen.)
 //
@@ -58,6 +61,19 @@
     san:  { idle: A3 + 'san-idle.webp',  action: A3 + 'san-action.webp' },
     eliz: { idle: A3 + 'eliz-idle.webp', action: A3 + 'eliz-action.webp' }   // petite, as drawn; not resized to match the others
   });
+  // Arc IV: Arc III's San, Eliz in her Arc IV look, the rest as in Arc I. (Mezstorm is drawn as the game declares her, PARTY_GENDER says female; the optional
+  // male-form sprites from the chapter 8 comic are not used, as nothing in the live game says she has that form.)
+  const A4 = 'assets/battle/arc4/';
+  const ARC4_CREW = Object.assign({}, ARC3_CREW, { eliz: { idle: A4 + 'eliz-idle.webp', action: A4 + 'eliz-action.webp' } });
+  // Arc V (The Bond): San and Joel only. Joel's shield pose is the Shield Wall cue; the Aegis art is only ever used on the engine's own real activation.
+  const A5 = 'assets/battle/arc5/';
+  const ARC5_CREW = {
+    san:  { idle: A5 + 'san-idle.webp',  action: A5 + 'san-action.webp' },
+    joel: { idle: A5 + 'joel-idle.webp', shield: A5 + 'joel-shield-wall.webp', aegis: A5 + 'joel-aegis.webp' }
+  };
+  // Arc VI (The Captives): Arc V's San and Joel, Eliz from Arc IV, Renn (only if he is really in the fight), the family from Arc I, Soel from the Archive
+  const A6 = 'assets/battle/arc6/';
+  const ARC6_CREW = Object.assign({}, ARC1_CREW, { san: ARC5_CREW.san, joel: ARC5_CREW.joel, eliz: ARC4_CREW.eliz, renn: { idle: A6 + 'renn-idle.webp', action: A6 + 'renn-action.webp' } });
   // The five Arc I story fights are matched by the game's own keys, and only when the fight was a FIRST-TIME story attempt when it started
   // (the cleared state is captured in startCombat below). Rematches share the same kind and key, so they are told apart by that capture;
   // a fight whose start was not seen (or is not first-time) keeps the original screen.
@@ -70,8 +86,9 @@
   }
   function arc1Warm(kind, key) { return function (enc) { return !!(enc && enc.kind === kind && enc.key === key); }; }
   // Arc III: exact kind and key only (never by enemy name); each fight is a one-time story scene, so there is no first-time capture to make
-  function arc3(id, kind, key, name, bg, boss) {
-    return { id: id, dir: A3, crew: ARC3_CREW, attackPose: true, label: name + ' face the crew', bg: bg, bosses: { main: boss }, intro: null, rounds: 0,
+  function arc3(id, kind, key, name, bg, boss) { return story(A3, ARC3_CREW, id, kind, key, name + ' face the crew', bg, boss); }
+  function story(dir, crew, id, kind, key, label, bg, boss) {
+    return { id: id, dir: dir, crew: crew, attackPose: true, label: label, bg: bg, bosses: { main: boss }, intro: null, rounds: 0,
       match: function (G) { const e = G.combatEnemy; return (G.inCombat && !G.combatResolved && e && e.kind === kind && e.key === key) ? 'main' : null; },
       warm: function (enc) { return !!(enc && enc.kind === kind && enc.key === key); } };
   }
@@ -109,7 +126,13 @@
     'arc3:act3_23': arc3('act3_23', 'memory',    'act3_23', 'The market row toughs',  'meragang-background.webp',           'market-row-toughs.webp'),
     'arc3:act3_24': arc3('act3_24', 'memory',    'act3_24', 'The quay row debt runners', 'singapore-illusion-background.webp', 'quay-row-debt-runners.webp'),
     'arc3:act3_25': arc3('act3_25', 'memory',    'act3_25', 'The old quarter runners', 'bsb-illusion-background.webp',       'old-quarter-runners.webp'),
-    'arc3:act3_26': arc3('act3_26', 'memory',    'act3_26', 'The back lane toughs',   'singapore-illusion-background.webp', 'back-lane-toughs.webp')
+    'arc3:act3_26': arc3('act3_26', 'memory',    'act3_26', 'The back lane toughs',   'singapore-illusion-background.webp', 'back-lane-toughs.webp'),
+    'arc4:robin': story(A4, ARC4_CREW, 'arc4_robin', 'arc4_robin_story', 'robin', 'Robin and his enforcers on the Crimson Tide deck', 'contract-deck-background.webp', 'robin-enforcers.webp'),
+    'arc4:jeff':  story(A4, ARC4_CREW, 'arc4_jeff',  'arc4_jeff_story',  'jeff',  'Jeff and his crew at the night raid', 'night-raid-shore-background.webp', 'jeff-crew.webp'),
+    'arc5:ch3': story(A5, ARC5_CREW, 'arc5_ch3', 'arc5_story', 'arc5_ch3', 'The shadow-tide marauders in the coastal pass', 'coastal-pass-background.webp', 'shadow-tide-marauders.webp'),
+    'arc5:ch4': story(A5, ARC5_CREW, 'arc5_ch4', 'arc5_story', 'arc5_ch4', 'The shadow-tide swarm on the shore', 'shadow-tide-shore-background.webp', 'shadow-tide-swarm.webp'),
+    'arc5:ch5': story(A5, ARC5_CREW, 'arc5_ch5', 'arc5_story', 'arc5_ch5', 'The shadow-tide behemoth at sea', 'behemoth-voyage-background.webp', 'shadow-tide-behemoth.webp'),
+    'arc6:capture': story(A6, ARC6_CREW, 'arc6_capture', 'arc6capture', 'arc6_ch1_capture', "Robin and Jeff's fleet on the boarding deck", 'capture-fleet-background.webp', 'robin-jeff-fleet.webp')
   };
   const ENC_LIST = Object.keys(ENCOUNTERS).map(function (k) { return ENCOUNTERS[k]; });
   const ARCH = ENCOUNTERS['archive_depths:the_first_archivist'];
@@ -356,18 +379,19 @@
       CUR = cc.enc;
       let pose = null, fx = null;
       if (c.actorId === 'san' && c.kind === 'SPELL' && c.spell && c.spell.damaging) { pose = 'cast'; fx = { type: 'bolt', palette: palette(c.spell), hitsBoss: true }; }
+      else if (c.actorId === 'joel' && c.kind === 'AEGIS') { if (crewOf(CUR).joel && crewOf(CUR).joel.aegis && hasArt('joel', liveMember('joel'))) { pose = 'aegis'; fx = { type: 'barrier' }; } }   // the engine's real First Mate's Aegis activation only (see the wrapper below)
       else if (c.actorId === 'joel' && c.kind === 'SKILL' && c.skill && c.skill.effect === 'taunt') { pose = 'shield'; fx = { type: 'barrier' }; }
       else if (c.actorId === 'eliz' && c.kind === 'SPELL' && c.healTargetId) { pose = 'heal'; fx = { type: 'heal', targetId: c.healTargetId }; }
       else if (c.actorId === 'soel' && c.kind === 'SKILL' && c.skill && c.skill.name === 'Lucky Pounce') { pose = 'pounce'; fx = { hitsBoss: true }; }
       else if (CUR.attackPose && hasArt(c.actorId, liveMember(c.actorId))) {
         // Arc I crew: a pose only for an action that really resolved, with nothing invented (no effect that the engine did not make)
         const k = c.kind, nm = (c.skill && c.skill.name) || '';
-        if (c.actorId === 'mezstorm' && k === 'SPELL' && c.spell && c.spell.damaging) { pose = 'action'; fx = { type: 'bolt', palette: palette(c.spell), hitsBoss: true }; }
+        if ((c.actorId === 'mezstorm' || c.actorId === 'renn') && k === 'SPELL' && c.spell && c.spell.damaging) { pose = 'action'; fx = { type: 'bolt', palette: palette(c.spell), hitsBoss: true }; }
         else if (c.actorId === 'mezstorm' && k === 'SKILL' && nm === 'Thunderclap') pose = 'action';
         else if (c.actorId === 'senedra' && k === 'SKILL') pose = null;   // Hunter's Mark marks; it does not strike
         else if (c.actorId === 'aisyah' && k === 'SKILL' && nm === 'Coup de Grace') { pose = 'action'; fx = { hitsBoss: true }; }
         else if (c.actorId === 'zaki' && k === 'SKILL' && nm === 'Power Strike') { pose = 'action'; fx = { hitsBoss: true }; }
-        else if (k === 'ATTACK' && /^(joel|aisyah|senedra|zaki)$/.test(c.actorId)) { pose = 'action'; fx = { hitsBoss: true }; }   // a plain attack, by those whose action art is a strike
+        else if (k === 'ATTACK' && /^(joel|aisyah|senedra|zaki)$/.test(c.actorId) && crewOf(CUR)[c.actorId].action) { pose = 'action'; fx = { hitsBoss: true }; }   // a plain attack, by those whose action art is a strike (Arc V's Joel has none)
       }
       if (!pose) return;
       dropCue();
@@ -446,6 +470,15 @@
   };
   const oldMark3 = window.markArc3ChapterRead;
   if (typeof oldMark3 === 'function') window.markArc3ChapterRead = function (id) { try { if (Number(id) === 5) preload(ENCOUNTERS['arc3:arc3_5']); } catch (e) {} return oldMark3.apply(this, arguments); };
+  // First Mate's Aegis: the cue is made only when the engine really armed it (useFirstMatesAegis sets aegisUsedDay to today), never on a refused attempt, and the
+  // stage only has the art in encounters that carry it. The skill unlocks after Arc V chapter 5, so the three Arc V battles never reach it.
+  const oldAegis = window.useFirstMatesAegis;
+  if (typeof oldAegis === 'function') window.useFirstMatesAegis = function () {
+    const G = g(), before = G && G.aegisUsedDay, sid = G && G.combatSessionId;
+    const r = oldAegis.apply(this, arguments);
+    try { if (G && active() && G.aegisUsedDay === G.day && before !== G.day) window.ctCombatCue({ actorId: 'joel', kind: 'AEGIS', sessionId: sid }); } catch (e) {}
+    return r;
+  };
   // opening the Tide Titan tab warms the Titan's art too, so the fight does not start on the plain screen
   const oldTab = window.switchFairTideTab;
   if (typeof oldTab === 'function') window.switchFairTideTab = function (tab) { try { if (tab === 'titan') preload(ENCOUNTERS['tide_titan:tide_titan']); } catch (e) {} return oldTab.apply(this, arguments); };
