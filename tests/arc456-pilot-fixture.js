@@ -207,6 +207,7 @@ const SEED = () => { let s = 20270102; Math.random = () => { s = (s * 1664525 + 
 
   // ================= 5. Arc IV poses: the Arc IV Eliz, the Arc III San, the early Joel; new allies are tokens; Mezstorm as the game declares her =================
   const poseKit = `
+    const liveMember = id => getCrimsonCombatParty().find(m => m.id === id) || ALL_PARTY.find(m => m.id === id);
     const w = ms => new Promise(r => setTimeout(r, ms));
     const party = () => getCrimsonCombatParty().filter(m => partyHpOf(m) > 0);
     const turnTo = id => { game.combatTurn = party().findIndex(m => m.id === id); };
@@ -225,7 +226,7 @@ const SEED = () => { let s = 20270102; Math.random = () => { s = (s * 1664525 + 
     full(); turnTo('san'); game.partyMp.san = 0; castSpell(si('san', 'Magic Missile') >= 0 ? si('san', 'Magic Missile') : 0); o.refused = isAct('san', 'arc3/san-idle'); await back();
     full(); turnTo('joel'); combatAction('SKILL'); o.joel = isAct('joel', 'arc1/joel-action') && /barrier/.test(fx()) && !/aegis|shield-wall/.test(img('joel')); await back();
     full(); turnTo('aisyah'); combatAction('SKILL'); o.aisyah = isAct('aisyah', 'arc1/aisyah-action'); await back();
-    full(); game.partyHp.joel = 5; turnTo('eliz'); let tgt = null; const oc = window.ctCombatCue; window.ctCombatCue = function (c) { if (c && c.actorId === 'eliz') tgt = c.healTargetId; return oc.apply(this, arguments); };
+    full(); game.partyHp.joel = Math.round(effectiveMaxHp(liveMember('joel')) * 0.3); turnTo('eliz'); let tgt = null; const oc = window.ctCombatCue; window.ctCombatCue = function (c) { if (c && c.actorId === 'eliz') tgt = c.healTargetId; return oc.apply(this, arguments); };
     castSpell(si('eliz', 'Heal')); window.ctCombatCue = oc; const glow = document.querySelector('#casCrew .cas-fx.heal'), slot = tgt && document.querySelector('#casCrew .cas-slot[data-id="' + tgt + '"]');
     o.eliz = isAct('eliz', 'arc4/eliz-action') && tgt === 'joel' && !!glow && !!slot && slot.contains(glow); o.elizDbg = { src: img('eliz'), tgt: tgt, glow: !!glow, inSlot: !!(slot && glow && slot.contains(glow)), party: party().map(m => m.id).join(), slots: [...document.querySelectorAll('#casCrew .cas-slot')].map(x => x.dataset.id).join() }; await back();
     full(); turnTo('mezstorm'); const ms = kitSpellList(kitFor('mezstorm')).filter(s => (s.levelReq || 1) <= level()).findIndex(s => s.dice); castSpell(ms >= 0 ? ms : 0); o.mez = isAct('mezstorm', 'arc1/mezstorm-action') && !/male/.test(img('mezstorm')); await back();
@@ -303,7 +304,9 @@ const SEED = () => { let s = 20270102; Math.random = () => { s = (s * 1664525 + 
   await Fb.page.evaluate(() => { try { saveGameQuiet(); } catch (e) {} });
   await Fb.page.reload({ waitUntil: 'load' }); await Fb.page.waitForFunction(() => !!window.__CT_BUILD__, null, { timeout: 30000 }).catch(() => {}); await Fb.page.waitForTimeout(2500);
   await Fb.page.evaluate(() => { try { loadGame(); } catch (e) {} });
-  await Fb.page.waitForTimeout(1500);
+  await Fb.page.waitForTimeout(800);
+  await Fb.page.evaluate(() => { try { goScreen('combat'); } catch (e) {} });   // a resumed fight comes back when the player opens the combat screen
+  await Fb.page.waitForTimeout(2000);
   const rl = await Fb.page.evaluate(() => { const st = !!document.getElementById('ctArchStage'); return { inCombat: game.inCombat === true, stage: st, key: game.combatEnemy && game.combatEnemy.key, override: game.combatPartyOverride ? game.combatPartyOverride.join() : null }; });
   check('after a reload in the middle of an Arc V battle, the stage matches the game: it shows only if the battle is really on, and no duo override is left over when it is not', rl.stage === (rl.inCombat && rl.key === 'arc5_ch5') && (rl.inCombat || rl.override === null), JSON.stringify(rl));
   await Fb.ctx.close();
