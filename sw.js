@@ -4,7 +4,7 @@
 // NOTE: this does NOT cover runtime-cached assets like portraits/comics/
 // audio (see below) — those now self-update via stale-while-revalidate,
 // so swapping a portrait file no longer requires a version bump at all.
-const CACHE_VERSION = 'crimson-tide-v664';
+const CACHE_VERSION = 'crimson-tide-v667';
 const PRECACHE = `${CACHE_VERSION}-precache`;
 // BUG FIX (San's report — "images loading very slowly with this
 // refresh"): RUNTIME used to be derived from CACHE_VERSION too
@@ -389,7 +389,7 @@ self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
       .then(keys => Promise.all(
-        keys.filter(k => k !== PRECACHE && k !== RUNTIME).map(k => caches.delete(k))
+        keys.filter(k => k.indexOf('crimson-tide-') === 0 && k !== PRECACHE && k !== RUNTIME).map(k => caches.delete(k))   // only this app's own old caches: other apps on this origin keep theirs
       ))
       // STALE-SCRIPT FIX: the runtime cache outlives every version bump (on purpose, for images), and
       // any script that was ever fetched while it was NOT in PRECACHE_URLS was stored there cache-first
