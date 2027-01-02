@@ -7,6 +7,8 @@
 //   5. Arc IV: the two story rivals, Robin (arc4_robin_story/robin) and Jeff (arc4_jeff_story/jeff). Arc V: the three duo battles (arc5_story/arc5_ch3,
 //      ch4, ch5), fought by the game's own San-and-Joel override, drawn from the party that override leaves. Arc VI: the capture of Robin and Jeff's fleet
 //      (arc6capture/arc6_ch1_capture). All matched by exact kind and key; the repeatable rival challenges, sea fights and everything else keep the original screen.
+//   7. Rematches, only when Settings > Painted battle stages is set to "Also on rematches" (per device): the Arc I guardians and the final fight again, and the Arc IV rival
+//      challenges against Robin and Jeff (the same art as their story fights). By default the story fights are painted the first time only.
 //   6. Arc IX's one story battle (arc9_ch12/arc9_ch12, the Tide-Worn Remnants) and the repeatable Research Expedition: one entry per wave enemy, matched by
 //      kind 'expedition' and the enemy's own key (the six base enemies on the boundary site, Young and Storm Wyvern on the wyvern trail).
 // (The Archivist notes follow; the Titan is the same stage with its own arena, its own boss art per named form, no introduction picture and a
@@ -88,10 +90,15 @@
   // (the cleared state is captured in startCombat below). Rematches share the same kind and key, so they are told apart by that capture;
   // a fight whose start was not seen (or is not first-time) keeps the original screen.
   let firstFight = { id: null, first: false };
+  // Settings > "Painted battle stages": by default only the first time a story fight is fought; a per-device choice (localStorage, never the save) extends the
+  // stage to the fights that can be fought again (the Arc I guardians and the final fight, and the Arc IV rival challenges against Robin and Jeff).
+  const KR = 'ct_painted_rematches';
+  function rematchOn() { try { return localStorage.getItem(KR) === '1'; } catch (e) { return false; } }
+  window.ctSetPaintedRematches = function (on) { try { localStorage.setItem(KR, on ? '1' : '0'); } catch (e) {} };
   function arc1Match(kind, key) {
     return function (G) {
       const e = G.combatEnemy;
-      return (G.inCombat && !G.combatResolved && e && e.kind === kind && e.key === key && firstFight.id === G.combatSessionId && firstFight.first) ? 'main' : null;
+      return (G.inCombat && !G.combatResolved && e && e.kind === kind && e.key === key && firstFight.id === G.combatSessionId && (firstFight.first || rematchOn())) ? 'main' : null;
     };
   }
   function arc1Warm(kind, key) { return function (enc) { return !!(enc && enc.kind === kind && enc.key === key); }; }
@@ -101,6 +108,13 @@
     return { id: id, dir: dir, crew: crew, attackPose: true, label: label, bg: bg, bosses: { main: boss }, intro: null, rounds: 0,
       match: function (G) { const e = G.combatEnemy; return (G.inCombat && !G.combatResolved && e && e.kind === kind && e.key === key) ? 'main' : null; },
       warm: function (enc) { return !!(enc && enc.kind === kind && enc.key === key); } };
+  }
+  // a fight that can be fought again (same enemy, a different kind): painted only when the player has asked for painted rematches
+  function rematch(dir, crew, id, kind, key, label, bg, boss) {
+    const e = story(dir, crew, id, kind, key, label, bg, boss), m = e.match, w = e.warm;
+    e.match = function (G) { return rematchOn() ? m(G) : null; };
+    e.warm = function (enc) { return rematchOn() && w(enc); };
+    return e;
   }
   function arc1(id, key, kind, name, bg, boss) {
     return { id: id, dir: A1, crew: ARC1_CREW, attackPose: true, label: name + ' faces the crew', bg: bg, bosses: { main: boss }, intro: null, rounds: 0,
@@ -131,6 +145,7 @@
     'arc1:plague_hulk':     arc1('plague_hulk', 'plague_hulk', 'guardian', 'The Plague Hulk', 'plague-hulk-background.webp', 'plague-hulk.webp'),
     'arc1:storm_idol':      arc1('storm_idol', 'storm_idol', 'guardian', 'The Storm Idol', 'storm-idol-background.webp', 'storm-idol.webp'),
     'arc1:drowned_admiral': arc1('drowned_admiral', 'drowned_admiral', 'final', 'The Drowned Admiral', 'drowned-admiral-background.webp', 'drowned-admiral.webp'),
+    'arc1:drowned_admiral_rematch': rematch(A1, ARC1_CREW, 'drowned_admiral_rematch', 'final_rematch', 'drowned_admiral', 'The Drowned Admiral, again, faces the crew', 'drowned-admiral-background.webp', 'drowned-admiral.webp'),
     'arc3:arc3_5':  arc3('arc3_5',  'arc_story', 'arc3_5',  'The dock raiders',       'dock-background.webp',               'dock-raiders.webp'),
     'arc3:act3_22': arc3('act3_22', 'memory',    'act3_22', 'The portside rogues',    'bsb-illusion-background.webp',       'portside-rogues.webp'),
     'arc3:act3_23': arc3('act3_23', 'memory',    'act3_23', 'The market row toughs',  'meragang-background.webp',           'market-row-toughs.webp'),
@@ -139,6 +154,8 @@
     'arc3:act3_26': arc3('act3_26', 'memory',    'act3_26', 'The back lane toughs',   'singapore-illusion-background.webp', 'back-lane-toughs.webp'),
     'arc4:robin': story(A4, ARC4_CREW, 'arc4_robin', 'arc4_robin_story', 'robin', 'Robin and his enforcers on the Crimson Tide deck', 'contract-deck-background.webp', 'robin-enforcers.webp'),
     'arc4:jeff':  story(A4, ARC4_CREW, 'arc4_jeff',  'arc4_jeff_story',  'jeff',  'Jeff and his crew at the night raid', 'night-raid-shore-background.webp', 'jeff-crew.webp'),
+    'arc4:robin_rematch': rematch(A4, ARC4_CREW, 'arc4_robin_rematch', 'harbor', 'robin', 'Robin and his enforcers, again, on the Crimson Tide deck', 'contract-deck-background.webp', 'robin-enforcers.webp'),
+    'arc4:jeff_rematch':  rematch(A4, ARC4_CREW, 'arc4_jeff_rematch',  'harbor', 'jeff',  'Jeff and his crew, again, at the night raid', 'night-raid-shore-background.webp', 'jeff-crew.webp'),
     'arc5:ch3': story(A5, ARC5_CREW, 'arc5_ch3', 'arc5_story', 'arc5_ch3', 'The shadow-tide marauders in the coastal pass', 'coastal-pass-background.webp', 'shadow-tide-marauders.webp'),
     'arc5:ch4': story(A5, ARC5_CREW, 'arc5_ch4', 'arc5_story', 'arc5_ch4', 'The shadow-tide swarm on the shore', 'shadow-tide-shore-background.webp', 'shadow-tide-swarm.webp'),
     'arc5:ch5': story(A5, ARC5_CREW, 'arc5_ch5', 'arc5_story', 'arc5_ch5', 'The shadow-tide behemoth at sea', 'behemoth-voyage-background.webp', 'shadow-tide-behemoth.webp'),
@@ -477,6 +494,23 @@
       const c = current();
       if (c && g().combatSessionId !== sessionBefore) { showIntro(c.enc, false); update(); }
       else if (!c) teardown();
+    } catch (e) {}
+    return r;
+  };
+  // Settings: the painted-stage choice, under the Motion picker
+  const oldSettings = window.showSettings;
+  if (typeof oldSettings === 'function') window.showSettings = function () {
+    const r = oldSettings.apply(this, arguments);
+    try {
+      let anchor = document.getElementById('ctMotionSelect') || document.getElementById('ctThemeSelect') || document.getElementById('landingDifficultyEdit');
+      if (anchor && !document.getElementById('ctPaintedStageSelect')) {
+        const lab = document.createElement('label'); lab.style.cssText = 'font-size:.8rem;color:var(--gold);'; lab.textContent = 'Painted battle stages'; lab.setAttribute('for', 'ctPaintedStageSelect');
+        const sel = document.createElement('select'); sel.id = 'ctPaintedStageSelect'; sel.style.cssText = anchor.style.cssText;
+        [['0', 'First time only (story fights)'], ['1', 'Also on rematches']].forEach(function (o) { const op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; if ((rematchOn() ? '1' : '0') === o[0]) op.selected = true; sel.appendChild(op); });
+        sel.onchange = function () { window.ctSetPaintedRematches(sel.value === '1'); };
+        const note = document.createElement('div'); note.style.cssText = 'font-size:.72rem;opacity:.75;margin:2px 0 8px;'; note.textContent = 'Rematches: the Arc I guardians and the final fight, and the Robin and Jeff rival challenges. Only changes how the fight looks, on this device.';
+        anchor.insertAdjacentElement('afterend', note); anchor.insertAdjacentElement('afterend', sel); anchor.insertAdjacentElement('afterend', lab);
+      }
     } catch (e) {}
     return r;
   };
