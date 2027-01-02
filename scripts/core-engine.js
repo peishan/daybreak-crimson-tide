@@ -6477,6 +6477,11 @@ function handleVictory() {
     postBattleMessage = 'The sea is clear again. ' + enemy.name + ' will not trouble the rest of the crossing.';
     postBattleButtonsHtml = '<button class="btn btn-success" onclick="continueVoyage()">⛵ Continue the Voyage to ' + esc(dest.name) + '</button> ' +
       '<button class="btn btn-danger" onclick="exitBattleToPort()">🏛️ Return to Port</button>';
+  } else if (enemy.kind === 'memory') {
+    // Arc III's Origins memory fights (chapters 22-26) are one-time story battles: the win moves the chapter on, and the default branch below offered
+    // "Challenge Again" here, which started a plain harbor fight that did nothing for the story. Return to Port is the only way out.
+    postBattleMessage = 'The memory fades. ' + enemy.name + ' is behind you.';
+    postBattleButtonsHtml = '<button class="btn btn-success" onclick="exitBattleToPort()">🏛️ Return to Port</button>';
   } else if (enemy.kind === 'raid') {
     // See exitRaidBattleToArchive()'s own comment for why this branch
     // exists at all — the generic default below built a broken "Challenge
