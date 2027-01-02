@@ -69,6 +69,7 @@
     const set = new Set();
     try {
       for (const k of await caches.keys()) {
+        if (k.indexOf('crimson-tide-') !== 0) continue;   // only this app's own caches count as saved art (other apps on this origin keep theirs)
         const c = await caches.open(k);
         (await c.keys()).forEach(function (r) { try { set.add(decodeURIComponent(new URL(r.url).pathname).replace(/^\//, '')); } catch (e) {} });
       }
