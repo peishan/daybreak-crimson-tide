@@ -287,6 +287,8 @@
   // ---- drawing ----
   function update() {
     const c = current();
+    // a fight that is live but whose art is not in yet (for instance one resumed after a reload): fetch it now; the stage appears as soon as it has loaded
+    if (c && !stageReady(c)) preload(c.enc);
     if (!c || !stageReady(c)) { teardown(); return; }
     style();
     CUR = c.enc;

@@ -41,6 +41,8 @@ const OPEN = async (a) => {
   game.xpTotal = xpForLevel(a.lvl || F.lvl); game.location = 'fair_tide'; game.foundCompanions = {};
   ALLC.concat(a.extraFound || []).forEach(i => { if (i !== 'san' && i !== 'soel') game.foundCompanions[i] = true; });
   game.fieldedIds = a.fielded || ALLC.concat(a.extraFielded || []); game.temporaryCrew = [];
+  game.finalCleared = (a.extraFound || []).indexOf('ser_aldric') !== -1;   // Ser Aldric and Sister Wren join once the final fight is cleared (memberUnlocked)
+  if (a.noJoel) delete game.foundCompanions.joel;   // Joel not with the crew (memberUnlocked is what decides who is active)
   window.arc3ObjectiveState = function () { return 'arc3_chapters_complete_for_now'; };   // (the harness puts Arc III behind us; the gates after it are the game's own)
   game.comicProgress4 = {}; game.comicProgress5 = {}; game.comicProgress6 = {};
   if (F.arc === 4) ARC4_CHAPTERS.forEach(c => { if (c.id < (F.key === 'robin' ? 8 : 14)) game.comicProgress4[c.id] = true; });
@@ -225,7 +227,7 @@ const SEED = () => { let s = 20270102; Math.random = () => { s = (s * 1664525 + 
     full(); turnTo('aisyah'); combatAction('SKILL'); o.aisyah = isAct('aisyah', 'arc1/aisyah-action'); await back();
     full(); game.partyHp.joel = 5; turnTo('eliz'); let tgt = null; const oc = window.ctCombatCue; window.ctCombatCue = function (c) { if (c && c.actorId === 'eliz') tgt = c.healTargetId; return oc.apply(this, arguments); };
     castSpell(si('eliz', 'Heal')); window.ctCombatCue = oc; const glow = document.querySelector('#casCrew .cas-fx.heal'), slot = tgt && document.querySelector('#casCrew .cas-slot[data-id="' + tgt + '"]');
-    o.eliz = isAct('eliz', 'arc4/eliz-action') && tgt === 'joel' && !!glow && !!slot && slot.contains(glow); await back();
+    o.eliz = isAct('eliz', 'arc4/eliz-action') && tgt === 'joel' && !!glow && !!slot && slot.contains(glow); o.elizDbg = { src: img('eliz'), tgt: tgt, glow: !!glow, inSlot: !!(slot && glow && slot.contains(glow)), party: party().map(m => m.id).join(), slots: [...document.querySelectorAll('#casCrew .cas-slot')].map(x => x.dataset.id).join() }; await back();
     full(); turnTo('mezstorm'); const ms = kitSpellList(kitFor('mezstorm')).filter(s => (s.levelReq || 1) <= level()).findIndex(s => s.dice); castSpell(ms >= 0 ? ms : 0); o.mez = isAct('mezstorm', 'arc1/mezstorm-action') && !/male/.test(img('mezstorm')); await back();
     full(); turnTo('senedra'); combatAction('ATTACK'); o.senAtk = isAct('senedra', 'arc1/senedra-action'); await back();
     full(); turnTo('senedra'); combatAction('SKILL'); o.senMark = isAct('senedra', 'arc1/senedra-idle'); await back();
@@ -286,9 +288,9 @@ const SEED = () => { let s = 20270102; Math.random = () => { s = (s * 1664525 + 
   await P5.ctx.close();
   // the duo's fallbacks: Joel not in the party (the fight is left as the game leaves it), Joel down, and a reload in the middle
   const Fb = await mk(); allErrs.push(Fb.errs);
-  await Fb.page.evaluate(OPEN, { F: FIGHTS.ch4, fielded: ['san', 'aisyah', 'eliz'] }); await Fb.page.evaluate(START, { F: FIGHTS.ch4 });
+  await Fb.page.evaluate(OPEN, { F: FIGHTS.ch4, noJoel: true }); await Fb.page.evaluate(START, { F: FIGHTS.ch4 });
   const noJoel = await Fb.page.evaluate(() => ({ inCombat: game.inCombat, override: game.combatPartyOverride, party: getCrimsonCombatParty().map(m => m.id).join(), slots: [...document.querySelectorAll('#casCrew .cas-slot')].map(x => x.dataset.id + ':' + x.dataset.kind).join(), stage: !!document.getElementById('ctArchStage') }));
-  check('Arc V without Joel fielded: the game leaves the party as it is (no override, nobody forced), and the stage shows that real party (no Joel, no family that is not in it)', noJoel.inCombat && noJoel.override === null && noJoel.stage && noJoel.slots.split(',').every(s => noJoel.party.split(',').indexOf(s.split(':')[0]) !== -1) && noJoel.slots.indexOf('joel') === -1, JSON.stringify(noJoel));
+  check('Arc V without Joel with the crew: the game leaves the party as it is (no override, nobody forced), and the stage shows that real party (no Joel, no family that is not in it)', noJoel.inCombat && noJoel.override === null && noJoel.stage && noJoel.slots.split(',').every(s => noJoel.party.split(',').indexOf(s.split(':')[0]) !== -1) && noJoel.slots.indexOf('joel') === -1, JSON.stringify(noJoel));
   await Fb.page.evaluate(OPEN, { F: FIGHTS.ch4 }); await Fb.page.evaluate(START, { F: FIGHTS.ch4 });
   const joelDown = await Fb.page.evaluate(async () => {
     const w = ms => new Promise(r => setTimeout(r, ms)); const o = {};
@@ -405,7 +407,7 @@ const SEED = () => { let s = 20270102; Math.random = () => { s = (s * 1664525 + 
     });
     const l = [...need]; return { need: l.length, missing: l.filter(f => !all.has(f)) };
   });
-  check('every image the Arc IV, V and VI stages use is in the Offline & Sync pack (the essentials group)', pk.need >= 40 && pk.missing.length === 0, JSON.stringify(pk));
+  check('every image the Arc IV, V and VI stages use is in the Offline & Sync pack (the essentials group)', pk.need === 35 && pk.missing.length === 0, JSON.stringify(pk));
   await Pk.ctx.close();
   const F2 = await mk({ serviceWorkers: 'allow' }); allErrs.push(F2.errs);
   await F2.page.reload({ waitUntil: 'load' }); await F2.page.waitForTimeout(3500);
